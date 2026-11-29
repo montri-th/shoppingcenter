@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
 """CityMETER · Shopping Center — who stands out around a centre, the price level nearby, the centres most alike, and the
-datasets «รอบศูนย์นี้» did not count yet (release 0.14.0; DATA_METHOD.md §35).
+datasets «รอบศูนย์นี้» did not count before (release 0.14.0; 0.15.0: every dataset, parks and places of worship, the
+river rule without ferries; DATA_METHOD.md §35 and §36).
 
-    python3 -I scripts/build-profile.py --demos <folder of the demo checkouts, <repo>-<commit7>> \
+    python3 -I scripts/build-profile.py --demos <folder of the demo files, <repo>-<commit7>> \
         --cd <montri-th/commercialdistrict checkout> --registry-points <private points of the registers> \
-        [--out data/profile] [--built-on YYYY-MM-DD]
+        --osm-points <private points of parks and places of worship> --bundle <crossing bundle v3> \
+        --osm <its OpenStreetMap cache: ways_water_rail_ferry.pkl, crossings.pkl> [--out data/profile] [--built-on YYYY-MM-DD]
+
+Owner 2026-11-29 11:13 (release 0.15.0), VERBATIM: “1. add folder downloads ให้แล้ว / 2. ทำกติกาเดียวกันทุก demo web ทุก
+dataset ใช้เหมือน commercial district / 3. update เลยใช้ทุก dataset ทั้ง demo web และ google sheet จะใช้ข้อมูลจาก CityMETER บน
+production ด้วยก็ยังได้ / 4. OK”: parks (OpenStreetMap leisure=park, in ไร่) and places of worship (amenity=place_of_worship)
+join the profile's datasets, read as Commercial District reads them; every count — the profile's datasets, the attributes
+of the price readings and the profiles' rules — is measured under the river rule without ferries, exactly as the crossing
+bundle v3 measures it (its scripts/barrier/regions.py, one distance per record: no 250 m cell reading any more); the
+profiles take Commercial District's rules where they need places of worship (a local community, culture) and its lists
+of what each profile uses nearby, parks and places of worship included.
 
 Owner 2026-11-29 09:40, VERBATIM: “จาก https://citymeter.pages.dev/commercialdistrict/ และ https://github.com/montri-th/
 commercialdistrict ที่มีการปรับปรุงเรื่องการนำเสนอ locale insight ด้วย visualization รวมทั้งการสั่ง ChatGPT ไปปรับปรุงข้อมูลใน
@@ -45,14 +56,11 @@ What it writes (data/profile, 64 shards by FNV-1a as data/locale/facts, and meta
        least half (SIM_FLOOR):
        [id, alike, mix, scale, price, km apart, its sc, its price level]
 
-The crossing rule (D70, owner 2026-11-26): on the centre's bank the straight line; across a river through the
-crossing. data/crossing publishes, for every 250 m cell across a river within 5 km of a centre, the distance of the
-cell's centre through the crossings, and the crossings themselves with their own distance from the centre. A point of
-these datasets in such a cell takes the shortest way through a crossing consistent with its cell's published distance
-(within 40 m), or the cell's distance when none is; never less than the straight line. A point reads the bank of its
-cell's centre, so where a river crosses a cell a few records of the near bank can count as far (or the reverse):
-meta.crossing recounts four demo datasets this way against the published counts of the river centres (how many agree
-at 1 · 3 · 5 km and the sum of the differences).
+The crossing rule (D70, owner 2026-11-26; without ferries since 0.15.0, Commercial District D-19): on the centre's bank
+the straight line; across a river through the crossings, never less than the straight line — the bundle's own World and
+Centre (regions.py) on its OpenStreetMap cache, so every record has the distance the bundle gives it. The counts of the
+profile's datasets are the bundle's (results/places_all.json); meta.crossing recounts four demo datasets record by
+record with this script's own reading of the rule and must equal them at every river centre and radius.
 
 Never: a total across datasets, footfall, customers, sales, spending, income or willingness to pay.
 """
@@ -64,7 +72,7 @@ import numpy as np
 import pyproj
 
 SCHEMA = 'shoppingcenter-profile/1'
-RELEASE = 'venue-locale-profile-505-20261129-v1'
+RELEASE = 'venue-locale-profile-505-20261129-v2'
 RADII = (1000, 3000, 5000)
 SHARDS = 64
 R_EARTH = 6371008.8
@@ -90,18 +98,22 @@ NEW = {
     'playground': {'group': 'live', 'short': ['ที่เล่นของเด็ก', 'Play places'], 'icon': 'store'},
     'tourism': {'group': 'visit', 'short': ['แหล่งท่องเที่ยว', 'Attractions'], 'icon': 'visitors'},
     'housingestate': {'group': 'live', 'short': ['บ้านจัดสรร', 'Housing estates'], 'icon': 'residents'},
+    # (0.15.0) OpenStreetMap, as Commercial District reads it (its scripts/build-parks.py and build-worship.py)
+    'park': {'group': 'live', 'short': ['สวนสาธารณะ', 'Parks'], 'icon': 'land'},
+    'temple': {'group': 'live', 'short': ['ศาสนสถาน', 'Places of worship'], 'icon': 'venue'},
 }
+OSM_SETS = ('park', 'temple')
 REGISTERS = ('bank', 'salon', 'furniture', 'sport', 'apparel', 'clinic', 'services', 'massage', 'cinema', 'arts', 'playground')
 REGISTRY_NAME = {'bank': 'research.TH.bank', 'salon': 'research.TH.salon_barber', 'furniture': 'research.TH.furniture',
                  'sport': 'research.TH.sport', 'apparel': 'research.TH.apparel', 'clinic': 'research.TH.beauty_clinic',
                  'services': 'research.TH.miscellaneous', 'massage': 'research.TH.massage_spa', 'cinema': 'research.TH.cinema_theatre',
                  'arts': 'research.TH.arts_edutainment', 'playground': 'research.TH.playground'}
 # the demo files: commercialdistrict dataset id → (checkout, file, SHA-256 of the file)
-DEMO_FILES = {
-    'hotel': ('hotel-7fde352', 'data/hotels.json', '0d63ba36ad5c'),
-    'office': ('office-d3bcf6b', 'data/offices.json', '1ffb1bc072cd'),
-    'restaurant': ('restaurant-ca24f2f', 'data/restaurants.json', 'a899c5982b0d'),
-    'grocery': ('grocery-14294f3', 'data/grocery.json', '33c07b062d54'),
+DEMO_FILES = {   # (0.15.0) the newest commit of each demo, 27 Nov 2026 (scripts/build-points.py reads the same files)
+    'hotel': ('hotel-d08f887', 'data/hotels.json', '0d63ba36ad5c'),
+    'office': ('office-e3eb5ce', 'data/offices.json', '4d225abba080'),
+    'restaurant': ('restaurant-6a7dd33', 'data/restaurants.json', 'a899c5982b0d'),
+    'grocery': ('grocery-4552c85', 'data/grocery.json', '33c07b062d54'),
     'tourism': ('tourism-8e887ed', 'data/tourism.json', '109b2bf28b10'),
     'housingestate': ('housingestate-6685b0f', 'data/records.json', 'fad10e03782b'),
 }
@@ -122,21 +134,21 @@ CONDO_UPPER = 60000
 OFFICE_PRIME = 700
 COMMUNITY_CONDO_MAX = 20
 
-# what each profile likely uses nearby: (dataset, kind or None) — Commercial District's lists without parks and places of
-# worship, which this release does not count yet (they need the OpenStreetMap file, DATA_METHOD.md §35)
+# what each profile likely uses nearby: (dataset, kind or None) — Commercial District's lists (0.15.0: parks and places
+# of worship are counted, so its lists hold as they are)
 USES = {
-    'condo_upper': [('grocery', 'SUPERMARKET'), ('restaurant', None), ('fitness', None), ('services', 'laundry'), ('pet', None), ('clinic', None)],
-    'condo': [('grocery', 'C_STORE'), ('grocery', 'SUPERMARKET'), ('restaurant', None), ('services', 'laundry'), ('fitness', None), ('salon', None)],
-    'estate': [('grocery', 'HYPERMARKET'), ('shoppingcenter', 'community'), ('school', None), ('car', None), ('hospital', None)],
-    'family': [('school', None), ('playground', None), ('hospital', None), ('grocery', 'SUPERMARKET'), ('shoppingcenter', 'mall')],
-    'family_private': [('school', 'private'), ('school', 'international'), ('playground', None), ('grocery', 'SUPERMARKET'), ('shoppingcenter', 'mall')],
+    'condo_upper': [('grocery', 'SUPERMARKET'), ('restaurant', None), ('fitness', None), ('services', 'laundry'), ('park', None), ('pet', None), ('clinic', None)],
+    'condo': [('grocery', 'C_STORE'), ('grocery', 'SUPERMARKET'), ('restaurant', None), ('services', 'laundry'), ('fitness', None), ('park', None), ('salon', None)],
+    'estate': [('grocery', 'HYPERMARKET'), ('shoppingcenter', 'community'), ('school', None), ('park', None), ('car', None), ('hospital', None)],
+    'family': [('school', None), ('park', None), ('playground', None), ('hospital', None), ('grocery', 'SUPERMARKET'), ('shoppingcenter', 'mall')],
+    'family_private': [('school', 'private'), ('school', 'international'), ('park', None), ('playground', None), ('grocery', 'SUPERMARKET'), ('shoppingcenter', 'mall')],
     'student_rent': [('grocery', 'C_STORE'), ('restaurant', None), ('services', 'telecom'), ('services', 'laundry'), ('hobby', 'books'), ('salon', None)],
-    'local_community': [('shoppingcenter', 'market'), ('grocery', 'C_STORE'), ('pharmacy', None), ('gold', None), ('bank', None)],
+    'local_community': [('shoppingcenter', 'market'), ('temple', None), ('grocery', 'C_STORE'), ('pharmacy', None), ('gold', None), ('bank', None)],
     'biz': [('hotel', 'hotel'), ('restaurant', 'western'), ('restaurant', 'japanese'), ('restaurant', 'cafe'), ('massage', None), ('transit', None), ('shoppingcenter', 'mall')],
     'upscale': [('hotel', 'hotel'), ('luxurybrands', None), ('shoppingcenter', 'mall'), ('restaurant', 'western'), ('massage', None), ('clinic', None)],
     'budget': [('hotel', 'guesthouse'), ('restaurant', 'thai'), ('massage', None), ('tourism', None), ('grocery', 'C_STORE'), ('transit', None)],
-    'resort': [('hotel', 'resort'), ('tourism', 'nature'), ('massage', None), ('restaurant', None)],
-    'culture': [('tourism', 'culture'), ('arts', None), ('restaurant', 'thai'), ('hobby', 'variety')],
+    'resort': [('hotel', 'resort'), ('tourism', 'nature'), ('massage', None), ('restaurant', None), ('park', None)],
+    'culture': [('tourism', 'culture'), ('temple', None), ('arts', None), ('restaurant', 'thai'), ('hobby', 'gift')],
     'shopper': [('shoppingcenter', 'mall'), ('shoppingcenter', 'market'), ('apparel', None), ('beauty', None), ('luxurybrands', None), ('cinema', None), ('restaurant', 'cafe')],
     'patient': [('hospital', None), ('pharmacy', None), ('restaurant', None), ('grocery', 'C_STORE'), ('hotel', None)],
     'office': [('restaurant', 'fastfood'), ('restaurant', 'thai'), ('restaurant', 'cafe'), ('grocery', 'C_STORE'), ('bank', None), ('fitness', None), ('services', 'telecom')],
@@ -144,7 +156,7 @@ USES = {
     'gov': [('restaurant', 'thai'), ('bank', None), ('grocery', 'C_STORE'), ('pharmacy', None), ('restaurant', 'cafe')],
     'factory': [('restaurant', 'thai'), ('grocery', 'C_STORE'), ('bank', None), ('gold', None), ('car', None), ('pharmacy', None)],
     'uni': [('restaurant', 'cafe'), ('restaurant', None), ('services', 'electronics'), ('hobby', 'books'), ('grocery', 'C_STORE'), ('fitness', None)],
-    'school': [('grocery', 'C_STORE'), ('hobby', 'books'), ('restaurant', None), ('playground', None)],
+    'school': [('grocery', 'C_STORE'), ('hobby', 'books'), ('restaurant', None), ('park', None), ('playground', None)],
     'medical': [('restaurant', 'cafe'), ('pharmacy', None), ('grocery', 'C_STORE'), ('bank', None)],
     'retail': [('restaurant', 'thai'), ('grocery', 'C_STORE'), ('bank', None), ('pharmacy', None), ('transit', None)],
 }
@@ -242,8 +254,8 @@ def demo_points(bd, demos, cid):
         fail(f'{cid}: {path} has SHA-256 {got[:12]}…, the release pins {sha12}…')
     _scope, subgroups, measure, dates, pts = bd.extract(cid, path)
     kinds = [s['id'] for s in subgroups]
-    lon = [p[0] for p in pts]
-    lat = [p[1] for p in pts]
+    lon = [round(p[0], 6) for p in pts]   # as the point sets of the release and of scripts/build-points.py
+    lat = [round(p[1], 6) for p in pts]
     sub = [p[2] if isinstance(p[2], int) else len(kinds) - 1 for p in pts]
     meas = [p[3] for p in pts]
     extra = {}
@@ -317,51 +329,45 @@ def condo_points(cd):
 
 # ------------------------------------------------------------------------------------------------------ the rule
 class Reach:
-    """Distances from one centre under the crossing rule (straight on its bank; across through a crossing)."""
+    """Distances from one centre under the rule, as the crossing bundle v3 measures them (its regions.World and Centre on
+    the OpenStreetMap cache, ferries left out): the straight line on the centre's bank, across a river through the
+    crossings, never less than the straight line; the release's distance (chord of unit vectors → arc, R = 6,371,008.8 m)."""
 
-    def __init__(self, v, xrec):
+    def __init__(self, v, world, regions):
         self.lon, self.lat = v['lon'], v['lat']
-        self.via, self.cross = {}, []
-        if xrec and xrec.get('k') is not None:
-            self.via = {int(k): (math.inf if d < 0 else d * 10.0) for k, d in xrec['k']}
-            self.cross = [(c[0] * 25.0, -c[1] * 25.0, float(c[5])) for c in (xrec.get('c') or []) if c[0] is not None and c[1] is not None]
-        self.tf = pyproj.Transformer.from_crs('EPSG:4326', f'+proj=aeqd +lat_0={self.lat} +lon_0={self.lon} +datum=WGS84 +units=m', always_xy=True) if self.via else None
+        self.regions = regions
+        self.c = regions.Centre(world, self.lon, self.lat)
+        self.v = xyz1(self.lon, self.lat)
 
     def measure(self, P, cap=5000.0):
-        """(indices, distances) of the records of P within cap under the rule."""
+        """(indices, distances) of the records of P within cap in a straight line, each at its distance under the rule."""
         dla = (cap + 300) / 111320.0
         dlo = dla / max(0.2, math.cos(math.radians(self.lat)))
         m = (np.abs(P.lon - self.lon) <= dlo) & (np.abs(P.lat - self.lat) <= dla)
         idx = np.nonzero(m)[0]
         if not len(idx):
             return idx, np.array([])
-        d = hav(self.lon, self.lat, P.lon[idx], P.lat[idx])
+        d = arcs(np.linalg.norm(xyzn(P.lon[idx], P.lat[idx]) - self.v, axis=1))
         keep = d <= cap
         idx, d = idx[keep], d[keep]
-        if self.via and len(idx):
-            x, y = self.tf.transform(P.lon[idx], P.lat[idx])
-            x, y = np.asarray(x), np.asarray(y)
-            i = np.floor(x / CELL_M).astype(int)
-            j = np.floor(y / CELL_M).astype(int)
-            k = (HALF - 1 - j) * 2 * HALF + (i + HALF)
-            inside = (i >= -HALF) & (i < HALF) & (j >= -HALF) & (j < HALF)
-            d = d.copy()
-            for t in np.nonzero(inside)[0]:
-                vk = self.via.get(int(k[t]))
-                if vk is None:
-                    continue
-                if math.isinf(vk):
-                    d[t] = math.inf
-                    continue
-                kk = int(k[t])
-                cx, cy = ((kk % (2 * HALF)) - HALF + 0.5) * CELL_M, ((HALF - 1 - kk // (2 * HALF)) + 0.5) * CELL_M
-                best = None
-                for qx, qy, qm in self.cross:
-                    if abs(qm + math.hypot(qx - cx, qy - cy) - vk) <= REFTOL:
-                        dd = qm + math.hypot(qx - x[t], qy - y[t])
-                        best = dd if best is None or dd < best else best
-                d[t] = max(d[t], best if best is not None else vk)
+        if self.c.active and len(idx):
+            x, y = self.regions.aeqd(self.lon, self.lat, P.lon[idx], P.lat[idx])
+            lab, via, _last = self.c.via(x, y)
+            d = np.where(lab == self.c.c_lab, d, np.maximum(via, d))
         return idx, d
+
+
+def xyzn(lon, lat):
+    lon, lat = np.radians(np.asarray(lon, dtype=float)), np.radians(np.asarray(lat, dtype=float))
+    return np.column_stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+
+
+def xyz1(lon, lat):
+    return xyzn(np.array([lon]), np.array([lat]))[0]
+
+
+def arcs(c):
+    return 2 * R_EARTH * np.arcsin(np.minimum(1.0, c / 2))
 
 
 # ------------------------------------------------------------------------------------------------------ personas
@@ -387,8 +393,9 @@ def personas(k, kb, km, n, peo):
     if k('university') >= 1 and apt >= 3:
         out['res'].append(('student_rent', apt, [k('university'), apt]))
     markets = kb('shoppingcenter', 'market')
-    if markets >= 1 and n['condo']['n'] < COMMUNITY_CONDO_MAX:
-        out['res'].append(('local_community', markets + n['grocery']['value'] / 4, [markets, n['grocery']['value']]))
+    temples = k('temple')   # (0.15.0) Commercial District's rule: a market and a place of worship
+    if markets >= 1 and temples >= 1 and n['condo']['n'] < COMMUNITY_CONDO_MAX:
+        out['res'].append(('local_community', markets + temples / 2 + n['grocery']['value'] / 4, [markets, temples, n['grocery']['value']]))
     # ---- visitors
     rooms_mid = H['rooms_by_tier'][1] + H['rooms_by_tier'][2] + H['rooms_by_tier'][3]
     if k('hotel') >= 3 and (H['meet'] >= 1 or (k('office') >= 3 and H['median'] is not None and H['median'] >= 1000)):
@@ -402,9 +409,9 @@ def personas(k, kb, km, n, peo):
     resort = H['rooms_by_group'].get('resort', 0)
     if resort >= 30:
         out['gst'].append(('resort', resort, [kb('hotel', 'resort'), resort, round(H['median']) if H['median'] else None]))
-    cult, arts = kb('tourism', 'culture'), k('arts')
-    if cult >= 2 or arts >= 1:
-        out['gst'].append(('culture', cult + 2 * arts, [cult, arts]))
+    attr, arts = k('tourism'), k('arts')   # (0.15.0) Commercial District's rule: attractions with places of worship or museums
+    if attr >= 2 and (temples >= 2 or arts >= 1):
+        out['gst'].append(('culture', attr + temples / 2 + 2 * arts, [attr, temples, arts]))
     malls, community = kb('shoppingcenter', 'mall'), kb('shoppingcenter', 'community')
     if malls >= 1 or markets >= 2:
         out['gst'].append(('shopper', 3 * malls + markets + community, [malls, markets, community]))
@@ -442,6 +449,9 @@ def main():
     ap.add_argument('--demos', required=True)
     ap.add_argument('--cd', required=True)
     ap.add_argument('--registry-points', required=True)
+    ap.add_argument('--osm-points', required=True, help='(0.15.0) private points of parks and places of worship (Commercial District scripts/build-parks.py, build-worship.py)')
+    ap.add_argument('--bundle', required=True, help='(0.15.0) the crossing bundle v3: results/places_all.json and scripts/barrier/regions.py, checked against its SHA256SUMS')
+    ap.add_argument('--osm', required=True, help='(0.15.0) the bundle\'s OpenStreetMap cache (ways_water_rail_ferry.pkl, crossings.pkl), outside the repository')
     ap.add_argument('--out', default=None)
     ap.add_argument('--built-on', default=date.today().isoformat())
     a = ap.parse_args()
@@ -485,6 +495,28 @@ def main():
         return {**r, **x} if x else r
     sub_ids = {ds: [s[0] for s in (m.get('subgroups') or [])] for ds, m in lmeta['ring'].items()}
 
+    # ---- the crossing bundle v3: its counts of every dataset, and its reading of the rule (no ferries)
+    sums = {}
+    for line in open(os.path.join(a.bundle, 'SHA256SUMS'), encoding='utf-8'):
+        if line.strip():
+            h_, name_ = line.split(None, 1)
+            sums[name_.strip()] = h_
+    for name_ in ('results/places_all.json', 'scripts/barrier/regions.py'):
+        if sha256_file(os.path.join(a.bundle, name_)) != sums.get(name_):
+            fail(f'{name_}: SHA-256 differs from the bundle\'s SHA256SUMS')
+    places = json.load(open(os.path.join(a.bundle, 'results', 'places_all.json'), encoding='utf-8'))
+    if places['meta'].get('crossingKinds') != 'no-ferry':
+        fail('the bundle does not read the rule without ferries')
+    PA = places['venues']
+    regions = load_module('bundle_regions', os.path.join(a.bundle, 'scripts', 'barrier', 'regions.py'))
+    world = regions.World(os.path.join(a.osm, 'ways_water_rail_ferry.pkl'), os.path.join(a.osm, 'crossings.pkl'), max_ferry_m=-1)
+    if len(world.cross) != places['meta'].get('crossings'):
+        fail(f'{len(world.cross)} crossings in the cache, the bundle counted {places["meta"].get("crossings")}')
+
+    def bundle_ring(vid, ds):
+        r = PA[vid]['ring'][ds]
+        return r['v'] if 'v' in r else r['s']
+
     # ---- point sets
     pts, src = {}, {}
     for cid in ('hotel', 'office', 'restaurant', 'grocery', 'tourism', 'housingestate'):
@@ -492,6 +524,8 @@ def main():
     reg_meta = {}
     for ds in REGISTERS:
         pts[ds], reg_meta[ds] = register_points(a.registry_points, ds)
+    for ds in OSM_SETS:
+        pts[ds], reg_meta[ds] = register_points(a.osm_points, ds)
     condo = condo_points(a.cd)
 
     # guests a year (Commercial District scripts/build-people.py): the province's guests ÷ its recorded rooms
@@ -525,25 +559,20 @@ def main():
     near_all = {}
     for vid in ids:
         v = vrows[vid]
-        reach = Reach(v, (cross.get(vid) or {}).get('x'))
-        meas = {}
-        for ds in NEW:
-            idx, d = reach.measure(pts[ds])
-            meas[ds] = (idx, d)
+        reach = Reach(v, world, regions)
         mh = reach.measure(pts['hotel']); mo = reach.measure(pts['office']); mr = reach.measure(pts['restaurant'])
         mg = reach.measure(pts['grocery']); mc = reach.measure(condo)
         out_r = {}
         for ri, R in enumerate(RADII):
             # the new datasets
             X = {}
-            for ds in NEW:
-                idx, d = meas[ds]
-                sel = idx[d <= R]
-                P = pts[ds]
-                kinds = Counter(int(P.sub[j]) for j in sel)
-                e = [int(len(sel)), [int(kinds.get(g, 0)) for g in range(len(P.kinds))]]
+            for ds in NEW:   # the bundle's counts under the rule (results/places_all.json)
+                b = bundle_ring(vid, ds)
+                e = [int(b['n'][ri]), [int(x) for x in b['sub'][ri][:len(pts[ds].kinds)]]]
+                if len(e[1]) != len(pts[ds].kinds):
+                    fail(f'{vid} {ds}: {len(e[1])} kinds in the bundle, {len(pts[ds].kinds)} in the point set')
                 if ds == 'housingestate':
-                    e.append(int(sum(P.meas[j] or 0 for j in sel)))
+                    e.append(int(b['m'][ri]))
                 X[ds] = e
                 newv[ds][R][vid] = e[0]
             # attributes
@@ -637,19 +666,8 @@ def main():
             out_r[R] = {'X': X, 'near': near, 'pe': personas(k, kb, km, near, peo), 'sc': sc,
                         'K': {'k': k, 'kb': kb}, 'lux': k('luxurybrands'), 'school': {s: kb('school', s) for s in ('public', 'local', 'private', 'international')}}
         rec[vid] = out_r
-        # nearest record of each new dataset (as data/locale facts' near: one value for the centre): under the rule within
-        # 5 km, else the straight line to the nearest record anywhere (the rule's window ends at 5 km)
-        nr = {}
-        for ds in NEW:
-            d = meas[ds][1]
-            fin = d[np.isfinite(d)] if len(d) else d
-            if len(fin):
-                nr[ds] = int(round(float(np.min(fin))))
-            elif len(pts[ds].lon):
-                nr[ds] = int(round(float(np.min(hav(v['lon'], v['lat'], pts[ds].lon, pts[ds].lat)))))
-            else:
-                nr[ds] = None
-        near_all[vid] = nr
+        # nearest record of each new dataset (as data/locale facts' near): the bundle's, under the rule
+        near_all[vid] = {ds: bundle_ring(vid, ds).get('near') for ds in NEW}
 
     # ---- ranks of the new datasets: mid-rank among the reference [all, type], whole percentiles as data/locale
     pct = {}
@@ -814,6 +832,15 @@ def main():
 
     def ds_meta(ds):
         P = pts[ds]
+        if ds in OSM_SETS:   # (0.15.0) OpenStreetMap as Commercial District reads it: never a register's own point
+            m = reg_meta[ds]['meta']
+            return {'th': m['th'], 'en': m['en'], 'short': NEW[ds]['short'], 'unit': m['unit'], 'group': NEW[ds]['group'], 'icon': NEW[ds]['icon'],
+                    'source': ['OpenStreetMap', 'OpenStreetMap'], 'sourceRef': m.get('source') or m.get('tab'), 'sourceKind': 'osm',
+                    'rule': [m['ruleTh'], m['ruleEn']], 'eligible': m['records'], 'located': m['placed'],
+                    'unlocatedByProvince': {}, 'subgroups': [[g['id'], g['th'], g['en']] for g in reg_meta[ds]['groups']],
+                    'date': '2026-11-24', 'osmSha256': m.get('osmSha256'), 'license': 'ODbL 1.0, © OpenStreetMap contributors',
+                    'registry': m.get('registry'), 'registryMatched': m.get('registryMatched'),
+                    **({'parks': m.get('parks')} if ds == 'park' else {})}
         if ds in REGISTERS:
             R = reg_meta[ds]
             m = R['meta']
@@ -845,8 +872,8 @@ def main():
         'hash': 'FNV-1a 32-bit of the UTF-8 venue id modulo shards, two digits (same function as data/locale/facts)',
         'venues': len(ids), 'reference': {'n': len(ref), 'release': lmeta['reference'].get('release'), 'note': 'the reference set of data/locale (meta.reference)'},
         'universes': {g: lmeta['universes'][g]['n'] for g in ('all', *LOCALE_GROUPS)},
-        'rule': {'th': 'ฝั่งเดียวกับศูนย์วัดเส้นตรง อีกฝั่งแม่น้ำวัดผ่านทางข้ามตามระยะของช่อง 250 ม. ที่ data/crossing เผยแพร่',
-                 'en': 'on the centre’s bank a straight line; across a river through a crossing, by the 250 m cells data/crossing publishes'},
+        'rule': {'th': 'ฝั่งเดียวกับศูนย์วัดเส้นตรง อีกฝั่งแม่น้ำวัดผ่านทางข้าม (ไม่นับเรือข้ามฟาก) ทีละรายการ ตามชุดไฟล์ข้ามแม่น้ำ v3',
+                 'en': 'on the centre’s bank a straight line; across a river through the crossings (ferries not counted), record by record, as the crossing bundle v3 measures it'},
         'datasets': {ds: ds_meta(ds) for ds in NEW},
         'order': list(NEW),
         'price': {'order': list(PRICE_ORDER), 'min': PRICE_MIN, 'levelMin': PRICE_LEVEL_MIN, 'pool': {str(R): price_pool[R] for R in RADII},
@@ -861,15 +888,16 @@ def main():
                           'source': getattr(pmod, 'MOTS_SOURCE', None), 'sha256': sha256_file(os.path.join(a.cd, pmod.MOTS_FILE))},
                   'com': {'th': 'คนมาทำงานและเรียน อย่างน้อย = นักเรียน + คนงานโรงงานตามทะเบียน + บุคลากรรัฐที่บันทึก + ค่าต่ำของคนทำงานในสำนักงาน (แบบจำลอง)',
                           'en': 'people who come to work and study, at least = pupils + registered factory workers + recorded government staff + the low end of the office model'}},
-        'missing': {'th': 'ยังไม่นับสวนสาธารณะและศาสนสถาน: ทะเบียนทั้งสองยังไม่มีจุด และไฟล์ OpenStreetMap ที่ Commercial District ใช้แทนยังไม่ได้อ่านในรอบนี้',
-                    'en': 'Parks and places of worship are not counted yet: neither register has points, and the OpenStreetMap file Commercial District reads instead was not read in this round'},
         'sources': {'locale': lmeta['release']['id'], 'crossing': json.load(open(os.path.join(repo, 'data', 'crossing', 'meta.json'), encoding='utf-8')).get('release'),
                     'commercialdistrict': cd_commit, 'condo': json.load(open(os.path.join(a.cd, 'data', 'condo', 'index.json'), encoding='utf-8')).get('checkedOn'),
                     'demos': {ds: {'file': src[ds]['file'], 'sha256': src[ds]['sha256']} for ds in src},
-                    'registers': {ds: {'registry': REGISTRY_NAME[ds], 'exportSha256': reg_meta[ds]['meta']['exportSha256'], 'builtOn': reg_meta[ds]['meta']['builtOn']} for ds in REGISTERS}},
+                    'registers': {ds: {'registry': REGISTRY_NAME[ds], 'exportSha256': reg_meta[ds]['meta']['exportSha256'], 'builtOn': reg_meta[ds]['meta']['builtOn']} for ds in REGISTERS},
+                    'osm': {ds: {'osmSha256': reg_meta[ds]['meta'].get('osmSha256'), 'records': reg_meta[ds]['meta'].get('records')} for ds in OSM_SETS},
+                    'bundle': {'name': os.path.basename(os.path.normpath(a.bundle)), 'placesAll': sums.get('results/places_all.json'),
+                               'regions': sums.get('scripts/barrier/regions.py'), 'crossings': len(world.cross), 'kinds': 'no-ferry'}},
     }
-    # the rule recounted on the demo datasets the release published (how close the cell reading comes)
-    meta['crossing'] = crossing_check(repo, ids, vrows, facts, cross, a.demos, bd)
+    # the rule recounted record by record on four demo datasets: this script's reading must equal the bundle's
+    meta['crossing'] = crossing_check(ids, vrows, PA, pts, src, world, regions)
 
     os.makedirs(out_dir, exist_ok=True)
     for f in glob.glob(os.path.join(out_dir, '*.json')):
@@ -888,24 +916,23 @@ def main():
     print(f'data/profile: {len(ids)} centres · price level at 3 km for {lv} · personas at 3 km {held[3000]}', file=sys.stderr)
 
 
-def crossing_check(repo, ids, vrows, facts, cross, demos, bd):
-    """Recount the demo datasets of the release under the cell reading and compare with data/crossing at 1 · 3 · 5 km."""
-    checks = {'hotel': ('hotel', 'hotel'), 'restaurants': ('restaurant', 'restaurant'), 'grocery': ('grocery', 'grocery'), 'office': ('office', 'office')}
+def crossing_check(ids, vrows, PA, pts, src, world, regions):
+    """Recount hotel, restaurants, grocery and office under the rule with this script's Reach and compare with the bundle's
+    counts at every river centre and radius: they must be equal (the same distances), else the build stops."""
+    checks = {'hotel': 'hotel', 'restaurants': 'restaurant', 'grocery': 'grocery', 'office': 'office'}
     out = {}
-    river = [vid for vid in ids if (cross.get(vid) or {}).get('x')]
-    for lid, (cid, _) in checks.items():
-        P, _src = demo_points(bd, demos, cid)
-        same, diff = 0, 0
+    river = [vid for vid in ids if 'cells' in PA[vid]]
+    for lid, cid in checks.items():
+        P = pts[cid]
+        same = 0
         for vid in river:
-            reach = Reach(vrows[vid], cross[vid]['x'])
-            idx, d = reach.measure(P)
+            _idx, d = Reach(vrows[vid], world, regions).measure(P)
             got = [int((d <= R).sum()) for R in RADII]
-            pub = (cross[vid].get('ring') or {}).get(lid, {}).get('n') or facts[vid]['ring'][lid]['n']
-            if got == list(pub):
-                same += 1
-            else:
-                diff += sum(abs(x - y) for x, y in zip(got, pub))
-        out[lid] = {'centres': len(river), 'equal': same, 'absDiff': diff}
+            want = PA[vid]['ring'][lid]['v']['n']
+            if got != list(want):
+                fail(f'{vid} {lid}: {got} under the rule here, the bundle says {want}')
+            same += 1
+        out[lid] = {'centres': len(river), 'equal': same, 'file': src[cid]['file']}
     return out
 
 

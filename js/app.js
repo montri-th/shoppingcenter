@@ -542,7 +542,7 @@ function ensureCrossing(id) {
 }
 
 /**
- * The center's record of data/profile (0.14.0: 13 more datasets counted under the rule, the profiles of each group, the
+ * The center's record of data/profile (0.14.0: 13 more datasets counted under the rule; 0.15.0: 15, parks and places of worship among them, the profiles of each group, the
  * price level of all readings and the centers with alike surroundings): one promise per center that never rejects — the
  * facts wait for it, so the chart is drawn once with every dataset; a failure is said with PARTIAL and the section reads
  * the base release as before.
@@ -2071,8 +2071,8 @@ const PARTIAL = {
   'data/residents-map': ['ถนนและสถานีบนแผนที่คนรอบศูนย์', 'แผนที่คนรอบศูนย์แสดงเฉพาะช่องสี ไม่มีถนน ราง แม่น้ำ และชื่อสถานี', 'Roads and stations on the residents map', 'The residents map shows its coloured cells only, without roads, rail, rivers or station names'],
   'data/visitors-map': ['สถานที่ที่ผู้มาเยือนใช้รอบศูนย์', 'รอบศูนย์นี้ไม่มีแผนที่ จำนวน และอันดับของสถานที่ที่ผู้มาเยือนใช้', 'Places visitors use around the center', 'The section has no map, count or rank of the places visitors use'],
   'data/work-study-map': ['สถานที่ที่คนมาทำงานและเรียนรอบศูนย์', 'รอบศูนย์นี้ไม่มีแผนที่ จำนวน และอันดับของสถานที่ทำงานและสถานศึกษา', 'Places people come to work and study around the center', 'The section has no map, count or rank of the places of work and study'],
-  'data/profile': ['ชุดข้อมูลเพิ่ม ใครเด่น ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'รอบศูนย์นี้อ่านเฉพาะชุดข้อมูลของรุ่นฐาน ไม่มี 13 ชุดที่เพิ่มในรุ่น 0.14.0 ใครเด่นในแต่ละกลุ่ม ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'More datasets, who stands out, overall prices and alike centers', 'Around this center reads the base release only: without the 13 datasets added in 0.14.0, who stands out in each group, the overall prices nearby and the centers with alike surroundings'],
-  'data/crossing': ['ระยะข้ามแม่น้ำผ่านทางข้าม', 'ตัวเลขรอบศูนย์นับแบบเส้นตรง ฝั่งตรงข้ามแม่น้ำนับรวมโดยไม่อ้อมไปที่สะพานหรือเรือข้ามฟาก', 'Distances across rivers through a crossing', 'The figures around the center are counted in a straight line: the far bank of a river counts without going round to a bridge or ferry'],
+  'data/profile': ['ชุดข้อมูลเพิ่ม ใครเด่น ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'รอบศูนย์นี้อ่านเฉพาะชุดข้อมูลของรุ่นฐาน ไม่มี 15 ชุดที่เพิ่มตั้งแต่รุ่น 0.14.0 (รวมสวนสาธารณะและศาสนสถาน) ใครเด่นในแต่ละกลุ่ม ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'More datasets, who stands out, overall prices and alike centers', 'Around this center reads the base release only: without the 15 datasets added since 0.14.0 (parks and places of worship among them), who stands out in each group, the overall prices nearby and the centers with alike surroundings'],
+  'data/crossing': ['ระยะข้ามแม่น้ำผ่านทางข้าม', 'ตัวเลขรอบศูนย์นับแบบเส้นตรง ฝั่งตรงข้ามแม่น้ำนับรวมโดยไม่อ้อมไปที่สะพาน', 'Distances across rivers through a crossing', 'The figures around the center are counted in a straight line: the far bank of a river counts without going round to a bridge'],
 };
 function partial(key) {
   const words = PARTIAL[key];

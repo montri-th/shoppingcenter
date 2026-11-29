@@ -7,16 +7,24 @@ Owner 2026-11-26 14:12 (VERBATIM): “รัศมี 1,3,5km ถ้ากรณ
 context ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มีคุณภาพสูงขึ้น”; his answers the same afternoon: the method
 “อ้อมผ่านทางข้าม (Recommended)” and the road data “ดาวน์โหลดผ่าน Chrome (Recommended)” (Geofabrik's Thailand extract).
 
-Rule (release 0.12.0): a place or building on the center's bank of a river keeps the straight-line distance of the
+Owner 2026-11-29 11:13 (VERBATIM, release 0.15.0): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน commercial district”
+— the crossings of Commercial District's D-19 (its owner's answer «ไม่นับเรือ (แนะนำ)»): ferries are not crossings. Every
+other part of the rule is D70's below; bundle v3 recounts every figure with it.
+
+Rule (release 0.12.0; without ferries since 0.15.0): a place or building on the center's bank of a river keeps the straight-line distance of the
 release it comes from (so the figures of a center no river comes near do not move); one across a barrier river counts
 by its distance through the nearest crossing — center → crossing → place, each leg a straight line, chained through
 more than one crossing where the river forks. Barrier rivers: the waterways OpenStreetMap names แม่น้ำ… Crossings:
-road bridges and tunnels of every class, footbridges, metro lines and cross-river ferries (bundle results/osm_summary.json
-says how each is chosen). Not walking or driving time: a distance that goes round the river, nothing more.
+road bridges and tunnels of every class, footbridges and metro lines; no ferries since 0.15.0 (bundle
+results/osm_summary.json says how each is chosen). Not walking or driving time: a distance that goes round the river, nothing more.
 
 Inputs (outside this repository):
-  --bundle  02-CityMETER__venue-locale-crossing-bundle__v2__2026-11-27 (checked against its SHA256SUMS; v2 = v1 with the
-            shopping point set of release 0.2.5 recounted and the 7 river centres the registry no longer counts left out):
+  --bundle  02-CityMETER__venue-locale-crossing-bundle__v3__2026-11-29 (checked against its SHA256SUMS; v3 = without
+            ferries, the point sets of scripts/build-points.py (results/places_all.json counts every located centre, the
+            rings of data/locale are refreshed from it by scripts/refresh-locale-rings.py), the residents of the 170
+            centres a ferry within 5 km could change re-read from production on 2026-11-29 — equal to data/residents in a
+            straight line to its published 0.001 — and the other 90 river centres carried from v2, where no ferry is in
+            reach; v2 = v1 with the shopping point set of release 0.2.5 recounted):
             results/places_via.json     per center a river comes within 5 km of: every ring of the locale release
                                         (n, sub, m, near) counted straight (must equal data/locale) and through the
                                         crossings; the places of the two maps (sums of their datasets); the modelled
@@ -48,7 +56,7 @@ Published:
            r  [[name th, name en], …] the barrier rivers within 5 km
            c  [[x, y, kind, name th, name en, metres], …] crossings reached within 5 km, nearest first (≤ 12): x, y in
               25 m units around the center, y down (as data/residents-map); kind bridge · road · foot · ford · tunnel ·
-              metro · ferry; metres = the distance from the center through the crossings
+              metro (no ferry since 0.15.0); metres = the distance from the center through the crossings
            u  per radius [index in c or -1, %]: the crossing most of the counted cross-river residents come through,
               and their share
            k  [[cell, tens of metres], …] the 250 m cells (data/residents order) across the river within 5 km, with
@@ -73,17 +81,18 @@ SHARDS = 128
 RADII = (1000, 3000, 5000)
 RINGS = ((0, 1000), (1000, 3000), (3000, 5000))
 GROUPS = ('mall', 'community', 'outlet')
-RELEASE = 'venue-locale-crossing-505-20261127-v2'
-BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v2__2026-11-27'
+RELEASE = 'venue-locale-crossing-505-20261129-v3'
+BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v3__2026-11-29'
 OWNER = ('2026-11-26 14:12 (VERBATIM): “รัศมี 1,3,5km ถ้ากรณีคร่อมไปคนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/context '
          'ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มีคุณภาพสูงขึ้น”; answers: “อ้อมผ่านทางข้าม (Recommended)” · '
-         '“ดาวน์โหลดผ่าน Chrome (Recommended)”')
+         '“ดาวน์โหลดผ่าน Chrome (Recommended)”; 2026-11-29 11:13 (VERBATIM): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน '
+         'commercial district” (Commercial District D-19: no ferries)')
 RULE = {
     'th': 'ฝั่งเดียวกับศูนย์วัดเส้นตรงเหมือนเดิม ฝั่งตรงข้ามแม่น้ำวัดระยะผ่านทางข้ามที่ใกล้ที่สุด (ศูนย์ → ทางข้าม → จุด แต่ละช่วงเป็นเส้นตรง) '
-          'ทางข้ามคือสะพานและอุโมงค์ถนนทุกระดับ สะพานคนเดิน รถไฟฟ้า และเรือข้ามฟาก ไม่ใช่เวลาเดินหรือขับรถ',
+          'ทางข้ามคือสะพานและอุโมงค์ถนนทุกระดับ สะพานคนเดิน และรถไฟฟ้า ไม่นับเรือข้ามฟาก ไม่ใช่เวลาเดินหรือขับรถ',
     'en': 'on the center’s bank the straight line as before; across a river the distance through the nearest crossing '
           '(center → crossing → place, each leg a straight line); crossings are road bridges and tunnels of every class, '
-          'footbridges, metro lines and cross-river ferries; not walking or driving time',
+          'footbridges and metro lines, ferries not counted; not walking or driving time',
 }
 
 
@@ -228,6 +237,8 @@ def main():
             fail(f'{vid}: in the bundle, not a located center')
         o = P[vid]
         for ds, r in o['ring'].items():
+            if ds not in ring_ids:   # a dataset data/locale does not ring (data/profile counts it from the same bundle)
+                continue
             pub = facts[vid]['ring'].get(ds)
             if pub is None or r['s']['n'] != pub['n'] or r['s'].get('near') != pub.get('near') \
                     or ('sub' in pub and r['s']['sub'] != pub['sub']) or ('m' in pub and r['s']['m'] != pub['m']):
@@ -239,7 +250,8 @@ def main():
         for i, r in enumerate(RADII):
             ck = resid[vid]['check'][str(r)]
             mine, pub_exact = ck['residents']
-            if abs(mine - pub_exact) > 1e-6 or ck['buildings'][0] != ck['buildings'][1] or ck['subdistricts'][0] != ck['subdistricts'][1]:
+            # v2: the bundle's own exact figure (to 1e-6); v3: data/residents as published, to its 0.001
+            if abs(mine - pub_exact) > (1e-6 if resid[vid].get('source') != 'v3' else 5e-4 + 1e-9) or ck['buildings'][0] != ck['buildings'][1] or ck['subdistricts'][0] != ck['subdistricts'][1]:
                 fail(f'{vid} {r} m: residents re-read {ck}, not equal to the residents bundle')
             if round(pub_exact, 3) != res[vid]['n'][i] or ck['buildings'][1] != res[vid]['b'][i] or ck['subdistricts'][1] != res[vid]['sd'][i]:
                 fail(f'{vid} {r} m: the residents bundle {ck} is not what data/residents publishes')
@@ -284,7 +296,7 @@ def main():
                 rec['work']['w'] = w['v']
             n_work[vid] = o['work']['v']; changed['work'] += 1
         for ds, r in sorted(o['ring'].items()):
-            if r['v'] != r['s']:
+            if ds in ring_ids and r['v'] != r['s']:
                 pubr = facts[vid]['ring'][ds]
                 rr = {'n': r['v']['n']}
                 if 'sub' in pubr:
@@ -355,7 +367,7 @@ def main():
         'schema': 'shoppingcenter-crossing/1', 'release': RELEASE, 'owner': OWNER, 'rule': RULE,
         'bundle': {'name': BUNDLE, 'sha256': {k: sums[k] for k in sorted(sums) if k.startswith('results/')}},
         'osm': osm['source'], 'barriers': osm['barriers'], 'crossings': osm['crossings'],
-        'pointSets': inputs['pointSets'], 'residentsReRead': inputs['residents'], 'office': inputs['office'],
+        'pointSets': inputs['points'], 'residentsReRead': inputs['productionReread'], 'residentsCarried': inputs['carriedFromV2'], 'office': inputs['office'],
         'radii': list(RADII), 'shards': SHARDS, 'venues': len(ids), 'riverCenters': len(divided), 'riverNoAcross': sorted(set(river) - set(divided)),
         'changed': {'residents': changed['res'], 'visitors': changed['vis'], 'work': changed['work'], 'rings': dict(sorted(changed['ring'].items()))},
         'ranksMoved': moved,
@@ -367,6 +379,7 @@ def main():
         'cell': {'m': 250, 'n': 40, 'order': 'as data/residents: rows north to south, columns west to east (k = row × 40 + column)'},
         'coordinates': '25 m units around the center, y down (as data/residents-map)',
         'releases': {'locale': lmeta.get('release', {}).get('id') if isinstance(lmeta.get('release'), dict) else lmeta.get('release'),
+                     'localeBundle': lmeta.get('bundleId'),
                      'residents': rmeta.get('release'),
                      'visitors': json.loads((ROOT / 'data/visitors-map/meta.json').read_text(encoding='utf-8')).get('release'),
                      'work': json.loads((ROOT / 'data/work-study-map/meta.json').read_text(encoding='utf-8')).get('release')},

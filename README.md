@@ -6,7 +6,7 @@
 
 ชื่อบนหน้าจอ (เจ้าของสั่ง 25 ต.ค. 2569): ไทย **ศูนย์การค้า** · อังกฤษ **Shopping centers** — ความหมายของชุดข้อมูลยังเป็นศูนย์การค้าและสถานที่ค้าปลีกตามนิยามเดิม
 
-**Release 0.14.0 · Research snapshot: export 27 พ.ย. 2569 (ข้อมูลตรวจถึง 25 พ.ย. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
+**Release 0.15.0 · Research snapshot: export 27 พ.ย. 2569 (ข้อมูลตรวจถึง 25 พ.ย. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
 
 ## ตัวเลขของ snapshot นี้
 
@@ -170,6 +170,17 @@ Owner 5 November 2026 08:34, on a phone: “หน้าแรก เปิด�
 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
+
+## 0.15.0 - กติกาเดียวกับ Commercial District ไม่นับเรือข้ามฟาก ทุกชุดจากไฟล์ล่าสุด สวนสาธารณะและศาสนสถาน (`20261129-r2`)
+
+คำตัดสินของเจ้าของ 29 พ.ย. 2569 11:13 (VERBATIM บางส่วน): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน commercial district / 3. update เลยใช้ทุก dataset ทั้ง demo web และ google sheet …” (D73)
+
+- **ข้ามแม่น้ำ:** ทางข้ามเหลือสะพาน อุโมงค์ สะพานคนเดิน และรถไฟฟ้า 3,320 เส้น ไม่นับเรือข้ามฟาก เหมือน Commercial District · คนอีกฝั่งของ 170 ศูนย์ที่มีเรือใน 5 กม. อ่าน API ของ CityMETER production ใหม่ (GET) · ทางข้ามที่ไม่มีชื่อใช้ชื่อสะพานที่เป็นส่วนหนึ่ง (แอม ไชน่าทาวน์ “ข้ามที่สะพานพระปกเกล้า 1.39 กม.”) · release `venue-locale-crossing-505-20261129-v3` จากชุดไฟล์ v3
+- **ทุกชุดจากไฟล์ล่าสุด:** เดโม 16 ชุดที่ commit 27 พ.ย. 2569 (นับได้เท่าเดิม) · ทะเบียนวิจัย 18 ชุดจาก export 29 พ.ย. 2569 12:39 น. หลังงานเติมพิกัดของ ChatGPT (นวดและสปา 49 → 126 แห่งที่มีพิกัด · พิพิธภัณฑ์ 6 → 53 · ที่เล่นของเด็ก 4 → 269 · โรงหนัง 243 → 293 · สัตว์เลี้ยง 107 → 153 · ร้านแว่น 2,215 → 2,635) · กราฟ ตาราง และจุดเด่นอ่าน 38 ชุด (0.14.0: 33) · กลุ่มย่อยของบริการรถยนต์ งานอดิเรก สัตว์เลี้ยง และร้านทำเล็บคงแบบของหน้านี้
+- **สวนสาธารณะและศาสนสถาน:** จาก OpenStreetMap แบบเดียวกับ Commercial District (สวนเป็นไร่ ศาสนสถานเป็นแห่ง) นับและจัดอันดับเหมือนชุดอื่น · ศาสนสถานเป็นเหตุของกลุ่ม “คนในชุมชนเดิม” และ “นักท่องเที่ยวสายวัดและวัฒนธรรม”
+- **ภาษาอังกฤษ:** ชื่อตำบลที่ขึ้นต้นด้วย “ใน” เช่น ในเมือง (Nai Mueang) แปลแล้ว
+- **กติกาของชีต (D74 · ยังไม่มีผลบนเว็บรุ่นนี้):** ร้านในโรงแรม อาคารสำนักงาน โรงพยาบาล โรงเรียน มหาวิทยาลัย หรือสถานที่ราชการใช้จุดของสถานที่เจ้าบ้านได้ (`host_place_point`) เมื่อตัวอ่านทะเบียนรับสถานะนี้
+- **วิธีและข้อจำกัด:** DATA_METHOD §36 · PRODUCT_STATEMENT §36 · ระยะผ่านทางข้ามเป็นเส้นตรงสองช่วง ไม่ใช่เวลาเดินทาง · ไทล์สี่ช่อง ช่วงเวลา และ ฿ ของแต่ละกลุ่มยังอ่านจำนวนแบบเส้นตรงของรุ่นฐาน · ทะเบียนหลายชุดยังมีพิกัดไม่ครบ (ดาว)
 
 ## 0.14.0 - รอบศูนย์นี้อ่านกว้างขึ้น 13 ชุด ใครเด่นในแต่ละกลุ่ม ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน (`20261129-r1`)
 

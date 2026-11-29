@@ -102,18 +102,24 @@ test('profile: alike centers are farther than 5 km and than twice the radius, ne
   }
 });
 
-test('the section reads the 13 datasets as every other ring; few points are listed apart; the uncounted lists drop them', () => {
+test('the section reads the 15 datasets as every other ring; few points are listed apart; the uncounted lists drop them', () => {
   const meta = profileMeta(base, pm);
   assert.equal(profileMeta(base, pm), meta, 'memoised');
   const few = pm.order.filter(id => pm.datasets[id].located / pm.datasets[id].eligible < FEW_POINTS);
   assert.deepEqual(meta.fewPoints, few);
-  assert.ok(few.length >= 1 && few.length < pm.order.length);
+  assert.ok(few.length < pm.order.length);
+  assert.equal(pm.order.length, 15, 'eleven registers, tourism, housing estates, parks and places of worship');
   const inGroups = meta.ringGroups.flatMap(g => g.datasets);
   for (const id of pm.order) assert.equal(inGroups.includes(id), !few.includes(id), id);
   for (const id of base.ringGroups.flatMap(g => g.datasets)) assert.ok(inGroups.includes(id), `${id} stays`);
   // registers the base release listed as uncounted are counted now
   const counted = new Set(Object.values(pm.datasets).filter(d => d.sourceKind === 'research_master').map(d => d.sourceRef));
   for (const x of meta.notCounted) assert.ok(!counted.has(x.id), x.id);
+  // (0.15.0) parks and places of worship are counted from OpenStreetMap: their registers leave the uncounted list
+  assert.ok(base.notCounted.some(x => x.id === 'research.TH.park') && base.notCounted.some(x => x.id === 'research.TH.temple'));
+  for (const id of ['research.TH.park', 'research.TH.temple']) assert.ok(!meta.notCounted.some(x => x.id === id), id);
+  assert.equal(pm.datasets.park.sourceKind, 'osm');
+  assert.equal(pm.datasets.temple.registry, 'research.TH.temple');
   for (const id of meta.unplaced) assert.ok(!counted.has(String(base.ring[id].sourceRef).split(':')[0]), id);
   const facts = profileFacts(shard('facts', CENTRALWORLD), rec(CENTRALWORLD), pm);
   const rr = ringRows(meta, facts, byId.get(CENTRALWORLD));
@@ -125,7 +131,15 @@ test('the section reads the 13 datasets as every other ring; few points are list
   // highlights still come only from complete datasets
   for (const r of highlightRows(rr)) assert.ok(!r.partial);
   const line = fewPointsHTML(meta, byId.get(CENTRALWORLD), 'Bangkok');
-  assert.match(line, /มีพิกัดไม่ถึง 10%/);
+  if (few.length) assert.match(line, /มีพิกัดไม่ถึง 10%/);
+  else assert.equal(line, '', 'no dataset under 10%: no line');
+  // (0.15.0) every dataset has points for 10% or more since the masters were filled in; the line on a copy where one has few
+  const pmFew = structuredClone(pm);
+  pmFew.datasets.arts.located = Math.floor(pmFew.datasets.arts.eligible * FEW_POINTS) - 1;
+  const metaFew = profileMeta(base, pmFew);
+  assert.deepEqual(metaFew.fewPoints, [...few, 'arts'].filter((x, i, a) => a.indexOf(x) === i));
+  assert.ok(!metaFew.ringGroups.flatMap(g => g.datasets).includes('arts'), 'a dataset with few points leaves the groups');
+  assert.match(fewPointsHTML(metaFew, byId.get(CENTRALWORLD), 'Bangkok'), /มีพิกัดไม่ถึง 10%/);
 });
 
 test('profiles: every profile of the data has words and a week, belongs to one group, and the cards show at most three', () => {
