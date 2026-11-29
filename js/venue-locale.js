@@ -507,6 +507,21 @@ export function glanceHTML(meta, row, facts, args = {}, {where = 'section'} = {}
   return `<div class="locale-glance${where === 'head' ? ' in-head' : ''}" id="locale-glance${where === 'head' ? '-head' : ''}" data-venue="${esc(row.id)}">${lead}<ul class="glance-grid" aria-label="${where === 'head' ? 'รอบศูนย์นี้' : `ใน ${esc(km(options.radius))} รอบศูนย์`}">${tiles.map(tile).join('')}</ul>${key}${river ? river.note : ''}${glanceSourceLine(meta, {...args, facts})}${river ? river.fold : ''}</div>`;
 }
 
+/**
+ * Datasets with points for under 10 % of their records (0.14.0, `meta.fewPoints` of the profile layer): listed with this
+ * province's records that have no point (or the national share with a point), never ranked in a ring.
+ */
+export function fewPointsHTML(meta, row, pEn = '') {
+  const items = (meta?.fewPoints || []).map(id => meta.ring[id]).filter(Boolean).map(m => {
+    const here = m.unlocatedByProvince?.[row?.provinceCode] || 0;
+    const [u, uEn] = m.unit || ['แห่ง', 'places'];
+    return here
+      ? say(`${m.short?.[0] || m.th} ใน${provinceWord(row.provinceCode)} ${num(here)} ${u}`, pEn ? `${m.short?.[1] || m.en} in ${pEn}: ${num(here)} ${uEn}` : '')
+      : say(`${m.short?.[0] || m.th} (มีพิกัด ${num(m.located)} จาก ${num(m.eligible)} ${u})`, `${m.short?.[1] || m.en} (${num(m.located)} of ${num(m.eligible)} ${uEn} with a point)`);
+  });
+  return items.length ? `<p class="hint locale-unplaced"><span data-en="Points for under 10% of the records, so not counted in the rings yet:">มีพิกัดไม่ถึง 10% ของรายการ จึงยังไม่นับในรัศมี:</span> ${items.join(' · ')}</p>` : '';
+}
+
 /** Datasets of the registry that list records here but have no accepted points: name and this province's count. */
 export function unplacedRows(meta, row) {
   return (meta?.unplaced || []).map(id => ({id, th: meta.ring[id]?.th || id, name: meta.ring[id]?.th || id, en: meta.ring[id]?.en || '',
@@ -915,7 +930,7 @@ const segOrder = (P, pr) => (P.segments || []).map(s => s[0]).filter(s => pr.seg
 const formatChips = (P, ids) => (ids || []).map(id => P.pmf?.[id]).filter(Boolean).map(x => `<span class="pmf">${say(x[0], x[1])}</span>`).join('');
 
 /** One group as a tile that opens into its card: the observed lines and places first, then the reading (hypotheses). */
-function personaHTML(meta, pr, sg, facts, row, seg) {
+function personaHTML(meta, pr, sg, facts, row, seg, x = null) {
   const P = meta.priors;
   const s = pr.seg?.[seg], sp = pr.spend?.[seg], say_ = pr.say?.[seg] || {}, mix = pr.mix?.[seg];
   if (!s) return '';
@@ -948,9 +963,10 @@ function personaHTML(meta, pr, sg, facts, row, seg) {
     checks.length ? readRow('evidence', 'ตรวจได้ด้วย', 'Check with', list(checks)) : '',
   ].join('');
   return `<details class="persona" id="${key}" data-locale-open="${key}"${options.open[key] ? ' open' : ''}>
-    <summary class="who-tile">${icon(seg)}<span class="who-name">${say(short[0], short[1])}</span><span class="who-presence">${pips(s[0])}${say(pres[0], pres[1])}</span>${spendMeter(P, sp)}${mix && P.mix[mix] ? `<span class="who-mix">${say(P.mix[mix][0], P.mix[mix][1])}</span>` : ''}</summary>
+    <summary class="who-tile">${icon(seg)}<span class="who-name">${say(short[0], short[1])}</span><span class="who-presence">${pips(s[0])}${say(pres[0], pres[1])}</span>${spendMeter(P, sp)}${mix && P.mix[mix] ? `<span class="who-mix">${say(P.mix[mix][0], P.mix[mix][1])}</span>` : ''}${x?.lead || ''}</summary>
     <div class="persona-body">
       <p class="persona-title">${say(lab[1], lab[2])}</p>
+      ${x?.top || ''}
       ${facts_.length ? `<h6 class="persona-h">${say('ข้อมูลที่เห็น', 'What the data shows')}</h6><ul class="sig-list">${facts_.join('')}</ul>` : ''}
       <h6 class="persona-h">${say('อ่านว่า', 'Reading')} <span class="prior-badge">${say('สมมติฐาน', 'Hypothesis')}</span></h6>
       <ul class="read-list">${read}</ul>
@@ -960,11 +976,12 @@ function personaHTML(meta, pr, sg, facts, row, seg) {
 }
 
 /** Who is likely around: four tiles (how many, spending power from prices, the mix); each opens into its card. */
-function whoBlock(meta, pr, sg, facts, row) {
+function whoBlock(meta, pr, sg, facts, row, extra = null) {
   const order = segOrder(meta.priors, pr);
   if (!order.length) return '';
-  return `<div class="locale-block who-block"><h4 class="locale-sub">${icon('segment')}${say('ใครน่าจะอยู่รอบศูนย์', 'Who is likely around')}<span class="prior-badge">${say('สมมติฐานจากกฎ', 'Rule-based hypothesis')}</span></h4>
-    <div class="who-grid">${order.map(seg => personaHTML(meta, pr, sg, facts, row, seg)).join('')}</div>
+  return `<div class="locale-block who-block" id="locale-who"><h4 class="locale-sub" id="locale-who-title" tabindex="-1">${icon('segment')}${say('ใครน่าจะอยู่รอบศูนย์', 'Who is likely around')}<span class="prior-badge">${say('สมมติฐานจากกฎ', 'Rule-based hypothesis')}</span></h4>
+    ${extra?.price || ''}
+    <div class="who-grid">${order.map(seg => personaHTML(meta, pr, sg, facts, row, seg, extra?.seg?.[seg] || null)).join('')}</div>
     <ul class="hint who-key"><li>${pips('high')}${say('จำนวนที่น่าจะอยู่', 'How many, likely')}</li><li>${baht(3)}${say('ราคาแถวนี้', 'Prices nearby')}</li><li>${icon('touch')}${say('กดเพื่อดูข้อมูล', 'Open for the data')}</li></ul>
   </div>`;
 }
@@ -1180,25 +1197,25 @@ function busyBlock(meta, pr, sg) {
  * Generated priors read beside the observed context of the same venue, visual first: who is likely around (tiles that
  * open into cards), when it is likely busy (the grid), which formats would likely fit. Neutral tones only.
  */
-export function priorsHTML(meta, pr, sg = null, row = {}, facts = null) {
+export function priorsHTML(meta, pr, sg = null, row = {}, facts = null, extra = null) {
   return `<p class="prior-note">${icon('idea')}${say('ต่อจากนี้เป็นสมมติฐานจากกฎ ใช้เลือกสิ่งที่จะไปตรวจ', 'From here on: rule-based hypotheses for choosing what to check')}</p>
-    ${whoBlock(meta, pr, sg, facts, row)}
+    ${whoBlock(meta, pr, sg, facts, row, extra)}
     ${busyBlock(meta, pr, sg)}
     ${fitBlock(meta, pr, sg, row)}`;
 }
 
 /** The prior zone of the section: drawn with the rest once loaded (a placeholder while it loads; a retry when it fails). */
-function priorsBlock(meta, row, priors, priorsState, signals = null, facts = null) {
-  const body = priors ? priorsHTML(meta, priors, signals, row, facts)
+function priorsBlock(meta, row, priors, priorsState, signals = null, facts = null, extra = null) {
+  const body = priors ? priorsHTML(meta, priors, signals, row, facts, extra)
     : priorsState === 'error' ? `<p class="hint">${say('โหลดสมมติฐานไม่สำเร็จ', 'Could not load the hypotheses')} <button type="button" class="link-button" data-action="locale-retry-priors">${say('ลองอีกครั้ง', 'Try again')}</button></p>`
       : `<p class="hint" role="status">${say('กำลังโหลดสมมติฐาน…', 'Loading the hypotheses…')}</p>`;
   return `<div class="locale-priors" id="locale-priors">${body}</div>`;
 }
 
 /** Only the prior zone of a venue's section, for when the hypotheses arrive after the rest is drawn ('' when it has none). */
-export function renderLocalePriors(row, {meta = null, facts = null, priors = null, signals = null, priorsState = 'idle'} = {}) {
+export function renderLocalePriors(row, {meta = null, facts = null, priors = null, signals = null, priorsState = 'idle', profile = null} = {}) {
   if (!inLocaleSet(row) || !meta || !facts || facts.located === false) return '';
-  return priorsBlock(meta, row, priors, priorsState, signals, facts);
+  return priorsBlock(meta, row, priors, priorsState, signals, facts, profile?.who || null);
 }
 
 /* ---------- registered residents around the center (modelled; 0.8.0, owner 2026-11-20) ---------- */
@@ -1895,6 +1912,10 @@ function methodBlock(meta, uni, facts = null) {
       <li>ค่าพื้นที่มาจาก CityMETER production ตามหน่วยที่จุดของศูนย์ตั้งอยู่ ตัวเลขที่เป็นจำนวนเทียบกันต่อ ตร.กม. ของหน่วย</li>
       <li>ชุดที่ยังมีพิกัดไม่ครบนับเฉพาะรายการที่มีพิกัด และติดดาวไว้ในตาราง</li>
       <li>${say('กลุ่มคน ช่วงเวลา และหมวดร้านเป็นสมมติฐานจากกฎ ไม่ใช่จำนวนคน ยอดขาย รายได้ หรือความเต็มใจจ่ายที่วัดได้ · ราคาแถวนี้ (฿) อ่านจากราคาที่สังเกตได้รอบศูนย์ (ที่พัก ที่อยู่อาศัย ค่าเทอม ค่าเช่าสำนักงาน) และจำนวนแบรนด์หรู โรงเรียนเอกชนและนานาชาติ และสำนักงานใหญ่ ไม่ใช่รายได้ของคน · สิ่งที่ใช้กับแต่ละกลุ่มอยู่ในการ์ดของกลุ่มนั้น', 'The groups, the hours and the formats are rule-based hypotheses, not people counts, sales, income or measured willingness to pay · prices nearby (฿) are read from prices observed around the center (stays, homes, school fees, office rents) and from counts of luxury brands, private and international schools and head offices, not people’s income · each group’s card lists what was used')}</li>
+      ${meta.profile ? `<li>${say(`รุ่น 0.14.0 นับเพิ่ม ${num((meta.profile.order || []).length)} ชุด: ทะเบียนวิจัยที่มีกติกานับของตัวเองจาก export วันที่ ${thaiDay(meta.profile.builtOn)} (ธนาคาร ร้านทำผม บ้านและเฟอร์นิเจอร์ ร้านกีฬา ร้านเสื้อผ้า คลินิกความงาม ไอทีและบริการ นวดและสปา โรงหนังและโรงละคร พิพิธภัณฑ์และหอศิลป์ ที่เล่นของเด็ก) และเดโม Tourism กับ Housing Estate ด้วยกติกาเดียวกับชุดอื่น ชุดที่มีพิกัดไม่ถึง 10% ของรายการยังไม่นับในรัศมี`,
+        `Release 0.14.0 counts ${num((meta.profile.order || []).length)} more datasets: research registers with their own count rule from the exports of ${englishDay(meta.profile.builtOn)} (banks, hair salons, home and DIY, sport, apparel, beauty clinics, IT and services, massage and spa, cinemas and theatres, museums and galleries, play places) and the Tourism and Housing Estate demos, under the same rule as every other dataset; a dataset with points for under 10% of its records is not counted in the rings yet`)}</li>
+      <li>${say('ใครเด่นในแต่ละกลุ่มและราคาแถวนี้ภาพรวมอนุมานจากสิ่งที่นับได้ในรัศมีเดียวกัน (วิธีของ Commercial District 0.9.1 อ่านรอบจุดของศูนย์) · ราคาภาพรวม = ค่าเฉลี่ยระดับเทียบของราคาที่พัก ราคาประเมินห้องชุด สัดส่วนร้านอาหาร 300 บาทขึ้นไป ค่าเช่าสำนักงาน สัดส่วนโรงเรียนเอกชนและนานาชาติ สัดส่วนซูเปอร์มาร์เก็ตระดับบน และแบรนด์หรู · ห้องชุดใช้อ่านราคาและกลุ่มคนอย่างเดียว ไม่นับในรัศมี · ยังไม่นับสวนสาธารณะและศาสนสถาน',
+        'Who stands out in each group and the overall price level are inferred from what is counted within the same radius (Commercial District 0.9.1’s method, read around the center’s point) · overall prices = the mean rank of lodging prices, condominium appraisal, the share of restaurants at 300 baht or more, office rents, the share of private and international schools, the share of upmarket supermarkets and luxury brands · condominiums read prices and profiles only, never a ring · parks and places of worship are not counted yet')}</li>` : ''}
       <li>${say('หมวดที่อยู่ในรายชื่อของศูนย์คือสิ่งที่ศูนย์เผยแพร่ ณ วันที่ตรวจ ยังไม่ได้ตรวจหน้างาน และรายชื่อร้านไม่ใช่การสำรวจครบทุกร้าน · หมวดที่ยังไม่มีชุดข้อมูลให้เทียบแสดงแยกจากหมวดที่ตรวจรายชื่อแล้วยังไม่เห็น', 'A format in the center’s own list is what the center published on the check date, not yet verified on site, and the shop lists are not a census of every shop · a format with no dataset to compare with is shown apart from one checked against the list and not seen')}</li>
       ${notCounted.length ? `<li>ยังนับไม่ได้ในรุ่นนี้: ${esc(notCounted.join(' · '))}</li>` : ''}
       <li>คอนโดนับตามแขวง/ตำบลของฐานราคาประเมินตามนโยบายของชุดข้อมูล ไม่นับจุดบนแผนที่ในรัศมี</li>
@@ -1919,7 +1940,7 @@ export function localeDataLine(meta, facts = null) {
  * registered residents (modelled, 0.8.0) follow the cards of the counted datasets. Returns '' for rows outside
  * the centre set (markets, fuel stations…), which the release does not cover.
  */
-export function renderLocale(row, {meta = null, facts = null, priors = null, signals = null, metaState = 'idle', factsState = 'idle', priorsState = 'idle', residentsMeta = null, residents = null, residentsState = 'idle', compare = null, compareState = 'idle', venueOf = null, residentsMap = null, visitorsMeta = null, visitors = null, visitorsState = 'idle', workMeta = null, work = null, workState = 'idle'} = {}) {
+export function renderLocale(row, {meta = null, facts = null, priors = null, signals = null, metaState = 'idle', factsState = 'idle', priorsState = 'idle', residentsMeta = null, residents = null, residentsState = 'idle', compare = null, compareState = 'idle', venueOf = null, residentsMap = null, visitorsMeta = null, visitors = null, visitorsState = 'idle', workMeta = null, work = null, workState = 'idle', profile = null} = {}) {
   if (!inLocaleSet(row)) return '';
   const trial = /-rc\d*$/.test(meta?.release?.id || '') ? `<button type="button" class="prior-badge rc-badge" data-action="locale-jump" data-target="locale-method" data-open="method">${say('รุ่นทดลอง', 'Trial release')}</button>` : '';
   const head = `<div class="section-heading">${`<h3 id="locale-title">${icon('area')}รอบศูนย์นี้</h3>`}${trial}<span class="hint">${facts?.rule === 'crossing' ? say('ข้ามแม่น้ำนับผ่านทางข้าม', 'Across rivers via a crossing') : 'รัศมีเส้นตรง'}</span></div>`;
@@ -1939,7 +1960,8 @@ export function renderLocale(row, {meta = null, facts = null, priors = null, sig
   const glance = glanceHTML(meta, row, facts, {residents, residentsMeta, residentsState, visitors, visitorsMeta, visitorsState, work, workMeta, workState});
   const unplaced = unplacedRows(meta, row);
   const pEn = row.provinceCode === BANGKOK ? 'Bangkok' : provinceByCode(row.provinceCode)?.en || '';
-  const unplacedHTML = unplaced.length ? `<p class="hint locale-unplaced"><span data-en="No points to count in the rings yet:">ยังไม่มีพิกัดให้นับในรัศมี:</span> ${unplaced.map(u => say(`${u.th} ใน${provinceWord(row.provinceCode)} ${num(u.count)} ${u.unit}`, u.en && pEn && u.unitEn ? `${u.en} in ${pEn}: ${num(u.count)} ${u.unitEn}` : '')).join(' · ')}</p>` : '';
+  const unplacedHTML = (unplaced.length ? `<p class="hint locale-unplaced"><span data-en="No points to count in the rings yet:">ยังไม่มีพิกัดให้นับในรัศมี:</span> ${unplaced.map(u => say(`${u.th} ใน${provinceWord(row.provinceCode)} ${num(u.count)} ${u.unit}`, u.en && pEn && u.unitEn ? `${u.en} in ${pEn}: ${num(u.count)} ${u.unitEn}` : '')).join(' · ')}</p>` : '')
+    + fewPointsHTML(meta, row, pEn);
   return shell(`${radiusChips}
     <p class="locale-lead">ใน ${esc(km(options.radius))} รอบศูนย์</p>
     ${glance}
@@ -1952,7 +1974,8 @@ export function renderLocale(row, {meta = null, facts = null, priors = null, sig
     <div class="locale-chart" id="locale-chart" data-radius="${options.radius}" data-universe="${esc(uni.key)}">${ringListHTML(rows, uni, options.radius)}</div>
     ${unplacedHTML}
     ${ringTable(meta, facts, row, uni)}
-    ${priorsBlock(meta, row, priors, priorsState, signals, facts)}
+    ${profile?.alike || ''}
+    ${priorsBlock(meta, row, priors, priorsState, signals, facts, profile?.who || null)}
     ${areaBlock(meta, facts, row)}
     ${liveBlock(meta, row, facts)}
     ${methodBlock(meta, uni, facts)}
