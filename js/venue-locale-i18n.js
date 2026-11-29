@@ -135,7 +135,9 @@ const PATTERNS = [
   [/^ย่านการค้า(.+)$/, (m, t) => or(t.name(m[1]), ' commercial district')],
   [/^จังหวัด(.+)$/, (m) => { const p = provinceEN(m[1]); return p ? `${p} Province` : null; }],
   // A unit name after its level word: the English its source gives, else the Thai name stays (shell rule §5.8).
-  [new RegExp(`^(${LEVEL_RE})([^\\s].*)$`), (m, t) => (/^(ใน|ที่)/.test(m[2]) ? null : `${t.name(m[2])} ${LEVEL_EN[m[1]][0]}`)],
+  // a unit's name after its level word; “ตำบลในกรุงเทพฯ” is a group, not a name — unless the source names a unit so
+  // (0.15.0: ตำบลในเมือง, Nai Mueang, is a real subdistrict: a registered name wins)
+  [new RegExp(`^(${LEVEL_RE})([^\\s].*)$`), (m, t) => (/^(ใน|ที่)/.test(m[2]) && !t.known(m[2]) ? null : `${t.name(m[2])} ${LEVEL_EN[m[1]][0]}`)],
 ];
 
 /** All the pairs a meta.json carries: datasets, metrics, units, subgroups, levels, live views, priors. */

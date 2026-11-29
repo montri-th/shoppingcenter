@@ -271,7 +271,8 @@ test('English: every Thai text of the section has an English (names without an E
   const missing = new Set();
   // SC-C0220: a road name OpenStreetMap gives only in Thai on its residents map
   assert.ok(mapOf('SC-C0220')?.rec.L.some(l => l[0] === 'road' && !l[5]));
-  for (const id of [CENTRALWORLD, 'SC-000034', set.find(r => r.located && r.provinceCode === 'CMI' && r.group === 'community')?.id, 'SC-C0220', ...meta.reference.added].filter(Boolean)) {
+  // SC-C0221 (Terminal 21 Korat): its subdistrict ในเมือง (Nai Mueang) starts with “ใน” but is a name (0.15.0)
+  for (const id of [CENTRALWORLD, 'SC-000034', set.find(r => r.located && r.provinceCode === 'CMI' && r.group === 'community')?.id, 'SC-C0220', 'SC-C0221', ...meta.reference.added].filter(Boolean)) {
     const row = byId.get(id), facts = shard('facts', id), priors = shard('priors', id), signals = shard('signals', id), res = residents(id);
     registerLocaleNames(facts);
     registerLocaleSignalNames(signals);
@@ -297,6 +298,8 @@ test('English: every Thai text of the section has an English (names without an E
   }
   reset();
   assert.deepEqual([...missing].slice(0, 20), []);
+  assert.equal(translate('ตำบลในเมือง'), 'Nai Mueang subdistrict');
+  assert.equal(translate('ตำบลในกรุงเทพฯ'), null, 'a level word with ใน and no registered name is not a name');
   assert.equal(localeOptions().radius, 3000);
 });
 
@@ -777,7 +780,7 @@ test('visitors: one record per located center; the counts are the rings of the r
   const files = readdirSync(new URL(`${VISITORS_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, vmeta.shards);
   assert.equal(vmeta.schema, 'shoppingcenter-visitors-map/1');
-  assert.equal(vmeta.release, 'venue-locale-visitors-505-20261127-v3');
+  assert.equal(vmeta.release, 'venue-locale-visitors-505-20261129-v4');
   assert.equal(vmeta.localeRelease, meta.release.id, 'counted from the point sets of this release');
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(vmeta.uses, ['visit', 'retail']);
@@ -887,7 +890,7 @@ test('visitors block: the figure and its rank first, the datasets it comes from,
     assert.match(html, /<span class="res-legend-title"><span data-en="Places per 250 × 250 m cell">สถานที่ต่อช่อง 250 × 250 ม\.<\/span><\/span>/);
     // one line: dataset · source · date · boundary; no caveat on screen (the method is folded)
     const line = /<p class="hint res-evidence">(.*?)<\/p>/s.exec(html)[1];
-    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 21 Oct–25 Nov 2026 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 21 ต\.ค\.–25 พ\.ย\. 2569 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
+    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 21 Oct–29 Nov 2026 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 21 ต\.ค\.–29 พ\.ย\. 2569 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
     assert.match(html, /<svg class="res-key-cell"[^>]*><rect class="res-bg"[^>]*\/><\/svg><span data-en="No counted place">ไม่มีสถานที่ที่นับ<\/span>/);
     assert.doesNotMatch(html.replace(/<details[\s\S]*?<\/details>/g, ''), /สีเทียบช่อง/);
     const visible = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ');
@@ -933,7 +936,7 @@ test('work and study: the release groups work and live without the rail stations
   const files = readdirSync(new URL(`${WORK_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, wmeta.shards);
   assert.equal(wmeta.schema, 'shoppingcenter-work-study-map/1');
-  assert.equal(wmeta.release, 'venue-locale-work-study-505-20261127-v4');
+  assert.equal(wmeta.release, 'venue-locale-work-study-505-20261129-v5');
   assert.equal(wmeta.localeRelease, meta.release.id);
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(wmeta.uses, ['work', 'live']);
@@ -1299,13 +1302,13 @@ const CHINATOWN = 'SC-001370', ASIATIQUE = 'SC-C0039';
 
 test('crossing: one record per located center; the figures the rule changes never exceed the straight line; ranks recount under the rule', () => {
   assert.equal(xmeta.schema, 'shoppingcenter-crossing/1');
-  assert.equal(xmeta.release, 'venue-locale-crossing-505-20261127-v2');
+  assert.equal(xmeta.release, 'venue-locale-crossing-505-20261129-v3');
   assert.match(xmeta.rule.th, /ฝั่งเดียวกับศูนย์วัดเส้นตรงเหมือนเดิม/);
   assert.equal(xmeta.osm.sha256, '62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24');
   assert.equal(xmeta.osm.replicationTimestamp, '2026-11-24T21:21:23Z');
   assert.match(xmeta.osm.license, /ODbL/);
   assert.deepEqual(xmeta.reference, {n: rmeta.reference.n, added: [...rmeta.reference.added].sort()});
-  assert.deepEqual(xmeta.releases, {locale: meta.release.id, residents: rmeta.release, visitors: vmeta.release, work: wmeta.release}, 'built on the published files');
+  assert.deepEqual(xmeta.releases, {locale: meta.release.id, localeBundle: meta.bundleId, residents: rmeta.release, visitors: vmeta.release, work: wmeta.release}, 'built on the published files');
   assert.match(readFileSync(new URL('DATA_METHOD.md', ROOT), 'utf8'), /<a id="river-crossings"><\/a>/, 'the method the page links to');
   const files = readdirSync(new URL(`${CROSSING_PATH}/`, ROOT)).filter(f => /^\d{3}\.json$/.test(f));
   assert.equal(files.length, xmeta.shards);
@@ -1414,7 +1417,7 @@ test('crossing: once a center’s record loads, the section reads under the rule
   assert.deepEqual(tiles.map(t => t.count), [x.res.n[1], x.work.n[1], x.vis.n[1], facts.ring.shopping.n[1]]);
   const html = glanceHTML(meta, row, facts, args);
   const note = /<p class="glance-river">(.*?)<\/p>/.exec(html)?.[1] || '';
-  assert.match(note.replace(/<[^>]+>/g, ''), /^อีกฝั่งแม่น้ำเจ้าพระยา 30% ของคนใน 3 กม\. · ข้ามที่เรือข้ามฟากสวัสดี-วัดทองธรรมชาติ \(709 ม\.\)$/);
+  assert.match(note.replace(/<[^>]+>/g, ''), /^อีกฝั่งแม่น้ำเจ้าพระยา 30% ของคนใน 3 กม\. · ข้ามที่สะพานพระปกเกล้า \(1\.39 กม\.\)$/);
   assert.match(note, /data-en="Across the Chao Phraya River:"/);
   assert.match(note, /data-en="30% of the people within 3 km"/);
   assert.match(html, /<details class="locale-details glance-cross" data-locale-open="cross">/);

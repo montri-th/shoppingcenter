@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-venue-locale-serving/1",
- "bundleId": "venue-locale-shopping-20261127-v0.2.5-rc1-web",
+ "bundleId": "venue-locale-shopping-20261127-v0.2.5-rc1-web+venue-locale-rings-505-20261129-v1",
  "createdAt": "2026-11-27T02:33:16Z",
  "asOf": "2026-11-27",
  "release": {
@@ -199,19 +199,19 @@
    "sourceRef": "research.TH.beauty:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-03",
+   "date": "2026-11-29",
    "scope": [
-    "นับ canonical_outlet_id ไม่ซ้ำ เฉพาะ count_source_pos_candidate ในขอบเขตแบรนด์ที่รับแล้ว ซึ่งสถานะ source_listed มีแหล่งรายชื่อสาขาของแบรนด์และระบุจังหวัด",
-    ""
+    "จุดขายความงามที่แหล่งแบรนด์ระบุ canonical outlet ไม่ซ้ำ ในขอบเขตแบรนด์ที่รับแล้ว",
+    "beauty points of sale the brands list, distinct canonical outlets of accepted brands"
    ],
    "brands": null,
    "eligible": 2060,
-   "located": 785,
+   "located": 841,
    "unlocatedByProvince": {
     "ACR": 2,
     "ATG": 2,
     "AYA": 14,
-    "BKK": 468,
+    "BKK": 419,
     "BKN": 2,
     "BRM": 11,
     "CBI": 49,
@@ -234,10 +234,10 @@
     "MDH": 4,
     "MKM": 10,
     "NAN": 2,
-    "NBI": 61,
+    "NBI": 56,
     "NBP": 2,
     "NKI": 5,
-    "NMA": 34,
+    "NMA": 32,
     "NPM": 4,
     "NPT": 18,
     "NSN": 12,
@@ -347,7 +347,7 @@
     "CityMETER Camera Shops",
     "CityMETER Camera Shops"
    ],
-   "sourceRef": "montri-th/camera@a7d211f1b29e4cbd116e1787bd28f7a9aecf5e52:data/camera.json",
+   "sourceRef": "montri-th/camera@a7207705c056eafd7f855e00308b6e6aedfacfa8:data/camera.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/camera/",
    "date": "2026-10-23",
@@ -414,15 +414,16 @@
    "sourceRef": "research.TH.car_service:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-08",
+   "date": "2026-11-29",
    "scope": [
-    "นับทุกแบรนด์ที่แหล่งยังระบุ ร้านที่ติดหลายป้ายนับครั้งเดียว ร้านในศูนย์การค้าที่ไม่มีจุดของตัวเองใช้จุดของศูนย์ที่ผูกด้วยรหัส",
-    "every brand the source still lists, a shop under several brand signs once; an in-mall shop without its own point takes the point of the shopping center it is tied to by id"
+    "ร้านและจุดบริการที่แหล่งยังระบุ หนึ่ง outlet ต่อร้าน (กติกาที่เจ้าของตัดสิน 20 พ.ย. 2569)",
+    "shops and service points the source still lists, one outlet each (the owner’s rule of 20 Nov 2026)"
    ],
    "brands": null,
    "eligible": 5728,
-   "located": 3777,
+   "located": 3773,
    "unlocatedByProvince": {
+    "-": 206,
     "ACR": 6,
     "ATG": 6,
     "AYA": 23,
@@ -433,7 +434,7 @@
     "CCO": 18,
     "CMI": 43,
     "CNT": 5,
-    "CPM": 9,
+    "CPM": 10,
     "CPN": 13,
     "CRI": 24,
     "CTI": 19,
@@ -456,7 +457,7 @@
     "NMA": 48,
     "NPM": 11,
     "NPT": 32,
-    "NSN": 18,
+    "NSN": 19,
     "NST": 15,
     "NWT": 3,
     "NYK": 10,
@@ -478,7 +479,7 @@
     "RNG": 10,
     "RYG": 42,
     "SBR": 3,
-    "SKA": 34,
+    "SKA": 35,
     "SKM": 4,
     "SKN": 42,
     "SKW": 11,
@@ -499,8 +500,7 @@
     "UTI": 9,
     "UTT": 6,
     "YLA": 2,
-    "YST": 7,
-    "_unknown_province": 205
+    "YST": 7
    },
    "subgroups": [
     [
@@ -660,7 +660,7 @@
     "CityMETER Factory",
     "CityMETER Factory"
    ],
-   "sourceRef": "montri-th/factory@2c206d1410b3199d9dffade4a64117c545a83a52:data/factories.json",
+   "sourceRef": "montri-th/factory@29ce99e061d6aa9ad12c5e2635678c275880c2d7:data/factories.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/factory/",
    "date": "2026-11-16",
@@ -760,7 +760,7 @@
     "CityMETER Fitness",
     "CityMETER Fitness"
    ],
-   "sourceRef": "montri-th/fitness@8e74768d0c448f9d7c914c62685aa150854c48fd:data/fitness.json",
+   "sourceRef": "montri-th/fitness@91727a2edecd4329ffc58315578fe250005933be:data/fitness.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/fitness/",
    "date": "2026-10-26",
@@ -847,81 +847,76 @@
    "sourceRef": "research.TH.gold:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-08",
+   "date": "2026-11-29",
    "scope": [
-    "นับ outlet_id ไม่ซ้ำใน business-eligible locator cohort โดยเก็บรายการที่ยังจับคู่จังหวัดไม่ได้แยกไว้ ไม่ตัดหายจากทะเบียนเพราะขาดพื้นที่",
-    ""
+    "สาขาขายปลีกทองจากตัวค้นหาสาขาของแบรนด์ (outlet ไม่ซ้ำ)",
+    "gold retail branches from the brands’ store locators (distinct outlets)"
    ],
    "brands": null,
-   "eligible": 871,
-   "located": 604,
+   "eligible": 875,
+   "located": 657,
    "unlocatedByProvince": {
+    "-": 5,
     "ACR": 1,
-    "AYA": 1,
-    "BKK": 30,
+    "BKK": 26,
     "BKN": 1,
     "BRM": 3,
-    "CBI": 14,
+    "CBI": 13,
     "CCO": 2,
-    "CMI": 15,
+    "CMI": 12,
     "CNT": 1,
     "CPM": 2,
     "CPN": 1,
-    "CRI": 18,
+    "CRI": 16,
     "CTI": 2,
     "KBI": 2,
-    "KKN": 9,
-    "KPT": 4,
+    "KKN": 8,
+    "KPT": 2,
     "KRI": 1,
     "KSN": 1,
     "LPG": 1,
-    "LRI": 4,
+    "LRI": 2,
     "MDH": 2,
-    "MKM": 3,
     "NAN": 1,
-    "NBI": 11,
-    "NBP": 1,
-    "NMA": 11,
+    "NBI": 3,
+    "NMA": 8,
     "NPM": 3,
     "NPT": 5,
-    "NSN": 2,
+    "NSN": 1,
     "NST": 1,
     "PBI": 3,
     "PCT": 1,
-    "PKN": 4,
+    "PKN": 3,
     "PKT": 5,
     "PLG": 1,
     "PLK": 4,
     "PNA": 1,
-    "PNB": 4,
-    "PRI": 1,
-    "PTE": 5,
-    "PYO": 3,
+    "PNB": 3,
+    "PTE": 4,
+    "PYO": 2,
     "RBR": 3,
     "RET": 3,
     "RNG": 2,
-    "RYG": 4,
+    "RYG": 3,
     "SBR": 2,
     "SKA": 1,
-    "SKM": 2,
-    "SKN": 6,
+    "SKM": 1,
+    "SKN": 4,
     "SKW": 2,
-    "SNI": 1,
     "SNK": 1,
-    "SPB": 3,
+    "SPB": 2,
     "SPK": 11,
     "SRN": 2,
-    "SSK": 5,
+    "SSK": 3,
     "STI": 1,
     "STN": 1,
-    "TAK": 5,
-    "TRG": 4,
-    "UBN": 10,
+    "TAK": 3,
+    "TRG": 5,
+    "UBN": 8,
     "UDN": 3,
-    "UTT": 2,
+    "UTT": 1,
     "YLA": 1,
-    "YST": 2,
-    "_unknown_province": 5
+    "YST": 2
    },
    "subgroups": [],
    "measure": null,
@@ -947,7 +942,7 @@
     "CityMETER Government Office",
     "CityMETER Government Office"
    ],
-   "sourceRef": "montri-th/governmentoffice@102839bb8f4e33064d5b9609d2c7b2827158a2af:data/offices.json",
+   "sourceRef": "montri-th/governmentoffice@80b1a6326d070181fe20853a208878a448f4cf76:data/offices.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/governmentoffice/",
    "date": "2026-11-06",
@@ -1035,7 +1030,7 @@
     "CityMETER Grocery",
     "CityMETER Grocery"
    ],
-   "sourceRef": "montri-th/grocery@14294f30d0aabf8b399e43df9f0a2467bd35e53b:data/grocery.json",
+   "sourceRef": "montri-th/grocery@4552c85cf50275e94f77abe37341823bab660c20:data/grocery.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/grocery/",
    "date": "2026-10-22",
@@ -1225,7 +1220,7 @@
     "CityMETER Hospital",
     "CityMETER Hospital"
    ],
-   "sourceRef": "montri-th/hospital@c6ff70665a4379de6fbdf004baf04bf4e4678b2c:data/hospitals.json",
+   "sourceRef": "montri-th/hospital@855042563a738dd056678ce541bf8d572b35a20a:data/hospitals.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/hospital/",
    "date": "2026-11-01",
@@ -1310,7 +1305,7 @@
     "CityMETER Hotel",
     "CityMETER Hotel"
    ],
-   "sourceRef": "montri-th/hotel@7fde3525f836b31e5757fc5515407028e2521c9a:data/hotels.json",
+   "sourceRef": "montri-th/hotel@d08f8877dbc39508ab43a5c0149abbe312ded5ad:data/hotels.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/hotel/",
    "date": "2026-11-08",
@@ -1390,7 +1385,7 @@
     "CityMETER Industrial Estate",
     "CityMETER Industrial Estate"
    ],
-   "sourceRef": "montri-th/factory@2c206d1410b3199d9dffade4a64117c545a83a52:industrialestate/data/estates.json",
+   "sourceRef": "montri-th/factory@29ce99e061d6aa9ad12c5e2635678c275880c2d7:industrialestate/data/estates.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/industrialestate/",
    "date": "2026-11-17",
@@ -1444,7 +1439,7 @@
     "CityMETER Luxury Brands",
     "CityMETER Luxury Brands"
    ],
-   "sourceRef": "montri-th/luxurybrands@378e58a0ec0c86b1365c452d5f201b049fb23a79:data/luxury.json",
+   "sourceRef": "montri-th/luxurybrands@6d49b8be6d0a628107936bcb2971ae9e04803050:data/luxury.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/luxurybrands/",
    "date": "2026-10-21",
@@ -1524,18 +1519,25 @@
    "sourceRef": "research.TH.nail:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-07",
+   "date": "2026-11-29",
    "scope": [
-    "นับทุกแบรนด์ที่แหล่งยังระบุ ร้านที่ติดหลายป้ายนับครั้งเดียว ร้านในศูนย์การค้าที่ไม่มีจุดของตัวเองใช้จุดของศูนย์ที่ผูกด้วยรหัส",
-    "every brand the source still lists, a shop under several brand signs once; an in-mall shop without its own point takes the point of the shopping center it is tied to by id"
+    "ร้านที่แหล่งยังระบุ หนึ่งร้านต่อ canonical outlet (กติกาที่เจ้าของตัดสิน 20 พ.ย. 2569)",
+    "salons the source still lists, one per canonical outlet (the owner’s rule of 20 Nov 2026)"
    ],
    "brands": null,
-   "eligible": 132,
-   "located": 50,
+   "eligible": 131,
+   "located": 65,
    "unlocatedByProvince": {
-    "BKK": 25,
+    "-": 27,
+    "BKK": 19,
+    "CBI": 3,
+    "CMI": 2,
+    "KKN": 1,
+    "PKN": 2,
+    "PKT": 7,
     "PTE": 1,
-    "_unknown_province": 56
+    "SNI": 3,
+    "SPK": 1
    },
    "subgroups": [
     [
@@ -1577,10 +1579,10 @@
     "CityMETER Office",
     "CityMETER Office"
    ],
-   "sourceRef": "montri-th/office@d3bcf6b6a6d82656ff2c435d14d10560b4139273:data/offices.json",
+   "sourceRef": "montri-th/office@e3eb5ceef162f0af0f87ee7ac971a0e9a04759eb:data/offices.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/office/",
-   "date": "2026-11-02",
+   "date": "2026-11-20",
    "scope": [
     "ทุกรายการสำนักงาน หนึ่งรายการอาจเป็นบางชั้นของอาคาร",
     "every office record; a record can be a few floors of a building"
@@ -1644,92 +1646,91 @@
    "sourceRef": "research.TH.optical:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-08",
+   "date": "2026-11-29",
    "scope": [
-    "นับ outlet_id แบบไม่ซ้ำที่ยังอยู่ในรายชื่อแหล่งหลักของผู้ค้าปลีก มีสถานะ source_listing_retained และระบุจังหวัดได้",
-    ""
+    "จุดขายที่ยังอยู่ในรายชื่อแหล่งหลักของร้านแว่น (outlet ไม่ซ้ำ)",
+    "points of sale still in the optical retailers’ primary listings (distinct outlets)"
    ],
    "brands": null,
-   "eligible": 2676,
-   "located": 2215,
+   "eligible": 3135,
+   "located": 2635,
    "unlocatedByProvince": {
     "ACR": 1,
     "ATG": 2,
-    "AYA": 10,
-    "BKK": 112,
+    "AYA": 9,
+    "BKK": 113,
     "BKN": 2,
     "BRM": 7,
-    "CBI": 27,
+    "CBI": 24,
     "CCO": 3,
-    "CMI": 22,
-    "CNT": 2,
-    "CPM": 4,
-    "CPN": 3,
-    "CRI": 6,
+    "CMI": 24,
+    "CNT": 3,
+    "CPM": 5,
+    "CPN": 5,
+    "CRI": 8,
     "CTI": 5,
-    "KBI": 3,
-    "KKN": 5,
+    "KBI": 2,
+    "KKN": 6,
     "KPT": 2,
-    "KRI": 5,
+    "KRI": 4,
     "KSN": 5,
-    "LEI": 2,
-    "LPG": 4,
-    "LPN": 1,
-    "LRI": 3,
-    "MDH": 2,
-    "MKM": 8,
+    "LEI": 4,
+    "LPG": 5,
+    "LPN": 2,
+    "LRI": 2,
+    "MDH": 3,
+    "MKM": 6,
     "MSN": 1,
-    "NAN": 1,
-    "NBI": 15,
+    "NAN": 3,
+    "NBI": 16,
     "NBP": 2,
-    "NKI": 3,
-    "NMA": 11,
-    "NPM": 1,
-    "NPT": 4,
-    "NSN": 9,
-    "NST": 7,
+    "NKI": 4,
+    "NMA": 13,
+    "NPM": 2,
+    "NPT": 7,
+    "NSN": 8,
+    "NST": 10,
     "NWT": 3,
-    "NYK": 1,
+    "NYK": 3,
     "PBI": 4,
     "PCT": 1,
-    "PKN": 3,
-    "PKT": 12,
+    "PKN": 4,
+    "PKT": 14,
     "PLG": 1,
-    "PLK": 4,
+    "PLK": 5,
     "PNA": 2,
-    "PNB": 6,
+    "PNB": 7,
     "PRE": 1,
-    "PRI": 3,
-    "PTE": 14,
+    "PRI": 1,
+    "PTE": 16,
     "PTN": 1,
     "PYO": 1,
     "RBR": 5,
-    "RET": 5,
-    "RYG": 8,
+    "RET": 6,
+    "RYG": 7,
     "SBR": 1,
-    "SKA": 10,
-    "SKM": 2,
+    "SKA": 8,
+    "SKM": 3,
     "SKN": 4,
-    "SKW": 2,
-    "SNI": 7,
-    "SNK": 3,
+    "SKW": 1,
+    "SNI": 9,
+    "SNK": 4,
     "SPB": 7,
-    "SPK": 14,
+    "SPK": 17,
     "SRI": 4,
-    "SRN": 1,
-    "SSK": 3,
+    "SRN": 4,
+    "SSK": 6,
     "STI": 4,
     "STN": 1,
-    "TAK": 2,
+    "TAK": 3,
     "TRG": 2,
     "TRT": 1,
-    "UBN": 4,
-    "UDN": 5,
-    "UTI": 2,
-    "UTT": 1,
+    "UBN": 2,
+    "UDN": 8,
+    "UTI": 1,
+    "UTT": 2,
     "YLA": 2,
-    "YST": 3,
-    "_unknown_province": 1
+    "YST": 6
    },
    "subgroups": [],
    "measure": null,
@@ -1758,37 +1759,37 @@
    "sourceRef": "research.TH.pet:02_STORES",
    "sourceKind": "research_master",
    "link": null,
-   "date": "2026-11-04",
+   "date": "2026-11-29",
    "scope": [
-    "นับทุกแบรนด์ที่แหล่งยังระบุ ร้านที่ติดหลายป้ายนับครั้งเดียว ร้านในศูนย์การค้าที่ไม่มีจุดของตัวเองใช้จุดของศูนย์ที่ผูกด้วยรหัส",
-    "every brand the source still lists, a shop under several brand signs once; an in-mall shop without its own point takes the point of the shopping center it is tied to by id"
+    "ร้านและบริการที่แหล่งยังระบุ หนึ่ง outlet ต่อแห่ง (กติกาที่เจ้าของตัดสิน 20 พ.ย. 2569)",
+    "shops and services the source still lists, one outlet each (the owner’s rule of 20 Nov 2026)"
    ],
    "brands": null,
    "eligible": 359,
-   "located": 107,
+   "located": 153,
    "unlocatedByProvince": {
-    "AYA": 2,
-    "BKK": 122,
-    "CBI": 6,
-    "CMI": 7,
+    "-": 13,
+    "AYA": 1,
+    "BKK": 102,
+    "CBI": 5,
+    "CMI": 5,
     "KKN": 3,
     "KRI": 1,
     "LRI": 1,
-    "NBI": 22,
+    "NBI": 19,
     "NMA": 3,
-    "NPT": 5,
+    "NPT": 4,
     "PKN": 2,
     "PKT": 9,
     "PTE": 15,
     "RBR": 1,
-    "RYG": 6,
+    "RYG": 5,
     "SBR": 1,
     "SKA": 2,
     "SKN": 3,
     "SNI": 1,
     "SPK": 9,
-    "SRI": 1,
-    "_unknown_province": 30
+    "SRI": 1
    },
    "subgroups": [
     [
@@ -1835,7 +1836,7 @@
     "CityMETER Pharmacy",
     "CityMETER Pharmacy"
    ],
-   "sourceRef": "montri-th/pharmacy@44da829713df6392dfcee939c53a708696ba2c36:data/pharmacies.json",
+   "sourceRef": "montri-th/pharmacy@0f8d0e384c3d4769e7b9c480a20f7d47698799a7:data/pharmacies.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/pharmacy/",
    "date": "2026-10-22",
@@ -1939,7 +1940,7 @@
     "CityMETER Restaurants",
     "CityMETER Restaurants"
    ],
-   "sourceRef": "montri-th/restaurant@ca24f2fb545318479fbfa05ad67be1902cdcf80a:data/restaurants.json",
+   "sourceRef": "montri-th/restaurant@6a7dd33d091991257d12ff5f36ead47774088c68:data/restaurants.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/restaurant/",
    "date": "2026-10-22",
@@ -2068,7 +2069,7 @@
     "CityMETER School",
     "CityMETER School"
    ],
-   "sourceRef": "montri-th/school@f253f56457a4f9f0b50975cc1d0b10e3a7c57b71:data/schools.json",
+   "sourceRef": "montri-th/school@e8068b6caf2cc32a1d5eddfc9f8b7730c56ac72b:data/schools.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/school/",
    "date": "2026-10-31",
@@ -2153,7 +2154,7 @@
     "CityMETER Shopping Center",
     "CityMETER Shopping Center"
    ],
-   "sourceRef": "montri-th/shoppingcenter@f35ff09ae84e992ffe5dea85fe142ef5b77d864e:data/venues.json",
+   "sourceRef": "montri-th/shoppingcenter@abdd2210d96ad45a5b5ce0092c10dfaab3f1c329:data/venues.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/shoppingcenter/",
    "date": "2026-11-25",
@@ -2232,7 +2233,7 @@
     "CityMETER Transit",
     "CityMETER Transit"
    ],
-   "sourceRef": "montri-th/transit@25711bc652dde7455723af0949b06354cf7cbaa2:data/transit.json",
+   "sourceRef": "montri-th/transit@398bb6dd62fe7b53829566c1ef5c3f6c7d706668:data/transit.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/transit/",
    "date": "2026-10-31",
@@ -2279,7 +2280,7 @@
     "CityMETER University",
     "CityMETER University"
    ],
-   "sourceRef": "montri-th/university@f610edb61a3311ce9ff35c91ab5f193ba4b74283:data/universities.json",
+   "sourceRef": "montri-th/university@dca8054222feb0be9327f46fb2e976229c8e296c:data/universities.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/university/",
    "date": "2026-11-10",
@@ -5091,5 +5092,935 @@
   "CMN-TH-52826C9E49": "ภาษีเจริญ"
  },
  "neighbourhoodLink": "https://citymeter.pages.dev/commercialdistrict/?f.neighborhood={id}",
- "neighbourhoodSource": "montri-th/commercialdistrict@77d85ec data/neighborhoods.json (draft names pending local validation)"
+ "neighbourhoodSource": "montri-th/commercialdistrict@77d85ec data/neighborhoods.json (draft names pending local validation)",
+ "ringsRefresh": {
+  "id": "venue-locale-rings-505-20261129-v1",
+  "builtOn": "2026-11-29",
+  "datasets": [
+   "beauty",
+   "optical",
+   "gold",
+   "car_service",
+   "pet",
+   "nail"
+  ],
+  "why": {
+   "th": "นับวงรอบศูนย์ใหม่จากไฟล์ล่าสุดของทุกชุด (เดโมทุกชุด และทะเบียนวิจัยจากไฟล์ส่งออกล่าสุด ตามกติกานับของชีตแต่ละชุด)",
+   "en": "the rings counted again from the newest file of every dataset (each demo, and the research registers from their newest export by each sheet’s own count rule)"
+  },
+  "places": {
+   "file": "results/places_all.json",
+   "sha256": "52f73ffae62532b23e80ce264f27a5a4fb277807322863c6b19f70ff3d17559f",
+   "meta": {
+    "office": {
+     "repo": "montri-th/office",
+     "file": "data/offices.json",
+     "commit": "e3eb5ceef162f0af0f87ee7ac971a0e9a04759eb",
+     "sha256": "4d225abba080832c99f5952decae6843cdaea1b1b490d7e39a7ac942728e6a77",
+     "productVersion": "0.6.2",
+     "readOn": "2026-11-21",
+     "checkedOn": "2026-11-20"
+    },
+    "visDatasets": [
+     "hotel",
+     "shopping",
+     "grocery",
+     "restaurants",
+     "pharmacy",
+     "fitness",
+     "beauty",
+     "optical",
+     "gold",
+     "camera",
+     "luxury",
+     "car_service",
+     "hobby",
+     "pet",
+     "nail"
+    ],
+    "workDatasets": [
+     "office",
+     "government_office",
+     "factory",
+     "industrial_estates",
+     "university",
+     "hospital",
+     "school"
+    ],
+    "radii": [
+     1000,
+     3000,
+     5000
+    ],
+    "crossingKinds": "no-ferry",
+    "crossings": 3320,
+    "section": 505,
+    "riverCentres": 260,
+    "identity": [
+     "shopping",
+     "hotel",
+     "industrial_estates",
+     "camera",
+     "factory",
+     "fitness",
+     "grocery",
+     "luxury",
+     "pharmacy",
+     "restaurants",
+     "government_office",
+     "hospital",
+     "school",
+     "transit",
+     "university"
+    ],
+    "differFromRelease": {
+     "nail": 171,
+     "pet": 309
+    }
+   }
+  },
+  "points": {
+   "builtOn": "2026-11-29",
+   "datasets": {
+    "shopping": {
+     "kind": "demo",
+     "source": "montri-th/shoppingcenter",
+     "eligible": 6523,
+     "located": 6254,
+     "input": {
+      "repo": "montri-th/shoppingcenter",
+      "commit": "abdd2210d96ad45a5b5ce0092c10dfaab3f1c329",
+      "committed": "2026-11-29T04:12:38Z",
+      "file": "data/venues.json",
+      "sha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a"
+     }
+    },
+    "hotel": {
+     "kind": "demo",
+     "source": "montri-th/hotel",
+     "eligible": 30729,
+     "located": 29149,
+     "input": {
+      "repo": "montri-th/hotel",
+      "commit": "d08f8877dbc39508ab43a5c0149abbe312ded5ad",
+      "committed": "2026-11-27T13:49:23+07:00",
+      "file": "data/hotels.json",
+      "sha256": "0d63ba36ad5c42ac3dc8f20daa64097425956c33af14030624e7edf50ffec107"
+     }
+    },
+    "office": {
+     "kind": "demo",
+     "source": "montri-th/office",
+     "eligible": 608,
+     "located": 427,
+     "input": {
+      "repo": "montri-th/office",
+      "commit": "e3eb5ceef162f0af0f87ee7ac971a0e9a04759eb",
+      "committed": "2026-11-27T13:49:57+07:00",
+      "file": "data/offices.json",
+      "sha256": "4d225abba080832c99f5952decae6843cdaea1b1b490d7e39a7ac942728e6a77"
+     }
+    },
+    "industrial_estates": {
+     "kind": "demo",
+     "source": "montri-th/factory",
+     "eligible": 106,
+     "located": 69,
+     "input": {
+      "repo": "montri-th/factory",
+      "commit": "29ce99e061d6aa9ad12c5e2635678c275880c2d7",
+      "committed": "2026-11-27T13:49:33+07:00",
+      "file": "industrialestate/data/estates.json",
+      "sha256": "081dfb90adf8e165bd38d7d51f0b1beed98433b1026b8cf21a41e7db00b122c0"
+     }
+    },
+    "camera": {
+     "kind": "demo",
+     "source": "montri-th/camera",
+     "eligible": 252,
+     "located": 236,
+     "input": {
+      "repo": "montri-th/camera",
+      "commit": "a7207705c056eafd7f855e00308b6e6aedfacfa8",
+      "committed": "2026-11-27T13:49:27+07:00",
+      "file": "data/camera.json",
+      "sha256": "475be1ead6c4632428a9ebc0e2f56a04f4f6047875225c2f22eee0c856abb2da"
+     }
+    },
+    "factory": {
+     "kind": "demo",
+     "source": "montri-th/factory",
+     "eligible": 74047,
+     "located": 15654,
+     "input": {
+      "repo": "montri-th/factory",
+      "commit": "29ce99e061d6aa9ad12c5e2635678c275880c2d7",
+      "committed": "2026-11-27T13:49:33+07:00",
+      "file": "data/factories.json",
+      "sha256": "ca774deb60e30429885cc2d73bec5a6ad796aeeeed1b323d10ded08e6dd1d713"
+     }
+    },
+    "fitness": {
+     "kind": "demo",
+     "source": "montri-th/fitness",
+     "eligible": 358,
+     "located": 149,
+     "input": {
+      "repo": "montri-th/fitness",
+      "commit": "91727a2edecd4329ffc58315578fe250005933be",
+      "committed": "2026-11-27T13:49:37+07:00",
+      "file": "data/fitness.json",
+      "sha256": "c72bcc31aa8a88155b1cecbfe881aae643094bbbb7af8d95841447557e1155e6"
+     }
+    },
+    "grocery": {
+     "kind": "demo",
+     "source": "montri-th/grocery",
+     "eligible": 27607,
+     "located": 27607,
+     "input": {
+      "repo": "montri-th/grocery",
+      "commit": "4552c85cf50275e94f77abe37341823bab660c20",
+      "committed": "2026-11-27T13:49:43+07:00",
+      "file": "data/grocery.json",
+      "sha256": "33c07b062d5446bce73eb3a8c9f42ddc2e58f807d03ea8fbcfed666a549349c7"
+     }
+    },
+    "luxury": {
+     "kind": "demo",
+     "source": "montri-th/luxurybrands",
+     "eligible": 345,
+     "located": 345,
+     "input": {
+      "repo": "montri-th/luxurybrands",
+      "commit": "6d49b8be6d0a628107936bcb2971ae9e04803050",
+      "committed": "2026-11-27T13:49:53+07:00",
+      "file": "data/luxury.json",
+      "sha256": "0b05bd3acb5dbc7ad84b77b7da205db866e03104762252c1c521c6b111407471"
+     }
+    },
+    "pharmacy": {
+     "kind": "demo",
+     "source": "montri-th/pharmacy",
+     "eligible": 18136,
+     "located": 2573,
+     "input": {
+      "repo": "montri-th/pharmacy",
+      "commit": "0f8d0e384c3d4769e7b9c480a20f7d47698799a7",
+      "committed": "2026-11-27T13:50:00+07:00",
+      "file": "data/pharmacies.json",
+      "sha256": "c188332a6b80c19d1d5198d1d3e361ab3439ad5af7bb77c83384ae07cbcbf13a"
+     }
+    },
+    "restaurants": {
+     "kind": "demo",
+     "source": "montri-th/restaurant",
+     "eligible": 70214,
+     "located": 70214,
+     "input": {
+      "repo": "montri-th/restaurant",
+      "commit": "6a7dd33d091991257d12ff5f36ead47774088c68",
+      "committed": "2026-11-27T13:50:03+07:00",
+      "file": "data/restaurants.json",
+      "sha256": "a899c5982b0d2ed4febfab8755dd2d28b18c08176f1a260cc67d45a8a3a057ef"
+     }
+    },
+    "government_office": {
+     "kind": "demo",
+     "source": "montri-th/governmentoffice",
+     "eligible": 20568,
+     "located": 20568,
+     "input": {
+      "repo": "montri-th/governmentoffice",
+      "commit": "80b1a6326d070181fe20853a208878a448f4cf76",
+      "committed": "2026-11-27T13:49:40+07:00",
+      "file": "data/offices.json",
+      "sha256": "71c9b832d69efcf4f666599f8fe8caa45e667a878fd3963002f68171feff5d61"
+     }
+    },
+    "hospital": {
+     "kind": "demo",
+     "source": "montri-th/hospital",
+     "eligible": 41828,
+     "located": 12516,
+     "input": {
+      "repo": "montri-th/hospital",
+      "commit": "855042563a738dd056678ce541bf8d572b35a20a",
+      "committed": "2026-11-27T13:49:46+07:00",
+      "file": "data/hospitals.json",
+      "sha256": "008ee921973fbec0bc94776517b9122c67a6548fe56c637f6ee627d6deb99ffb"
+     }
+    },
+    "school": {
+     "kind": "demo",
+     "source": "montri-th/school",
+     "eligible": 40827,
+     "located": 33077,
+     "input": {
+      "repo": "montri-th/school",
+      "commit": "e8068b6caf2cc32a1d5eddfc9f8b7730c56ac72b",
+      "committed": "2026-11-27T13:50:06+07:00",
+      "file": "data/schools.json",
+      "sha256": "1d5b5cc4b75a88c7e545892c1298c0b649c22ee52f8d50470e45cb0915f8b611"
+     }
+    },
+    "transit": {
+     "kind": "demo",
+     "source": "montri-th/transit",
+     "eligible": 301,
+     "located": 301,
+     "input": {
+      "repo": "montri-th/transit",
+      "commit": "398bb6dd62fe7b53829566c1ef5c3f6c7d706668",
+      "committed": "2026-11-27T13:50:12+07:00",
+      "file": "data/transit.json",
+      "sha256": "0916636a7c50a8832f25c073a9b667bc440ee74aef41bdfe499e663e1cc0bb18"
+     }
+    },
+    "university": {
+     "kind": "demo",
+     "source": "montri-th/university",
+     "eligible": 190,
+     "located": 188,
+     "input": {
+      "repo": "montri-th/university",
+      "commit": "dca8054222feb0be9327f46fb2e976229c8e296c",
+      "committed": "2026-11-27T13:50:15+07:00",
+      "file": "data/universities.json",
+      "sha256": "94a98d8ebe495c897d60a1d28dc3b0dd283f048ee231502dee1a08d9ccafa964"
+     }
+    },
+    "tourism": {
+     "kind": "demo",
+     "source": "montri-th/tourism",
+     "eligible": 8454,
+     "located": 8454,
+     "input": {
+      "repo": "montri-th/tourism",
+      "commit": "8e887edab49498887e7ec0c9a395bd02df41432a",
+      "committed": "2026-11-27T14:07:28+07:00",
+      "file": "data/tourism.json",
+      "sha256": "109b2bf28b101ea126d3f8e9e8dd5c834c66daf02e0744ed8ddd8bb6db618173"
+     }
+    },
+    "housingestate": {
+     "kind": "demo",
+     "source": "montri-th/housingestate",
+     "eligible": 19740,
+     "located": 19740,
+     "input": {
+      "repo": "montri-th/housingestate",
+      "commit": "6685b0f5a917ec184de94827d8798eb33ab3b60e",
+      "committed": "2026-11-27T13:49:50+07:00",
+      "file": "data/records.json",
+      "sha256": "fad10e03782b8986e309b5e6460aa6c3f24712d61b0bf28a51368b9edf741421"
+     }
+    },
+    "beauty": {
+     "kind": "register",
+     "source": "research.TH.beauty",
+     "eligible": 2060,
+     "located": 841,
+     "input": {
+      "file": "beauty.json",
+      "sha256": "42b848f2c0cda7017fd5227292337a25e77fc80797a25f19a5c0267c6ea8efba",
+      "exportSha256": "ed878db270029ce4622ea573471d9a84a732cc91417dcddf97d8753c3fafb52d",
+      "registryTab": null
+     }
+    },
+    "optical": {
+     "kind": "register",
+     "source": "research.TH.optical",
+     "eligible": 3135,
+     "located": 2635,
+     "input": {
+      "file": "optical.json",
+      "sha256": "60e0228adaf784f8b651fe00f1c2ca9ba631e26cf767b33ad2db531b34ee6818",
+      "exportSha256": "a79d11434fd8c5c9d786c4a8426beaef37f0ae5b94f0655c4c6ea12522568e6b",
+      "registryTab": null
+     }
+    },
+    "gold": {
+     "kind": "register",
+     "source": "research.TH.gold",
+     "eligible": 875,
+     "located": 657,
+     "input": {
+      "file": "gold.json",
+      "sha256": "7217edf43ed01c6305d2c7825170c1d20bcf273e75d2a7ccfa1db675efe3ab6f",
+      "exportSha256": "3c87c05039eae0b61de01adc877dda63ed836662f07fe9a46e3c627b5dd2d0fb",
+      "registryTab": null
+     }
+    },
+    "car_service": {
+     "kind": "register",
+     "source": "research.TH.car_service",
+     "eligible": 5728,
+     "located": 3773,
+     "input": {
+      "file": "car.json",
+      "sha256": "c20854c403b20efbe256c3d5f8b1c2a54e3eededc095fb173f307ddc429e4c16",
+      "exportSha256": "95b714ca91b32d7cee7d77e86a7adbd475b5e4d87d1397cc1f69f8ec3020db26",
+      "registryTab": null
+     }
+    },
+    "hobby": {
+     "kind": "register",
+     "source": "research.TH.hobby",
+     "eligible": 2449,
+     "located": 1636,
+     "input": {
+      "file": "hobby.json",
+      "sha256": "34930125ac9b6b838653445b1851f43d1d83710ceaa0afc7131c416742df9f34",
+      "exportSha256": "b3f2f3e151423a1f682368199877bbf8326032e0a706d87798bd2e045a02e8c9",
+      "registryTab": null
+     }
+    },
+    "pet": {
+     "kind": "register",
+     "source": "research.TH.pet",
+     "eligible": 359,
+     "located": 153,
+     "input": {
+      "file": "pet.json",
+      "sha256": "764db6b1c84122be482bde70365a2ed77a9fd45439889246b20f2e165628aaab",
+      "exportSha256": "a8574f1c72211d95c08dc89d0d8e396d7387ac683a8ae29836feccb8cd1c55bd",
+      "registryTab": null
+     }
+    },
+    "nail": {
+     "kind": "register",
+     "source": "research.TH.nail",
+     "eligible": 131,
+     "located": 65,
+     "input": {
+      "file": "nail.json",
+      "sha256": "87efbbafa75224334900c2d82b08311529390afad4a54aecb381a2996874687c",
+      "exportSha256": "0661493fe372b8f549c69c3a76a8cf465a058b092762ee651d34bf2ec4eb5b63",
+      "registryTab": null
+     }
+    },
+    "bank": {
+     "kind": "register",
+     "source": "research.TH.bank",
+     "eligible": 5141,
+     "located": 3994,
+     "input": {
+      "file": "bank.json",
+      "sha256": "aa4c67aed0115d1c5ac57ffae24cfc74099b11ca7732cace4745a28d8a4b8bda",
+      "exportSha256": "8c4401e65778c391ad5558152edd3c24324fddf31f034af3fb8566157cbea754",
+      "registryTab": null
+     }
+    },
+    "salon": {
+     "kind": "register",
+     "source": "research.TH.salon_barber",
+     "eligible": 667,
+     "located": 249,
+     "input": {
+      "file": "salon.json",
+      "sha256": "c0da8590bed769a366e76eb37fc8ab44b53d93e07672436ecb349d643f72924f",
+      "exportSha256": "5a6b91e8eb973522a0abcb3389495ec2851a5fd843eaa42991d5c10b30eaeb92",
+      "registryTab": null
+     }
+    },
+    "furniture": {
+     "kind": "register",
+     "source": "research.TH.furniture",
+     "eligible": 2111,
+     "located": 1913,
+     "input": {
+      "file": "furniture.json",
+      "sha256": "cdde4857c4dc1107e9ec62bf2e247c7c0aa9930d35c469d7f3c953cfdcfa08a0",
+      "exportSha256": "740f8f6eb04fa6b31e91de37b3d2ce126acd43152557cc52d851ccf49da92819",
+      "registryTab": null
+     }
+    },
+    "sport": {
+     "kind": "register",
+     "source": "research.TH.sport",
+     "eligible": 596,
+     "located": 395,
+     "input": {
+      "file": "sport.json",
+      "sha256": "3cf165c25ad3d2d58bb01f37fa72bd3b1790cc2d6aeca152a4df8fa97d676dcb",
+      "exportSha256": "01a46c71c51ec604986a81c2124b004f69ddba6a1549972543556e8384467388",
+      "registryTab": null
+     }
+    },
+    "apparel": {
+     "kind": "register",
+     "source": "research.TH.apparel",
+     "eligible": 1557,
+     "located": 1325,
+     "input": {
+      "file": "apparel.json",
+      "sha256": "2e30ab61efe6a16be8abe48965ce73fa11c39b7dc334010de7597881c5c5c3ba",
+      "exportSha256": "42f0ccfe526671a20fc44751b0f0f12a32987a5315cc36c751722823f1013c0b",
+      "registryTab": null
+     }
+    },
+    "clinic": {
+     "kind": "register",
+     "source": "research.TH.beauty_clinic",
+     "eligible": 1003,
+     "located": 620,
+     "input": {
+      "file": "clinic.json",
+      "sha256": "862048f6833f8a1fedb1e7986c386ac210740ba92ac024961a858bcbe6f3fb98",
+      "exportSha256": "41c8fc75f5d96c8e1fe5b86b8dfd2023e3f0950429ca2e1880176a1a392b56fc",
+      "registryTab": null
+     }
+    },
+    "services": {
+     "kind": "register",
+     "source": "research.TH.miscellaneous",
+     "eligible": 948,
+     "located": 907,
+     "input": {
+      "file": "services.json",
+      "sha256": "35bba4d0103c3b3b3f6c4ecb0557e8c2e5b3d1d788d60f34a2d1b7f8dec4ca2b",
+      "exportSha256": "10564b1e61cb7a752c102db5032e8bdf2e3b3bd822e4cdf9868754bebefdc9dc",
+      "registryTab": null
+     }
+    },
+    "massage": {
+     "kind": "register",
+     "source": "research.TH.massage_spa",
+     "eligible": 508,
+     "located": 126,
+     "input": {
+      "file": "massage.json",
+      "sha256": "cdd801b571e9a53879d26ba902b94884b11b6dd5457e05ec14d612751c09dea7",
+      "exportSha256": "d324a3a4cdd272f2a6a3f361a6f7ffbd377a812d63305381f21d376bdc3be8dd",
+      "registryTab": null
+     }
+    },
+    "cinema": {
+     "kind": "register",
+     "source": "research.TH.cinema_theatre",
+     "eligible": 358,
+     "located": 293,
+     "input": {
+      "file": "cinema.json",
+      "sha256": "1f33abe01adf58def14afaa031e2060b27921f0436983987e2a7fe161609b323",
+      "exportSha256": "be75491610e15fa4cc41cd21385ea773aba9cb769f1b3749b41408780f9d0a88",
+      "registryTab": null
+     }
+    },
+    "arts": {
+     "kind": "register",
+     "source": "research.TH.arts_edutainment",
+     "eligible": 88,
+     "located": 53,
+     "input": {
+      "file": "arts.json",
+      "sha256": "47038d90614f458f093d11d01d44958b797dbe4dfeecfc7a05cc643532d95da6",
+      "exportSha256": "1539bd152490d044009aa7ca615ff8c98e1d78efb155cf9df37090c0e9f3bc6b",
+      "registryTab": null
+     }
+    },
+    "playground": {
+     "kind": "register",
+     "source": "research.TH.playground",
+     "eligible": 438,
+     "located": 269,
+     "input": {
+      "file": "playground.json",
+      "sha256": "f8961e3e9f8c07cfab069993b7ce2084658148ceab1dd34527f21cb2e360fe29",
+      "exportSha256": "377bc65ac7252c651265a24c484473f270772e5304b414026590a94a5cfe346a",
+      "registryTab": null
+     }
+    },
+    "park": {
+     "kind": "osm",
+     "source": "research.TH.park",
+     "eligible": 150267,
+     "located": 150267,
+     "input": {
+      "file": "park.json",
+      "sha256": "273fd23b3bed1203a3bb6e516ad395bca4d523b663f4991f9226203e13f33ea6",
+      "exportSha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
+      "registryTab": null
+     }
+    },
+    "temple": {
+     "kind": "osm",
+     "source": "research.TH.temple",
+     "eligible": 25611,
+     "located": 25611,
+     "input": {
+      "file": "temple.json",
+      "sha256": "a541ce15fb9b0f2139bd75337a4df4f4b53a1269846c2953b6ffdeb9d1043c28",
+      "exportSha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
+      "registryTab": {
+       "tab": "01_PLACES",
+       "sha256": "7da6b760537dcf0aea7d5ee30619b99094b4bd918273ec8cf55fd35aa3323ccd",
+       "rows": 53045,
+       "active": 53040,
+       "byReligion": {
+        "Buddhism": 43865,
+        "Christianity": 5324,
+        "Islam": 3809,
+        "Sikh": 16,
+        "Judaism": 8,
+        "Hinduism": 5,
+        "Brahmanism-Hinduism": 3,
+        "Jainism": 3,
+        "Chinese folk / syncretic; exact religion unassigned": 3,
+        "Chinese religious shrine; exact tradition unassigned": 2,
+        "Baha’i": 1,
+        "Chinese folk religion / syncretic": 1
+       },
+       "withPoint": 0
+      }
+     }
+    }
+   }
+  },
+  "summary": {
+   "school": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/school",
+     "commit": "e8068b6caf2cc32a1d5eddfc9f8b7730c56ac72b",
+     "committed": "2026-11-27T13:50:06+07:00",
+     "file": "data/schools.json",
+     "sha256": "1d5b5cc4b75a88c7e545892c1298c0b649c22ee52f8d50470e45cb0915f8b611"
+    },
+    "sourceRef": [
+     "montri-th/school@f253f56457a4f9f0b50975cc1d0b10e3a7c57b71:data/schools.json",
+     "montri-th/school@e8068b6caf2cc32a1d5eddfc9f8b7730c56ac72b:data/schools.json"
+    ]
+   },
+   "hotel": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/hotel",
+     "commit": "d08f8877dbc39508ab43a5c0149abbe312ded5ad",
+     "committed": "2026-11-27T13:49:23+07:00",
+     "file": "data/hotels.json",
+     "sha256": "0d63ba36ad5c42ac3dc8f20daa64097425956c33af14030624e7edf50ffec107"
+    },
+    "sourceRef": [
+     "montri-th/hotel@7fde3525f836b31e5757fc5515407028e2521c9a:data/hotels.json",
+     "montri-th/hotel@d08f8877dbc39508ab43a5c0149abbe312ded5ad:data/hotels.json"
+    ]
+   },
+   "office": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/office",
+     "commit": "e3eb5ceef162f0af0f87ee7ac971a0e9a04759eb",
+     "committed": "2026-11-27T13:49:57+07:00",
+     "file": "data/offices.json",
+     "sha256": "4d225abba080832c99f5952decae6843cdaea1b1b490d7e39a7ac942728e6a77"
+    },
+    "sourceRef": [
+     "montri-th/office@d3bcf6b6a6d82656ff2c435d14d10560b4139273:data/offices.json",
+     "montri-th/office@e3eb5ceef162f0af0f87ee7ac971a0e9a04759eb:data/offices.json"
+    ]
+   },
+   "government_office": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/governmentoffice",
+     "commit": "80b1a6326d070181fe20853a208878a448f4cf76",
+     "committed": "2026-11-27T13:49:40+07:00",
+     "file": "data/offices.json",
+     "sha256": "71c9b832d69efcf4f666599f8fe8caa45e667a878fd3963002f68171feff5d61"
+    },
+    "sourceRef": [
+     "montri-th/governmentoffice@102839bb8f4e33064d5b9609d2c7b2827158a2af:data/offices.json",
+     "montri-th/governmentoffice@80b1a6326d070181fe20853a208878a448f4cf76:data/offices.json"
+    ]
+   },
+   "factory": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/factory",
+     "commit": "29ce99e061d6aa9ad12c5e2635678c275880c2d7",
+     "committed": "2026-11-27T13:49:33+07:00",
+     "file": "data/factories.json",
+     "sha256": "ca774deb60e30429885cc2d73bec5a6ad796aeeeed1b323d10ded08e6dd1d713"
+    },
+    "sourceRef": [
+     "montri-th/factory@2c206d1410b3199d9dffade4a64117c545a83a52:data/factories.json",
+     "montri-th/factory@29ce99e061d6aa9ad12c5e2635678c275880c2d7:data/factories.json"
+    ]
+   },
+   "industrial_estates": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/factory",
+     "commit": "29ce99e061d6aa9ad12c5e2635678c275880c2d7",
+     "committed": "2026-11-27T13:49:33+07:00",
+     "file": "industrialestate/data/estates.json",
+     "sha256": "081dfb90adf8e165bd38d7d51f0b1beed98433b1026b8cf21a41e7db00b122c0"
+    },
+    "sourceRef": [
+     "montri-th/factory@2c206d1410b3199d9dffade4a64117c545a83a52:industrialestate/data/estates.json",
+     "montri-th/factory@29ce99e061d6aa9ad12c5e2635678c275880c2d7:industrialestate/data/estates.json"
+    ]
+   },
+   "university": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/university",
+     "commit": "dca8054222feb0be9327f46fb2e976229c8e296c",
+     "committed": "2026-11-27T13:50:15+07:00",
+     "file": "data/universities.json",
+     "sha256": "94a98d8ebe495c897d60a1d28dc3b0dd283f048ee231502dee1a08d9ccafa964"
+    },
+    "sourceRef": [
+     "montri-th/university@f610edb61a3311ce9ff35c91ab5f193ba4b74283:data/universities.json",
+     "montri-th/university@dca8054222feb0be9327f46fb2e976229c8e296c:data/universities.json"
+    ]
+   },
+   "hospital": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/hospital",
+     "commit": "855042563a738dd056678ce541bf8d572b35a20a",
+     "committed": "2026-11-27T13:49:46+07:00",
+     "file": "data/hospitals.json",
+     "sha256": "008ee921973fbec0bc94776517b9122c67a6548fe56c637f6ee627d6deb99ffb"
+    },
+    "sourceRef": [
+     "montri-th/hospital@c6ff70665a4379de6fbdf004baf04bf4e4678b2c:data/hospitals.json",
+     "montri-th/hospital@855042563a738dd056678ce541bf8d572b35a20a:data/hospitals.json"
+    ]
+   },
+   "transit": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/transit",
+     "commit": "398bb6dd62fe7b53829566c1ef5c3f6c7d706668",
+     "committed": "2026-11-27T13:50:12+07:00",
+     "file": "data/transit.json",
+     "sha256": "0916636a7c50a8832f25c073a9b667bc440ee74aef41bdfe499e663e1cc0bb18"
+    },
+    "sourceRef": [
+     "montri-th/transit@25711bc652dde7455723af0949b06354cf7cbaa2:data/transit.json",
+     "montri-th/transit@398bb6dd62fe7b53829566c1ef5c3f6c7d706668:data/transit.json"
+    ]
+   },
+   "shopping": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/shoppingcenter",
+     "commit": "abdd2210d96ad45a5b5ce0092c10dfaab3f1c329",
+     "committed": "2026-11-29T04:12:38Z",
+     "file": "data/venues.json",
+     "sha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a"
+    },
+    "sourceRef": [
+     "montri-th/shoppingcenter@f35ff09ae84e992ffe5dea85fe142ef5b77d864e:data/venues.json",
+     "montri-th/shoppingcenter@abdd2210d96ad45a5b5ce0092c10dfaab3f1c329:data/venues.json"
+    ]
+   },
+   "grocery": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/grocery",
+     "commit": "4552c85cf50275e94f77abe37341823bab660c20",
+     "committed": "2026-11-27T13:49:43+07:00",
+     "file": "data/grocery.json",
+     "sha256": "33c07b062d5446bce73eb3a8c9f42ddc2e58f807d03ea8fbcfed666a549349c7"
+    },
+    "sourceRef": [
+     "montri-th/grocery@14294f30d0aabf8b399e43df9f0a2467bd35e53b:data/grocery.json",
+     "montri-th/grocery@4552c85cf50275e94f77abe37341823bab660c20:data/grocery.json"
+    ]
+   },
+   "restaurants": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/restaurant",
+     "commit": "6a7dd33d091991257d12ff5f36ead47774088c68",
+     "committed": "2026-11-27T13:50:03+07:00",
+     "file": "data/restaurants.json",
+     "sha256": "a899c5982b0d2ed4febfab8755dd2d28b18c08176f1a260cc67d45a8a3a057ef"
+    },
+    "sourceRef": [
+     "montri-th/restaurant@ca24f2fb545318479fbfa05ad67be1902cdcf80a:data/restaurants.json",
+     "montri-th/restaurant@6a7dd33d091991257d12ff5f36ead47774088c68:data/restaurants.json"
+    ]
+   },
+   "pharmacy": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/pharmacy",
+     "commit": "0f8d0e384c3d4769e7b9c480a20f7d47698799a7",
+     "committed": "2026-11-27T13:50:00+07:00",
+     "file": "data/pharmacies.json",
+     "sha256": "c188332a6b80c19d1d5198d1d3e361ab3439ad5af7bb77c83384ae07cbcbf13a"
+    },
+    "sourceRef": [
+     "montri-th/pharmacy@44da829713df6392dfcee939c53a708696ba2c36:data/pharmacies.json",
+     "montri-th/pharmacy@0f8d0e384c3d4769e7b9c480a20f7d47698799a7:data/pharmacies.json"
+    ]
+   },
+   "fitness": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/fitness",
+     "commit": "91727a2edecd4329ffc58315578fe250005933be",
+     "committed": "2026-11-27T13:49:37+07:00",
+     "file": "data/fitness.json",
+     "sha256": "c72bcc31aa8a88155b1cecbfe881aae643094bbbb7af8d95841447557e1155e6"
+    },
+    "sourceRef": [
+     "montri-th/fitness@8e74768d0c448f9d7c914c62685aa150854c48fd:data/fitness.json",
+     "montri-th/fitness@91727a2edecd4329ffc58315578fe250005933be:data/fitness.json"
+    ]
+   },
+   "beauty": {
+    "changed": true,
+    "source": {
+     "file": "beauty.json",
+     "sha256": "42b848f2c0cda7017fd5227292337a25e77fc80797a25f19a5c0267c6ea8efba",
+     "exportSha256": "ed878db270029ce4622ea573471d9a84a732cc91417dcddf97d8753c3fafb52d",
+     "registryTab": null
+    },
+    "eligible": [
+     2060,
+     2060
+    ],
+    "located": [
+     785,
+     841
+    ],
+    "centresWhoseCountMoved": 242
+   },
+   "optical": {
+    "changed": true,
+    "source": {
+     "file": "optical.json",
+     "sha256": "60e0228adaf784f8b651fe00f1c2ca9ba631e26cf767b33ad2db531b34ee6818",
+     "exportSha256": "a79d11434fd8c5c9d786c4a8426beaef37f0ae5b94f0655c4c6ea12522568e6b",
+     "registryTab": null
+    },
+    "eligible": [
+     2676,
+     3135
+    ],
+    "located": [
+     2215,
+     2635
+    ],
+    "centresWhoseCountMoved": 437
+   },
+   "gold": {
+    "changed": true,
+    "source": {
+     "file": "gold.json",
+     "sha256": "7217edf43ed01c6305d2c7825170c1d20bcf273e75d2a7ccfa1db675efe3ab6f",
+     "exportSha256": "3c87c05039eae0b61de01adc877dda63ed836662f07fe9a46e3c627b5dd2d0fb",
+     "registryTab": null
+    },
+    "eligible": [
+     871,
+     875
+    ],
+    "located": [
+     604,
+     657
+    ],
+    "centresWhoseCountMoved": 250
+   },
+   "camera": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/camera",
+     "commit": "a7207705c056eafd7f855e00308b6e6aedfacfa8",
+     "committed": "2026-11-27T13:49:27+07:00",
+     "file": "data/camera.json",
+     "sha256": "475be1ead6c4632428a9ebc0e2f56a04f4f6047875225c2f22eee0c856abb2da"
+    },
+    "sourceRef": [
+     "montri-th/camera@a7d211f1b29e4cbd116e1787bd28f7a9aecf5e52:data/camera.json",
+     "montri-th/camera@a7207705c056eafd7f855e00308b6e6aedfacfa8:data/camera.json"
+    ]
+   },
+   "luxury": {
+    "changed": false,
+    "source": {
+     "repo": "montri-th/luxurybrands",
+     "commit": "6d49b8be6d0a628107936bcb2971ae9e04803050",
+     "committed": "2026-11-27T13:49:53+07:00",
+     "file": "data/luxury.json",
+     "sha256": "0b05bd3acb5dbc7ad84b77b7da205db866e03104762252c1c521c6b111407471"
+    },
+    "sourceRef": [
+     "montri-th/luxurybrands@378e58a0ec0c86b1365c452d5f201b049fb23a79:data/luxury.json",
+     "montri-th/luxurybrands@6d49b8be6d0a628107936bcb2971ae9e04803050:data/luxury.json"
+    ]
+   },
+   "car_service": {
+    "changed": true,
+    "source": {
+     "file": "car.json",
+     "sha256": "c20854c403b20efbe256c3d5f8b1c2a54e3eededc095fb173f307ddc429e4c16",
+     "exportSha256": "95b714ca91b32d7cee7d77e86a7adbd475b5e4d87d1397cc1f69f8ec3020db26",
+     "registryTab": null
+    },
+    "eligible": [
+     5728,
+     5728
+    ],
+    "located": [
+     3777,
+     3773
+    ],
+    "centresWhoseCountMoved": 0
+   },
+   "hobby": {
+    "changed": false,
+    "source": {
+     "file": "hobby.json",
+     "sha256": "34930125ac9b6b838653445b1851f43d1d83710ceaa0afc7131c416742df9f34",
+     "exportSha256": "b3f2f3e151423a1f682368199877bbf8326032e0a706d87798bd2e045a02e8c9",
+     "registryTab": null
+    }
+   },
+   "pet": {
+    "changed": true,
+    "source": {
+     "file": "pet.json",
+     "sha256": "764db6b1c84122be482bde70365a2ed77a9fd45439889246b20f2e165628aaab",
+     "exportSha256": "a8574f1c72211d95c08dc89d0d8e396d7387ac683a8ae29836feccb8cd1c55bd",
+     "registryTab": null
+    },
+    "eligible": [
+     359,
+     359
+    ],
+    "located": [
+     107,
+     153
+    ],
+    "centresWhoseCountMoved": 309
+   },
+   "nail": {
+    "changed": true,
+    "source": {
+     "file": "nail.json",
+     "sha256": "87efbbafa75224334900c2d82b08311529390afad4a54aecb381a2996874687c",
+     "exportSha256": "0661493fe372b8f549c69c3a76a8cf465a058b092762ee651d34bf2ec4eb5b63",
+     "registryTab": null
+    },
+    "eligible": [
+     132,
+     131
+    ],
+    "located": [
+     50,
+     65
+    ],
+    "centresWhoseCountMoved": 171
+   }
+  },
+  "carried": "every other table of the canonical release, byte for byte"
+ }
 }

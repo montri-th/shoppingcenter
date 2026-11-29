@@ -1,6 +1,7 @@
 /**
- * “รอบศูนย์นี้” 0.14.0 — who stands out around a center, the price level nearby, the centers whose surroundings are most
- * alike, and the 13 datasets the section did not count before (data/profile, written only by scripts/build-profile.py;
+ * “รอบศูนย์นี้” 0.14.0 (0.15.0: parks and places of worship, every count under the river rule without ferries, as the
+ * crossing bundle v3 measures it) — who stands out around a center, the price level nearby, the centers whose surroundings are most
+ * alike, and the 15 datasets the section did not count before (data/profile, written only by scripts/build-profile.py;
  * DATA_METHOD.md §35). Pure: HTML strings and plain objects, no DOM, no map.
  *
  * Owner 2026-11-29 09:40, VERBATIM: “จาก https://citymeter.pages.dev/commercialdistrict/ และ https://github.com/montri-th/
@@ -79,7 +80,8 @@ const metaMemo = new WeakMap();
  * The locale meta with the profile's datasets in their ring groups (`group` of data/profile/meta.json), so the highlights,
  * the chart and the table read them as every other dataset; those with few points go to `fewPoints` instead. The registers
  * the profile now counts leave the lists of the uncounted (`unplaced`: no point in the base release; `notCounted`: catalogue
- * only in the base release, counted since the registers' exports of 29 Nov 2026 with their own count rule).
+ * only in the base release, counted since the registers' exports of 29 Nov 2026 with their own count rule; parks and places
+ * of worship since 0.15.0, from OpenStreetMap).
  */
 export function profileMeta(meta, pm) {
   if (!meta?.ring || pm?.schema !== PROFILE_SCHEMA) return meta;
@@ -96,6 +98,9 @@ export function profileMeta(meta, pm) {
       eligible: d.eligible, located: d.located, placed: d.located > 0, unlocatedByProvince: d.unlocatedByProvince || {}, subgroups: d.subgroups || [],
       measure: d.measure || null, rule: d.rule || null, profile: true};
     if (d.sourceKind === 'research_master' && d.sourceRef) counted.add(d.sourceRef);
+    // (0.15.0) parks and places of worship are read from OpenStreetMap in place of their registers (no checked point yet):
+    // the register leaves «ยังนับไม่ได้» since the dataset is counted
+    if (d.sourceKind === 'osm' && d.registry) counted.add(d.registry);
     if (coverageOf(d) < FEW_POINTS) { fewPoints.push(id); continue; }
     const g = ringGroups.find(x => x.id === d.group);
     if (g) g.datasets.push(id);
@@ -195,9 +200,9 @@ export const PERSONAS = Object.freeze({
     week: [day(0.15, [[7, 9, 0.5], [11, 13, 0.6], [17, 24, 1], [0, 1, 0.7]]), day(0.25, [[11, 24, 0.9], [0, 1, 0.7]])],
     do: ['กินร้านราคาย่อมเยา คาเฟ่ ร้านสะดวกซื้อดึก ร้านมือถือและเครื่องเขียน', 'Cheap meals, cafés, late convenience stores, phone and stationery shops']},
   local_community: {g: 'res', icon: 'residents', th: 'คนในชุมชนเดิม จ่ายตลาดใกล้บ้าน', en: 'Long-settled community shopping at local markets',
-    why: ([m, v]) => [`ตลาด ${num(m)} แห่ง${v ? ` ร้านถูกดีมีมาตรฐาน ${num(v)} ร้าน` : ''} ห้องชุดไม่ถึง 20 รายการ`, `${num(m)} markets${v ? `, ${num(v)} Tookdee community stores` : ''}, under 20 condominium records`],
+    why: ([m, t, v]) => [`ตลาด ${num(m)} แห่ง ศาสนสถาน ${num(t)} แห่ง${v ? ` ร้านถูกดีมีมาตรฐาน ${num(v)} ร้าน` : ''} ห้องชุดไม่ถึง 20 รายการ`, `${num(m)} markets, ${num(t)} places of worship${v ? `, ${num(v)} Tookdee community stores` : ''}, under 20 condominium records`],
     week: [day(0.15, [[5, 8, 1], [16, 19, 0.8]]), day(0.2, [[5, 9, 1], [9, 12, 0.6], [16, 19, 0.7]])],
-    do: ['จ่ายตลาดเช้าตรู่และเย็น ทำบุญ ซื้อทอง ใช้ธนาคารใกล้บ้าน', 'Early and evening market runs, merit-making, gold shops, local banks']},
+    do: ['จ่ายตลาดเช้าตรู่และเย็น ทำบุญ ซื้อทอง ใช้ธนาคารใกล้บ้าน', 'Early and evening market runs, merit-making at temples, gold shops, local banks']},
   biz: {g: 'gst', icon: 'visitors', th: 'นักเดินทางธุรกิจและผู้มาประชุม', en: 'Business travelers and conference visitors',
     why: ([h, med, o, m], s) => [`ที่พัก ${num(h)} แห่ง${med != null ? ` ราคาที่บันทึกกลาง ${num(med)} บาท/คืน` : ''}${o ? ` สำนักงาน ${num(o)} รายการ${s('office')}` : ''}${m ? ` ที่พักมีห้องประชุม ${num(m)} แห่ง` : ''}`,
       `${num(h)} places to stay${med != null ? `, median recorded price ${num(med)} baht a night` : ''}${o ? `, ${num(o)} offices${s('office')}` : ''}${m ? `, ${num(m)} with meeting rooms` : ''}`],
@@ -216,7 +221,7 @@ export const PERSONAS = Object.freeze({
     week: [day(0.2, [[8, 12, 0.6], [16, 21, 1]]), day(0.25, [[8, 12, 0.8], [16, 21, 1]])],
     do: ['เที่ยวธรรมชาติกลางวัน สปาและนวด อาหารเย็นริมทะเลหรือริมน้ำ', 'Nature by day, spas and massages, sunset dinners']},
   culture: {g: 'gst', icon: 'visitors', th: 'นักท่องเที่ยวสายวัดและวัฒนธรรม', en: 'Temple and culture visitors',
-    why: ([c, x], s) => [`แหล่งท่องเที่ยวประวัติศาสตร์และวัฒนธรรม ${num(c)} แห่ง${x ? ` พิพิธภัณฑ์และหอศิลป์ ${num(x)} แห่ง${s('arts')}` : ''}`, `${num(c)} history and culture attractions${x ? `, ${num(x)} museums and galleries${s('arts')}` : ''}`],
+    why: ([a, t, x], s) => [`แหล่งท่องเที่ยว ${num(a)} แห่ง ศาสนสถาน ${num(t)} แห่ง${x ? ` พิพิธภัณฑ์และหอศิลป์ ${num(x)} แห่ง${s('arts')}` : ''}`, `${num(a)} attractions, ${num(t)} places of worship${x ? `, ${num(x)} museums and galleries${s('arts')}` : ''}`],
     week: [day(0.1, [[8, 12, 1], [12, 17, 0.8]]), day(0.15, [[8, 12, 1], [12, 17, 0.9]])],
     do: ['ไหว้พระ ชมพิพิธภัณฑ์ช่วงเช้าถึงบ่าย กินอาหารไทย ซื้อของฝาก', 'Temples and museums from morning to afternoon, Thai food, souvenirs']},
   shopper: {g: 'gst', icon: 'venue', th: 'คนมาช้อปและเดินตลาด (ไปกลับ)', en: 'Day visitors who come to shop and stroll',
