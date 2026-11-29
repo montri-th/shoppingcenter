@@ -6,7 +6,7 @@
 
 ชื่อบนหน้าจอ (เจ้าของสั่ง 25 ต.ค. 2569): ไทย **ศูนย์การค้า** · อังกฤษ **Shopping centers** — ความหมายของชุดข้อมูลยังเป็นศูนย์การค้าและสถานที่ค้าปลีกตามนิยามเดิม
 
-**Release 0.13.0 · Research snapshot: export 27 พ.ย. 2569 (ข้อมูลตรวจถึง 25 พ.ย. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
+**Release 0.14.0 · Research snapshot: export 27 พ.ย. 2569 (ข้อมูลตรวจถึง 25 พ.ย. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
 
 ## ตัวเลขของ snapshot นี้
 
@@ -170,6 +170,14 @@ Owner 5 November 2026 08:34, on a phone: “หน้าแรก เปิด�
 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
+
+## 0.14.0 - รอบศูนย์นี้อ่านกว้างขึ้น 13 ชุด ใครเด่นในแต่ละกลุ่ม ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน (`20261129-r1`)
+
+คำขอของเจ้าของ 29 พ.ย. 2569 (VERBATIM บางส่วน): 09:40 “…ช่วยนำแนวทางมาปรับใช้กับ https://citymeter.pages.dev/shoppingcenter/ จน publish ใหม่ / ให้สามารถสร้าง value แก่ user ได้ตาม product statement…” · 10:17 “ไม่ต้องทำให้ venue เหมือนกับ commercial district เป๊ะนะครับ เอาเฉพาะหลักที่ดี และเหมาะสมมาใช้ … การนำข้อมูลเพิ่มทุก sheet, ทุก demo ที่ปรับใหม่มาใช้ได้ มันจะช่วยให้การบรรยาย locale insight ของพี่ลึก ตรง กว้างครอบคลุมขึ้นมากครับ”
+
+- **ข้อมูล:** `data/profile/` (`scripts/build-profile.py`, release `venue-locale-profile-505-20261129-v1`) นับเพิ่ม 13 ชุดรอบ 505 ศูนย์ที่ 1 · 3 · 5 กม. ข้ามแม่น้ำผ่านทางข้าม: ทะเบียนวิจัย 11 ชุดจาก export 29 พ.ย. 2569 ตามกติกานับของชีตเอง (ธนาคาร ร้านทำผม บ้านและเฟอร์นิเจอร์ ร้านกีฬา ร้านเสื้อผ้า คลินิกความงาม ไอทีและบริการ นวดและสปา โรงหนังและโรงละคร พิพิธภัณฑ์และหอศิลป์ ที่เล่นของเด็ก) และเดโม Tourism กับ Housing Estate · อันดับเทียบชุดอ้างอิง 477 ศูนย์ · สามชุดที่มีพิกัดไม่ถึง 10% บอกเป็นจำนวนรายการที่ยังไม่มีพิกัดในจังหวัด
+- **หน้าเว็บ:** กราฟ ตาราง และจุดเด่นอ่าน 33 ชุด · การ์ดของสี่กลุ่มใน «ใครน่าจะอยู่รอบศูนย์» มีกลุ่มคนที่ระบุชื่อได้สูงสุดสามกลุ่ม พร้อมเหตุเป็นตัวเลข ช่วงเวลา (สมมติฐาน) สิ่งที่มาทำ และสิ่งที่ใช้ได้ใกล้ ๆ (ช่องสี่ช่องไม่เปลี่ยน) · “ราคาแถวนี้ภาพรวม” ห้าขั้นจากเจ็ดด้าน · «ศูนย์ที่รอบตัวคล้ายกัน» ห้าศูนย์ทั่วประเทศพร้อมเทียบรายชื่อร้าน (หมวดและแบรนด์ที่ศูนย์ที่คล้ายมีตั้งแต่ 2 แห่ง) · ไฟล์ไม่จำเป็น: โหลดไม่ได้บอกด้วย PARTIAL แล้วอ่านรุ่นฐาน
+- **วิธีและข้อจำกัด:** DATA_METHOD §35 · PRODUCT_STATEMENT §35 · กลุ่มคน ราคา และความคล้ายเป็นการอนุมาน ไม่ใช่จำนวนคน ยอดขาย หรือรายได้ · ยังไม่นับสวนสาธารณะและศาสนสถาน · ทะเบียนเดิม 7 ชุดยังเป็นค่าของรุ่นฐาน
 
 ## 0.13.0 - แถวซ้ำที่ทะเบียนพักไว้ ตลาดริมทะเลชลบุรี และชุดอ้างอิง 477 ศูนย์ (`20261127-r2`)
 

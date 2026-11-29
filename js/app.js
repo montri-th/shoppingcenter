@@ -69,7 +69,8 @@ import {createCodec, createNavigator} from './shell/url.js';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {loadDetail, cachedDetail} from './details.js';
-import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, tenantRole} from './tenants.js';
+import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, tenantRole} from './tenants.js';
+import {loadProfileMeta, cachedProfileMeta, loadProfile, cachedProfile, profileMeta, profileFacts, whoExtras, alikeBlockHTML, alikeIds} from './venue-profile.js';
 import {formatDensity, rampLegendHTML} from './scales.js';
 import {cueSVG} from './cues.js';
 import {mirrorMapCredits} from './map-credits.js';
@@ -109,7 +110,7 @@ const state = {
   look: {id: '', key: '', view: null}, lookReader: null,
   // Venue Locale Insight (owner 2026-11-18, js/venue-locale.js): data/locale meta once, the facts shard of the open
   // venue, the priors shard only when the reader opens that block; one amCharts dot plot at a time.
-  locale: {metaState: 'idle', factsState: 'idle', factsId: '', priorsState: 'idle', priorsId: '', resState: 'idle', resId: '', cmpState: 'idle', visState: 'idle', visId: '', workState: 'idle', workId: ''}, localeChart: null,
+  locale: {metaState: 'idle', factsState: 'idle', factsId: '', priorsState: 'idle', priorsId: '', resState: 'idle', resId: '', cmpState: 'idle', visState: 'idle', visId: '', workState: 'idle', workId: '', profState: 'idle', profId: ''}, localeChart: null,
   pins: null, points: null, buildings: null, pinBuildings: null, massing: null, xray: null, districtLayers: null, districtLabels: null, provinceLayers: null, provinceLabels: null, marker: null,
   // Buildings per area (js/building-units.js, the CityMETER · Hotel rule): which อปท./เขต draw CityMETER Building V4;
   // one shared reader of its tiles; terrain mode (js/terrain.js) at hilly sites; research sites (data/venue-sites.json).
@@ -540,6 +541,22 @@ function ensureCrossing(id) {
   return L.crossP;
 }
 
+/**
+ * The center's record of data/profile (0.14.0: 13 more datasets counted under the rule, the profiles of each group, the
+ * price level of all readings and the centers with alike surroundings): one promise per center that never rejects — the
+ * facts wait for it, so the chart is drawn once with every dataset; a failure is said with PARTIAL and the section reads
+ * the base release as before.
+ */
+function ensureProfile(id) {
+  const L = state.locale;
+  if (L.profId === id && L.profP) return L.profP;
+  L.profId = id; L.profState = 'loading';
+  L.profP = loadProfileMeta().then(meta => loadProfile(id, {shards: meta.shards})).then(rec => { if (L.profId === id) L.profState = rec ? 'ready' : 'empty'; return rec; })
+    .catch(e => { console.warn('Venue profile', e); partial('data/profile'); if (L.profId === id) { L.profState = 'error'; L.profP = null; } return null; });
+  return L.profP;
+}
+const profileSettled = id => state.locale.profId === id && ['ready', 'empty', 'error'].includes(state.locale.profState);
+
 /** Load meta (once) and the facts shard of a venue of the centre set (inLocaleSet); re-draw the section when they arrive. */
 function ensureLocale(id) {
   const row = state.byId.get(id);
@@ -548,8 +565,9 @@ function ensureLocale(id) {
   if (L.factsId !== id) { L.factsId = id; L.factsState = 'idle'; }
   if (L.priorsId !== id) { L.priorsId = id; L.priorsState = cachedLocalePriors(id, localeShards()) && cachedLocaleSignals(id, localeShards()) ? 'ready' : 'idle'; }
   const crossing = row.located ? ensureCrossing(id) : Promise.resolve(null);
+  const profile = row.located ? ensureProfile(id) : Promise.resolve(null);
   const cachedMeta = cachedLocaleMeta();
-  if (cachedMeta && cachedLocaleFacts(id, cachedMeta.shards) && (!row.located || cachedLocaleFacts(id, cachedMeta.shards).rule === 'crossing' || L.crossP == null)) {
+  if (cachedMeta && cachedLocaleFacts(id, cachedMeta.shards) && (!row.located || cachedLocaleFacts(id, cachedMeta.shards).rule === 'crossing' || L.crossP == null) && (!row.located || profileSettled(id))) {
     L.metaState = 'ready'; L.factsState = 'ready';
     ensureLocalePriors(id);
     ensureLocaleResidents(id);
@@ -559,7 +577,7 @@ function ensureLocale(id) {
   loadLocaleMeta().then(meta => {
     L.metaState = 'ready';
     L.factsState = 'loading';
-    return Promise.all([loadLocaleFacts(id, {shards: meta.shards}), crossing]).then(([f]) => { if (L.factsId === id) L.factsState = f ? 'ready' : 'empty'; });
+    return Promise.all([loadLocaleFacts(id, {shards: meta.shards}), crossing, profile]).then(([f]) => { if (L.factsId === id) L.factsState = f ? 'ready' : 'empty'; });
   }).catch(e => {
     console.warn('Venue locale', e);
     partial('data/locale');
@@ -751,20 +769,44 @@ function refreshLocalePriors({focus = ''} = {}) {
   const shards = meta.shards || 64, L = state.locale;
   registerLocaleSignalNames(cachedLocaleSignals(v.id, shards));
   setLocaleShopList(v.id, shopRolesOf(v));
-  el.outerHTML = renderLocalePriors(v, {meta, facts: cachedLocaleFacts(v.id, shards), priors: cachedLocalePriors(v.id, shards), signals: cachedLocaleSignals(v.id, shards), priorsState: L.priorsId === v.id ? L.priorsState : 'idle'});
+  const data = localeData(v);
+  el.outerHTML = renderLocalePriors(v, {meta: data.meta, facts: data.facts, priors: cachedLocalePriors(v.id, shards), signals: cachedLocaleSignals(v.id, shards), priorsState: L.priorsId === v.id ? L.priorsState : 'idle', profile: profileParts(v, data)});
   if (focus) $('locale-priors')?.querySelector(focus)?.focus({preventScroll: true});
+}
+
+/**
+ * The locale meta and the center's facts as the section reads them: with the profile layer when its record is there
+ * (js/venue-profile.js profileMeta, profileFacts), else the base release as it is.
+ */
+function localeData(v) {
+  const base = cachedLocaleMeta();
+  if (!base || !v) return {meta: base, facts: null, pm: null, rec: null};
+  const facts = cachedLocaleFacts(v.id, base.shards || 64);
+  const pm = cachedProfileMeta(), rec = pm && v.located ? cachedProfile(v.id, pm.shards) : null;
+  if (!pm || !rec || !facts) return {meta: base, facts, pm: null, rec: null};
+  return {meta: profileMeta(base, pm), facts: profileFacts(facts, rec, pm), pm, rec};
+}
+/** The parts of the section that read data/profile: the who block's extras and the centers with alike surroundings. */
+function profileParts(v, {meta, pm, rec}) {
+  if (!pm || !rec) return null;
+  const radius = localeOptions().radius;
+  const ids = alikeIds(rec, radius);
+  const gaps = state.tenantIndex ? alikeGaps(state.tenantIndex, v, ids, state.byId) : null;
+  const gapsState = state.tenantIndex ? 'ready' : state.tenantIndexState === 'error' ? 'error' : 'loading';
+  return {who: whoExtras(meta, pm, rec, {radius}), alike: alikeBlockHTML(v, meta, pm, rec, {radius, venueOf, gaps, gapsState})};
 }
 
 /** The section HTML for the venue panel ('' outside the centre set). */
 function localeHTML(v) {
   if (!inLocaleSet(v)) return '';
-  const L = state.locale, meta = cachedLocaleMeta();
+  const L = state.locale;
+  const data = localeData(v), meta = data.meta;
   const shards = meta?.shards || 64;
   if (meta) { registerLocaleDictionary(meta); registerLocaleNames(cachedLocaleFacts(v.id, shards)); registerLocaleSignalNames(cachedLocaleSignals(v.id, shards)); }
   const rmeta = cachedResidentsMeta();
   setLocaleShopList(v.id, shopRolesOf(v));
   return renderLocale(v, {
-    meta, facts: meta ? cachedLocaleFacts(v.id, shards) : null, priors: meta ? cachedLocalePriors(v.id, shards) : null, signals: meta ? cachedLocaleSignals(v.id, shards) : null,
+    meta, facts: data.facts, priors: meta ? cachedLocalePriors(v.id, shards) : null, signals: meta ? cachedLocaleSignals(v.id, shards) : null, profile: profileParts(v, data),
     metaState: L.metaState, factsState: L.factsId === v.id ? L.factsState : 'idle', priorsState: L.priorsId === v.id ? L.priorsState : 'idle',
     residentsMeta: rmeta, residents: rmeta ? cachedResidents(v.id, rmeta.shards) : null, residentsState: L.resId === v.id ? L.resState : 'idle',
     compare: cachedCompare(), compareState: L.cmpState, venueOf, residentsMap: residentsMapOf(v.id),
@@ -778,11 +820,11 @@ function disposeLocaleChart() { try { state.localeChart?.(); } catch {} state.lo
 /** Draw the amCharts dot plot into the section once its facts are there. */
 function mountLocale() {
   disposeLocaleChart();
-  const v = currentVenue(), meta = cachedLocaleMeta();
+  const v = currentVenue();
   const el = $('locale-chart');
-  if (!v || !meta || !el) return;
-  const facts = cachedLocaleFacts(v.id, meta.shards);
-  if (facts?.ring) state.localeChart = mountLocaleChart(el, {meta, facts, row: v});
+  if (!v || !el) return;
+  const {meta, facts} = localeData(v);
+  if (meta && facts?.ring) state.localeChart = mountLocaleChart(el, {meta, facts, row: v});
 }
 
 /** Replace only the section (the rest of the panel keeps its open details and scroll); focus a control again. */
@@ -2029,6 +2071,7 @@ const PARTIAL = {
   'data/residents-map': ['ถนนและสถานีบนแผนที่คนรอบศูนย์', 'แผนที่คนรอบศูนย์แสดงเฉพาะช่องสี ไม่มีถนน ราง แม่น้ำ และชื่อสถานี', 'Roads and stations on the residents map', 'The residents map shows its coloured cells only, without roads, rail, rivers or station names'],
   'data/visitors-map': ['สถานที่ที่ผู้มาเยือนใช้รอบศูนย์', 'รอบศูนย์นี้ไม่มีแผนที่ จำนวน และอันดับของสถานที่ที่ผู้มาเยือนใช้', 'Places visitors use around the center', 'The section has no map, count or rank of the places visitors use'],
   'data/work-study-map': ['สถานที่ที่คนมาทำงานและเรียนรอบศูนย์', 'รอบศูนย์นี้ไม่มีแผนที่ จำนวน และอันดับของสถานที่ทำงานและสถานศึกษา', 'Places people come to work and study around the center', 'The section has no map, count or rank of the places of work and study'],
+  'data/profile': ['ชุดข้อมูลเพิ่ม ใครเด่น ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'รอบศูนย์นี้อ่านเฉพาะชุดข้อมูลของรุ่นฐาน ไม่มี 13 ชุดที่เพิ่มในรุ่น 0.14.0 ใครเด่นในแต่ละกลุ่ม ราคาแถวนี้ภาพรวม และศูนย์ที่รอบตัวคล้ายกัน', 'More datasets, who stands out, overall prices and alike centers', 'Around this center reads the base release only: without the 13 datasets added in 0.14.0, who stands out in each group, the overall prices nearby and the centers with alike surroundings'],
   'data/crossing': ['ระยะข้ามแม่น้ำผ่านทางข้าม', 'ตัวเลขรอบศูนย์นับแบบเส้นตรง ฝั่งตรงข้ามแม่น้ำนับรวมโดยไม่อ้อมไปที่สะพานหรือเรือข้ามฟาก', 'Distances across rivers through a crossing', 'The figures around the center are counted in a straight line: the far bank of a river counts without going round to a bridge or ferry'],
 };
 function partial(key) {

@@ -419,6 +419,41 @@ export function comparePeers(index, row, byId, {radiusKm = PEER_RADIUS_KM, limit
 }
 
 /**
+ * The centres whose surroundings are most alike (data/profile `sim`, 0.14.0: farther than 5 km, never the same complex)
+ * read against this centre's shop list, as comparePeers reads the nearby ones: the roles and the brands that at least two
+ * of their lists have and this list does not, and the brands only this list has among them (the page compares from two lists).
+ * A centre's list counts with three shops or more. Without a list here (`listed: false`) the roles and brands they share
+ * are still given — what centres with alike surroundings list, never a claim about this one. Counts read “in the list”.
+ */
+export function alikeGaps(index, row, ids, byId) {
+  if (!index || !row) return null;
+  const here = index.venues.get(row.id);
+  const listed = Boolean(here && here.items >= 3);
+  const peers = [], lists = new Map();
+  for (const id of ids || []) {
+    const r = byId.get(id), entry = index.venues.get(id);
+    if (!r || !entry || entry.items < 3) continue;
+    peers.push(entry);
+    lists.set(id, entry.items);
+  }
+  const roleAt = new Map(), brandAt = new Map();
+  for (const p of peers) {
+    for (const role of p.roles.keys()) roleAt.set(role, (roleAt.get(role) || 0) + 1);
+    for (const key of p.brands.keys()) brandAt.set(key, (brandAt.get(key) || 0) + 1);
+  }
+  const need = 2;
+  const brandOf = key => index.brands.get(key);
+  // the generic role (“ร้านค้าและบริการ”) says nothing a leasing team can act on, so it is left out of the categories
+  const missingRoles = [...roleAt].filter(([role, n]) => role !== 'shop' && n >= need && !(listed && here.roles.has(role))).map(([role, n]) => ({role, peers: n}))
+    .sort((a, b) => b.peers - a.peers || (BASE[b.role] || 0) - (BASE[a.role] || 0));
+  const missingBrands = [...brandAt].filter(([key, n]) => n >= need && !(listed && here.brands.has(key)) && brandOf(key)).map(([key, n]) => ({brand: brandOf(key), peers: n}))
+    .sort((a, b) => b.peers - a.peers || b.brand.venues.size - a.brand.venues.size || collator.compare(a.brand.name, b.brand.name));
+  const onlyHere = listed ? [...here.brands.keys()].filter(key => !brandAt.has(key) && brandOf(key)).map(brandOf)
+    .sort((a, b) => (BASE[b.role] || 0) - (BASE[a.role] || 0) || collator.compare(a.name, b.name)) : [];
+  return {listed, hereItems: here?.items || 0, peers: peers.length, need, lists, missingRoles, missingBrands, onlyHere};
+}
+
+/**
  * Where a brand is listed: the venues (a complex counted once — a component and its parent are one place),
  * by province and venue group, and the brands most often listed in the same venues (two or more shared).
  */
