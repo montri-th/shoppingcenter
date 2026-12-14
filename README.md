@@ -6,7 +6,7 @@
 
 ชื่อบนหน้าจอ (เจ้าของสั่ง 25 ต.ค. 2569): ไทย **ศูนย์การค้า** · อังกฤษ **Shopping centers** — ความหมายของชุดข้อมูลยังเป็นศูนย์การค้าและสถานที่ค้าปลีกตามนิยามเดิม
 
-**Release 0.16.0 · Research snapshot: export 14 ธ.ค. 2569 (ข้อมูลตรวจถึง 14 ธ.ค. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
+**Release 0.16.1 · Research snapshot: export 14 ธ.ค. 2569 (ข้อมูลตรวจถึง 14 ธ.ค. 2569) · Grain: หนึ่งสถานที่ (site / parent complex / retail component แยกแถว) · สถานะ: public research demo ไม่ใช่ production release**
 
 ## ตัวเลขของ snapshot นี้
 
@@ -170,6 +170,11 @@ Owner 5 November 2026 08:34, on a phone: “หน้าแรก เปิด�
 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
+
+## 0.16.1 - โลโก้และข้อมูลร้านในไธม์ บางนา (`20261214-r2`)
+
+- แสดงโลโก้ 16 จาก 17 ร้านที่อยู่ในไดเรกทอรีของเดโม และโลโก้เครือของโลตัส บางนา–ตราด สาขา 5032
+- ผูกสี่สาขาเข้าทะเบียนร้านอาหารและเครื่องดื่ม กับแบรนด์ LOTUSS ของ Lotus Go Fresh
 
 ## 0.16.0 - ไธม์ บางนา บนแผนที่ และรอบศูนย์นี้ครบ (`20261214-r1`)
 

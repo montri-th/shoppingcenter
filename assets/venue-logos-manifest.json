@@ -1,7 +1,7 @@
 {
- "checkedOn": "2026-10-23",
+ "checkedOn": "2026-12-14",
  "source": "CityMETER Shopping Centers & Retail Venues — Research Master, tab 10_VENUE_LOGOS",
- "status": "partial: 113 of 122 files verified; 9 pending transfer (venues keep their name, no logo shown)",
+ "status": "partial: 114 of 123 files verified; 9 pending transfer (venues keep their name, no logo shown)",
  "files": [
   {
    "path": "assets/venue-logos/central-bangna.png",
@@ -793,6 +793,13 @@
    "bytes": 29905,
    "logoKey": "parc-bangna-original-aec3daf50bb5",
    "status": "owner_original_artwork_verified"
+  },
+  {
+   "path": "assets/venue-logos/lotuss--88c9bfd02d75.svg",
+   "sha256": "88c9bfd02d75ea889881e7664a6271431079360a516a92538e985ecf98a909a7",
+   "bytes": 3416,
+   "logoKey": "VL-88c9bfd02d75ea88",
+   "status": "collected"
   }
  ],
  "pending": [

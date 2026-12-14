@@ -32,6 +32,11 @@ the shop counts, the shop roles or brand search. Directory entries are what the 
 date: not field-verified operation, not a legal tenant, not a physical-shop census.
 The optional --receipt writes one line per directory row (observation id → shown item, already shown, or held and
 why) for the research sheet's public_projection_status; it stays outside this repository.
+Use --refresh-venue with a bounded, complete export for one existing venue to update its links and logos without
+rebuilding other venues. The published item/source IDs and dispositions must remain stable. The base receipt stays
+bound to the full export and records the bounded input separately.
+The optional --observation-logos manifest maps exact observation IDs to source-verified public artwork. A logo already
+verified for a linked brand takes precedence. Observation artwork does not create a brand or outlet match.
 """
 import argparse
 import collections
@@ -53,6 +58,9 @@ COUNTER = 'product_counter_identity_not_independent_outlet'
 HELD_OBSERVATION = 'held_source_observation_not_additive_outlet'
 LINKED_BRAND = 'registry_brand_membership_linked'
 NOT_A_SHOP = 'not_a_brand_service_or_facility'
+LOGO_MIME = {'svg': 'image/svg+xml', 'png': 'image/png', 'jpg': 'image/jpeg', 'webp': 'image/webp', 'gif': 'image/gif'}
+OBSERVATION_LOGO_ROLES = {'directory_publisher_logo', 'official_brand_logo'}
+LOGO_FIELDS = ('file', 'sha256', 'mime', 'width', 'height', 'background')
 # A hold that only waits for the sheet to split a venue's own components (Central Phuket: Festival and Floresta). Where
 # the registry has one counted venue for the whole complex and no registered components, the entry is shown there.
 COMPONENT_SCOPE_HOLD = ('held_counter_or_component', 'parent_component_scope_held')
@@ -373,12 +381,81 @@ def roster_keys(item):
     return {k for k in keys if k}
 
 
+def read_observation_logos(path):
+    if not path:
+        return {}, None
+    raw = Path(path).read_bytes()
+    records = json.loads(raw)
+    for observation_id, logo in records.items():
+        digest = logo.get('sha256', '')
+        file = logo.get('file', '')
+        extension = Path(file).suffix.removeprefix('.')
+        if (not observation_id or logo.get('role') not in OBSERVATION_LOGO_ROLES
+                or not public_url(logo.get('sourceUrl')) or not public_url(logo.get('assetUrl'))
+                or not re.fullmatch('[a-f0-9]{64}', digest) or extension not in LOGO_MIME
+                or logo.get('mime') != LOGO_MIME[extension]
+                or file != f'assets/tenant-logos/{digest[:20]}.{extension}'
+                or logo.get('background') not in {'#E5E9E6', '#FFFFFF', '#182327'}
+                or any(type(logo.get(key)) is not int or logo[key] <= 0 for key in ('width', 'height'))):
+            raise ValueError(f'{observation_id}: invalid observation logo record')
+        if hashlib.sha256((ROOT / file).read_bytes()).hexdigest() != digest:
+            raise ValueError(f'{observation_id}: observation logo bytes differ from their hash')
+    return records, hashlib.sha256(raw).hexdigest()
+
+
+def refresh_venue(data_dir, host, shards, counts, report, disposition, logo_manifest_sha):
+    """Replace display links for an already-published venue, preserving the national receipt and item identities."""
+    path = data_dir / f'{shard_of(host):02d}.json'
+    counts_path = data_dir / 'counts.json'
+    report_path = data_dir / 'build-report.json'
+    published_shard = json.loads(path.read_text())
+    published_counts = json.loads(counts_path.read_text())
+    published_report = json.loads(report_path.read_text())
+    if any(published_report[key] != report[key] for key in ('rosterSha256', 'venueCoreSha256')):
+        raise ValueError('Scoped refresh requires the same brand roster and venue core as the published directory')
+    before = published_shard['venues'].get(host)
+    after = shards[shard_of(host)].get(host)
+    if not before or not after or before.get('counters') or after.get('counters'):
+        raise ValueError(f'{host}: scoped refresh requires an existing directory with no department-store counters')
+    coverage = next((entry for entry in published_report['coverage'] if entry['venueId'] == host), None)
+    if (published_counts['venues'][host]['items'] != counts[host]['items'] or report['coverage'] != [coverage]
+            or report['rows']['alreadyShownByRoster'] or report['rows']['shownAsDepartmentStoreBrands']):
+        raise ValueError(f'{host}: scoped refresh would change the published counts or dispositions')
+
+    def stable_fields(item):
+        return {k: v for k, v in item.items() if k not in ('brandId', 'brandLinked', 'directoryRole', 'logo')}
+
+    if [stable_fields(item) for item in before['items']] != [stable_fields(item) for item in after['items']]:
+        raise ValueError(f'{host}: scoped refresh would change published directory items or their source IDs')
+    if any(outcome == 'held' and not reason.startswith('held_') for outcome, reason, _ in disposition.values()):
+        raise ValueError(f'{host}: scoped refresh requires an explicit existing hold for every hidden source row')
+
+    receipt = {'venueId': host, **report['input'], 'rowsByOutcome': report['rows'],
+               'visibleItems': len(after['items'])}
+    if logo_manifest_sha:
+        receipt['observationLogoManifestSha256'] = logo_manifest_sha
+    receipts = published_report.setdefault('scopedRefreshes', [])
+    if receipt not in receipts:
+        receipts.append(receipt)
+    published_shard['venues'][host] = after
+    published_counts['venues'][host] = counts[host]
+    for target, value in ((path, published_shard), (counts_path, published_counts)):
+        content = json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
+        if target.read_text() != content:
+            target.write_text(content)
+    report_path.write_text(json.dumps(published_report, ensure_ascii=False, indent=2) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--directory', required=True, help='18_OFFICIAL_TENANTS exported as UTF-8 CSV')
     ap.add_argument('--exported-on', required=True)
     ap.add_argument('--data', default=str(ROOT / 'data'))
     ap.add_argument('--logos', default=str(ROOT / 'assets' / 'tenant-logos-manifest.json'))
+    default_observation_logos = ROOT / 'assets' / 'directory-observation-logos.json'
+    ap.add_argument('--observation-logos', default=default_observation_logos if default_observation_logos.is_file() else None,
+                    help='verified logo records keyed by exact directory observation id')
+    ap.add_argument('--refresh-venue', help='refresh links and logos for one existing venue from its bounded export')
     ap.add_argument('--receipt', help='private CSV: one line per directory row with its disposition')
     ap.add_argument('--release', default='', help='the page release this receipt belongs to (receipt only)')
     a = ap.parse_args()
@@ -386,8 +463,13 @@ def main():
     raw = Path(a.directory).read_bytes()
     csv.field_size_limit(10 ** 9)
     rows = list(csv.DictReader(raw.decode('utf-8-sig').splitlines()))
+    if a.refresh_venue:
+        row_ids = {r['observation_id'].strip() for r in rows}
+        if not rows or {r['venue_id'].strip() for r in rows} != {a.refresh_venue} or '' in row_ids or len(row_ids) != len(rows):
+            ap.error('--refresh-venue requires one venue and unique, non-empty observation IDs')
     venues = {r['id']: r for r in json.loads((data / 'venues.json').read_text())['rows']}
     logos = json.loads(Path(a.logos).read_text()) if Path(a.logos).exists() else {}
+    observation_logos, observation_logo_sha = read_observation_logos(a.observation_logos)
 
     roster = {}
     for n in range(SHARDS):
@@ -562,7 +644,11 @@ def main():
                 item['brandLinked'] = True
                 logo = logos.get(f'{dataset_id}|{brand}')
                 if logo and logo.get('file') and logo.get('sha256'):
-                    item['logo'] = {k: logo[k] for k in ('file', 'sha256', 'mime', 'width', 'height', 'background') if k in logo}
+                    item['logo'] = {k: logo[k] for k in LOGO_FIELDS if k in logo}
+            if 'logo' not in item:
+                artwork = [observation_logos[oid] for oid in ids if oid in observation_logos]
+                if artwork and len({logo['sha256'] for logo in artwork}) == 1:
+                    item['logo'] = {k: artwork[0][k] for k in (*LOGO_FIELDS, 'role', 'sourceUrl', 'assetUrl')}
             added.append(item)
             for oid in ids:
                 disposition[oid] = ('shown', 'directory_item', item['id'])
@@ -594,11 +680,6 @@ def main():
             'scope': 'directory entries not already shown by the brand roster; listed names, not field-verified shops',
             'counterScope': 'brands with a counter inside a department store of the centre, as its directory lists them; '
                             'not shops of the centre, not in the shop counts or brand search'}
-    for n, venues_in in enumerate(shards):
-        body = {'meta': meta, 'venues': dict(sorted(venues_in.items()))}
-        (data_dir / f'{n:02d}.json').write_text(json.dumps(body, ensure_ascii=False, separators=(',', ':')) + '\n')
-    (data_dir / 'counts.json').write_text(json.dumps({'meta': meta, 'venues': dict(sorted(counts.items()))},
-                                                     ensure_ascii=False, separators=(',', ':')) + '\n')
     reasons = collections.Counter(v[1] for v in disposition.values())
     report = {
         'asOf': a.exported_on, 'rule': 'D38', 'dataset': DATASET,
@@ -622,10 +703,20 @@ def main():
             'Names as the centre lists them on the check date; not field-verified operation, a legal tenant or a sales figure.',
             'A directory omission is not a closure; a centre without a collected directory has no directory items.',
             'Same-name matching against the brand roster is a display rule, not an identity merge; the research sheet keeps both records.',
-            'Brand ids and logos only for brand matches the sheet confirmed; candidates stay unlinked.',
+            'Brand ids only for brand matches the sheet confirmed; candidates stay unlinked. Exact observation artwork is display-only.',
         ],
     }
-    (data_dir / 'build-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    if a.refresh_venue:
+        refresh_venue(data_dir, a.refresh_venue, shards, counts, report, disposition, observation_logo_sha)
+    else:
+        for n, venues_in in enumerate(shards):
+            body = {'meta': meta, 'venues': dict(sorted(venues_in.items()))}
+            (data_dir / f'{n:02d}.json').write_text(json.dumps(body, ensure_ascii=False, separators=(',', ':')) + '\n')
+        (data_dir / 'counts.json').write_text(json.dumps({'meta': meta, 'venues': dict(sorted(counts.items()))},
+                                                         ensure_ascii=False, separators=(',', ':')) + '\n')
+        if observation_logo_sha:
+            report['observationLogoManifestSha256'] = observation_logo_sha
+        (data_dir / 'build-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     if a.receipt:
         # One line per exported row, for the research sheet's public_projection_status (the sheet copies the value of
         # public_projection_status only while the row still holds exported_public_projection_status).

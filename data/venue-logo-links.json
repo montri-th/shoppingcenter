@@ -7,22 +7,22 @@
   "rights": "โลโก้ใช้ระบุชื่อศูนย์บนจอ ไม่เปลี่ยนการนับร้านหรือข้อมูลศูนย์ การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ",
   "inputs": {
    "venuesSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
-   "registrySha256": "a05b7637874d5f2bfd915abd9162712ae53a193c3befb0cec7f12ab450f064df"
+   "registrySha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a"
   },
   "pool": {
    "kit": "citymeter-logos 1.1.0",
    "files": 264,
-   "venues": 163,
+   "venues": 164,
    "sources": {
     "shoppingcenter": {
-     "commit": "78d7c11059f19ec9a4030748455f380d5dfc00c3",
-     "files": 113,
-     "links": 118,
+     "commit": "ae9ec2e8dc53548ed4fb1e69da16b96c7ccee6f7",
+     "files": 114,
+     "links": 119,
      "issues": 0
     },
     "camera": {
      "commit": "f38d405386415795144b3214b97be1a0e1432ca3",
-     "files": 22,
+     "files": 21,
      "links": 105,
      "issues": 0
     },
@@ -54,7 +54,7 @@
   },
   "counts": {
    "venues": 6708,
-   "withOwnLogo": 113,
+   "withOwnLogo": 114,
    "added": 45,
    "byDemo": {
     "camera": 45
@@ -66,9 +66,11 @@
    },
    "ambiguous": 0,
    "roleConflict": 0,
-   "none": 6550
+   "none": 6549
   },
-  "filesRemoved": []
+  "filesRemoved": [
+   "88c9bfd02d75ea889881.svg"
+  ]
  },
  "assets": [
   {
@@ -109,19 +111,6 @@
    "sourcePage": "https://crystaldesigncenter.allyglobal.com/",
    "from": "camera",
    "sourcePath": "assets/venue-logos/71a27a89e22d9761.png"
-  },
-  {
-   "key": "VL-88c9bfd02d75ea88",
-   "file": "assets/venue-logos-family/88c9bfd02d75ea889881.svg",
-   "mime": "image/svg+xml",
-   "bytes": 3416,
-   "sha256": "88c9bfd02d75ea889881e7664a6271431079360a516a92538e985ecf98a909a7",
-   "width": 156,
-   "height": 34,
-   "background": "#E5E9E6",
-   "sourcePage": "https://www.lotuss.com/th",
-   "from": "camera",
-   "sourcePath": "assets/venue-logos/88c9bfd02d75ea88.svg"
   },
   {
    "key": "VL-9470ddb5eb888f04",
