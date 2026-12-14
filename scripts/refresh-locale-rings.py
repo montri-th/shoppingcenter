@@ -9,7 +9,7 @@ Owner 2026-11-29 11:13, VERBATIM: “3. update เลยใช้ทุก datas
 production ด้วยก็ยังได้” — the seven registers the base release counted (beauty, optical, gold, car services, hobby,
 pet, nail) and every demo file are read again; this answers the 0.14.0 limit “ทะเบียนเดิม 7 ชุดยังเป็นค่าของรุ่นฐาน”.
 
-data/locale is the serving derivative of the canonical release venue-locale-shopping-20261127-v0.2.5-rc1. This script
+data/locale is the serving derivative of the canonical release (venue-locale-shopping-20261214-v0.2.6-rc1 since 0.16.0). This script
 replaces only the ring records (n, sub, m, near and the ranks p) of the datasets whose newest point set counts differently,
 and their entries in meta.ring (eligible, located, unlocated by province, kinds, date, source, rule); every other table
 (areas, units, neighbourhoods, priors, signals, context) is the canonical release's, byte for byte. The counts come from
@@ -26,7 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 LOC = ROOT / 'data' / 'locale'
 RADII = (1000, 3000, 5000)
 GROUPS = ('mall', 'community', 'outlet')
-REFRESH_ID = 'venue-locale-rings-505-20261129-v1'
+# 0.15.0: venue-locale-rings-505-20261129-v1 on venue-locale-shopping-20261127-v0.2.5-rc1; 0.16.0: the same six registers' rings
+# applied to venue-locale-shopping-20261214-v0.2.6-rc1 (Thyme Bangna placed; the shopping set re-read in the release itself)
+REFRESH_ID = 'venue-locale-rings-506-20261214-v2'
 BANGKOK = ('กรุงเทพฯ', 'กทม.', 'กทม', 'กรุงเทพ')
 
 

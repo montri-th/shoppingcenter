@@ -9,7 +9,7 @@ import {
   pctFill, universeOf, setLocaleOption, localeOptions, localeShardPath, RADII, localeDataLine,
   residentsShardPath, residentsMapModel, residentsMapHTML, renderLocaleResidents, aboutPeople, peopleWords, densityWords, englishDay, thaiDay,
   residentsSectors, DIRECTIONS, compareModel, quarterOf, QUARTERS, COMPARE_PATH,
-  RESIDENTS_MAP_PATH, residentsMapShardPath, residentsOverlaySVG, residentsOverlayLabels, residentsOverlayKey, residentsOverlayCredit, residentsOverlayMethod,
+  RESIDENTS_MAP_PATH, residentsMapShardPath, residentsOverlaySVG, residentsOverlayLabels, residentsOverlayKey, residentsOverlayCredit, residentsOverlayMethod, residentsOverlayDay,
   nearWords, chartTipExtra, VENUE_PIN,
   VISITORS_MAP_PATH, visitorsShardPath, visitorsMapModel, visitorsMapHTML, renderLocaleVisitors,
   WORK_MAP_PATH, workShardPath, workMapModel, workMapHTML, renderLocaleWork, PLACES,
@@ -43,9 +43,9 @@ const reset = () => { setLocaleOption('radius', 3000); setLocaleOption('universe
 const THAI = /[ก-ฺเ-๎]/;
 const num = n => new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0}).format(n);
 
-test('the release covers the 525 countable shopping centres, community malls and outlets listed as supply (539 until 0.13.0, 499 until 0.11.0)', () => {
-  assert.equal(set.length, 525);
-  assert.equal(meta.venues, 525);
+test('the release covers the 526 countable shopping centres, community malls and outlets listed as supply (525 until 0.16.0, 539 until 0.13.0, 499 until 0.11.0)', () => {
+  assert.equal(set.length, 526);
+  assert.equal(meta.venues, 526);
   assert.equal(meta.located, set.filter(r => r.located).length);
   // the rank reference (owner 2026-11-20 11:57): the centers located in release 0.2.0; a center placed later ranks against them
   const added = new Set(meta.reference.added), reference = set.filter(r => r.located && !added.has(r.id));
@@ -314,7 +314,7 @@ test('no file of the bundle is referenced that is not shipped', () => {
 test('residents: one record per located center of the set, keyed like the locale shards, tied to the bundle', () => {
   const files = readdirSync(new URL('data/residents/', ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, rmeta.shards);
-  assert.equal(rmeta.release, 'venue-locale-residents-505-20261127-v4');
+  assert.equal(rmeta.release, 'venue-locale-residents-506-20261214-v5');
   assert.deepEqual([...rmeta.reference.added].sort(), [...meta.reference.added].sort(), 'the same rank reference as the locale release');
   assert.equal(rmeta.reference.n, meta.reference.n);
   assert.match(rmeta.input.sha256sums, /^[0-9a-f]{64}$/);
@@ -540,8 +540,9 @@ test('comparison file: every located center once; x copies the residents ranks, 
 
 test('centers placed later (owner 2026-11-20 11:57): ranked against the reference, plotted with every center, the reference folded in each method', () => {
   // four placed on 2026-11-20 (owner 11:57) and 27 located by the export of 2026-11-25 (owner 01:11 and 21:57); three of the
-  // 27 left the set with the export of 2026-11-27 (two held as possible duplicates, one review closed unconfirmed)
-  assert.deepEqual([...meta.reference.added].sort(), ['SC-001142', 'SC-001560', 'SC-001787', 'SC-007245', 'SC-007246', 'SC-013547', 'SC-C2326', 'VN-1d8328e8ae05f9',
+  // 27 left the set with the export of 2026-11-27 (two held as possible duplicates, one review closed unconfirmed); Thyme Bangna
+  // located by the export of 2026-12-14 (release 0.16.0)
+  assert.deepEqual([...meta.reference.added].sort(), ['SC-001142', 'SC-001560', 'SC-001787', 'SC-007245', 'SC-007246', 'SC-013547', 'SC-C2326', 'VN-1a47ea13ca5321', 'VN-1d8328e8ae05f9',
     'VN-4089b7d2e1a2f8', 'VN-41a5a5b1b7128e', 'VN-45e17824a92a07', 'VN-46f66c8590444b', 'VN-47d3dd6e85fb39', 'VN-48d70e075c99ea', 'VN-6adcac70ce9604',
     'VN-76eac912c12818', 'VN-7980871440c61b', 'VN-7bb5b3abd9f811', 'VN-84729ea268d764', 'VN-8c0476f12c71d7', 'VN-a263de54d31372', 'VN-b087a1c12376a4', 'VN-b3aed6991e2f6e',
     'VN-c1cf0fe0636237', 'VN-c87c200db5d079', 'VN-e10d691dcc17e5', 'VN-e9325a1c9a40bb', 'VN-fd7b9819ea03de']);
@@ -554,6 +555,7 @@ test('centers placed later (owner 2026-11-20 11:57): ranked against the referenc
   assert.equal(meta.reference.n, 488 - removed.length);
   for (const id of removed) assert.ok(!inLocaleSet(byId.get(id)) && byId.get(id)?.countHold === 'duplicate', `${id}: held, outside the set`);
   assert.deepEqual(meta.reference.addedOn['2026-11-20'], ['SC-007245', 'VN-7bb5b3abd9f811', 'VN-a263de54d31372', 'VN-c87c200db5d079']);
+  assert.deepEqual(meta.reference.addedOn['2026-12-14'], ['VN-1a47ea13ca5321']);
   assert.deepEqual(rmeta.reference.addedOn, meta.reference.addedOn, 'residents and rings name the same days');
   const strip = h => h.replace(/<details[\s\S]*?<\/details>/g, '');
   for (const id of [...meta.reference.added, CENTRALWORLD]) {
@@ -696,6 +698,22 @@ test('lines over the residents map: one record per center of the residents map, 
   assert.match(mmeta.source.osm.timestamp, /^\d{4}-\d{2}-\d{2}T/);
   assert.equal(mmeta.asOf, mmeta.source.osm.timestamp.slice(0, 10));
   assert.doesNotMatch(JSON.stringify(mmeta), /\/(Users|home|mnt)\//, 'no private paths');
+  // centers drawn later (scripts/build-residents-map.py --add, 0.16.0): each named once, with the extract it was drawn
+  // from; the method names that extract's day for them and meta.asOf for the others
+  const later = (mmeta.added || []).flatMap(a => a.ids);
+  assert.equal(new Set(later).size, later.length, 'a center drawn later is named once');
+  for (const a of mmeta.added || []) {
+    assert.match(a.osm.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(a.osm.license, 'ODbL 1.0');
+    assert.match(a.osm.timestamp, /^\d{4}-\d{2}-\d{2}T/);
+    for (const id of a.ids) {
+      assert.ok(ids.has(id), `${id}: drawn later and in the residents map`);
+      assert.equal(residentsOverlayDay(mmeta, id), a.osm.timestamp.slice(0, 10));
+    }
+  }
+  const drawnFirst = [...ids].find(id => !later.includes(id));
+  assert.equal(residentsOverlayDay(mmeta, drawnFirst), mmeta.asOf);
+  assert.equal(residentsOverlayDay(mmeta), mmeta.asOf);
 });
 
 test('lines over the residents map: ink and paper of the map labels, never a data colour; the cells keep theirs; TH/EN', () => {
@@ -734,6 +752,11 @@ test('lines over the residents map: ink and paper of the map labels, never a dat
   // the day of the extract and the source of the stations are in the folded method (0.10.1, D-9)
   assert.match(method, /Geofabrik \d+ [^ ]+ \d{4}[\s\S]*CityMETER Transit/);
   assert.match(method, /^<span data-en="Lines on the map: [^"]+">เส้นบนแผนที่: /);
+  assert.ok(method.includes(`Geofabrik ${thaiDay(mmeta.asOf)}`), 'without a center: the extract of meta.source.osm');
+  for (const id of (mmeta.added || []).flatMap(a => a.ids)) {
+    const day = residentsOverlayDay(mmeta, id), own = residentsOverlayMethod(mmeta, id);
+    assert.ok(own.includes(`Geofabrik ${thaiDay(day)}`) && own.includes(`Geofabrik extract of ${englishDay(day)}`), `${id}: the day of its own extract`);
+  }
   // in the residents block: the key under the map, the credit in the data line, the method folded
   const html = renderLocaleResidents(row, {meta, facts: shard('facts', CENTRALWORLD), residentsMeta: rmeta, residents: rec, residentsState: 'ready', residentsMap: ov});
   assert.ok(html.indexOf('class="res-key"') > html.indexOf('class="res-map"') && html.indexOf('class="res-key"') < html.indexOf('</figure>'), 'the key with the map');
@@ -780,7 +803,7 @@ test('visitors: one record per located center; the counts are the rings of the r
   const files = readdirSync(new URL(`${VISITORS_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, vmeta.shards);
   assert.equal(vmeta.schema, 'shoppingcenter-visitors-map/1');
-  assert.equal(vmeta.release, 'venue-locale-visitors-505-20261129-v4');
+  assert.equal(vmeta.release, 'venue-locale-visitors-506-20261214-v5');
   assert.equal(vmeta.localeRelease, meta.release.id, 'counted from the point sets of this release');
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(vmeta.uses, ['visit', 'retail']);
@@ -890,7 +913,7 @@ test('visitors block: the figure and its rank first, the datasets it comes from,
     assert.match(html, /<span class="res-legend-title"><span data-en="Places per 250 × 250 m cell">สถานที่ต่อช่อง 250 × 250 ม\.<\/span><\/span>/);
     // one line: dataset · source · date · boundary; no caveat on screen (the method is folded)
     const line = /<p class="hint res-evidence">(.*?)<\/p>/s.exec(html)[1];
-    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 21 Oct–29 Nov 2026 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 21 ต\.ค\.–29 พ\.ย\. 2569 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
+    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 21 Oct–14 Dec 2026 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 21 ต\.ค\.–14 ธ\.ค\. 2569 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
     assert.match(html, /<svg class="res-key-cell"[^>]*><rect class="res-bg"[^>]*\/><\/svg><span data-en="No counted place">ไม่มีสถานที่ที่นับ<\/span>/);
     assert.doesNotMatch(html.replace(/<details[\s\S]*?<\/details>/g, ''), /สีเทียบช่อง/);
     const visible = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ');
@@ -936,7 +959,7 @@ test('work and study: the release groups work and live without the rail stations
   const files = readdirSync(new URL(`${WORK_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, wmeta.shards);
   assert.equal(wmeta.schema, 'shoppingcenter-work-study-map/1');
-  assert.equal(wmeta.release, 'venue-locale-work-study-505-20261129-v5');
+  assert.equal(wmeta.release, 'venue-locale-work-study-506-20261214-v6');
   assert.equal(wmeta.localeRelease, meta.release.id);
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(wmeta.uses, ['work', 'live']);
@@ -1302,7 +1325,7 @@ const CHINATOWN = 'SC-001370', ASIATIQUE = 'SC-C0039';
 
 test('crossing: one record per located center; the figures the rule changes never exceed the straight line; ranks recount under the rule', () => {
   assert.equal(xmeta.schema, 'shoppingcenter-crossing/1');
-  assert.equal(xmeta.release, 'venue-locale-crossing-505-20261129-v3');
+  assert.equal(xmeta.release, 'venue-locale-crossing-506-20261214-v4');
   assert.match(xmeta.rule.th, /ฝั่งเดียวกับศูนย์วัดเส้นตรงเหมือนเดิม/);
   assert.equal(xmeta.osm.sha256, '62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24');
   assert.equal(xmeta.osm.replicationTimestamp, '2026-11-24T21:21:23Z');

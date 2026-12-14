@@ -38,6 +38,17 @@ own center's point, the OpenStreetMap extract and the stations, so it equals a r
 unless the previous build's point hash recounts from the previous core (its meta.source.venues), every center that stays
 has the same point today and no center came, and the stations are the same file; meta.carried names the previous hash
 and who left.
+
+  python3 -I scripts/build-residents-map.py --add <the data/venues.json of the previous build> --osm <extract>
+
+When centers only come (release 0.16.0: Thyme Bangna, placed in the registry of 14 Dec 2026), the records of the centers
+already drawn are kept from the previous build and only the centers that came are drawn, from the extract given. A
+record depends only on its own center's point, the ways whose boxes meet its own box and the stations, so a center drawn
+this way equals a full build from the same extract. It stops unless the previous build's point hash recounts from the
+previous core, no center left, every center already drawn has the same point today and the stations are the same file.
+meta.source.osm stays the extract of the centers already drawn; meta.added lists, per run, the centers drawn later and
+the extract each was drawn from (file, SHA-256, size, replication timestamp), and the page names that extract's day for
+those centers.
 """
 import argparse
 import hashlib
@@ -386,26 +397,17 @@ def carry(previous):
     print(f'{OUT.relative_to(ROOT)}: {len(V)} centers carried from the build of {old["source"]["osm"]["timestamp"]}; {len(left)} left: {left}')
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('--osm', type=Path)
-    ap.add_argument('--carry', type=Path, metavar='PREVIOUS_VENUES_JSON',
-                    help='keep the previous records of the centers still in the set (centers only left it); the data/venues.json the previous build read')
-    args = ap.parse_args()
-    if args.carry:
-        return carry(args.carry)
-    if not args.osm or not args.osm.is_file():
-        fail(f'{args.osm}: not found')
-    import osmium
-    from pyproj import Transformer
-    V = located_set()
-    if not V:
-        fail('no located centers')
+def load_stations():
     stations_doc = json.loads((ROOT / 'data' / 'stations.json').read_text(encoding='utf-8'))
     fields = stations_doc['fields']
     if fields[:5] != ['id', 'name', 'nameEn', 'lon', 'lat']:
         fail(f'data/stations.json fields {fields[:5]}')
-    stations = stations_doc['stations']
+    return stations_doc
+
+
+def draw(V, osm_path, stations):
+    """The record of each center of V, from the ways of the extract whose boxes meet its own 5 km box."""
+    from pyproj import Transformer
     # 0.1° cells each center's 5 km box touches
     boxes = {}
     for vid, v in V.items():
@@ -414,7 +416,7 @@ def main():
         for i in range(math.floor((v['lon'] - dlon) * 10), math.floor((v['lon'] + dlon) * 10) + 1):
             for j in range(math.floor((v['lat'] - dlat) * 10), math.floor((v['lat'] + dlat) * 10) + 1):
                 boxes.setdefault((i, j), set()).add(vid)
-    ways = read_osm(args.osm, boxes)
+    ways = read_osm(osm_path, boxes)
     by_venue = {vid: [] for vid in V}
     for wi, (_k, _c, _th, _en, pts, _wid) in enumerate(ways):
         lo0, la0 = min(p[0] for p in pts), min(p[1] for p in pts)
@@ -429,11 +431,17 @@ def main():
     def tf_factory(v):
         return Transformer.from_crs('EPSG:4326', f'+proj=aeqd +lat_0={v["lat"]} +lon_0={v["lon"]} +datum=WGS84 +units=m', always_xy=True)
 
-    # centers with each kind of line within 5 km, and the names placed over all centers
+    recs = {vid: build_venue(V[vid], sorted(set(by_venue[vid]), key=lambda wi: (ways[wi][5], wi)), ways, stations, tf_factory)
+            for vid in sorted(V)}
+    return recs, len(ways)
+
+
+def write_shards(recs):
+    """The shards and the counts over every center: centers with each kind of line within 5 km, the names placed."""
     counts = {'withRoad': 0, 'withRail': 0, 'withRiver': 0, 'withStations': 0, 'labels': {'road': 0, 'river': 0, 'station': 0}}
     shards = {}
-    for vid in sorted(V):
-        rec = build_venue(V[vid], sorted(set(by_venue[vid]), key=lambda wi: (ways[wi][5], wi)), ways, stations, tf_factory)
+    for vid in sorted(recs):
+        rec = recs[vid]
         counts['withRoad'] += 1 if any(rec['r']) else 0
         counts['withRail'] += 1 if rec['t'] else 0
         counts['withRiver'] += 1 if rec['w'] else 0
@@ -445,9 +453,83 @@ def main():
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     for k in range(SHARDS):
         (OUT / f'{k:03d}.json').write_text(dump({'venues': shards.get(k, {})}), encoding='utf-8')
-    hdr = osmium.io.Reader(str(args.osm), osmium.osm.osm_entity_bits.NOTHING)
+    return counts
+
+
+def osm_source(path):
+    """What the meta names of an extract: file name, SHA-256, size and replication timestamp (no path)."""
+    import osmium
+    hdr = osmium.io.Reader(str(path), osmium.osm.osm_entity_bits.NOTHING)
     stamp = hdr.header().get('osmosis_replication_timestamp')
     hdr.close()
+    return {'file': path.name, 'sha256': sha256(path), 'bytes': path.stat().st_size, 'timestamp': stamp,
+            'publisher': 'Geofabrik extract of OpenStreetMap', 'license': 'ODbL 1.0', 'attribution': '© OpenStreetMap contributors'}
+
+
+def add(previous, osm_path):
+    """Draw only the centers that came; keep the records of the others; see the module docstring."""
+    old = json.loads((OUT / 'meta.json').read_text(encoding='utf-8'))
+    if sha256(previous) != old['source']['venues']['sha256']:
+        fail(f'{previous} is not the core the previous build read ({old["source"]["venues"]["sha256"][:12]})')
+    prev_rows = json.loads(previous.read_text(encoding='utf-8'))['rows']
+    P = {r['id']: r for r in prev_rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    if points_sha(P) != old['points']['sha256']:
+        fail('the previous point hash does not recount from the previous core')
+    recs = {}
+    for k in range(old['shards']):
+        recs.update(json.loads((OUT / f'{k:03d}.json').read_text(encoding='utf-8'))['venues'])
+    if set(recs) != set(P):
+        fail('the previous records are not the previous core\'s centers')
+    V = located_set()
+    left = sorted(set(P) - set(V))
+    if left:
+        fail(f'centers left the set: {left[:5]}; this mode only adds')
+    moved = [vid for vid in P if (f'{V[vid]["lon"]:.7f}', f'{V[vid]["lat"]:.7f}') != (f'{P[vid]["lon"]:.7f}', f'{P[vid]["lat"]:.7f}')]
+    if moved:
+        fail(f'centers moved since the previous build: {moved[:5]}; run with --osm')
+    if sha256(ROOT / 'data' / 'stations.json') != old['source']['stations']['sha256']:
+        fail('data/stations.json changed since the previous build: run with --osm')
+    came = sorted(set(V) - set(P))
+    if not came:
+        fail('no center came: nothing to add')
+    new, n_ways = draw({vid: V[vid] for vid in came}, osm_path, load_stations()['stations'])
+    recs.update(new)
+    counts = write_shards(recs)
+    meta = dict(old)
+    meta.update({'venues': len(V), 'points': {**old['points'], 'sha256': points_sha(V)}, 'counts': counts,
+                 'added': list(old.get('added') or []) + [{
+                     'ids': came, 'from': old['points']['sha256'], 'osm': osm_source(osm_path),
+                     'reason': 'centers placed in the registry after the previous build; drawn from the extract named here, '
+                               'the records of the others kept from the extract of meta.source.osm'}]})
+    meta['source'] = {**old['source'], 'venues': {'file': 'data/venues.json', 'sha256': sha256(ROOT / 'data' / 'venues.json')}}
+    (OUT / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    print(f'{OUT.relative_to(ROOT)}: {len(came)} centers drawn from {osm_path.name} ({n_ways:,} ways read): {came}; '
+          f'{len(P)} kept from the build of {old["source"]["osm"]["timestamp"]}')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--osm', type=Path)
+    ap.add_argument('--carry', type=Path, metavar='PREVIOUS_VENUES_JSON',
+                    help='keep the previous records of the centers still in the set (centers only left it); the data/venues.json the previous build read')
+    ap.add_argument('--add', type=Path, metavar='PREVIOUS_VENUES_JSON',
+                    help='draw only the centers that came, from --osm, and keep the previous records; the data/venues.json the previous build read')
+    args = ap.parse_args()
+    if args.carry:
+        return carry(args.carry)
+    if not args.osm or not args.osm.is_file():
+        fail(f'{args.osm}: not found')
+    if args.add:
+        return add(args.add, args.osm)
+    import osmium  # noqa: F401  (the extract reader; fails here, before any work, when it is missing)
+    V = located_set()
+    if not V:
+        fail('no located centers')
+    stations_doc = load_stations()
+    recs, n_ways = draw(V, args.osm, stations_doc['stations'])
+    counts = write_shards(recs)
+    src = osm_source(args.osm)
+    stamp = src['timestamp']
     meta = {
         'schema': 'shoppingcenter-residents-map/1',
         'asOf': (stamp or '')[:10],
@@ -461,8 +543,7 @@ def main():
         'rail': list(RAIL_KINDS),
         'labels': {'road': MAX_ROAD_LABELS, 'river': MAX_RIVER_LABELS, 'station': MAX_STATION_LABELS, 'fittedOnPx': MAP_PX},
         'source': {
-            'osm': {'file': args.osm.name, 'sha256': sha256(args.osm), 'bytes': args.osm.stat().st_size, 'timestamp': stamp,
-                    'publisher': 'Geofabrik extract of OpenStreetMap', 'license': 'ODbL 1.0', 'attribution': '© OpenStreetMap contributors'},
+            'osm': src,
             'stations': {'file': 'data/stations.json', 'sha256': sha256(ROOT / 'data' / 'stations.json'), 'release': stations_doc['meta'].get('release'),
                          'asOf': stations_doc['meta'].get('asOf')},
             'venues': {'file': 'data/venues.json', 'sha256': sha256(ROOT / 'data' / 'venues.json')},
@@ -474,7 +555,7 @@ def main():
     (OUT / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     sizes = [(OUT / f'{k:03d}.json').stat().st_size for k in range(SHARDS)]
     print(f'{OUT.relative_to(ROOT)}: {len(V)} centers in {SHARDS} shards, {sum(sizes):,} bytes (largest {max(sizes):,}); '
-          f'{len(ways):,} ways read; labels {counts["labels"]}; without a road {len(V) - counts["withRoad"]}')
+          f'{n_ways:,} ways read; labels {counts["labels"]}; without a road {len(V) - counts["withRoad"]}')
 
 
 if __name__ == '__main__':

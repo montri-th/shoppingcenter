@@ -8,8 +8,10 @@ Owner 2026-11-20 08:26 (VERBATIM): “1 ขึ้นเลย / 2 พี่ต�
 cells of the center's own 5 km map ranked on the 41 samples of the LDS `density.area` LUT, js/scales.js buildRamp).
 
 Inputs (both outside this repository):
-  --bundle    the extracted bundle 02-CityMETER__venue-locale-residents-519-venues-bundle__v3__2026-11-25 (results/
-              residents_519.json and results/grids_250m.json, checked against its SHA256SUMS): bundle v2 (492 centres,
+  --bundle    the extracted bundle 02-CityMETER__venue-locale-residents-520-venues-bundle__v4__2026-12-14 (results/
+              residents_520.json and results/grids_250m.json, checked against its SHA256SUMS): bundle v3 (519 centres, every
+              record unchanged) and Thyme Bangna, located by the export of 14 Dec 2026 (read 14 Dec, population month
+              pinned to Oct 2026), computed with the same scripts; v3 is bundle v2 (492 centres,
               every record unchanged: the 488 of v1 and the four placed on 2026-11-20, owner 11:57) and the 27 centres
               the export of 25 Nov 2026 locates (owner 2026-11-25 01:11 and 21:57), computed with the same scripts. Method: residents of a
               building = the subdistrict's registered population (Department of Provincial Administration, Oct 2026,
@@ -59,14 +61,14 @@ RINGS = ('0-1000', '1000-3000', '3000-5000')
 GROUPS = ('mall', 'community', 'outlet')
 CELL_M, HALF = 250, 20  # cells -20..19 on both axes: 40 × 40 around the center
 OUTLINE_UNIT_M, SNAP_M, SIMPLIFY_M = 25, 40, 60
-RELEASE = 'venue-locale-residents-505-20261127-v4'
+RELEASE = 'venue-locale-residents-506-20261214-v5'
 # 0.13.0 (owner 2026-11-27 about 09:00, “ตัดแถวซ้ำ เหลือ 477 (Recommended)”): the registry of 27 Nov no longer counts 14 centres
 # of the bundle (13 held as possible duplicates, one review closed unconfirmed). They are left out; the 11 of them in the
 # bundle's reference leave it, so ranks are recounted among the 477 left (the bundle's stored ranks, against its own 488,
 # are still checked first). Every other value is the bundle's own.
 REFERENCE_LEFT_ON = '2026-11-26'
-BUNDLE = '02-CityMETER__venue-locale-residents-519-venues-bundle__v3__2026-11-25'
-RESULTS = 'results/residents_519.json'
+BUNDLE = '02-CityMETER__venue-locale-residents-520-venues-bundle__v4__2026-12-14'
+RESULTS = 'results/residents_520.json'
 
 
 def fail(msg):

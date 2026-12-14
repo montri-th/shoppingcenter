@@ -1,24 +1,24 @@
 {
-  "asOf": "2026-11-25",
+  "asOf": "2026-12-14",
   "rule": "D38",
   "dataset": "research.TH.shopping_directory",
   "input": {
     "tab": "18_OFFICIAL_TENANTS",
-    "exportedOn": "2026-11-25",
-    "bytes": 75101472,
-    "sha256": "34a2b87d6e64ac547f3ec12f17994f39bbd3477d4ebe733ad71f235305a7f44a",
-    "rows": 31969,
-    "hosts": 267
+    "exportedOn": "2026-12-14",
+    "bytes": 75116554,
+    "sha256": "e817140c60f1ef8716e3380f7a16c156177217b8e792d3201590080403ffa21d",
+    "rows": 31988,
+    "hosts": 268
   },
   "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "venueCoreSha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a",
+  "venueCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
   "rows": {
-    "shownAsDirectoryItems": 19580,
+    "shownAsDirectoryItems": 19597,
     "shownAsDepartmentStoreBrands": 7735,
     "alreadyShownByRoster": 3695,
-    "held": 959,
+    "held": 961,
     "byReason": {
-      "directory_item": 19580,
+      "directory_item": 19597,
       "department_store_brand": 7735,
       "shown_by_roster_identity": 1864,
       "shown_by_roster_name_floor": 1831,
@@ -30,19 +30,19 @@
       "department_store_name_row": 14,
       "held_venue_amenity_or_lounge_operator_review": 14,
       "held_shared_or_department_format_independence_review": 11,
-      "held_planned_coming_soon_not_confirmed_open": 8,
+      "held_planned_coming_soon_not_confirmed_open": 10,
       "host_held_without_counted_parent": 8,
       "host_not_in_public_venue_set": 4,
       "held_unnamed_operator_identity_review": 2
     }
   },
   "entries": {
-    "directoryEntries": 22939,
+    "directoryEntries": 22956,
     "shownByRoster": 3659,
-    "directoryItems": 19280,
+    "directoryItems": 19297,
     "departmentStoreBrands": 7268
   },
-  "venues": 242,
+  "venues": 243,
   "counterVenues": 18,
   "coverage": [
     {
@@ -1106,6 +1106,15 @@
       "directoryItems": 17,
       "rosterItems": 51,
       "shownTotal": 68
+    },
+    {
+      "venueId": "VN-1a47ea13ca5321",
+      "name": "ไธม์ บางนา",
+      "directoryEntries": 17,
+      "shownByRoster": 0,
+      "directoryItems": 17,
+      "rosterItems": 0,
+      "shownTotal": 17
     },
     {
       "venueId": "VN-00bbd8013d3410",

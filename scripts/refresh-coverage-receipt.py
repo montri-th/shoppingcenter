@@ -31,8 +31,8 @@ An owner decision to publish the sheet's later venue rows before the next privat
 have no item in the roster (the shards must still hash to publicRosterSha256) and the audit never read them, so they are
 listed under ownerRefresh.added and stay out of the audited counts, which keep the audit's asOf. --changed names existing
 venues whose non-accounting fields changed (NON_ACCOUNTING_FIELDS: the operation group read from operation evidence, and
-since release 0.11.0 the venue's own logo key from 10_VENUE_LOGOS; neither counts a source record, host link or published
-item). The registry's row count before and after is written beside them
+since release 0.11.0 the venue's own logo key from 10_VENUE_LOGOS, since 0.13.0 the aliases, since 0.16.0 the English name and
+the opening year the source reports; none counts a source record, host link or published item). The registry's row count before and after is written beside them
 (rows the core leaves out as not qualified are in that count too). Anything else stops, as before.
 
   python3 -I scripts/refresh-coverage-receipt.py --previous <core> --hierarchy ID,… --removed ID,… --decision "<owner decision>"
@@ -54,7 +54,9 @@ HIERARCHY_FIELDS = frozenset({'parentId', 'children', 'countRole', 'countable', 
 # fields of the venue core that no part of the coverage accounting reads (source records, host links, published items):
 # the operation group (0.9.1), the venue's own logo key, a link to 10_VENUE_LOGOS (0.11.0), and the alternate names
 # 09_RELATIONSHIPS records for search (former_or_alternate_name, 0.13.0)
-NON_ACCOUNTING_FIELDS = frozenset({'operationGroup', 'logoKey', 'aliases'})
+NON_ACCOUNTING_FIELDS = frozenset({'operationGroup', 'logoKey', 'aliases', 'nameEn', 'yearOpened'})
+# release 0.16.0 (export of 14 Dec 2026): the English name and the opening year the source reports are display fields of the
+# venue panel; no source record, host link or published item is counted from them (the audit and the roster never read them)
 # A count hold the registry writes into the qualification status (definition_supported_named_property_duplicate_count_held,
 # 0.13.0) also moves the tier the row reads and drops an owner rule: for a --hierarchy venue that is no longer countable
 # these two may change with the hierarchy fields (the row still enters no number).

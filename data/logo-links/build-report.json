@@ -2,13 +2,13 @@
  "meta": {
   "schemaVersion": "1",
   "kit": "citymeter-logos 1.1.0",
-  "checkedOn": "2026-11-26",
+  "checkedOn": "2026-12-14",
   "shards": 32,
   "rule": "D64: own id → same id in another dataset → a name the research sheets confirmed → one fixed rewrite; two different files give none; a shop that has a logo keeps it"
  },
  "inputs": {
   "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "directorySha256": "d00c787c9d297918fab75c3efa1a84d09cad1ce25f4f46a36a48332b814c149e",
+  "directorySha256": "5aca8979a20e1bfd13dad34f5f52f16dbc4aa8f82f002109648f39b81b20d3c2",
   "logoManifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
  },
  "pool": {
@@ -60,7 +60,7 @@
     "issues": 0
    },
    "shoppingcenter": {
-    "commit": "4eb07f0f6e6a12a41a165ffbffa04c7a5ccf9184",
+    "commit": "78d7c11059f19ec9a4030748455f380d5dfc00c3",
     "files": 462,
     "entities": 497,
     "issues": 0
@@ -68,7 +68,7 @@
   },
   "issues": []
  },
- "items": 26498,
+ "items": 26515,
  "withLogoBefore": 5611,
  "added": 5081,
  "withLogoAfter": 10692,
@@ -84,7 +84,7 @@
  "notAttached": {
   "suppressed": 8,
   "ambiguous": 1,
-  "none": 15797
+  "none": 15814
  },
  "byDataset": {
   "research.MLA.PARC": {
@@ -193,7 +193,7 @@
    "descriptor": 159,
    "label": 1625,
    "legal": 3,
-   "none": 14965
+   "none": 14982
   },
   "research.TH.sport": {
    "already": 310,

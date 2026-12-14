@@ -1,6 +1,6 @@
 # Attribution — Venue Locale Insight (CityMETER Shopping Centers demo)
 
-Serving derivative of canonical release `venue-locale-shopping-20261127-v0.2.5-rc1` (manifest SHA-256 `a82449e46d0dc43792d25ed2fe0e5be9180beb6a0d3761963efc2c322f66ad13`). Not canonical; rebuildable.
+Serving derivative of canonical release `venue-locale-shopping-20261214-v0.2.6-rc1` (manifest SHA-256 `bb5912a66013b6c008330d50d45995e89f5667825631d3d43c7182c6382828c7`). Not canonical; rebuildable.
 
 ## Ring counts (straight-line rings of 1, 3 and 5 km)
 
@@ -32,7 +32,7 @@ Serving derivative of canonical release `venue-locale-shopping-20261127-v0.2.5-r
 - สถานีราง / Transit — CityMETER Transit; date 2026-10-31
 - มหาวิทยาลัย / University — CityMETER University; date 2026-11-10
 
-## Area values (CityMETER production, api/v2/citymeter-v3, read 18 Nov 2026)
+## Area values (CityMETER production, api/v2/citymeter-v3, read 18 Nov 2026; the Bangkok Master locale of the centre placed 14 Dec 2026 read that day)
 
 - ค่าเช่าอะพาร์ตเมนต์ / Apartment Rent — publisher per registry: ยังไม่ยืนยันแหล่งต้นทางสาธารณะ; period: ยังไม่ยืนยัน; review: publisher_unresolved
 - อาคาร: ขอบเขต พื้นที่อาคารรวม และความสูง / Buildings: Footprint, GFA & Height — publisher per registry: Google Research — Open Buildings; period: V3 2023-05; V4 2024-12; review: upstream_attribution_checked_exact_ingestion_not_fully_verified

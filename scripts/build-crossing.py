@@ -19,7 +19,9 @@ road bridges and tunnels of every class, footbridges and metro lines; no ferries
 results/osm_summary.json says how each is chosen). Not walking or driving time: a distance that goes round the river, nothing more.
 
 Inputs (outside this repository):
-  --bundle  02-CityMETER__venue-locale-crossing-bundle__v3__2026-11-29 (checked against its SHA256SUMS; v3 = without
+  --bundle  02-CityMETER__venue-locale-crossing-bundle__v4__2026-12-14 (checked against its SHA256SUMS; v4 = v3 with the
+            shopping point set of release 0.16.0 recounted — the export of 14 Dec 2026 places Thyme Bangna and one market —
+            and Thyme Bangna's own record, which no barrier river comes within 5 km of; v3 = without
             ferries, the point sets of scripts/build-points.py (results/places_all.json counts every located centre, the
             rings of data/locale are refreshed from it by scripts/refresh-locale-rings.py), the residents of the 170
             centres a ferry within 5 km could change re-read from production on 2026-11-29 — equal to data/residents in a
@@ -81,8 +83,8 @@ SHARDS = 128
 RADII = (1000, 3000, 5000)
 RINGS = ((0, 1000), (1000, 3000), (3000, 5000))
 GROUPS = ('mall', 'community', 'outlet')
-RELEASE = 'venue-locale-crossing-505-20261129-v3'
-BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v3__2026-11-29'
+RELEASE = 'venue-locale-crossing-506-20261214-v4'
+BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v4__2026-12-14'
 OWNER = ('2026-11-26 14:12 (VERBATIM): “รัศมี 1,3,5km ถ้ากรณีคร่อมไปคนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/context '
          'ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มีคุณภาพสูงขึ้น”; answers: “อ้อมผ่านทางข้าม (Recommended)” · '
          '“ดาวน์โหลดผ่าน Chrome (Recommended)”; 2026-11-29 11:13 (VERBATIM): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน '
