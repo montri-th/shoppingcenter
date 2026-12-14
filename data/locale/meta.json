@@ -1,12 +1,12 @@
 {
  "schema": "citymeter-venue-locale-serving/1",
- "bundleId": "venue-locale-shopping-20261127-v0.2.5-rc1-web+venue-locale-rings-505-20261129-v1",
- "createdAt": "2026-11-27T02:33:16Z",
- "asOf": "2026-11-27",
+ "bundleId": "venue-locale-shopping-20261214-v0.2.6-rc1-web+venue-locale-rings-506-20261214-v2",
+ "createdAt": "2026-12-14T07:39:14Z",
+ "asOf": "2026-12-14",
  "release": {
-  "id": "venue-locale-shopping-20261127-v0.2.5-rc1",
+  "id": "venue-locale-shopping-20261214-v0.2.6-rc1",
   "status": "release_candidate",
-  "manifestSha256": "a82449e46d0dc43792d25ed2fe0e5be9180beb6a0d3761963efc2c322f66ad13",
+  "manifestSha256": "bb5912a66013b6c008330d50d45995e89f5667825631d3d43c7182c6382828c7",
   "schema": "venue_locale_schema_v1",
   "blockingIssues": 25
  },
@@ -18,8 +18,8 @@
   5000
  ],
  "defaultRadius": 3000,
- "venues": 525,
- "located": 505,
+ "venues": 526,
+ "located": 506,
  "universes": {
   "all": {
    "n": 477,
@@ -54,6 +54,7 @@
    "SC-007246",
    "SC-013547",
    "SC-C2326",
+   "VN-1a47ea13ca5321",
    "VN-1d8328e8ae05f9",
    "VN-4089b7d2e1a2f8",
    "VN-41a5a5b1b7128e",
@@ -108,6 +109,9 @@
     "VN-e10d691dcc17e5",
     "VN-e9325a1c9a40bb",
     "VN-fd7b9819ea03de"
+   ],
+   "2026-12-14": [
+    "VN-1a47ea13ca5321"
    ]
   },
   "removed": [
@@ -2154,19 +2158,19 @@
     "CityMETER Shopping Center",
     "CityMETER Shopping Center"
    ],
-   "sourceRef": "montri-th/shoppingcenter@abdd2210d96ad45a5b5ce0092c10dfaab3f1c329:data/venues.json",
+   "sourceRef": "montri-th/shoppingcenter@05250ba1518148d0a714695f957f3ef9440c2da3:data/venues.json",
    "sourceKind": "demo",
    "link": "https://citymeter.pages.dev/shoppingcenter/",
-   "date": "2026-11-25",
+   "date": "2026-12-14",
    "scope": [
     "สถานที่ค้าปลีกที่นับได้และแหล่งยังระบุว่าเปิด (ศูนย์การค้า ตลาด ห้าง และสถานีบริการที่มีร้านค้า)",
     "countable retail places the source still lists as operating (malls, markets, stores and fuel stations with shops)"
    ],
    "brands": null,
-   "eligible": 6523,
-   "located": 6254,
+   "eligible": 6538,
+   "located": 6256,
    "unlocatedByProvince": {
-    "_unknown_province": 269
+    "_unknown_province": 282
    },
    "subgroups": [
     [
@@ -5094,8 +5098,8 @@
  "neighbourhoodLink": "https://citymeter.pages.dev/commercialdistrict/?f.neighborhood={id}",
  "neighbourhoodSource": "montri-th/commercialdistrict@77d85ec data/neighborhoods.json (draft names pending local validation)",
  "ringsRefresh": {
-  "id": "venue-locale-rings-505-20261129-v1",
-  "builtOn": "2026-11-29",
+  "id": "venue-locale-rings-506-20261214-v2",
+  "builtOn": "2026-12-14",
   "datasets": [
    "beauty",
    "optical",
@@ -5110,7 +5114,7 @@
   },
   "places": {
    "file": "results/places_all.json",
-   "sha256": "52f73ffae62532b23e80ce264f27a5a4fb277807322863c6b19f70ff3d17559f",
+   "sha256": "0b469dd5497b734ff45636e3d0b3d360e49f7807788ce61edf617e4fe32a0bd3",
    "meta": {
     "office": {
      "repo": "montri-th/office",
@@ -5154,10 +5158,9 @@
     ],
     "crossingKinds": "no-ferry",
     "crossings": 3320,
-    "section": 505,
+    "section": 506,
     "riverCentres": 260,
     "identity": [
-     "shopping",
      "hotel",
      "industrial_estates",
      "camera",
@@ -5174,25 +5177,27 @@
      "university"
     ],
     "differFromRelease": {
-     "nail": 171,
-     "pet": 309
-    }
+     "shopping": 10
+    },
+    "added": [
+     "VN-1a47ea13ca5321"
+    ]
    }
   },
   "points": {
-   "builtOn": "2026-11-29",
+   "builtOn": "2026-12-14",
    "datasets": {
     "shopping": {
      "kind": "demo",
      "source": "montri-th/shoppingcenter",
-     "eligible": 6523,
-     "located": 6254,
+     "eligible": 6538,
+     "located": 6256,
      "input": {
       "repo": "montri-th/shoppingcenter",
-      "commit": "abdd2210d96ad45a5b5ce0092c10dfaab3f1c329",
-      "committed": "2026-11-29T04:12:38Z",
+      "commit": "05250ba1518148d0a714695f957f3ef9440c2da3",
+      "committed": "2026-12-14T14:31:07+07:00",
       "file": "data/venues.json",
-      "sha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a"
+      "sha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4"
      }
     },
     "hotel": {
@@ -5809,14 +5814,14 @@
     "changed": false,
     "source": {
      "repo": "montri-th/shoppingcenter",
-     "commit": "abdd2210d96ad45a5b5ce0092c10dfaab3f1c329",
-     "committed": "2026-11-29T04:12:38Z",
+     "commit": "05250ba1518148d0a714695f957f3ef9440c2da3",
+     "committed": "2026-12-14T14:31:07+07:00",
      "file": "data/venues.json",
-     "sha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a"
+     "sha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4"
     },
     "sourceRef": [
-     "montri-th/shoppingcenter@f35ff09ae84e992ffe5dea85fe142ef5b77d864e:data/venues.json",
-     "montri-th/shoppingcenter@abdd2210d96ad45a5b5ce0092c10dfaab3f1c329:data/venues.json"
+     "montri-th/shoppingcenter@05250ba1518148d0a714695f957f3ef9440c2da3:data/venues.json",
+     "montri-th/shoppingcenter@05250ba1518148d0a714695f957f3ef9440c2da3:data/venues.json"
     ]
    },
    "grocery": {

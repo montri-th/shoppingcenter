@@ -1336,10 +1336,20 @@ export function residentsOverlayCredit() {
   return ` · ${say('แผนที่ © ผู้ร่วมสร้าง OpenStreetMap', 'map © OpenStreetMap contributors')}`;
 }
 
-/** The method of the lines (folded with the residents method). */
-export function residentsOverlayMethod(mm) {
-  return say(`เส้นบนแผนที่: ถนนสายหลัก (motorway trunk primary secondary) ราง (รถไฟ รถไฟฟ้า รถไฟฟ้ารางเดี่ยว ไม่รวมรางในย่านสถานีและทางแยก) และแม่น้ำ/คลองที่ OpenStreetMap ระบุเป็นแม่น้ำ จากไฟล์ Geofabrik ${mm?.asOf ? thaiDay(mm.asOf) : ''} ปรับให้เรียบ ${num(mm?.simplify_m || 12)} ม. · สถานีที่เปิดให้บริการจาก CityMETER Transit · ชื่อถนนสูงสุด 4 ชื่อ แม่น้ำ 1 ชื่อ และสถานีที่ใกล้ที่สุด 3 สถานีตามที่วางได้ไม่ทับกัน · เป็นเส้นสำหรับอ่านตำแหน่ง ไม่ใช่โครงข่ายสำหรับวัดระยะ`,
-    `Lines on the map: major roads (motorway, trunk, primary, secondary), rail (rail, metro and monorail, without yards and sidings) and the waterways OpenStreetMap tags as rivers, from the Geofabrik extract of ${mm?.asOf ? englishDay(mm.asOf) : ''}, smoothed to ${num(mm?.simplify_m || 12)} m · operating stations from CityMETER Transit · up to 4 road names, 1 river and the 3 nearest stations where they fit without overlapping · lines to find your way by, not a network to measure on`);
+/**
+ * The day of the extract a center's lines were drawn from: the extract of meta.source.osm (meta.asOf), or for a center
+ * drawn later (scripts/build-residents-map.py --add, release 0.16.0: Thyme Bangna) the extract meta.added names for it.
+ */
+export function residentsOverlayDay(mm, id) {
+  const later = id ? (mm?.added || []).find(a => a.ids?.includes(id)) : null;
+  return later?.osm?.timestamp ? later.osm.timestamp.slice(0, 10) : mm?.asOf;
+}
+
+/** The method of the lines (folded with the residents method); `id` names the center, for the day of its extract. */
+export function residentsOverlayMethod(mm, id) {
+  const day = residentsOverlayDay(mm, id);
+  return say(`เส้นบนแผนที่: ถนนสายหลัก (motorway trunk primary secondary) ราง (รถไฟ รถไฟฟ้า รถไฟฟ้ารางเดี่ยว ไม่รวมรางในย่านสถานีและทางแยก) และแม่น้ำ/คลองที่ OpenStreetMap ระบุเป็นแม่น้ำ จากไฟล์ Geofabrik ${day ? thaiDay(day) : ''} ปรับให้เรียบ ${num(mm?.simplify_m || 12)} ม. · สถานีที่เปิดให้บริการจาก CityMETER Transit · ชื่อถนนสูงสุด 4 ชื่อ แม่น้ำ 1 ชื่อ และสถานีที่ใกล้ที่สุด 3 สถานีตามที่วางได้ไม่ทับกัน · เป็นเส้นสำหรับอ่านตำแหน่ง ไม่ใช่โครงข่ายสำหรับวัดระยะ`,
+    `Lines on the map: major roads (motorway, trunk, primary, secondary), rail (rail, metro and monorail, without yards and sidings) and the waterways OpenStreetMap tags as rivers, from the Geofabrik extract of ${day ? englishDay(day) : ''}, smoothed to ${num(mm?.simplify_m || 12)} m · operating stations from CityMETER Transit · up to 4 road names, 1 river and the 3 nearest stations where they fit without overlapping · lines to find your way by, not a network to measure on`);
 }
 
 /**
@@ -1686,7 +1696,7 @@ function placesBlock(cfg, meta, row, pmeta, rec, state, {facts = null, residents
       ${referenceLine(meta)}
       <li>${say(`แผนที่: สีของช่อง 250 × 250 ม. เรียงตามจำนวนสถานที่ในช่องในวง 5 กม. ของศูนย์นี้ 41 ระดับ ตัวหารคือพื้นที่ของช่อง 1/16 ตร.กม. ทุกช่องเท่ากัน ใช้เทียบช่องในวงนี้ ไม่ใช้เทียบสีข้ามศูนย์ · ${cfg.colour[0]} · ช่องที่ขอบวงนับเฉพาะสถานที่ในรัศมี · ช่องสีพื้นไม่มีสถานที่ในชุดข้อมูลที่นับ ไม่ได้แปลว่าไม่มีคน`,
         `Map: each 250 × 250 m cell takes its rank of places within this center’s 5 km, 41 steps; the denominator is the cell’s area, 1/16 km², the same for every cell; to compare the cells of this map, not colours across centers · ${cfg.colour[1]} · cells on the edge count only the places inside the radius · a plain cell holds no place of the datasets counted, which does not mean no one is there`)}</li>
-      ${residentsMap?.rec ? `<li>${residentsOverlayMethod(residentsMap.meta)}</li>` : ''}
+      ${residentsMap?.rec ? `<li>${residentsOverlayMethod(residentsMap.meta, row.id)}</li>` : ''}
       <li>${say(`รุ่นข้อมูล ${pmeta.release} คิดจากชุดจุดของ ${pmeta.localeRelease} จำนวนในรัศมีเท่ากับวงด้านบนทุกชุดข้อมูล`, `Release ${pmeta.release}, counted from the point sets of ${pmeta.localeRelease}; the counts within each radius equal the rings above, dataset by dataset`)} · <a href="DATA_METHOD.md#${cfg.anchor}" target="_blank" rel="noopener">${say('ที่มาและวิธี', 'Sources and method')}</a></li>
     </ul></details>`;
   return wrap(`${head}
@@ -1880,7 +1890,7 @@ function residentsBlock(meta, row, rmeta, rec, state, {compare = null, compareSt
       <li>${say(`อันดับเป็นเปอร์เซ็นไทล์แบบ mid-rank เทียบกับ${uni.th} ${num(uni.n)} แห่ง ค่าที่เท่ากันนับครึ่ง อันดับสูงไม่ได้แปลว่าทำเลดีกว่า`, `The rank is a mid-rank percentile among ${num(uni.n)} ${uniEn}, ties counted half; a higher rank does not make a better location`)}</li>
       ${referenceLine(meta)}
       <li>${say('แผนที่: สีของช่อง 250 × 250 ม. เรียงตามจำนวนคนในช่องในวง 5 กม. ของศูนย์นี้ (LDS density 41 ระดับ ตัวหารคือพื้นที่ของช่อง 1/16 ตร.กม. ทุกช่องเท่ากัน ลำดับจึงเท่ากับลำดับของคนต่อ ตร.กม.) ใช้เทียบช่องในวงนี้ ไม่ใช้เทียบสีข้ามศูนย์ · ตัวเลขใต้แถบสีปัดเหลือ 2 หลัก · ช่องที่ขอบวงนับเฉพาะอาคารในรัศมี · ช่องที่มีอาคารแต่คนไม่ถึง 0.05 คนใช้สีต่ำสุด · เส้นบางคือขอบแขวง/ตำบลของ production ที่ปรับให้เรียบเพื่ออ่านแผนที่ ไม่ใช่เส้นสำหรับวัด', 'Map: each 250 × 250 m cell takes its rank of residents within this center’s 5 km (LDS density, 41 steps; the denominator is the cell’s area, 1/16 km², the same for every cell, so the order is that of people per km²), to compare the cells of this map, not colours across centers · the figures under the colour bar are rounded to two digits · cells on the edge count only the buildings inside the radius · cells with buildings but under 0.05 residents take the lowest step · thin lines are production’s subdistrict boundaries, smoothed to read the map by, not to measure on')}</li>
-      ${residentsMap?.rec ? `<li>${residentsOverlayMethod(residentsMap.meta)}</li>` : ''}
+      ${residentsMap?.rec ? `<li>${residentsOverlayMethod(residentsMap.meta, row.id)}</li>` : ''}
       <li>${say('อาคาร Building V4 ของ CityMETER production มาจาก 3D-GloBFP, Open Buildings และ © ผู้ร่วมสร้าง OpenStreetMap · แขวง/ตำบลตาม CityMETER production', 'Building V4 of CityMETER production draws on 3D-GloBFP, Open Buildings and © OpenStreetMap contributors · subdistricts as in CityMETER production')}</li>
       <li>${say(`รุ่นข้อมูล ${rmeta.release} คิดจาก API ของ CityMETER production ${thaiDay(asOf)}`, `Release ${rmeta.release}, computed from the CityMETER production API on ${englishDay(asOf)}`)} · <a href="DATA_METHOD.md#registered-residents" target="_blank" rel="noopener">${say('ที่มาและวิธี', 'Sources and method')}</a></li>
     </ul></details>`;

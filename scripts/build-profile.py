@@ -72,7 +72,7 @@ import numpy as np
 import pyproj
 
 SCHEMA = 'shoppingcenter-profile/1'
-RELEASE = 'venue-locale-profile-505-20261129-v2'
+RELEASE = 'venue-locale-profile-506-20261214-v3'
 RADII = (1000, 3000, 5000)
 SHARDS = 64
 R_EARTH = 6371008.8

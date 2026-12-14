@@ -1,4 +1,22 @@
 {
+ "added": [
+  {
+   "from": "9842d11275cb4474549186ad88736d521b9df37fb1c79e6fe50689f74831d6da",
+   "ids": [
+    "VN-1a47ea13ca5321"
+   ],
+   "osm": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 330871226,
+    "file": "thailand-261124.osm.pbf",
+    "license": "ODbL 1.0",
+    "publisher": "Geofabrik extract of OpenStreetMap",
+    "sha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
+    "timestamp": "2026-11-24T21:21:23Z"
+   },
+   "reason": "centers placed in the registry after the previous build; drawn from the extract named here, the records of the others kept from the extract of meta.source.osm"
+  }
+ ],
  "asOf": "2026-11-12",
  "carried": {
   "from": "2558de43984d1afb45552d458820c2f45a86cfbb6f415b1e60125fffa646c41a",
@@ -22,13 +40,13 @@
  },
  "counts": {
   "labels": {
-   "river": 378,
-   "road": 1798,
+   "river": 379,
+   "road": 1802,
    "station": 696
   },
   "withRail": 413,
-  "withRiver": 467,
-  "withRoad": 505,
+  "withRiver": 468,
+  "withRoad": 506,
   "withStations": 277
  },
  "labels": {
@@ -41,7 +59,7 @@
  "owner": "2026-11-20 16:35: heatmap วงกลมอันนี้ดี แต่ยังดูยากอยู่ … อย่างน้อยควรแสดงแนวถนน overlay ใน heatmap ด้วย",
  "points": {
   "of": "id,lon,lat of each located center (7 decimals), one line each, sorted by id",
-  "sha256": "9842d11275cb4474549186ad88736d521b9df37fb1c79e6fe50689f74831d6da"
+  "sha256": "f1362a2351809c71a86aa643dbbd37b5be297a4efed06ce7eb2d4cfff817730e"
  },
  "radius_m": 5000,
  "rail": [
@@ -77,9 +95,9 @@
   },
   "venues": {
    "file": "data/venues.json",
-   "sha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a"
+   "sha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4"
   }
  },
  "unit_m": 25,
- "venues": 505
+ "venues": 506
 }
