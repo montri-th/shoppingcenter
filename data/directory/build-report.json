@@ -2365,5 +2365,28 @@
     "A directory omission is not a closure; a centre without a collected directory has no directory items.",
     "Same-name matching against the brand roster is a display rule, not an identity merge; the research sheet keeps both records.",
     "Brand ids and logos only for brand matches the sheet confirmed; candidates stay unlinked."
+  ],
+  "scopedRefreshes": [
+    {
+      "venueId": "VN-1a47ea13ca5321",
+      "tab": "18_OFFICIAL_TENANTS",
+      "exportedOn": "2026-12-14",
+      "bytes": 35826,
+      "sha256": "df3897786a2fe62a76bc2e0261baf63fb1213cfb9af969909871e203d511d091",
+      "rows": 19,
+      "hosts": 1,
+      "rowsByOutcome": {
+        "shownAsDirectoryItems": 17,
+        "shownAsDepartmentStoreBrands": 0,
+        "alreadyShownByRoster": 0,
+        "held": 2,
+        "byReason": {
+          "directory_item": 17,
+          "held_planned_coming_soon_not_confirmed_open": 2
+        }
+      },
+      "visibleItems": 17,
+      "observationLogoManifestSha256": "d2390825ec875a85dae9c0b939922aeb58213ec025eea2632c7c76927264d6f1"
+    }
   ]
 }

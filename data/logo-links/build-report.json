@@ -8,14 +8,14 @@
  },
  "inputs": {
   "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "directorySha256": "5aca8979a20e1bfd13dad34f5f52f16dbc4aa8f82f002109648f39b81b20d3c2",
+  "directorySha256": "b6b3c3ccb6b205fb14c3856cd7389026e8a21b0b7f552ac79928acd12b284c6c",
   "logoManifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
  },
  "pool": {
   "kit": "citymeter-logos 1.1.0",
   "files": 1502,
   "entities": 1593,
-  "names": 1616,
+  "names": 1617,
   "sources": {
    "restaurant": {
     "commit": "8ed9b4b5cb1854ce943130c6232489cab393a22e",
@@ -60,7 +60,7 @@
     "issues": 0
    },
    "shoppingcenter": {
-    "commit": "78d7c11059f19ec9a4030748455f380d5dfc00c3",
+    "commit": "ae9ec2e8dc53548ed4fb1e69da16b96c7ccee6f7",
     "files": 462,
     "entities": 497,
     "issues": 0
@@ -69,9 +69,9 @@
   "issues": []
  },
  "items": 26515,
- "withLogoBefore": 5611,
+ "withLogoBefore": 5627,
  "added": 5081,
- "withLogoAfter": 10692,
+ "withLogoAfter": 10708,
  "byBasis": {
   "own": 3167,
   "same-id": 2,
@@ -84,7 +84,7 @@
  "notAttached": {
   "suppressed": 8,
   "ambiguous": 1,
-  "none": 15814
+  "none": 15798
  },
  "byDataset": {
   "research.MLA.PARC": {
@@ -186,14 +186,14 @@
    "none": 1
   },
   "research.TH.shopping_directory": {
-   "already": 1237,
+   "already": 1253,
    "ambiguous": 1,
    "bank": 28,
    "bilingual": 62,
    "descriptor": 159,
    "label": 1625,
    "legal": 3,
-   "none": 14982
+   "none": 14966
   },
   "research.TH.sport": {
    "already": 310,

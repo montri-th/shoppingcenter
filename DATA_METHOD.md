@@ -1082,6 +1082,16 @@ The regression fixture reproduces the duplicated main footprint before the corre
 
 **ข้อจำกัด:** จุดของไธม์ บางนาเป็นจุดอ้างอิงจากแผนที่สาธารณะที่ลิงก์จากหน้าทางการ ยังไม่ได้ตรวจหน้างาน · ไม่มีอาคาร 3 มิติจนกว่า OpenStreetMap หรือ CityMETER จะมีอาคารที่จุดตั้งอยู่ · ค่าระดับย่านของโรงเรียน ร้านของชำ และร้านอาหารของศูนย์ใหม่ยังไม่อ่าน · เส้นบนแผนที่ของศูนย์ใหม่มาจากไฟล์ที่ใหม่กว่าของศูนย์อื่น 12 วัน · ตลาดใหม่ 13 แห่งยังไม่มีพิกัด จึงไม่อยู่บนแผนที่และตัวเลขรายพื้นที่ · release รอบศูนย์นี้ยังเป็น release candidate และสิทธิ์ของข้อมูลยังไม่ได้ตัดสิน
 
+## 38. ข้อมูลร้านและโลโก้ของไธม์ บางนา (0.16.1 · 14 ธ.ค. 2569)
+
+อ่านกลับ `18_OFFICIAL_TENANTS` แถว 31971–31989 ของ Research Master แล้วสร้างเฉพาะรายการของไธม์ บางนา (`VN-1a47ea13ca5321`) ใบรับ `data/directory/build-report.json` บันทึก SHA-256 ของข้อมูลชุดย่อยใน `scopedRefreshes` เกณฑ์เผยแพร่คง 17 รายการและพัก 2 รายการที่ขึ้น Coming Soon
+
+1:2 Coffee, SHUYI, Bonus Suki และ Yoguruto ผูกรหัสสาขาใน Chain Restaurants ส่วน Lotus Go Fresh ผูกรหัสแบรนด์ LOTUSS ใน Grocery หลักฐานผู้ประกอบการ SIN CHAI HUA และ SUSCO อยู่ใน Research Master ระดับนิติบุคคล
+
+โลโก้ 15 ร้านมาจากไฟล์ `logo_image` ของไดเรกทอรีทางการ และโลโก้ Chinn Dental Clinic มาจากบัญชีของคลินิก `assets/directory-observation-logos.json` ผูกไฟล์กับรหัสหลักฐานรายร้านและตรวจ SHA-256 ก่อนสร้างหน้าเว็บ หลักเฮง เย็นตาโฟ บะเต็งยังแสดงชื่อร้านระหว่างรอไฟล์โลโก้แยก
+
+โลตัส บางนา–ตราด (`SC-SM-04352` สาขา 5032) แสดงโลโก้เครือจาก `10_VENUE_LOGOS` ที่ตรวจ SHA-256 ตรงกับไฟล์บนเว็บไซต์ Lotus’s และไฟล์ที่ CityMETER ใช้อยู่
+
 ## Additional dated MLA membership evidence — 26 October 2026
 
 The PARC MLA crosswalk covers the project and15 competitors. Original venue/store source populations remain separate from this additional dated evidence. New venue identities are exact named project matches, never a nearest retailer or market. Current selected points win over older MLA alternatives; the newly selected Bangkok Mall point is a project-site reference, not an entrance or footprint. Dadfa’s leased-retail project supports historical definition with current operation unconfirmed. JAS has primary corporate portfolio and exact component-address evidence; approximately19,850sqm is reported leasable area, not surveyed area. PADDIO remains a future project: construction year, Zone1/2 area and floors do not become an actual opening date or whole-site GFA.
