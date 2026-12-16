@@ -1092,6 +1092,16 @@ The regression fixture reproduces the duplicated main footprint before the corre
 
 โลตัส บางนา–ตราด (`SC-SM-04352` สาขา 5032) แสดงโลโก้เครือจาก `10_VENUE_LOGOS` ที่ตรวจ SHA-256 ตรงกับไฟล์บนเว็บไซต์ Lotus’s และไฟล์ที่ CityMETER ใช้อยู่
 
+<a id="future-park-site-20261216"></a>
+## 39. ไซต์ของฟิวเจอร์พาร์ค และ สเปลล์ และหมุดที่ยังคงค่าเดิมบนเว็บ (0.16.3 · 16 ธ.ค. 2569 · D76)
+
+**คำขอ (Owner-stated, VERBATIM, ส่งต่อโดยแชทผู้ประสานงาน 16 ธ.ค. 2569):** 00:56 “ช่วยสอนให้ ChatGPT เช็ค 3d building mass หน่อย ในภาพแนบน่าจะ map ผิดอาคารครับ Future Park รังสิตน่าจะเป็นก้อนใหญ่มากกว่า ช่วยให้ ChatGPT review หน่อยครับ และทำให้ถูกต้อง แก้ทั้ง research master google sheet และ Yolk MCP” · 08:43 “ทำต่อให้เรียบร้อย”
+
+- **ข้อมูลเข้า:** แท็บ `SITE_BOUNDARY_CHECK` ของไฟล์ตรวจไซต์ แถวของ `SC-007290` จาก `todo` เป็น `checked` (ChatGPT เขียน C–L ตามแถวที่ Claude เตรียม Claude อ่านกลับทุกช่องจาก export ทั้งไฟล์ 16 ธ.ค. 2569: 10 ช่องตรง แถวอื่น คอลัมน์อื่น และแท็บอื่นไม่เปลี่ยน) · `boundary_source` = `osm_outline_auto` · หลักฐาน way/175274042
+- **วิธีเลือกอาคาร:** อ่านกรอบจากไฟล์ Geofabrik 24 พ.ย. 2569 (ไฟล์เดียวกับ 0.16.0) · เก็บอาคารหลัก ZPELL บิ๊กซี และอาคารจอดรถ (way/1458643129 เป็นพื้นที่จอดรถไม่มีแท็กอาคาร ซ้อนในอาคารหลัก) · ตัดกิจการอื่นตาม D28: เมเจอร์ ซีนีเพล็กซ์ รังสิต (way/975705378) · โนโวเทล (way/1091493369) · เปาโล (way/503517945) · โรงพยาบาลสัตว์ทองหล่อ (way/605774916) · Future Arena (way/1173216763) · อินเด็กซ์ (way/175274044) · โฮมโปร (way/1092557516) · ออฟฟิศเมท (way/1185734634) · โลตัส (way/218012479) · โก โฮลเซลล์ (way/1264788914) · Rangsit Business Park (way/1225428385) · `node scripts/site-candidates.mjs draft SC-007290 --outline <กรอบอาคารที่เก็บ>` ได้อาคาร CityMETER Building V4 18 หลัง ไม่มีหมุดสถานที่อื่นในกรอบ · ทุกจุดอยู่ในอาคาร OSM ที่เก็บ และห่างหมุดไม่เกิน 600 ม.
+- **ผล:** `python3 scripts/build-venue-sites.py --sites <export> --exported-on 2026-12-16` → 394 ไซต์ 5,764 จุด (เดิม 393 · 5,746) ไซต์อื่นเท่าเดิมทุกค่า · `separate-sites.py` 0 แถวเปลี่ยน 0 คู่ให้ทบทวน
+- **หมุด:** ไม่ export 01_VENUES รอบนี้ `data/venues.json` และรอบศูนย์นี้ทุกชั้นเท่า 0.16.2 · แถว 01_VENUES ของ `SC-007290` มีหมุดใหม่ 13.989998, 100.616844 (`osm_named_host_building_point_not_field_verified`) แล้ว export ทั้งชีตครั้งหน้าจะนำหมุดนี้เข้า: ศูนย์อ้างอิงที่ย้ายต้องคิดทุกชั้นของรอบศูนย์นี้ใหม่ (`build-residents-map.py --add` หยุดเมื่อศูนย์ย้าย) และรายงานทุกระเบียนของศูนย์อื่นที่ขยับ ทำเป็นรุ่นแยกเมื่อเจ้าของอนุมัติ หรือพักหมุดไว้ตามแนวทางของ 0.9.0
+
 ## Additional dated MLA membership evidence — 26 October 2026
 
 The PARC MLA crosswalk covers the project and15 competitors. Original venue/store source populations remain separate from this additional dated evidence. New venue identities are exact named project matches, never a nearest retailer or market. Current selected points win over older MLA alternatives; the newly selected Bangkok Mall point is a project-site reference, not an entrance or footprint. Dadfa’s leased-retail project supports historical definition with current operation unconfirmed. JAS has primary corporate portfolio and exact component-address evidence; approximately19,850sqm is reported leasable area, not surveyed area. PADDIO remains a future project: construction year, Zone1/2 area and floors do not become an actual opening date or whole-site GFA.

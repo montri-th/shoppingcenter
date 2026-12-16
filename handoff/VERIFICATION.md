@@ -942,3 +942,12 @@ Owner request 30 Oct 2026 06:23 (“map fitness กับ venue ตาม https:
 - English in a same-origin frame 390 × 844 (`lang=en&lean=phone`, not a real phone): title “Thyme Bangna · CityMETER” · “About 88,000 people within 3 km, level 43/100 among 477 centers” · the folded method reads “Geofabrik extract of 24 Nov 2026” · 38 rows in the chart · the alike block present · `window.__citymeterI18n.missing` empty · scroll width 390.
 - Methods tab: not updated — the drawing method did not change (the standing rule asks for an update only then).
 - Not checked: a real phone, a screen reader, the light theme on the live site.
+
+## 0.16.3 — ฟิวเจอร์พาร์ค และ สเปลล์ ไฮไลต์อาคารห้าง ไม่ใช่อาคารจอดรถ (`20261216-r1`) — local verification
+
+- **แถวไซต์:** ChatGPT เขียนแถว `SC-007290` ของแท็บ `SITE_BOUNDARY_CHECK` คอลัมน์ C–L (16 ธ.ค. 2569) · Claude export ทั้งไฟล์ก่อนและหลัง (หลังเขียน 08:59 น.) แล้วเทียบทุกช่อง: 10 ช่องตรงแถวที่เตรียม (`boundary_geojson` 2,842 ตัวอักษร · `buildings_in_boundary` 372 · `notes` 752) · อีก 647 แถว คอลัมน์ M ขึ้นไป หัวตาราง และแท็บ `SITE_DRAFTS` ไม่เปลี่ยน
+- **build:** export ของแท็บ 16 ธ.ค. 2569 (648 แถว `35c57cb02faf…`) → 394 ไซต์ 5,764 จุด · อีก 393 ไซต์เท่าไฟล์ที่เผยแพร่ทุกค่า (export ก่อน ChatGPT เขียนก็ build ได้ไซต์เท่าไฟล์ที่เผยแพร่) · `separate-sites.py` 394 ไซต์ 0 แถวเปลี่ยน 0 คู่ทบทวน
+- **อาคาร OpenStreetMap (ไฟล์ Geofabrik 24 พ.ย. 2569):** ทุกจุดอยู่ในอาคารที่เก็บ: อาคารหลัก 15 · ZPELL 1 · บิ๊กซี 1 · อาคารจอดรถ 1 (จุด 2 จุดอยู่ในพื้นที่จอดรถ way/1458643129 ที่ซ้อนอาคารหลักด้วย ไม่มีแท็กอาคาร) · Inference: แผงน่าจะอ่าน “ทั้งโครงการ 4 อาคาร” เพราะนับหนึ่งอาคารต่อจุดที่พบอาคาร OSM ของตัวเอง แต่ไทล์ OpenFreeMap อาจต่างจากไฟล์ Geofabrik จึงตรวจบนหน้าจริง
+- `npm test` 400 ข้อ ผ่าน 400 · `data/venues.json` และทุกชั้นของรอบศูนย์นี้ไม่เปลี่ยน
+- **ไม่ได้วาดหน้าในเครื่อง:** ตู้ทำงานโหลดไทล์แผนที่ไม่ได้ (proxy) และอาคารที่ไฮไลต์มาจากไทล์ จึงตรวจไทยและอังกฤษ จอกว้างและ 390 px บนหน้าจริงหลังเผยแพร่
+
