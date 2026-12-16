@@ -1102,6 +1102,14 @@ The regression fixture reproduces the duplicated main footprint before the corre
 - **ผล:** `python3 scripts/build-venue-sites.py --sites <export> --exported-on 2026-12-16` → 394 ไซต์ 5,764 จุด (เดิม 393 · 5,746) ไซต์อื่นเท่าเดิมทุกค่า · `separate-sites.py` 0 แถวเปลี่ยน 0 คู่ให้ทบทวน
 - **หมุด:** ไม่ export 01_VENUES รอบนี้ `data/venues.json` และรอบศูนย์นี้ทุกชั้นเท่า 0.16.2 · แถว 01_VENUES ของ `SC-007290` มีหมุดใหม่ 13.989998, 100.616844 (`osm_named_host_building_point_not_field_verified`) แล้ว export ทั้งชีตครั้งหน้าจะนำหมุดนี้เข้า: ศูนย์อ้างอิงที่ย้ายต้องคิดทุกชั้นของรอบศูนย์นี้ใหม่ (`build-residents-map.py --add` หยุดเมื่อศูนย์ย้าย) และรายงานทุกระเบียนของศูนย์อื่นที่ขยับ ทำเป็นรุ่นแยกเมื่อเจ้าของอนุมัติ หรือพักหมุดไว้ตามแนวทางของ 0.9.0
 
+## 40. ศูนย์การค้าตามปีที่เปิด (0.17.0 · time-series plan TS-29, at the owner's request)
+
+- นับอะไร: ศูนย์การค้า คอมมูนิตี้มอลล์ และเอาท์เล็ต (`group` mall · community · outlet) ที่ทะเบียนนับ (`countable`) และเปิดอยู่วันนี้ (`status` supply) ตามปีที่เปิดใน `yearOpened` ของ `data/venues.json` (มาจากชีตวิจัย)
+- ประกอบในเบราว์เซอร์จากแถวที่หน้าเว็บมีอยู่แล้ว (`js/opened-view.js`) ไม่มีไฟล์ใหม่ ไม่อ่าน production · รูปแบบเดียวกับ Office TS-22
+- เป็นประวัติที่ประกอบจากทะเบียนวันนี้ (RECONSTRUCTED): ศูนย์ที่ปิดไปแล้วไม่อยู่ในกราฟ และศูนย์ที่ไม่รู้ปีไม่อยู่ในทั้งสองกราฟ · แถบความครบบอก “รู้ปีที่เปิด N จาก M แห่ง” ของแต่ละพื้นที่
+- สองกราฟ: แท่งรายปีพร้อมสรุปรายทศวรรษ และเส้นสะสม · ไม่มีคำบอกทิศทาง เพราะปีที่เปิดไม่ได้บอกว่าพื้นที่ค้าปลีกโตขึ้น
+- ข้อมูลรุ่นนี้ (`data/venues.json` ณ 14 ธ.ค. 2569): นับ 526 แห่ง รู้ปีที่เปิด 268 แห่ง (ปี 1956–2026) · ปีที่ ChatGPT เติมในชีตเมื่อ 16 ธ.ค. 2569 จะเข้ามาในการสร้างข้อมูลรอบถัดไป
+
 ## Additional dated MLA membership evidence — 26 October 2026
 
 The PARC MLA crosswalk covers the project and15 competitors. Original venue/store source populations remain separate from this additional dated evidence. New venue identities are exact named project matches, never a nearest retailer or market. Current selected points win over older MLA alternatives; the newly selected Bangkok Mall point is a project-site reference, not an entrance or footprint. Dadfa’s leased-retail project supports historical definition with current operation unconfirmed. JAS has primary corporate portfolio and exact component-address evidence; approximately19,850sqm is reported leasable area, not surveyed area. PADDIO remains a future project: construction year, Zone1/2 area and floors do not become an actual opening date or whole-site GFA.

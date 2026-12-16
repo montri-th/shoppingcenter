@@ -39,6 +39,8 @@
 import './lang.js';
 import {registerDataNames, noteDetail, noteRoster, noteBrands, notePending} from './lang.js';
 import {GROUPS, GROUP_SETS, DEFAULT_GROUP, STATUS_FILTERS, PROVINCES, provinceByCode, filterVenues, groupMatches, summarize, hasPoint, rowProvince, prepareRows, applyShopLists, operatorRanking, districtWord, groupById, groupLabel, contextState, BANGKOK} from './model.js';
+import {openedDocs, openedSection} from './opened-view.js';
+import {LANG} from './shell/i18n.js';
 import {parseStations, attachNearestStations, nearRail, rowsNearStation, installStationLayer, STATION_RADIUS_M, STATION_LAYERS} from './stations.js';
 import {indexDistricts, summarizeDistricts, districtsInScope, districtLabel} from './areas.js';
 import {summarizeAreaInsight, filterDistrictRows} from './area-insight.js';
@@ -369,6 +371,18 @@ function statusRows(extra) {
 /** The shop-list index meta once loaded (dataset count, check dates): the source of every “ร้านข้างใน” figure. */
 const shopMeta = () => state.tenantIndex?.meta || null;
 
+/**
+ * (0.17.0 · TS-29) Centres by year opened, put together once from the rows the page holds (js/opened-view.js): the
+ * operating shopping centres, community malls and outlets the register counts, with their coverage.
+ */
+const openedState = () => (state.opened ||= openedDocs(state.all, {asOf: state.data.meta?.asOf || '', provinceOf: rowProvince}));
+function openedName(at, lang = LANG) {
+  if (at === 'TH') return lang === 'en' ? 'Thailand' : 'ประเทศไทย';
+  const [code, , district] = at.split('/');
+  if (district) { const d = state.districts.get(district); return (lang === 'en' ? d?.en : d?.th) || district; }
+  const p = provinceByCode(code);
+  return (lang === 'en' ? p?.en : p?.th) || code;
+}
 function renderPanel() {
   const view = $('panel-view');
   const mode = state.panel.mode;
@@ -383,7 +397,7 @@ function renderPanel() {
     const area = state.districtModel.areas.find(a => a.id === d.code) || {...d, count: 0, density: 0};
     const rank = ranked.findIndex(a => a.id === d.code) + 1;
     const profile = buildDistrictProfile({area, rows: state.baseRows, rank, of: ranked.length, ...statusRows({district: d.code, province: ''})});
-    html = renderDistrict(profile, {asOf, shops: shopMeta()});
+    html = renderDistrict(profile, {asOf, shops: shopMeta()}) + openedSection(openedState(), `${d.province}/D/${d.code}`, {nameOf: openedName, lang: LANG});
     cardHtml = mapCardDistrict(profile); cardLabel = 'เขตที่เลือก';
   } else if (mode === 'venue') {
     const v = currentVenue();
@@ -423,6 +437,7 @@ function renderPanel() {
     const provinces = (state.provinceModel?.provinces || []).filter(p => p.count > 0).sort((a, b) => b.count - a.count);
     html = renderOverview({insight, model, focusMode: focusMode(), readCode: f.province || (focusMode() === 'none' ? '' : readCode), national: !f.province, subject: subjectWord(), asOf, provinces, shops: shopMeta(), transit: state.stationMeta,
       others: otherTypes(f, f.province || (focusMode() === 'none' ? '' : readCode))});
+    html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG});
     cardHtml = mapCardAha(insight, {mode: focusMode(), subject: subjectWord()});
   }
   disposeLocaleChart();
