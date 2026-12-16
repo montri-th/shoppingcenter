@@ -1110,6 +1110,9 @@ The regression fixture reproduces the duplicated main footprint before the corre
 - สองกราฟ: แท่งรายปีพร้อมสรุปรายทศวรรษ และเส้นสะสม · ไม่มีคำบอกทิศทาง เพราะปีที่เปิดไม่ได้บอกว่าพื้นที่ค้าปลีกโตขึ้น
 - ข้อมูลรุ่นนี้ (`data/venues.json` ณ 14 ธ.ค. 2569): นับ 526 แห่ง รู้ปีที่เปิด 268 แห่ง (ปี 1956–2026) · ปีที่ ChatGPT เติมในชีตเมื่อ 16 ธ.ค. 2569 จะเข้ามาในการสร้างข้อมูลรอบถัดไป
 
+
+**0.17.2 · ปีเปิดจากทะเบียน ณ 16 ธ.ค. 2569** — อ่าน `year_opened_reported` จาก `01_VENUES` ด้วย `venue_id` เฉพาะ 27 รายการที่เติมในงาน C3 สองรอบ ตรวจพบ 23 แห่งในกลุ่มที่เว็บนับ อีก 4 แห่งอยู่นอกแกนที่ผ่านนิยาม (`reviewed_definition_unconfirmed`) · รู้ปีที่เปิด 291 จาก 526 แห่ง (55%) ช่วง 1956–2026 · `meta.yearOpenedAsOf` กำกับกราฟปีเปิดโดยเฉพาะ · ฐานสถานะและพื้นที่ของทะเบียนยังเป็นชุดวันที่ 14 ธ.ค. 2569
+
 ## Additional dated MLA membership evidence — 26 October 2026
 
 The PARC MLA crosswalk covers the project and15 competitors. Original venue/store source populations remain separate from this additional dated evidence. New venue identities are exact named project matches, never a nearest retailer or market. Current selected points win over older MLA alternatives; the newly selected Bangkok Mall point is a project-site reference, not an entrance or footprint. Dadfa’s leased-retail project supports historical definition with current operation unconfirmed. JAS has primary corporate portfolio and exact component-address evidence; approximately19,850sqm is reported leasable area, not surveyed area. PADDIO remains a future project: construction year, Zone1/2 area and floors do not become an actual opening date or whole-site GFA.

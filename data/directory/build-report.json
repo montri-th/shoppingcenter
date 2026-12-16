@@ -11,7 +11,7 @@
     "hosts": 268
   },
   "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "venueCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+  "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
   "rows": {
     "shownAsDirectoryItems": 19597,
     "shownAsDepartmentStoreBrands": 7735,
@@ -2388,5 +2388,39 @@
       "visibleItems": 17,
       "observationLogoManifestSha256": "d2390825ec875a85dae9c0b939922aeb58213ec025eea2632c7c76927264d6f1"
     }
-  ]
+  ],
+  "openingYearCoreRebind": {
+    "previousCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+    "venues": [
+      "SC-001560",
+      "SC-014484",
+      "SC-016195",
+      "SC-C0233",
+      "SC-C0420",
+      "SC-C0675",
+      "SC-C1291",
+      "SC-C1426",
+      "SC-C1489",
+      "SC-SM-04176",
+      "SC-SM-04262",
+      "SC-SM-04265",
+      "SC-SM-04335",
+      "SC-SM-04337",
+      "SC-SM-04341",
+      "SC-SM-04364",
+      "SC-SM-06098",
+      "SC-SM-06792",
+      "SC-SM-06793",
+      "VN-031229c0f13efb",
+      "VN-1d8328e8ae05f9",
+      "VN-bd0ea0790f7b88",
+      "VN-d21092cf23784a"
+    ],
+    "changedFields": [
+      "yearOpened"
+    ],
+    "reason": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
+    "on": "2026-12-16",
+    "check": "directory and roster shard bytes unchanged"
+  }
 }

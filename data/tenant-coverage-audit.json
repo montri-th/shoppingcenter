@@ -66,1763 +66,188 @@
   "publicRosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
   "publicRosterShardCount": 32,
   "reviewedMembershipReceiptSha256": "401eba8affa0d2780f61d363b4fc41cd56f3bb1a3332d073675590aa220362e9",
-  "venueCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+  "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
   "sourceBaselineCommit": "25a9337707bc93ea70046f57b3319a5aed0ced15",
   "venueCoreRefresh": {
-    "on": "2026-12-14",
+    "on": "2026-12-16",
     "by": "scripts/refresh-coverage-receipt.py",
-    "reason": "export of 14 Dec 2026",
+    "reason": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
     "auditedCoreSha256": "3cbb2d75b676cd748c49a9ecb72d18542430fb8f06558d291ab7d30917cf15b6",
-    "previousCoreSha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a",
-    "coreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
-    "rowsChanged": 229,
-    "rowsAdded": 15,
+    "previousCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+    "coreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
+    "rowsChanged": 23,
     "fieldsChanged": [
-      "nameEn",
       "yearOpened"
     ],
     "rosterUnchanged": true,
     "ownerRefresh": {
-      "decision": "Project chat 02 CityMETER for the owner, 2026-12-14 13:59 (owner VERBATIM 11:15: “ช่วยสั่งให้ ChatGPT ปรับปรุงข้อมูลศูนย์การค้านี้ให้สมบูรณ์ ใน google sheet เสร็จแล้วพี่ update and publish demo web”; 13:48 “chrome มาแล้ว ทำให้จบ”): export the sheet the usual way and rebuild; the export of 14 Dec 2026 adds Thyme Bangna and 14 markets and fills the English name of 8 centres and the reported opening year of 226",
-      "added": [
-        {
-          "venueId": "VN-0abcb1198e20be",
-          "name": "ตลาด Night Market วังม่วง",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-18c3baf7192a4e",
-          "name": "ตลาดนัดคนไทยยิ้มได้บ้านผาหลัก",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-1a47ea13ca5321",
-          "name": "ไธม์ บางนา",
-          "group": "community",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-1c207129456bbe",
-          "name": "ตลาดสดเทศบาลตำบลศรีสงคราม",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-2c3b4939bc4ce3",
-          "name": "ตลาดสดเทศบาลตำบลวัดสิงห์ (ตลาดเชียงหมู)",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-470331948a2011",
-          "name": "ตลาดนัดสาธารณะตำบลนาคำใหญ่",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-4d5cc84fab13cf",
-          "name": "ตลาดสดเทศบาลตำบลโนนสูง",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-6f3b162de0dc72",
-          "name": "ตลาดนัดคลองถม",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-734284b66c0eec",
-          "name": "ตลาดนัดบ้านคตยาง",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-7c4bee19be5b66",
-          "name": "ตลาดน้ำคูเมืองเวียงแหง",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-874ecc383d328c",
-          "name": "ตลาดสดเทศบาลตำบลโพนทราย",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-8fb83a5aa60509",
-          "name": "ตลาดสดเทศบาลตำบลทองแสนขัน",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-9284c79f30d33f",
-          "name": "ตลาดไนท์พลาซ่านาสาร",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-a57ca0f26bc84d",
-          "name": "ตลาดเทศบาลตำบลมายอ",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        },
-        {
-          "venueId": "VN-a6e7080571cbbb",
-          "name": "ตลาดนัดเชิงเขามายอ",
-          "group": "market",
-          "countable": true,
-          "status": "supply",
-          "storeCount": 0
-        }
-      ],
+      "decision": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
+      "added": [],
       "changed": [
         {
-          "venueId": "SC-000218",
+          "venueId": "SC-001560",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2013
+          "yearOpened": 1970
         },
         {
-          "venueId": "SC-000229",
+          "venueId": "SC-014484",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2018
+          "yearOpened": 1994
         },
         {
-          "venueId": "SC-000244",
+          "venueId": "SC-016195",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 1981
+          "yearOpened": 1998
         },
         {
-          "venueId": "SC-000250",
+          "venueId": "SC-C0233",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2021
+          "yearOpened": 1995
         },
         {
-          "venueId": "SC-000269",
+          "venueId": "SC-C0420",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2010
+          "yearOpened": 2005
         },
         {
-          "venueId": "SC-000288",
+          "venueId": "SC-C0675",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 1997
         },
         {
-          "venueId": "SC-000289",
+          "venueId": "SC-C1291",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2023
         },
         {
-          "venueId": "SC-000314",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-000322",
+          "venueId": "SC-C1426",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2012
         },
         {
-          "venueId": "SC-000327",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-000337",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "SC-000356",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-000401",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1982
-        },
-        {
-          "venueId": "SC-000534",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1989
-        },
-        {
-          "venueId": "SC-000573",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1992
-        },
-        {
-          "venueId": "SC-000612",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2019
-        },
-        {
-          "venueId": "SC-000660",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-000710",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1989
-        },
-        {
-          "venueId": "SC-000761",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "SC-000799",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1994
-        },
-        {
-          "venueId": "SC-000887",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2002
-        },
-        {
-          "venueId": "SC-000934",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-000976",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-000979",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-000992",
+          "venueId": "SC-C1489",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 1993
         },
         {
-          "venueId": "SC-001086",
+          "venueId": "SC-SM-04176",
+          "fieldsChanged": [
+            "yearOpened"
+          ],
+          "yearOpened": 2003
+        },
+        {
+          "venueId": "SC-SM-04262",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2014
         },
         {
-          "venueId": "SC-001109",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
-        },
-        {
-          "venueId": "SC-001142",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-001164",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1994
-        },
-        {
-          "venueId": "SC-001208",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2021
-        },
-        {
-          "venueId": "SC-001223",
+          "venueId": "SC-SM-04265",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2014
         },
         {
-          "venueId": "SC-001236",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-001242",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1973
-        },
-        {
-          "venueId": "SC-001243",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1997
-        },
-        {
-          "venueId": "SC-001244",
+          "venueId": "SC-SM-04335",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2005
         },
         {
-          "venueId": "SC-001245",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1989
-        },
-        {
-          "venueId": "SC-001261",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-001262",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2019
-        },
-        {
-          "venueId": "SC-001283",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-001291",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-001299",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1985
-        },
-        {
-          "venueId": "SC-001318",
+          "venueId": "SC-SM-04337",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2004
         },
         {
-          "venueId": "SC-001340",
+          "venueId": "SC-SM-04341",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 1994
+          "yearOpened": 2003
         },
         {
-          "venueId": "SC-001412",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-001421",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
-        },
-        {
-          "venueId": "SC-001429",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1956
-        },
-        {
-          "venueId": "SC-001468",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-001469",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
-        },
-        {
-          "venueId": "SC-001523",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-001528",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-001536",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1997
-        },
-        {
-          "venueId": "SC-001569",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2005
-        },
-        {
-          "venueId": "SC-001655",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2008
-        },
-        {
-          "venueId": "SC-001664",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-001667",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-001701",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
-        },
-        {
-          "venueId": "SC-001730",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2010
-        },
-        {
-          "venueId": "SC-001735",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-001761",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2019
-        },
-        {
-          "venueId": "SC-001765",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-001783",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2011
-        },
-        {
-          "venueId": "SC-001787",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-001798",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-001801",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2011
-        },
-        {
-          "venueId": "SC-001904",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-002015",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "SC-002060",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2011
-        },
-        {
-          "venueId": "SC-002835",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-003076",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-003680",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2021
-        },
-        {
-          "venueId": "SC-003800",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-003807",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-003862",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1992
-        },
-        {
-          "venueId": "SC-003895",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-005123",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-005612",
+          "venueId": "SC-SM-04364",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2000
         },
         {
-          "venueId": "SC-005645",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-005868",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-006328",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-006349",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-006353",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "SC-006426",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-006469",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2008
-        },
-        {
-          "venueId": "SC-006489",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-006497",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-006510",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-006549",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1991
-        },
-        {
-          "venueId": "SC-006577",
+          "venueId": "SC-SM-06098",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2018
         },
         {
-          "venueId": "SC-006590",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1991
-        },
-        {
-          "venueId": "SC-007222",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2021
-        },
-        {
-          "venueId": "SC-007245",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-007246",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-007290",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "SC-008030",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1998
-        },
-        {
-          "venueId": "SC-008039",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2021
-        },
-        {
-          "venueId": "SC-008771",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2011
-        },
-        {
-          "venueId": "SC-009298",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2004
-        },
-        {
-          "venueId": "SC-009359",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-009446",
+          "venueId": "SC-SM-06792",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 2012
         },
         {
-          "venueId": "SC-010265",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-011214",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-011757",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-012155",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "SC-012204",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-012208",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2019
-        },
-        {
-          "venueId": "SC-012256",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-012309",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "SC-012645",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-013547",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-013641",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-014485",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2010
-        },
-        {
-          "venueId": "SC-014673",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-014972",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-015253",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2011
-        },
-        {
-          "venueId": "SC-015527",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-015609",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-015654",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1996
-        },
-        {
-          "venueId": "SC-015770",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
-        },
-        {
-          "venueId": "SC-015800",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-015806",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2004
-        },
-        {
-          "venueId": "SC-015810",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-015988",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-016089",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2005
-        },
-        {
-          "venueId": "SC-016126",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-C0053",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-C0055",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-C0057",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C0059",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-C0063",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-C0064",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C0072",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "SC-C0073",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C0076",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-C0079",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2019
-        },
-        {
-          "venueId": "SC-C0124",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2008
-        },
-        {
-          "venueId": "SC-C0126",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-C0129",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-C0144",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1996
-        },
-        {
-          "venueId": "SC-C0213",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2004
-        },
-        {
-          "venueId": "SC-C0221",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-C0252",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-C0262",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "SC-C0284",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-C0288",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C0339",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C0342",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-C0355",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-C0390",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C0393",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-C0398",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-C0399",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C0403",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C0423",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-C0447",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-C0450",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2022
-        },
-        {
-          "venueId": "SC-C0514",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1998
-        },
-        {
-          "venueId": "SC-C0543",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "SC-C0590",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "SC-C0645",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1992
-        },
-        {
-          "venueId": "SC-C0670",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1994
-        },
-        {
-          "venueId": "SC-C0760",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C0773",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-C0857",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C0871",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "SC-C1008",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "SC-C1100",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "SC-C1232",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "SC-C1709",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C1723",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "SC-C2326",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1983
-        },
-        {
-          "venueId": "SC-C2443",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2010
-        },
-        {
-          "venueId": "SC-C2584",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-C2641",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2010
-        },
-        {
-          "venueId": "SC-C2661",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C3031",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "SC-C3157",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "SC-C3650",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-C3836",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2020
-        },
-        {
-          "venueId": "SC-SM-03846",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2008
-        },
-        {
-          "venueId": "SC-SM-04230",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "SC-SM-04319",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2008
-        },
-        {
-          "venueId": "SC-SM-04320",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1988
-        },
-        {
-          "venueId": "SC-SM-04333",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "SC-SM-04336",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2004
-        },
-        {
-          "venueId": "SC-SM-04361",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2000
-        },
-        {
-          "venueId": "SC-SM-04367",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1999
-        },
-        {
-          "venueId": "SC-SM-06695",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "SC-SM-06699",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "VN-048ae113f08be8",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
-        },
-        {
-          "venueId": "VN-0c443188942a29",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "VN-0d622bad253c60",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "VN-1e014bc478ff90",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "VN-1efe77f9a2804e",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "VN-2035b1282089fe",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "VN-23c2cdf592bb54",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "VN-4089b7d2e1a2f8",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2026
-        },
-        {
-          "venueId": "VN-45e17824a92a07",
-          "fieldsChanged": [
-            "nameEn"
-          ],
-          "nameEn": "Kalasin Plaza"
-        },
-        {
-          "venueId": "VN-47d3dd6e85fb39",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
-        },
-        {
-          "venueId": "VN-4b7077aa455e9d",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "VN-53076260c099e4",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1998
-        },
-        {
-          "venueId": "VN-580b36c73e6e3c",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "VN-5b9a9c5b96e23a",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "VN-5cfea32124d5f8",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2017
-        },
-        {
-          "venueId": "VN-6adcac70ce9604",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2026
-        },
-        {
-          "venueId": "VN-73298ae2719ef9",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
-        },
-        {
-          "venueId": "VN-76b3c63823c8d2",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "VN-76eac912c12818",
-          "fieldsChanged": [
-            "nameEn"
-          ],
-          "nameEn": "Amporn Ayutthaya"
-        },
-        {
-          "venueId": "VN-7980871440c61b",
-          "fieldsChanged": [
-            "nameEn",
-            "yearOpened"
-          ],
-          "nameEn": "ALLY Village Ramkamhaeng",
-          "yearOpened": 2024
-        },
-        {
-          "venueId": "VN-7bdb9b58f5963b",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2024
-        },
-        {
-          "venueId": "VN-7e2155ac67fe96",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "VN-84729ea268d764",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "VN-8c0476f12c71d7",
-          "fieldsChanged": [
-            "nameEn",
-            "yearOpened"
-          ],
-          "nameEn": "Green Place @ Chan Road",
-          "yearOpened": 2006
-        },
-        {
-          "venueId": "VN-8c8dffa8540ce2",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "VN-9715417f177ff3",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2002
-        },
-        {
-          "venueId": "VN-a263de54d31372",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2009
-        },
-        {
-          "venueId": "VN-aab46641076d54",
+          "venueId": "SC-SM-06793",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 1997
         },
         {
-          "venueId": "VN-b087a1c12376a4",
-          "fieldsChanged": [
-            "nameEn",
-            "yearOpened"
-          ],
-          "nameEn": "Laemtong Shopping Plaza Bangsaen",
-          "yearOpened": 1995
-        },
-        {
-          "venueId": "VN-b333a7407aa268",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2026
-        },
-        {
-          "venueId": "VN-b3aed6991e2f6e",
-          "fieldsChanged": [
-            "nameEn",
-            "yearOpened"
-          ],
-          "nameEn": "Tukcom Pattaya",
-          "yearOpened": 2004
-        },
-        {
-          "venueId": "VN-c1cf0fe0636237",
-          "fieldsChanged": [
-            "nameEn",
-            "yearOpened"
-          ],
-          "nameEn": "The Sky Ayutthaya",
-          "yearOpened": 2013
-        },
-        {
-          "venueId": "VN-c35311e456ef98",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2002
-        },
-        {
-          "venueId": "VN-c51362c077608f",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2016
-        },
-        {
-          "venueId": "VN-d78e4bb22ab251",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
-        },
-        {
-          "venueId": "VN-e527bfc425e4c8",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2015
-        },
-        {
-          "venueId": "VN-e9325a1c9a40bb",
-          "fieldsChanged": [
-            "nameEn"
-          ],
-          "nameEn": "Suanluang Square"
-        },
-        {
-          "venueId": "VN-f2470bfdd7a9f2",
+          "venueId": "VN-031229c0f13efb",
           "fieldsChanged": [
             "yearOpened"
           ],
           "yearOpened": 1997
         },
         {
-          "venueId": "VN-f8b012bd23e8dc",
+          "venueId": "VN-1d8328e8ae05f9",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2004
+          "yearOpened": 2024
         },
         {
-          "venueId": "VN-fc8f0e850b7597",
+          "venueId": "VN-bd0ea0790f7b88",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2019
+          "yearOpened": 2001
         },
         {
-          "venueId": "VN-fd5bf3d74a11f3",
+          "venueId": "VN-d21092cf23784a",
           "fieldsChanged": [
             "yearOpened"
           ],
-          "yearOpened": 2026
+          "yearOpened": 1972
         }
       ],
       "registryRows": {
-        "previous": 11671,
+        "previous": 11686,
         "now": 11686
       },
       "note": "rows the registry gained after the audit asOf and fields no part of the accounting reads; the coverage counts above are still the audit's own (asOf), and the next private audit reads these rows"
@@ -1869,6 +294,12 @@
         "previousCoreSha256": "300f172e24088cdc8d6db5dda5e094ec31c2e542c1847682509d7842769de695",
         "coreSha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a",
         "rowsChanged": 19
+      },
+      {
+        "on": "2026-12-14",
+        "previousCoreSha256": "ea22d6d7cc58e71592afc6656e3fa581365dc5532cf14d50fd889d87cfca2f7a",
+        "coreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+        "rowsChanged": 229
       }
     ]
   }
