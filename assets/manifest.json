@@ -247,6 +247,11 @@
       "bytes": 13812
     },
     {
+      "path": "assets/tenant-logos/056f0cfa70fcf15595a8.png",
+      "sha256": "056f0cfa70fcf15595a89b976fdbbc63b079c86a9bfd0495cfe9df844b3cd8b5",
+      "bytes": 113765
+    },
+    {
       "path": "assets/tenant-logos/0599da873cea9930a48a.jpg",
       "sha256": "0599da873cea9930a48a7c9c9bf71ea7b8e8c685939b46659e55e74951295ca6",
       "bytes": 35444
@@ -702,6 +707,11 @@
       "bytes": 9685
     },
     {
+      "path": "assets/tenant-logos/1ca18de4d1fd69149d5f.jpg",
+      "sha256": "1ca18de4d1fd69149d5fdcb28c6e23dd8015b895923b521ca9478ccfd2fa4526",
+      "bytes": 127669
+    },
+    {
       "path": "assets/tenant-logos/1ca555a0afb40f227f89.png",
       "sha256": "1ca555a0afb40f227f89d8c39695918c592ce8a71a91cf5992aad28f9833f746",
       "bytes": 4302
@@ -785,6 +795,11 @@
       "path": "assets/tenant-logos/2281c20f425a36d3cd19.png",
       "sha256": "2281c20f425a36d3cd19cffa07785782907b5552a74a612a9e3bdf9c28850254",
       "bytes": 80330
+    },
+    {
+      "path": "assets/tenant-logos/229efa5d2a01850f34da.jpg",
+      "sha256": "229efa5d2a01850f34da1d027eb50fb267b368dfd4d7ce993f17e848f6e8ffcd",
+      "bytes": 94024
     },
     {
       "path": "assets/tenant-logos/235906759438bc8979c9.jpg",
@@ -987,6 +1002,11 @@
       "bytes": 12305
     },
     {
+      "path": "assets/tenant-logos/2c9fb15e64e692f1154e.png",
+      "sha256": "2c9fb15e64e692f1154e507863d740b68f7b7fbca912289547170caed667d6a8",
+      "bytes": 109067
+    },
+    {
       "path": "assets/tenant-logos/2d020e97288b661df534.png",
       "sha256": "2d020e97288b661df534949c04b6661470402950f3ac237c780391712364d18e",
       "bytes": 435271
@@ -1022,6 +1042,11 @@
       "bytes": 130912
     },
     {
+      "path": "assets/tenant-logos/2e652d6433fbbf55d1a2.png",
+      "sha256": "2e652d6433fbbf55d1a270be3f71afc04af2bab998832d162a1b07af0966d880",
+      "bytes": 17284
+    },
+    {
       "path": "assets/tenant-logos/2e9e8f9e910ec3c29b74.png",
       "sha256": "2e9e8f9e910ec3c29b7486a712fe357f486b8ad312a464d25011e33ac5f7fd5f",
       "bytes": 151596
@@ -1052,6 +1077,11 @@
       "bytes": 71233
     },
     {
+      "path": "assets/tenant-logos/2f8a3466ec2ba5b666bd.jpg",
+      "sha256": "2f8a3466ec2ba5b666bd7fe588f1e8267e45262f825c9b809beeae46280aadb3",
+      "bytes": 37177
+    },
+    {
       "path": "assets/tenant-logos/2f9d635658e3c3eacc96.jpg",
       "sha256": "2f9d635658e3c3eacc960cba97658835162c4c954b6bf863258d434ffa2ec780",
       "bytes": 80670
@@ -1070,6 +1100,11 @@
       "path": "assets/tenant-logos/308e1db7594b9276b73a.png",
       "sha256": "308e1db7594b9276b73aaf31f865143a3d2cf87f711dd29f43271f1689038f90",
       "bytes": 13429
+    },
+    {
+      "path": "assets/tenant-logos/31270f2be90ad5a54481.png",
+      "sha256": "31270f2be90ad5a54481cd6a1a78f194608eee1ff4cd37f93a2209ca67165139",
+      "bytes": 21694
     },
     {
       "path": "assets/tenant-logos/3136e4c930d3ca2d6ed7.jpg",
@@ -1250,6 +1285,11 @@
       "path": "assets/tenant-logos/3b80417cc9de2a7eb61f.png",
       "sha256": "3b80417cc9de2a7eb61fa245e4c9999b1001190cf245d66595a1ce062cddd4f5",
       "bytes": 3879
+    },
+    {
+      "path": "assets/tenant-logos/3b9647391deba352b6bc.png",
+      "sha256": "3b9647391deba352b6bc22c06b52e21bb916c64ecc0dcc69bde84019d6572175",
+      "bytes": 23240
     },
     {
       "path": "assets/tenant-logos/3ba0a5ea26fec2b9f0bf.png",
@@ -1452,6 +1492,11 @@
       "bytes": 5212
     },
     {
+      "path": "assets/tenant-logos/4709b81e67afdfa92f86.png",
+      "sha256": "4709b81e67afdfa92f8610c8cb286c350a5c4bad5462a46934e0344d50738dc9",
+      "bytes": 8386
+    },
+    {
       "path": "assets/tenant-logos/474383e500e051575f0c.svg",
       "sha256": "474383e500e051575f0cd2953323b79b2e32baced04eb14fa19cdf66312d79c6",
       "bytes": 4401
@@ -1585,6 +1630,11 @@
       "path": "assets/tenant-logos/4daaaa2400a92eea8e77.svg",
       "sha256": "4daaaa2400a92eea8e77e7ae2f33c22a3d0cc1264081e6de04588e473e57a6f7",
       "bytes": 17446
+    },
+    {
+      "path": "assets/tenant-logos/4dce44238b187bfe22c3.jpg",
+      "sha256": "4dce44238b187bfe22c3081e69e1bb5bc5b73e10e49294d9c659e3ca11bc2bd1",
+      "bytes": 57904
     },
     {
       "path": "assets/tenant-logos/4e03880de0dc22f95f1a.svg",
@@ -1887,6 +1937,11 @@
       "bytes": 8826
     },
     {
+      "path": "assets/tenant-logos/5feb45a4f5a4ae6bcaaf.png",
+      "sha256": "5feb45a4f5a4ae6bcaafbd95a50bc65011a1c057f8120023b2bebe1dcc43cd13",
+      "bytes": 7934
+    },
+    {
       "path": "assets/tenant-logos/6010a577fd1648a3c08d.png",
       "sha256": "6010a577fd1648a3c08d903199b66abe938e37a4b9853d4a391878e705390be0",
       "bytes": 58022
@@ -2150,6 +2205,11 @@
       "path": "assets/tenant-logos/72ef159cf4a33405af7b.webp",
       "sha256": "72ef159cf4a33405af7b5dda401f600236313d7bcde11e317e7c01237bd38d38",
       "bytes": 72658
+    },
+    {
+      "path": "assets/tenant-logos/732333530de1174569c0.jpg",
+      "sha256": "732333530de1174569c0086ac6b20ec746da9394da457ca819912e445efeae2a",
+      "bytes": 66262
     },
     {
       "path": "assets/tenant-logos/735b5bf0bf2eb7a40c3d.png",
@@ -2742,6 +2802,11 @@
       "bytes": 44057
     },
     {
+      "path": "assets/tenant-logos/8e96e579f7536efe44e6.png",
+      "sha256": "8e96e579f7536efe44e67176a1af1d0989cdf013222d869752099e7cfc03f2fd",
+      "bytes": 10237
+    },
+    {
       "path": "assets/tenant-logos/8eab38dc7540a0e14b81.jpg",
       "sha256": "8eab38dc7540a0e14b8195ef2019eb23c1513f0413f7170faa2bb6ca56f5afa5",
       "bytes": 10043
@@ -3035,6 +3100,11 @@
       "path": "assets/tenant-logos/9cfd9d8e1c2790796839.jpg",
       "sha256": "9cfd9d8e1c2790796839e810f9630b9a11620aacf273e22ecb01d8d48a3e3b9b",
       "bytes": 38002
+    },
+    {
+      "path": "assets/tenant-logos/9dcc8a0da31dbcfb53e0.png",
+      "sha256": "9dcc8a0da31dbcfb53e0668e614e44dc8bddba66c37b853d005fa2bc9c6f4092",
+      "bytes": 75870
     },
     {
       "path": "assets/tenant-logos/9de97588ca5f36e8f794.svg",
@@ -4237,6 +4307,11 @@
       "bytes": 2374
     },
     {
+      "path": "assets/tenant-logos/e416b613728086ff8369.png",
+      "sha256": "e416b613728086ff836924aaa5c00380358fcf72c9599ffaef77ed08fd10b91c",
+      "bytes": 9940
+    },
+    {
       "path": "assets/tenant-logos/e4f93deb71f7099a9126.svg",
       "sha256": "e4f93deb71f7099a91265abfe4d4e09447fb4c098f5a3f2af235d2109c345d83",
       "bytes": 1521
@@ -4430,6 +4505,11 @@
       "path": "assets/tenant-logos/ed3af073ab88748bba36.jpeg",
       "sha256": "ed3af073ab88748bba3684699e5318470410f0ddcd34b4c9d10ef9d598f6b908",
       "bytes": 10986
+    },
+    {
+      "path": "assets/tenant-logos/ed8a7d4c604beee3403b.png",
+      "sha256": "ed8a7d4c604beee3403b01e9f167f8b391a7c0c272257c0d14b3772daa0a565a",
+      "bytes": 3244
     },
     {
       "path": "assets/tenant-logos/ed928122583df47f7a64.svg",
@@ -4762,11 +4842,6 @@
       "bytes": 56740
     },
     {
-      "path": "assets/venue-logos-family/88c9bfd02d75ea889881.svg",
-      "sha256": "88c9bfd02d75ea889881e7664a6271431079360a516a92538e985ecf98a909a7",
-      "bytes": 3416
-    },
-    {
       "path": "assets/venue-logos-family/9470ddb5eb888f04584a.png",
       "sha256": "9470ddb5eb888f04584a7f54f99773db0ff1b080c5f41ca6f041b62e951488f0",
       "bytes": 28599
@@ -4818,8 +4893,8 @@
     },
     {
       "path": "assets/venue-logos-manifest.json",
-      "sha256": "af0533a9cf4ec3f9ee9c530efdc985528bf71401d7e005356bf48e845da9acb4",
-      "bytes": 32133
+      "sha256": "5081c85900f277dbe212abae78dce6d3d820521f93cb435cc1d87c0683cfe749",
+      "bytes": 32361
     },
     {
       "path": "assets/venue-logos/center-one.jpg",
@@ -5122,6 +5197,11 @@
       "bytes": 5994
     },
     {
+      "path": "assets/venue-logos/lotuss--88c9bfd02d75.svg",
+      "sha256": "88c9bfd02d75ea889881e7664a6271431079360a516a92538e985ecf98a909a7",
+      "bytes": 3416
+    },
+    {
       "path": "assets/venue-logos/mall-bangkae.jpeg",
       "sha256": "4224f1181abdf19c762133eaec9f0cb1cb8204f64625c909747982e40d615db7",
       "bytes": 6641
@@ -5398,13 +5478,13 @@
     },
     {
       "path": "data/venue-logo-links.json",
-      "sha256": "db8ceb685edf1c1dbf5170b0dcfe1d6dc525b4d52865fe56f2a6317e74e1b0e1",
-      "bytes": 13628
+      "sha256": "e6b397bc2019610bac7c015eae5a7aea4c8725b999249616b3494e7cc44039ad",
+      "bytes": 13239
     },
     {
       "path": "data/venue-logos.json",
-      "sha256": "a05b7637874d5f2bfd915abd9162712ae53a193c3befb0cec7f12ab450f064df",
-      "bytes": 60102
+      "sha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a",
+      "bytes": 60658
     }
   ]
 }
