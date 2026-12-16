@@ -378,7 +378,7 @@ const shopMeta = () => state.tenantIndex?.meta || null;
  * (0.17.0 · TS-29) Centres by year opened, put together once from the rows the page holds (js/opened-view.js): the
  * operating shopping centres, community malls and outlets the register counts, with their coverage.
  */
-const openedState = () => (state.opened ||= openedDocs(state.all, {asOf: state.data.meta?.asOf || '', provinceOf: rowProvince}));
+const openedState = () => (state.opened ||= openedDocs(state.all, {asOf: state.data.meta?.yearOpenedAsOf || state.data.meta?.asOf || '', provinceOf: rowProvince}));
 function openedName(at, lang = LANG) {
   if (at === 'TH') return lang === 'en' ? 'Thailand' : 'ประเทศไทย';
   const [code, , district] = at.split('/');
