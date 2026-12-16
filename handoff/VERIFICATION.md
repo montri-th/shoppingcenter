@@ -951,3 +951,13 @@ Owner request 30 Oct 2026 06:23 (“map fitness กับ venue ตาม https:
 - `npm test` 400 ข้อ ผ่าน 400 · `data/venues.json` และทุกชั้นของรอบศูนย์นี้ไม่เปลี่ยน
 - **ไม่ได้วาดหน้าในเครื่อง:** ตู้ทำงานโหลดไทล์แผนที่ไม่ได้ (proxy) และอาคารที่ไฮไลต์มาจากไทล์ จึงตรวจไทยและอังกฤษ จอกว้างและ 390 px บนหน้าจริงหลังเผยแพร่
 
+## 0.16.3 — Observed release `80ad4ef` (`20261216-r1`, 16 Dec 2026 ICT)
+
+- Pull request #75 merged (`80ad4efed00d465576160ccfd434773d06d389c8`). GitHub Pages served `index.html` with `?v=20261216-r1` about 60 s after the merge. `npm run handoff:manifest`: 2,738 files; `npm run verify:live`: 2,617 ok, 1 failed — `assets/manifest.json`, which the manifest step regenerated because 0.16.1 added tenant logos without it; this commit carries the regenerated file.
+- citymeter.pages.dev: citymeter-pages-deploy run 49698468084 (workflow_dispatch, 02:05:51Z, success); `/release.json` `assembledAt` 2026-12-16T02:06:27Z · shoppingcenter commit `80ad4efed00d…` · version 0.16.3 · cache tag `20261216-r1` · shell 0.7.3. In the owner's Chrome, `data/venue-sites.json` fetched from the live origin with `no-store` matches its SHA-256 (`c91e129d9be3…`).
+- Live page, the owner's Chrome 1568 × 749, dark theme, Thai, `?d=shoppingCenter&e=venue:SC-007290`: the big blue mass is the main Future Park Rangsit building; the page draws 6 OpenStreetMap parts for 4 buildings — the car park the pin stands in (about 4,036 m², match `inside`) and the site parts of ZPELL (two parts, about 23,128 and 2,119 m²), the main building (two parts, about 66,076 and 9,450 m²) and Big C (about 19,020 m²) — and the panel reads “ทั้งโครงการ 4 อาคาร”. No building outside the four is drawn for the venue.
+- Thai in a same-origin frame 390 × 844 (`lean=phone`, after “ดูรายละเอียด”): “ทั้งโครงการ 4 อาคาร” · scroll width 390. English in a frame 390 × 844 (`lang=en&lean=phone`, after “Details”): title “Future Park & Zpell · CityMETER” · “…whole project: 4 buildings” · `window.__citymeterI18n.missing` empty · scroll width 390. English in the owner's tab 1710 × 817: “…whole project: 4 buildings”, the same 6 parts.
+- In one English frame of 1440 × 800 laid over the page, the page drew the 18 CityMETER Building V4 buildings of the site instead of the OpenStreetMap outlines and read “whole project: 18 buildings” at every read from 8 to 36 s; the same views in the tab itself drew the OSM outlines. The buildings are those of the same project either way.
+- Methods tab: not updated — the drawing method did not change.
+- Not checked: a real phone, a screen reader, the light theme on the live site.
+
