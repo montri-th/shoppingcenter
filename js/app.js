@@ -40,6 +40,7 @@ import './lang.js';
 import {registerDataNames, noteDetail, noteRoster, noteBrands, notePending} from './lang.js';
 import {GROUPS, GROUP_SETS, DEFAULT_GROUP, STATUS_FILTERS, PROVINCES, provinceByCode, filterVenues, groupMatches, summarize, hasPoint, rowProvince, prepareRows, applyShopLists, operatorRanking, districtWord, groupById, groupLabel, contextState, BANGKOK} from './model.js';
 import {openedDocs, openedSection} from './opened-view.js';
+import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {LANG} from './shell/i18n.js';
 import {parseStations, attachNearestStations, nearRail, rowsNearStation, installStationLayer, STATION_RADIUS_M, STATION_LAYERS} from './stations.js';
 import {indexDistricts, summarizeDistricts, districtsInScope, districtLabel} from './areas.js';
@@ -91,6 +92,8 @@ const mobilePortrait = () => matchMedia('(max-width: 760px) and (orientation: po
 const THEME_KEY = 'citymeter-shoppingcenter-theme';
 
 const state = {
+  // (0.18.0 · TS-68) how the area has changed: the Administrative Area files loaded so far, the view and the range chip
+  context: {docs: new Map(), loading: new Set(), failed: new Set(), view: '', chip: ''},
   data: null, all: [], byId: new Map(), districts: new Map(), districtGeo: null, provinceGeo: null, buildingData: null, pending: null,
   scopeRows: [], baseRows: [], rows: [], insight: null, districtModel: null, provinceModel: null,
   view: 'rank', page: 0,
@@ -383,6 +386,31 @@ function openedName(at, lang = LANG) {
   const p = provinceByCode(code);
   return (lang === 'en' ? p?.en : p?.th) || code;
 }
+/**
+ * (0.18.0 · TS-68) How the area has changed: the context Administrative Area publishes (population of the district,
+ * province or country by month; the province's births and deaths, registered moves, people employed and electricity
+ * by year), one chart at a time (js/context-trends.js). Starts the load the view on show still needs.
+ */
+function contextHTML(at) {
+  const c = state.context;
+  const view = viewFor(at, c.view);
+  loadContext(view.id, contextFile(view.id, at));
+  return contextSection(c.docs, at, {view: c.view, chip: c.chip, nameOf: openedName, lang: LANG, pending: c.loading, failed: c.failed});
+}
+/** Fetch one context file once; a 404 is a site that does not carry Administrative Area, and the section stays away. */
+function loadContext(view, file) {
+  const c = state.context;
+  if (c.docs.has(file) || c.loading.has(file) || c.failed.has(file)) return;
+  c.loading.add(file);
+  fetchJSON(file, {timeout: 90000})
+    .then(json => {
+      const doc = contextDoc(view, json);
+      if (!validContext(view, doc)) throw new Error(`Invalid trend file ${file}`);
+      c.docs.set(file, doc);
+    })
+    .catch(e => { c.failed.add(file); console.warn('context trend', e); })
+    .finally(() => { c.loading.delete(file); if (state.data) renderPanel(); });
+}
 function renderPanel() {
   const view = $('panel-view');
   const mode = state.panel.mode;
@@ -397,7 +425,8 @@ function renderPanel() {
     const area = state.districtModel.areas.find(a => a.id === d.code) || {...d, count: 0, density: 0};
     const rank = ranked.findIndex(a => a.id === d.code) + 1;
     const profile = buildDistrictProfile({area, rows: state.baseRows, rank, of: ranked.length, ...statusRows({district: d.code, province: ''})});
-    html = renderDistrict(profile, {asOf, shops: shopMeta()}) + openedSection(openedState(), `${d.province}/D/${d.code}`, {nameOf: openedName, lang: LANG});
+    html = renderDistrict(profile, {asOf, shops: shopMeta()}) + openedSection(openedState(), `${d.province}/D/${d.code}`, {nameOf: openedName, lang: LANG})
+      + contextHTML(`${d.province}/D/${d.code}`);
     cardHtml = mapCardDistrict(profile); cardLabel = 'เขตที่เลือก';
   } else if (mode === 'venue') {
     const v = currentVenue();
@@ -437,7 +466,7 @@ function renderPanel() {
     const provinces = (state.provinceModel?.provinces || []).filter(p => p.count > 0).sort((a, b) => b.count - a.count);
     html = renderOverview({insight, model, focusMode: focusMode(), readCode: f.province || (focusMode() === 'none' ? '' : readCode), national: !f.province, subject: subjectWord(), asOf, provinces, shops: shopMeta(), transit: state.stationMeta,
       others: otherTypes(f, f.province || (focusMode() === 'none' ? '' : readCode))});
-    html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG});
+    html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG}) + contextHTML(f.province || 'TH');
     cardHtml = mapCardAha(insight, {mode: focusMode(), subject: subjectWord()});
   }
   disposeLocaleChart();
@@ -1164,6 +1193,16 @@ function clearFilter(key) {
 }
 
 function onPanelAction(event) {
+  // (0.18.0 · TS-68) the switch of the area's views and the range chips of the view on show
+  const ctxView = event.target.closest('#ctx-trend [data-context-view]');
+  const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
+  if (ctxView || ctxChip) {
+    if (ctxView) { state.context.view = ctxView.dataset.contextView; state.context.chip = ''; } else state.context.chip = ctxChip.dataset.trendChip;
+    renderPanel();
+    const key = ctxView ? `[data-context-view="${CSS.escape(ctxView.dataset.contextView)}"]` : `[data-trend-chip="${CSS.escape(ctxChip.dataset.trendChip)}"]`;
+    document.querySelector(`#ctx-trend ${key}`)?.focus({preventScroll: true});
+    return;
+  }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const {action, id} = target.dataset;

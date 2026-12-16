@@ -1110,6 +1110,23 @@ The regression fixture reproduces the duplicated main footprint before the corre
 - สองกราฟ: แท่งรายปีพร้อมสรุปรายทศวรรษ และเส้นสะสม · ไม่มีคำบอกทิศทาง เพราะปีที่เปิดไม่ได้บอกว่าพื้นที่ค้าปลีกโตขึ้น
 - ข้อมูลรุ่นนี้ (`data/venues.json` ณ 14 ธ.ค. 2569): นับ 526 แห่ง รู้ปีที่เปิด 268 แห่ง (ปี 1956–2026) · ปีที่ ChatGPT เติมในชีตเมื่อ 16 ธ.ค. 2569 จะเข้ามาในการสร้างข้อมูลรอบถัดไป
 
+## 41. พื้นที่นี้เปลี่ยนไปอย่างไร (0.18.0 · time-series plan TS-68, at the owner's request)
+
+ภาพรวมของประเทศหรือจังหวัด และหน้าของเขต/อำเภอ ปิดท้ายด้วยแนวโน้มของพื้นที่ (`js/context-trends.js` ไฟล์เดียวกับ Commercial District) อ่านไฟล์ที่ CityMETER Administrative Area เผยแพร่บนเว็บเดียวกัน ไม่เรียก production
+
+| มุมมอง | ไฟล์ของ Administrative Area | ระดับที่อ่าน | ช่วง |
+|---|---|---|---|
+| คนในทะเบียน | `population-pack/<จังหวัด>.json` → `population` | ตัวพื้นที่เอง (เขต/อำเภอ จังหวัด หรือประเทศ) รายเดือน เทียบพื้นที่ที่ใหญ่กว่า | ม.ค. 2556 ถึงเดือนล่าสุด |
+| เกิดและตาย | `births-deaths.json` | จังหวัด รายปี อ่านทีละส่วน | 2554–2568 |
+| ย้ายเข้าและออก | `moves.json` | จังหวัด รายปี (ไม่มีมุมมองนี้ที่ระดับประเทศ) | 2564–2568 |
+| ผู้มีงานทำ | `employment.json` | จังหวัด รายปี เฉลี่ย 4 ไตรมาส (ค่าประมาณจากการสำรวจ) | 2563–2567 |
+| ไฟฟ้าบ้าน · ไฟฟ้ากิจการ | `electricity-residential.json` · `electricity-business.json` | จังหวัด รายปี | 2561–2566 |
+
+- เป็นบริบทของพื้นที่ ไม่ใช่ตัวเลขของศูนย์การค้า: นับคนในทะเบียน การเกิด การตาย การแจ้งย้ายทะเบียน ผู้มีงานทำ และไฟฟ้าที่จำหน่าย ไม่บอกจำนวนลูกค้า คนเดิน หรือยอดขาย
+- หน้าเขต/อำเภออ่านคนในทะเบียนของเขตนั้น ส่วนมุมมองรายปีอ่านระดับจังหวัดและบอกไว้เหนือกราฟ (“ข้อมูลระดับจังหวัด · …”)
+- ทีละกราฟ แต่ละกราฟใช้หน่วยของตัวเอง ไม่วางสองชุดบนแกนเดียว · มีตารางหลัง “ดูเป็นตาราง” · บรรทัดที่มาบอกแหล่ง วันที่อ่าน หน่วย และขอบเขต
+- เว็บที่ไม่มี Administrative Area (ไฟล์ตอบ 404) ไม่แสดงส่วนนี้ · มุมมองที่ยังโหลดหรือโหลดไม่สำเร็จบอกตรง ๆ และปุ่มสลับยังอยู่
+
 ## Additional dated MLA membership evidence — 26 October 2026
 
 The PARC MLA crosswalk covers the project and15 competitors. Original venue/store source populations remain separate from this additional dated evidence. New venue identities are exact named project matches, never a nearest retailer or market. Current selected points win over older MLA alternatives; the newly selected Bangkok Mall point is a project-site reference, not an entrance or footprint. Dadfa’s leased-retail project supports historical definition with current operation unconfirmed. JAS has primary corporate portfolio and exact component-address evidence; approximately19,850sqm is reported leasable area, not surveyed area. PADDIO remains a future project: construction year, Zone1/2 area and floors do not become an actual opening date or whole-site GFA.
