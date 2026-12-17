@@ -24,7 +24,11 @@ ridership (entries and exits per Airport Rail Link station and month, CSV of the
 (Transit data/transit.json, matched by canonicalStopId) · opd, ipd (Hospital data/trend/opd-visits-facilities.json and
 ipd-cases-facilities.json, matched by the facility's main code) · permits (land allocation permits per DOL record, CSV
 of the research tab's copy) · estate-records, estate-points (Housing Estate data/records.json and
-data/record-points.json, matched by the record id).
+data/record-points.json, matched by the record id) · uni-students, uni-match, universities (first-semester students per
+reporting unit, the extract sheet's matching table, University data/universities.json: a unit counts at its campus
+point when it has exactly one) · hotel-rooms, hotel-match, hotels (Uthai Thani's hotel register, the matching table,
+Hotel data/hotels.json). The two matching tables were made name by name with evidence on every row, at the owner's
+request; every other input is matched by id.
 A facility's patients count only when it has a figure in every fiscal year (as the Hospital demo adds up an area). A
 permit counts at the point production draws for its record, except where more records than SHARED_MAX share one point
 (such a point may stand for an area, not an estate).
@@ -59,6 +63,8 @@ CENTRE_GROUPS = ('mall', 'community', 'outlet')
 PATIENT_YEARS = ['2022', '2023', '2024', '2025']  # Thai fiscal years 2565–2568 (October–September)
 PERMIT_MEASURE = 'land_office_date'  # the date beside the request number in the land office part of the DOL page
 SHARED_MAX = 10
+UNI_YEARS = ['2020', '2021', '2022', '2023', '2024', '2025']  # academic years 2563–2568, first semester
+HOTEL_YEARS = ['2023', '2024', '2025']
 
 INPUTS = {
     'students': {'file': 'students.csv.gz', 'kind': 'csv',
@@ -105,6 +111,28 @@ INPUTS = {
                       'th': 'จุดที่ CityMETER production วาดให้แต่ละระเบียนจัดสรร (ไฟล์ของเดโม Housing Estate)',
                       'en': 'The point CityMETER production draws for each DOL record (the Housing Estate demo file)',
                       'short': ['เดโม Housing Estate', 'the Housing Estate demo']},
+    'uni-students': {'file': 'uni-students.csv.gz', 'kind': 'csv',
+                     'th': 'กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม · แฟ้มนักศึกษารายหน่วยรายงาน (ชีตวิจัย University แท็บ 50_PLACE_HISTORY_STUDENTS)',
+                     'en': 'Ministry of Higher Education, Science, Research and Innovation · student files by reporting unit (University research sheet)',
+                     'short': ['กระทรวงการอุดมศึกษาฯ', 'Ministry of Higher Education']},
+    'uni-match': {'file': 'uni-match.csv.gz', 'kind': 'csv',
+                  'th': 'ตารางจับคู่หน่วยรายงานกับรหัสเดโม University ทีละแถวพร้อมหลักฐาน (ชีต extract แท็บ XW_UNIVERSITY)',
+                  'en': 'Reporting units matched to University demo ids row by row with evidence (extract sheet)',
+                  'short': ['ตารางจับคู่ University', 'University matching table']},
+    'universities': {'file': 'universities.json.gz', 'kind': 'json',
+                     'th': 'หน่วยรายงานและจุดวิทยาเขตจากไฟล์ของเดโม University', 'en': 'Reporting units and campus points from the University demo',
+                     'short': ['เดโม University', 'the University demo']},
+    'hotel-rooms': {'file': 'hotel-rooms.csv.gz', 'kind': 'csv',
+                    'th': 'ทะเบียนโรงแรมของจังหวัดอุทัยธานี · จำนวนห้องพัก (ชีตวิจัย Hotel แท็บ 52_PLACE_HISTORY_REGISTRY)',
+                    'en': "Uthai Thani's hotel register · rooms (Hotel research sheet)",
+                    'short': ['ทะเบียนโรงแรมจังหวัดอุทัยธานี', "Uthai Thani's hotel register"]},
+    'hotel-match': {'file': 'hotel-match.csv.gz', 'kind': 'csv',
+                    'th': 'ตารางจับคู่โรงแรมในทะเบียนกับรหัสเดโม Hotel ทีละแถวพร้อมหลักฐาน (ชีต extract แท็บ XW_HOTEL)',
+                    'en': 'Registered hotels matched to Hotel demo ids row by row with evidence (extract sheet)',
+                    'short': ['ตารางจับคู่ Hotel', 'Hotel matching table']},
+    'hotels': {'file': 'hotels.json.gz', 'kind': 'json',
+               'th': 'จุดโรงแรมจากไฟล์ของเดโม Hotel', 'en': 'Hotel points from the Hotel demo',
+               'short': ['เดโม Hotel', 'the Hotel demo']},
 }
 
 SERIES = {
@@ -127,6 +155,16 @@ SERIES = {
                        'kind': 'opened', 'place': ['ศูนย์', 'centers'], 'input': 'venues', 'points': [], 'placed': 'centres',
                        'define': ['ศูนย์การค้า คอมมูนิตี้มอลล์ และเอาต์เล็ตที่ยังเปิดอยู่ในทะเบียน ตามปีที่เปิด ไม่ใช่จำนวนที่มีในแต่ละปี เพราะไม่รู้แห่งที่ปิดไปแล้ว',
                                   'Shopping centers, community malls and outlets operating in the register, by the year they opened; not how many stood in a year, as those that closed are not known']},
+    'uni-students': {'th': 'นักศึกษามหาวิทยาลัย (ภาคการศึกษาที่ 1)', 'en': 'University students (first semester)', 'unit': 'คน', 'unitEn': 'students',
+                     'kind': 'yearly', 'complete': True, 'start': UNI_YEARS[0], 'end': UNI_YEARS[-1], 'place': ['หน่วยรายงาน', 'reporting units'],
+                     'input': 'uni-students', 'points': ['uni-match', 'universities'], 'placed': 'units',
+                     'define': ['นักศึกษาตามแฟ้มนักศึกษาของกระทรวงการอุดมศึกษาฯ ภาคการศึกษาที่ 1 ของปีการศึกษา 2563–2568 (ภาคเดียวที่มีครบทุกปี) รายหน่วยรายงาน (มหาวิทยาลัยหรือวิทยาเขต) นับ ณ จุดวิทยาเขตที่หน่วยนั้นผูกไว้ในเดโม University เฉพาะหน่วยที่ผูกกับวิทยาเขตเดียว ไม่ใช่ที่อยู่ของนักศึกษา · รวมเฉพาะหน่วยที่มีตัวเลขครบทุกปี เพื่อให้เส้นเป็นชุดหน่วยเดียวกันทุกปี · หน่วยจับคู่ด้วยตารางที่ทำทีละแถวพร้อมหลักฐาน ชื่อตรงกันหรือมีหลักฐานว่าเปลี่ยนชื่อ',
+                                'Students in the Ministry of Higher Education student files, first semester of academic years 2020–2025 (the only semester every year has), by reporting unit (a university or campus), counted at the campus point the University demo ties the unit to, only units tied to one campus; not where students live · only units with a figure in every year are added, so the line follows one set of units · units matched with a table made row by row with evidence, same name or a documented renaming']},
+    'hotel-rooms': {'th': 'ห้องพักตามทะเบียนโรงแรม (อุทัยธานี)', 'en': 'Rooms in the hotel register (Uthai Thani)', 'unit': 'ห้อง', 'unitEn': 'rooms',
+                    'kind': 'yearly', 'complete': True, 'start': HOTEL_YEARS[0], 'end': HOTEL_YEARS[-1], 'place': ['โรงแรม', 'hotels'],
+                    'input': 'hotel-rooms', 'points': ['hotel-match', 'hotels'], 'placed': 'hotels',
+                    'define': ['ห้องพักตามทะเบียนโรงแรมของจังหวัด ปี 2566–2568 แหล่งที่ใช้ได้มีเฉพาะจังหวัดอุทัยธานี นับ ณ จุดโรงแรมของเดโม Hotel · โรงแรมจับคู่ด้วยตารางที่ทำทีละแถวพร้อมหลักฐาน (ชื่อและอำเภอ)',
+                               "Rooms in the province's hotel register, 2023–2025; the usable source covers Uthai Thani only; counted at the Hotel demo's point · hotels matched with a table made row by row with evidence (name and district)"]},
     'opd-visits': {'th': 'ผู้ป่วยนอกต่อปีงบประมาณ', 'en': 'Outpatient visits per fiscal year', 'unit': 'ครั้ง', 'unitEn': 'visits',
                    'kind': 'yearly', 'complete': True, 'fiscal': True, 'start': PATIENT_YEARS[0], 'end': PATIENT_YEARS[-1],
                    'place': ['สถานพยาบาล', 'health facilities'], 'input': 'opd', 'points': ['hospitals'], 'placed': 'patients',
@@ -190,6 +228,8 @@ def rows_of(key, raw):
     if INPUTS[key]['kind'] == 'csv':
         return sum(1 for _ in csv.DictReader(io.StringIO(raw.decode('utf-8'))))
     j = json.loads(raw)
+    if 'units' in j:
+        return len(j['units']['key'])
     if 'cols' in j:
         return len(j['cols']['key'] if 'key' in j['cols'] else j['cols']['id'])
     if 'stations' in j:
@@ -322,6 +362,8 @@ def points():
         if y is not None:
             known.append(y)
         out.append((pos[0], pos[1], 'permit', {'y': y}))
+    report['units'] = matched_series(out, 'unit', 'universities', 'uni-match', ('exact_name', 'renamed'), 'uni-students', UNI_YEARS, semester='1')
+    report['hotels'] = matched_series(out, 'hotel', 'hotels', 'hotel-match', ('matched',), 'hotel-rooms', HOTEL_YEARS)
     report['permits'] = {'rows': len(years), 'placed': placed, 'sharedOut': shared, 'sharedMax': SHARED_MAX,
                          'first': min(known), 'last': max(known), 'bangkokNoDate': bkk_none}
 
@@ -365,6 +407,49 @@ def points():
         out.append((r['lat'], r['lon'], 'centre', {'id': r['id'], 'year': year}))
     report['centres'] = {'rows': n, 'placed': placed, 'asOf': vj['meta'].get('yearOpenedAsOf') or vj['meta'].get('asOf')}
     return out, report
+
+
+def matched_series(out, kind, points_key, match_key, ok, values_key, years, semester=None):
+    """Yearly figures of places matched through a matching table (row by row, with evidence) to a demo's points.
+    A demo place counts once; when two source rows give it different figures in one year, that year is left without a
+    figure (counted as a conflict); a university unit counts only when it is tied to exactly one campus point."""
+    raw, _ = cached(points_key)
+    j = json.loads(raw)
+    pos = collections.defaultdict(list)
+    if 'units' in j:
+        keys, s = j['units']['key'], j['sites']
+        for i, ui in enumerate(s['unit']):
+            if isinstance(ui, int) and 0 <= ui < len(keys) and s['lat'][i] is not None and s['lon'][i] is not None:
+                pos[keys[ui]].append((s['lat'][i], s['lon'][i]))
+    else:
+        c = j['cols']
+        for i, k in enumerate(c['key']):
+            if c['lat'][i] is not None and c['lon'][i] is not None:
+                pos[k].append((c['lat'][i], c['lon'][i]))
+    raw, _ = cached(match_key)
+    match = {r['source_key']: r['target_key'] for r in csv.DictReader(io.StringIO(raw.decode('utf-8')))
+             if r['match_status'] in ok and r['target_key']}
+    raw, _ = cached(values_key)
+    vals = collections.defaultdict(lambda: collections.defaultdict(set))
+    for r in csv.DictReader(io.StringIO(raw.decode('utf-8'))):
+        if semester and r.get('semester') != semester:
+            continue
+        if r['value_status'] != 'measured' or not r['value'] or r['place_key'] not in match:
+            continue
+        vals[match[r['place_key']]][r['period'][:4]].add(int(float(r['value'])))
+    placed = conflicts = 0
+    for k, by in sorted(vals.items()):
+        if len(pos.get(k, ())) != 1:
+            continue
+        v = []
+        for y in years:
+            x = by.get(y, set())
+            conflicts += len(x) > 1
+            v.append(next(iter(x)) if len(x) == 1 else None)
+        if any(x is not None for x in v):
+            placed += 1
+            out.append((pos[k][0][0], pos[k][0][1], kind, {'v': v}))
+    return {'rows': len(vals), 'placed': placed, 'conflicts': conflicts}
 
 
 # ---------------------------------------------------------------- adding up one scope
@@ -437,6 +522,16 @@ def patients(members, tag):
     return {'v': [sum(p[3][tag][i] for p in full) for i in range(k)], 'n': [len(full)] * k, 'of': len(anyv)}
 
 
+def yearly(members, kind, count):
+    """The places with a figure in every year, added up (one set of places for the whole line); `of` counts those with
+    a figure in at least one year."""
+    sel = [p for p in members if p[2] == kind and any(x is not None for x in p[3]['v'])]
+    full = [p for p in sel if all(x is not None for x in p[3]['v'])]
+    if not full:
+        return None
+    return {'v': [sum(p[3]['v'][i] for p in full) for i in range(count)], 'n': [len(full)] * count, 'of': len(sel)}
+
+
 def permits(members):
     sel = [p for p in members if p[2] == 'permit']
     if not sel:
@@ -456,6 +551,10 @@ def entry(members, bkk, own=None):
         s = stock(members, view)
         if s:
             e[view] = s
+    for view, kind, count in (('uni-students', 'unit', len(UNI_YEARS)), ('hotel-rooms', 'hotel', len(HOTEL_YEARS))):
+        x = yearly(members, kind, count)
+        if x:
+            e[view] = x
     for view, tag in (('opd-visits', 'o'), ('ipd-cases', 'i')):
         x = patients(members, tag)
         if x:
