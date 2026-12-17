@@ -2,11 +2,11 @@
  "meta": {
   "schemaVersion": "1",
   "kit": "citymeter-logos 1.1.0",
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-17",
   "rule": "A venue the research registry (data/venue-logos.json) leaves without a logo takes the logo another CityMETER demo links to the same venue id (a Camera Shops or Luxury Brands centre externalId, a Fitness venue scId): one artwork with one role, else none; never by name or distance",
   "rights": "โลโก้ใช้ระบุชื่อศูนย์บนจอ ไม่เปลี่ยนการนับร้านหรือข้อมูลศูนย์ การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ",
   "inputs": {
-   "venuesSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+   "venuesSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
    "registrySha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a"
   },
   "pool": {
@@ -15,7 +15,7 @@
    "venues": 164,
    "sources": {
     "shoppingcenter": {
-     "commit": "ae9ec2e8dc53548ed4fb1e69da16b96c7ccee6f7",
+     "commit": "ebaad8961137c8b65cda6f4e98871b2c9e3cb980",
      "files": 114,
      "links": 119,
      "issues": 0
@@ -68,9 +68,7 @@
    "roleConflict": 0,
    "none": 6549
   },
-  "filesRemoved": [
-   "88c9bfd02d75ea889881.svg"
-  ]
+  "filesRemoved": []
  },
  "assets": [
   {
