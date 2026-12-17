@@ -1166,6 +1166,8 @@ the meta records each one's rows, bytes, SHA-256, where it came from and the day
 | Outpatient visits per fiscal year | health facilities CityMETER production carries, with a figure in every fiscal year | visits | fiscal years 2022–2025 (Thai 2565–2568, October–September) | the Hospital demo's `data/trend/opd-visits-facilities.json` (CityMETER production, from the Ministry of Public Health GIS Health system), matched by the facility's main code |
 | Inpatient cases per fiscal year | the same | cases | the same | the Hospital demo's `data/trend/ipd-cases-facilities.json` |
 | Land allocation records by year of request | Department of Lands land allocation records, at the point CityMETER production draws for each | records | the year of the request date, 1967–2025 | records and request dates (Housing Estate research sheet, tab `32_PLACE_HISTORY_DOL_PERMITS`, measure `land_office_date`), placed by the record id of the Housing Estate demo's `data/records.json` and `data/record-points.json` |
+| University students (first semester) | reporting units (a university or campus) tied to exactly one campus point, with a figure in every year | students | academic years 2020–2025 (Thai 2563–2568), first semester | Ministry of Higher Education student files (University research sheet, tab `50_PLACE_HISTORY_STUDENTS`), matched to the University demo's units by a matching table made row by row with evidence (extract sheet, `XW_UNIVERSITY`), placed at the unit's campus in `data/universities.json` |
+| Rooms in the hotel register (Uthai Thani) | registered hotels with a figure in every year | rooms | 2023–2025 | Uthai Thani's hotel register (Hotel research sheet, tab `52_PLACE_HISTORY_REGISTRY`), matched to the Hotel demo's hotels by a matching table made row by row with evidence (`XW_HOTEL`), placed at the hotel's point in `data/hotels.json` |
 
 Rules:
 
@@ -1198,10 +1200,19 @@ Rules:
    are records by the year of their request, never estates, homes built or sales.
 10. (0.20.0) Condominium registrations, which the owner chose on 17 Dec 2026 to count in this section only, wait: the
    Department of Lands condominium records carry neither a point nor an id shared with the condominium points the family
-   draws, so placing them needs a matching table that has not been made.
+   draws, so placing them waits for a file with each record's point that the production team is preparing.
 
-University students, hotel registrations and temple dates were collected place by place on 17 Dec 2026 but are not on
-this page yet: the university and hotel rows carry names only (a matching table with evidence on every row is being
-made at the owner's request), and the temple register has no point. The first version of this paragraph (0.19.0) said
+11. (0.21.0) University students: the first semester is the only one every academic year has (2024 and 2025 have both),
+   so the line reads it alone; a unit counts at its campus point only when the University demo ties it to exactly one
+   campus (133 of the 296 matched units), and only units with a figure in every year are added, so the line follows one
+   set of units; a year in which two source rows give one unit different figures is left without a figure. The two
+   matching tables were made name by name with evidence on every row, at the owner's request, as an exception for these
+   tables only; every other series is matched by id. Students are counted where the campus stands, not where they live.
+12. (0.21.0) Rooms in the hotel register: the usable source covers Uthai Thani only (18 hotels placed); no neighbourhood
+   outline or centre in this release reaches them, so no scope shows the series yet.
+
+Temple dates were collected place by place on 17 Dec 2026 but are not on this page: the temple register has no point.
+Factory starts and closures and condominium registrations wait for a file from the production team with each record's
+point (0.21.0: the series the factory and company demos carry are counts by area, not points). The first version of this paragraph (0.19.0) said
 the permits carried no id that places them; they carry the record id the Housing Estate demo's records use (19,753 of
 19,846).

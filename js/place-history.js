@@ -9,6 +9,7 @@
  * meta and draws it with the shared trend module (js/shell/trend.js):
  *
  *   students-obec · students-all   yearly lines, the sum over the schools with a figure that year
+ *   uni-students · hotel-rooms     yearly lines over the units or hotels a matching table places (first semester; Uthai Thani)
  *   rail-riders                    a monthly line, entries and exits at the Airport Rail Link stations here
  *   opd-visits · ipd-cases         yearly lines by fiscal year, the facilities with a figure in every year only
  *   centres-opened                 bars by the year centres opened (those operating today; not how many stood then)
@@ -24,7 +25,7 @@ import {
 } from './shell/trend.js';
 
 export const PLACES_SCHEMA = 'citymeter-place-history/1';
-export const PLACE_VIEWS = Object.freeze(['students-obec', 'students-all', 'rail-riders', 'opd-visits', 'ipd-cases', 'centres-opened', 'allocations']);
+export const PLACE_VIEWS = Object.freeze(['students-obec', 'students-all', 'uni-students', 'rail-riders', 'opd-visits', 'ipd-cases', 'hotel-rooms', 'centres-opened', 'allocations']);
 const isBars = kind => kind === 'opened' || kind === 'events';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const isCount = v => Number.isSafeInteger(v) && v >= 0;
@@ -225,7 +226,7 @@ export function placesSection(entry, meta, {title, scope, view, chip, lang = 'th
       `<button type="button" class="trend-chip" data-place-radius="${m}" aria-pressed="${m === radius.value}">${numberText(m / 1000, lang)} ${e ? 'km' : 'กม.'}</button>`).join('')}</div>`
     : '';
   const views = placeViewsOf(entry);
-  const bkk = entry.bkk === 'all' ? `<p class="hint place-history-bkk">${esc(`${e ? 'Students' : 'นักเรียน'}: ${e ? BKK_FACT[1] : BKK_FACT[0]}`)}</p>` : '';
+  const bkk = entry.bkk === 'all' ? `<p class="hint place-history-bkk">${esc(`${e ? 'School students' : 'นักเรียน'}: ${e ? BKK_FACT[1] : BKK_FACT[0]}`)}</p>` : '';
   if (!views.length) {
     const none = e ? 'No place with a point is counted here' : 'ไม่มีสถานที่ที่มีพิกัดในขอบนี้';
     return `${start}${rings}<p class="hint" data-state="no_data">${none}</p>${bkk}${healthLine(entry, meta, lang)}${methodFold(entry, meta, '', lang)}${sourceLine(meta, '', scopeWords, lang)}</section>`;
