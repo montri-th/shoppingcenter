@@ -43,7 +43,7 @@ test('a wider ring never holds fewer places; missing is never 0', () => {
     }
     for (const e of [a, b, c]) {
       for (const k of PLACE_VIEWS) {
-        if (!e[k] || meta.series[k].kind === 'opened') continue;
+        if (!e[k] || ['opened', 'events'].includes(meta.series[k].kind)) continue;
         e[k].n.forEach((n, i) => assert.equal(n === 0, e[k].v[i] === null, `${id} ${k} ${i}`));
       }
     }

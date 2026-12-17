@@ -21,7 +21,13 @@ matched by id, never by name. The school source has no school in Bangkok, so a s
 Keys: students (students per school and year, CSV) · schools (School data/schools.json) · staff (staff per health
 facility, latest round, CSV) · hospitals (Hospital data/hospitals.json) · venues (Shopping Center data/venues.json) ·
 ridership (entries and exits per Airport Rail Link station and month, CSV of the research tab's copy) · stations
-(Transit data/transit.json, matched by canonicalStopId).
+(Transit data/transit.json, matched by canonicalStopId) · opd, ipd (Hospital data/trend/opd-visits-facilities.json and
+ipd-cases-facilities.json, matched by the facility's main code) · permits (land allocation permits per DOL record, CSV
+of the research tab's copy) · estate-records, estate-points (Housing Estate data/records.json and
+data/record-points.json, matched by the record id).
+A facility's patients count only when it has a figure in every fiscal year (as the Hospital demo adds up an area). A
+permit counts at the point production draws for its record, except where more records than SHARED_MAX share one point
+(such a point may stand for an area, not an estate).
 The build checks where each point falls twice, with two methods, and stops if they disagree.
 """
 import calendar
@@ -50,6 +56,9 @@ SHARDS = 16
 YEARS = list(range(2007, 2027))
 STOCK = {'students-obec': (2007, 2026), 'students-all': (2022, 2026), 'rail-riders': ('2022-01', '2026-03')}
 CENTRE_GROUPS = ('mall', 'community', 'outlet')
+PATIENT_YEARS = ['2022', '2023', '2024', '2025']  # Thai fiscal years 2565–2568 (October–September)
+PERMIT_MEASURE = 'land_office_date'  # the date beside the request number in the land office part of the DOL page
+SHARED_MAX = 10
 
 INPUTS = {
     'students': {'file': 'students.csv.gz', 'kind': 'csv',
@@ -77,26 +86,62 @@ INPUTS = {
                'th': 'ทะเบียนศูนย์การค้าของเดโม Shopping Center (ปีที่เปิดจากชีตวิจัย Shopping Center)',
                'en': 'The Shopping Center demo register (year opened from the Shopping Center research sheet)',
                'short': ['ทะเบียนศูนย์การค้า CityMETER', 'CityMETER shopping center register']},
+    'opd': {'file': 'opd.json.gz', 'kind': 'json',
+            'th': 'ผู้ป่วยนอกรายสถานพยาบาลต่อปีงบประมาณ ตามที่ CityMETER production เก็บจากระบบ GIS Health กระทรวงสาธารณสุข (ไฟล์ของเดโม Hospital)',
+            'en': 'Outpatient visits per health facility and fiscal year, as CityMETER production holds them from the Ministry of Public Health GIS Health system (the Hospital demo file)',
+            'short': ['CityMETER production ชุด hospital', 'CityMETER production, hospital dataset']},
+    'ipd': {'file': 'ipd.json.gz', 'kind': 'json',
+            'th': 'ผู้ป่วยในรายสถานพยาบาลต่อปีงบประมาณ ตามที่ CityMETER production เก็บจากระบบ GIS Health กระทรวงสาธารณสุข (ไฟล์ของเดโม Hospital)',
+            'en': 'Inpatient cases per health facility and fiscal year, as CityMETER production holds them from the Ministry of Public Health GIS Health system (the Hospital demo file)',
+            'short': ['CityMETER production ชุด hospital', 'CityMETER production, hospital dataset']},
+    'permits': {'file': 'permits.csv.gz', 'kind': 'csv',
+                'th': 'กรมที่ดิน · ระเบียนจัดสรรที่ดินและวันที่ของคำขอ (ชีตวิจัย Housing Estate แท็บ 32_PLACE_HISTORY_DOL_PERMITS)',
+                'en': 'Department of Lands · land allocation records and the date of their request (Housing Estate research sheet)',
+                'short': ['กรมที่ดิน', 'Department of Lands']},
+    'estate-records': {'file': 'estate-records.json.gz', 'kind': 'json',
+                       'th': 'ระเบียนจัดสรรของเดโม Housing Estate', 'en': 'The DOL records of the Housing Estate demo',
+                       'short': ['เดโม Housing Estate', 'the Housing Estate demo']},
+    'estate-points': {'file': 'estate-points.json.gz', 'kind': 'json',
+                      'th': 'จุดที่ CityMETER production วาดให้แต่ละระเบียนจัดสรร (ไฟล์ของเดโม Housing Estate)',
+                      'en': 'The point CityMETER production draws for each DOL record (the Housing Estate demo file)',
+                      'short': ['เดโม Housing Estate', 'the Housing Estate demo']},
 }
 
 SERIES = {
     'students-obec': {'th': 'นักเรียนสังกัด สพฐ.', 'en': 'Students in OBEC schools', 'unit': 'คน', 'unitEn': 'students',
                       'kind': 'stock', 'start': '2007', 'end': '2026', 'place': ['โรงเรียน', 'schools'], 'input': 'students',
+                      'points': ['schools'], 'placed': 'schools',
                       'define': ['นักเรียนในโรงเรียนสังกัด สพฐ. นับตามที่ตั้งโรงเรียน ไม่ใช่ที่อยู่ของนักเรียน · ปีการศึกษา',
                                  'Students of OBEC schools, counted where the school stands, not where students live · academic years']},
     'students-all': {'th': 'นักเรียนทุกสังกัด', 'en': 'Students in every affiliation', 'unit': 'คน', 'unitEn': 'students',
                      'kind': 'stock', 'start': '2022', 'end': '2026', 'place': ['โรงเรียน', 'schools'], 'input': 'students',
+                     'points': ['schools'], 'placed': 'schools',
                      'define': ['นักเรียนทุกสังกัด มีในแหล่งตั้งแต่ปีการศึกษา 2565 จึงไม่ต่อกับเส้น สพฐ.',
                                 'Students of every affiliation; the source has them from academic year 2022, so the line does not join the OBEC one']},
     'rail-riders': {'th': 'ผู้โดยสารเข้าออกสถานีแอร์พอร์ต เรล ลิงก์', 'en': 'Airport Rail Link station entries and exits', 'unit': 'ครั้ง',
                     'unitEn': 'entries and exits', 'kind': 'monthly', 'start': '2022-01', 'end': '2026-03', 'place': ['สถานี', 'stations'],
-                    'input': 'ridership',
+                    'input': 'ridership', 'points': ['stations'], 'placed': 'stations',
                     'define': ['ผู้โดยสารเข้าและออกสถานีแอร์พอร์ต เรล ลิงก์ในขอบนี้ รวมทั้งเดือน ทั้งสองทาง แหล่งมีตัวเลขรายสถานีเฉพาะสายนี้ สายอื่นยังไม่มี',
                                'Entries and exits at the Airport Rail Link stations here, summed over the month; the source has station figures for this line only']},
     'centres-opened': {'th': 'ศูนย์การค้าตามปีที่เปิด', 'en': 'Centers by year opened', 'unit': 'แห่ง', 'unitEn': 'centers',
-                       'kind': 'opened', 'place': ['ศูนย์', 'centers'], 'input': 'venues',
+                       'kind': 'opened', 'place': ['ศูนย์', 'centers'], 'input': 'venues', 'points': [], 'placed': 'centres',
                        'define': ['ศูนย์การค้า คอมมูนิตี้มอลล์ และเอาต์เล็ตที่ยังเปิดอยู่ในทะเบียน ตามปีที่เปิด ไม่ใช่จำนวนที่มีในแต่ละปี เพราะไม่รู้แห่งที่ปิดไปแล้ว',
                                   'Shopping centers, community malls and outlets operating in the register, by the year they opened; not how many stood in a year, as those that closed are not known']},
+    'opd-visits': {'th': 'ผู้ป่วยนอกต่อปีงบประมาณ', 'en': 'Outpatient visits per fiscal year', 'unit': 'ครั้ง', 'unitEn': 'visits',
+                   'kind': 'yearly', 'complete': True, 'fiscal': True, 'start': PATIENT_YEARS[0], 'end': PATIENT_YEARS[-1],
+                   'place': ['สถานพยาบาล', 'health facilities'], 'input': 'opd', 'points': ['hospitals'], 'placed': 'patients',
+                   'define': ['ผู้ป่วยนอกที่สถานพยาบาลรายงานต่อปีงบประมาณ (ต.ค.–ก.ย.) ตามที่ CityMETER production เก็บ นับตามที่ตั้งสถานพยาบาล ไม่ใช่ที่อยู่ของผู้ป่วย · รวมเฉพาะแห่งที่มีตัวเลขครบทุกปี เพราะจำนวนแห่งที่รายงานเปลี่ยนมากในปีงบประมาณ 2567 จึงบอกถึงสถานพยาบาลที่ production มี ไม่ใช่บริการทั้งหมดของพื้นที่',
+                              'Outpatient visits the facilities reported per fiscal year (October–September) as CityMETER production holds them, counted where the facility stands, not where patients live · only facilities with a figure in every year are added, because the facilities that report changed sharply in fiscal 2024; it describes the facilities production carries, not all the care in the area']},
+    'ipd-cases': {'th': 'ผู้ป่วยในต่อปีงบประมาณ', 'en': 'Inpatient cases per fiscal year', 'unit': 'ราย', 'unitEn': 'cases',
+                  'kind': 'yearly', 'complete': True, 'fiscal': True, 'start': PATIENT_YEARS[0], 'end': PATIENT_YEARS[-1],
+                  'place': ['สถานพยาบาล', 'health facilities'], 'input': 'ipd', 'points': ['hospitals'], 'placed': 'patients',
+                  'define': ['ผู้ป่วยในที่สถานพยาบาลรายงานต่อปีงบประมาณ (ต.ค.–ก.ย.) ตามที่ CityMETER production เก็บ นับตามที่ตั้งสถานพยาบาล ไม่ใช่ที่อยู่ของผู้ป่วย · รวมเฉพาะแห่งที่มีตัวเลขครบทุกปี เพราะจำนวนแห่งที่รายงานเปลี่ยนมากในปีงบประมาณ 2567 จึงบอกถึงสถานพยาบาลที่ production มี ไม่ใช่บริการทั้งหมดของพื้นที่',
+                             'Inpatient cases the facilities reported per fiscal year (October–September) as CityMETER production holds them, counted where the facility stands, not where patients live · only facilities with a figure in every year are added, because the facilities that report changed sharply in fiscal 2024; it describes the facilities production carries, not all the care in the area']},
+    'allocations': {'th': 'ระเบียนจัดสรรที่ดินตามปีของคำขอ', 'en': 'Land allocation records by year of request', 'unit': 'ระเบียน', 'unitEn': 'records',
+                    'kind': 'events', 'place': ['ระเบียน', 'records'], 'input': 'permits',
+                    'points': ['estate-records', 'estate-points'], 'placed': 'permits',
+                    'define': ['ระเบียนจัดสรรที่ดินในทะเบียนของกรมที่ดิน นับตามปีของวันที่กำกับเลขที่คำขอจัดสรร (ช่อง «ลงวันที่» ในส่วนสำนักงานที่ดินของเว็บกรมที่ดิน) ณ จุดที่ CityMETER production วาดให้ระเบียน ไม่ใช่จำนวนโครงการหรือบ้านที่สร้างเสร็จ',
+                               "Land allocation records in the Department of Lands' register, counted by the year of the date beside the request number (the land office part of the department's page), at the point CityMETER production draws for the record; not estates or homes built"]},
 }
 LATEST = {
     'input': 'staff',
@@ -146,9 +191,13 @@ def rows_of(key, raw):
         return sum(1 for _ in csv.DictReader(io.StringIO(raw.decode('utf-8'))))
     j = json.loads(raw)
     if 'cols' in j:
-        return len(j['cols']['key'])
+        return len(j['cols']['key'] if 'key' in j['cols'] else j['cols']['id'])
     if 'stations' in j:
         return len(j['stations'])
+    if 'areas' in j:
+        return len(j['areas'])
+    if 'x' in j:
+        return len(j['x'])
     return len(j['rows'])
 
 
@@ -221,6 +270,60 @@ def points():
         snap = (r['personnel_snap_date'] or '')[:7] or None
         out.append((pos[0], pos[1], 'facility', {'d': num(r['doctors_full_time']), 'r': num(r['registered_nurses']), 'snap': snap}))
     report['facilities'] = {'rows': n, 'placed': placed}
+
+    fac = collections.defaultdict(dict)
+    for key, tag in (('opd', 'o'), ('ipd', 'i')):
+        raw, _ = cached(key)
+        doc = json.loads(raw)
+        span = [str(y) for y in range(int(doc['time']['start']), int(doc['time']['end']) + 1)]
+        if span != PATIENT_YEARS:
+            sys.exit(f'{key}: fiscal years {span[0]}–{span[-1]}, expected {PATIENT_YEARS[0]}–{PATIENT_YEARS[-1]}')
+        for area, cells in doc['areas'].items():
+            if '/H/' not in area:
+                continue
+            vals = {p: (v if s in ('measured', 'measured_zero') and v is not None else None) for p, v, s in cells}
+            fac[area.rsplit('/H/', 1)[1]][tag] = [vals.get(y) for y in PATIENT_YEARS]
+    placed = 0
+    for code, d in sorted(fac.items()):
+        pos = hpos.get(code)
+        if not pos:
+            continue
+        placed += 1
+        out.append((pos[0], pos[1], 'patients', {'o': d.get('o'), 'i': d.get('i')}))
+    report['patients'] = {'rows': len(fac), 'placed': placed}
+
+    raw, _ = cached('estate-records')
+    rid = [str(k) for k in json.loads(raw)['cols']['id']]
+    raw, _ = cached('estate-points')
+    ep = json.loads(raw)
+    if len(ep['x']) != len(rid) or len(ep['y']) != len(rid):
+        sys.exit('estate-points: not one point per record of estate-records')
+    group = collections.Counter(zip(ep['x'], ep['y']))
+    rpos = {k: (ep['y'][i] / 1e5, ep['x'][i] / 1e5, group[(ep['x'][i], ep['y'][i])])
+            for i, k in enumerate(rid) if ep['x'][i] is not None and ep['y'][i] is not None}
+    raw, _ = cached('permits')
+    years, bkk_none = {}, 0
+    for r in csv.DictReader(io.StringIO(raw.decode('utf-8'))):
+        if r['measure'] != PERMIT_MEASURE:
+            continue
+        ok = r['value_status'] == 'measured' and re.match(r'^\d{4}-\d{2}-\d{2}', r['period'] or '')
+        years[r['place_key']] = int(r['period'][:4]) if ok else None
+        bkk_none += not ok and r['province_code'] == '10'
+    placed = shared = 0
+    known = []
+    for k, y in sorted(years.items()):
+        pos = rpos.get(k)
+        if not pos:
+            continue
+        if pos[2] > SHARED_MAX:
+            shared += 1
+            continue
+        placed += 1
+        if y is not None:
+            known.append(y)
+        out.append((pos[0], pos[1], 'permit', {'y': y}))
+    report['permits'] = {'rows': len(years), 'placed': placed, 'sharedOut': shared, 'sharedMax': SHARED_MAX,
+                         'first': min(known), 'last': max(known), 'bangkokNoDate': bkk_none}
 
     raw, _ = cached('stations')
     stpos = {s['canonicalStopId']: (s['lat'], s['lng']) for s in json.loads(raw)['stations']
@@ -324,6 +427,26 @@ def health(members):
             'of': len(sel), 'from': snaps[0] if snaps else None, 'to': snaps[-1] if snaps else None}
 
 
+def patients(members, tag):
+    """The facilities with a figure in every fiscal year, added up; `of` counts those with a figure in at least one."""
+    anyv = [p for p in members if p[2] == 'patients' and p[3][tag] and any(v is not None for v in p[3][tag])]
+    full = [p for p in anyv if all(v is not None for v in p[3][tag])]
+    if not full:
+        return None
+    k = len(PATIENT_YEARS)
+    return {'v': [sum(p[3][tag][i] for p in full) for i in range(k)], 'n': [len(full)] * k, 'of': len(anyv)}
+
+
+def permits(members):
+    sel = [p for p in members if p[2] == 'permit']
+    if not sel:
+        return None
+    years = collections.Counter(p[3]['y'] for p in sel if p[3]['y'] is not None)
+    if not years:
+        return None
+    return {'y': {str(y): years[y] for y in sorted(years)}, 'known': sum(years.values()), 'of': len(sel)}
+
+
 def entry(members, bkk, own=None):
     e = {}
     r = rail(members)
@@ -333,9 +456,16 @@ def entry(members, bkk, own=None):
         s = stock(members, view)
         if s:
             e[view] = s
+    for view, tag in (('opd-visits', 'o'), ('ipd-cases', 'i')):
+        x = patients(members, tag)
+        if x:
+            e[view] = x
     o = opened(members, own)
     if o:
         e['centres-opened'] = o
+    pm = permits(members)
+    if pm:
+        e['allocations'] = pm
     h = health(members)
     if h:
         e['health'] = h
@@ -471,6 +601,11 @@ def meta_of(kind, report, scopes):
     series = json.loads(json.dumps(SERIES))
     series['centres-opened']['asOf'] = report['centres']['asOf']
     series['centres-opened']['end'] = str(report['centres']['asOf'])[:4]
+    pm = report['permits']
+    series['allocations'].update({'start': str(pm['first']), 'end': str(pm['last'])})
+    for i, words in enumerate((f"ไม่นับ {pm['sharedOut']:,} ระเบียนทั่วประเทศที่อยู่ ณ จุดเดียวกับระเบียนอื่นเกิน {SHARED_MAX} ระเบียน เพราะจุดเช่นนั้นอาจแทนพื้นที่ ไม่ใช่ที่ตั้งโครงการ · แหล่งไม่มีวันที่ของคำขอของระเบียนในกรุงเทพฯ ({pm['bangkokNoDate']:,} ระเบียน) จึงไม่อยู่ในกราฟ",
+                               f"Leaves out the {pm['sharedOut']:,} records nationwide whose point holds more than {SHARED_MAX} records, as such a point may stand for an area rather than an estate · the source has no request date for the records in Bangkok ({pm['bangkokNoDate']:,}), so they are not in the chart")):
+        series['allocations']['define'][i] += ' · ' + words
     m = {'schema': SCHEMA + '#meta', 'target': kind, 'builtOn': max(s['readOn'] for s in sources),
          'series': series, 'latest': LATEST, 'sources': sources, 'placed': report, 'scopes': scopes,
          'bangkok': ['แหล่งนักเรียนไม่มีโรงเรียนในกรุงเทพฯ ส่วนที่อยู่ในกรุงเทพฯ จึงไม่มีตัวเลขนักเรียน ไม่ใช่ศูนย์',

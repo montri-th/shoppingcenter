@@ -1163,6 +1163,9 @@ the meta records each one's rows, bytes, SHA-256, where it came from and the day
 | Airport Rail Link station entries and exits | Airport Rail Link stations | entries and exits | months 2022-01 – 2026-03 | Department of Rail Transport passengers by station (Transit research sheet, tab `43_PLACE_HISTORY_RIDERSHIP`, read through a narrow copy whose row counts and figures were checked against the tab), points from the Transit demo by `canonicalStopId` |
 | Centers by year opened | shopping centers, community malls and outlets operating in the register | centers | the year each opened | the Shopping Center demo's register (`yearOpened` from its research sheet) |
 | Latest staff round | health facilities | full-time doctors, registered nurses | each facility's latest round | GIS Health personnel pages (Hospital research sheet, tab `27_HEALTH_STAFF_FACILITY_LATEST`, the same file Administrative Area reads), points from the Hospital demo |
+| Outpatient visits per fiscal year | health facilities CityMETER production carries, with a figure in every fiscal year | visits | fiscal years 2022–2025 (Thai 2565–2568, October–September) | the Hospital demo's `data/trend/opd-visits-facilities.json` (CityMETER production, from the Ministry of Public Health GIS Health system), matched by the facility's main code |
+| Inpatient cases per fiscal year | the same | cases | the same | the Hospital demo's `data/trend/ipd-cases-facilities.json` |
+| Land allocation records by year of request | Department of Lands land allocation records, at the point CityMETER production draws for each | records | the year of the request date, 1967–2025 | records and request dates (Housing Estate research sheet, tab `32_PLACE_HISTORY_DOL_PERMITS`, measure `land_office_date`), placed by the record id of the Housing Estate demo's `data/records.json` and `data/record-points.json` |
 
 Rules:
 
@@ -1183,7 +1186,22 @@ Rules:
 7. Only the Airport Rail Link has station figures in the source; a month in which a station has data on part of its days
    is named under the chart.
 
-Housing-estate permits, condominium registrations, university students, hotel registrations and temple dates were
-collected place by place on 17 Dec 2026 but are not on this page: the permits and the university and hotel rows carry no
-id that places them (name candidates only), condominium points are display only by that dataset's own policy, and the
-temple register has no point.
+8. (0.20.0) Patients: a facility counts in a line only when it has a figure in all four fiscal years, as the Hospital
+   demo adds up an area (the facilities that report changed sharply in fiscal 2024); the page says how many that is of
+   the facilities with a figure in at least one year. These are the facilities production carries, not all the care in
+   the area, counted where the facility stands.
+9. (0.20.0) Land allocation records: the year is that of the date beside the request number in the land office part of
+   the Department of Lands page (`land_office_date`); the research tab's other date, `land_date`, has no documented
+   meaning and is not used. The source has no request date for the records in Bangkok (3,812), so a scope wholly in
+   Bangkok shows no such series. A record whose production point holds more than 10 records (3,167 nationwide) is left
+   out, as such a point may stand for an area rather than an estate; records without a year are counted apart. The bars
+   are records by the year of their request, never estates, homes built or sales.
+10. (0.20.0) Condominium registrations, which the owner chose on 17 Dec 2026 to count in this section only, wait: the
+   Department of Lands condominium records carry neither a point nor an id shared with the condominium points the family
+   draws, so placing them needs a matching table that has not been made.
+
+University students, hotel registrations and temple dates were collected place by place on 17 Dec 2026 but are not on
+this page yet: the university and hotel rows carry names only (a matching table with evidence on every row is being
+made at the owner's request), and the temple register has no point. The first version of this paragraph (0.19.0) said
+the permits carried no id that places them; they carry the record id the Housing Estate demo's records use (19,753 of
+19,846).
