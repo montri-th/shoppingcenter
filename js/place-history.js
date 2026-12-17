@@ -3,13 +3,16 @@
  * (Shopping Center) — time-series plan TS-101, at the owner's request. The same bytes in both demos.
  *
  * scripts/build-place-history.py writes them from place-level rows first put in the research sheets (students per
- * school and year, staff per health facility at its latest round, the year each operating centre opened), placed by
- * the coordinates the School, Hospital and Shopping Center demos carry and matched by id. This module reads one
- * scope's entry with its meta and draws it with the shared trend module (js/shell/trend.js):
+ * school and year, staff per health facility at its latest round, the year each operating centre opened, patients per
+ * facility and fiscal year, land allocation permits per DOL record), placed by the coordinates the School, Hospital,
+ * Transit, Shopping Center and Housing Estate demos carry and matched by id. This module reads one scope's entry with its
+ * meta and draws it with the shared trend module (js/shell/trend.js):
  *
  *   students-obec · students-all   yearly lines, the sum over the schools with a figure that year
  *   rail-riders                    a monthly line, entries and exits at the Airport Rail Link stations here
+ *   opd-visits · ipd-cases         yearly lines by fiscal year, the facilities with a figure in every year only
  *   centres-opened                 bars by the year centres opened (those operating today; not how many stood then)
+ *   allocations                    bars by the year of each land allocation record's request
  *   health                         one line for the latest round each facility reported (not a series)
  *
  * Every reading says how many places it adds up; a place without a figure is left out, never read as 0; nothing is
@@ -21,7 +24,8 @@ import {
 } from './shell/trend.js';
 
 export const PLACES_SCHEMA = 'citymeter-place-history/1';
-export const PLACE_VIEWS = Object.freeze(['students-obec', 'students-all', 'rail-riders', 'centres-opened']);
+export const PLACE_VIEWS = Object.freeze(['students-obec', 'students-all', 'rail-riders', 'opd-visits', 'ipd-cases', 'centres-opened', 'allocations']);
+const isBars = kind => kind === 'opened' || kind === 'events';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const isCount = v => Number.isSafeInteger(v) && v >= 0;
 const one = (n, plural) => (n === 1 ? plural.replace(/ies$/, 'y').replace(/s$/, '') : plural);
@@ -42,7 +46,8 @@ export function validPlacesMeta(meta) {
   return PLACE_VIEWS.every(v => {
     const s = meta.series?.[v];
     return s?.th && s.en && s.unit && s.unitEn && Array.isArray(s.define) && meta.sources.some(x => x.key === s.input) &&
-      (s.kind === 'opened' ? /^\d{4}$/.test(s.end) : s.kind === 'monthly' ? /^\d{4}-\d{2}$/.test(s.start) && /^\d{4}-\d{2}$/.test(s.end)
+      (s.points === undefined || Array.isArray(s.points)) &&
+      (s.kind === 'opened' ? /^\d{4}$/.test(s.end) : s.kind === 'events' ? /^\d{4}$/.test(s.start) && /^\d{4}$/.test(s.end) : s.kind === 'monthly' ? /^\d{4}-\d{2}$/.test(s.start) && /^\d{4}-\d{2}$/.test(s.end)
         : /^\d{4}$/.test(s.start) && /^\d{4}$/.test(s.end));
   });
 }
@@ -54,7 +59,7 @@ export function validPlaceEntry(entry, meta) {
     const e = entry[v];
     if (e === undefined) continue;
     if (!isCount(e?.of) || e.of < 1) return false;
-    if (meta.series[v].kind === 'opened') {
+    if (isBars(meta.series[v].kind)) {
       if (!e.y || !isCount(e.known) || e.known > e.of || Object.values(e.y).reduce((a, b) => a + b, 0) !== e.known) return false;
       continue;
     }
@@ -81,15 +86,15 @@ export function placeDoc(entry, meta, view, at) {
   const s = meta.series[view];
   const e = entry?.[view];
   if (!s || !e) return null;
-  const measure = {id: view, th: s.th, en: s.en, unit: s.unit, unitEn: s.unitEn, denominator: null, kind: s.kind === 'opened' ? 'S2' : 'S1', additive: true};
-  if (s.kind === 'opened') {
+  const measure = {id: view, th: s.th, en: s.en, unit: s.unit, unitEn: s.unitEn, denominator: null, kind: isBars(s.kind) ? 'S2' : 'S1', additive: true};
+  if (isBars(s.kind)) {
     const known = Object.keys(e.y).sort();
     if (!known.length) return null;
     const span = years(known[0], s.end);
     return {
       schema: TREND_SCHEMA, measure,
       time: {mode: 'YEAR', grain: 'year', start: span[0], end: span[span.length - 1], preliminaryFrom: null, calendar: 'gregorian'},
-      segments: [{id: 'opened', from: span[0], to: span[span.length - 1], definition: s.th, definitionEn: s.en}],
+      segments: [{id: s.kind, from: span[0], to: span[span.length - 1], definition: s.th, definitionEn: s.en}],
       areas: {[at]: span.map(y => [y, e.y[y] ?? 0, e.y[y] ? 'measured' : 'measured_zero'])},
       display: {chart: 'bars', transform: 'none', scale: 'landometer-series-10-v8', table: true},
       direction: {rule: 'none'},
@@ -116,12 +121,22 @@ function coverLine(entry, meta, view, w, lang) {
   const s = meta.series[view];
   const x = entry[view];
   const place = e ? s.place[1] : s.place[0];
-  if (s.kind === 'opened') {
+  if (isBars(s.kind)) {
     const known = Object.keys(x.y).sort();
     const first = known[0], last = known[known.length - 1];
     const span = first === last ? periodLabel(first, lang) : `${periodLabel(first, lang)} – ${periodLabel(last, lang)}`;
+    if (s.kind === 'events') {
+      return e ? `Year known for ${numberText(x.known, lang)} of ${numberText(x.of, lang)} ${one(x.of, place)} here · ${span}`
+        : `รู้ปีของ${place} ${numberText(x.known, lang)} จาก ${numberText(x.of, lang)} ${s.unit}ในขอบนี้ · ช่วง ${span}`;
+    }
     return e ? `Year opened known for ${numberText(x.known, lang)} of ${numberText(x.of, lang)} ${one(x.of, place)} · opened ${span}`
       : `รู้ปีที่เปิด ${numberText(x.known, lang)} จาก ${numberText(x.of, lang)} ${place} · เปิดในช่วง ${span}`;
+  }
+  if (s.complete) {
+    const k = x.n[0];
+    const span = `${periodLabel(s.start, lang)}–${periodLabel(s.end, lang)}`;
+    return e ? `Adds up the ${numberText(k, lang)} ${one(k, place)} with a figure in every ${s.fiscal ? 'fiscal ' : ''}year ${span}, of ${numberText(x.of, lang)} with a figure in at least one year here`
+      : `รวมจาก${place} ${numberText(k, lang)} แห่งที่มีตัวเลขครบทุกปี${s.fiscal ? 'งบประมาณ' : ''} ${span} จาก ${numberText(x.of, lang)} แห่งที่มีตัวเลขอย่างน้อยหนึ่งปีในขอบนี้`;
   }
   const list = periodsOf(s);
   const at = y => x.n[list.indexOf(y)];
@@ -173,13 +188,13 @@ function methodFold(entry, meta, view, lang) {
   const lines = [];
   if (s) lines.push(s.define[i]);
   lines.push(meta.method[i], meta.boundary[i]);
-  const placed = s?.input === 'students' ? meta.placed?.schools : s?.input === 'venues' ? meta.placed?.centres : s?.input === 'ridership' ? meta.placed?.stations : null;
+  const placed = s?.placed ? meta.placed?.[s.placed] : null;
   if (placed) {
-    lines.push(e ? `Counts the ${numberText(placed.placed, lang)} of ${numberText(placed.rows, lang)} places nationwide that have a point`
-      : `นับเฉพาะ ${numberText(placed.placed, lang)} จาก ${numberText(placed.rows, lang)} แห่งทั่วประเทศที่มีพิกัด`);
+    lines.push(e ? `Counts the ${numberText(placed.placed, lang)} of ${numberText(placed.rows, lang)} ${s.kind === 'events' ? 'records' : 'places'} nationwide that have a point`
+      : `นับเฉพาะ ${numberText(placed.placed, lang)} จาก ${numberText(placed.rows, lang)} ${s.kind === 'events' ? 'ระเบียน' : 'แห่ง'}ทั่วประเทศที่มีพิกัด`);
   }
   if (entry?.bkk && entry.bkk !== 'none') lines.push(meta.bangkok[i]);
-  const used = s ? [s.input, s.input === 'students' ? 'schools' : s.input === 'ridership' ? 'stations' : ''] : meta.sources.map(x => x.key);
+  const used = s ? [s.input, ...(s.points || [])] : meta.sources.map(x => x.key);
   if (entry?.health) used.push(meta.latest.input, 'hospitals');
   const srcs = meta.sources.filter(x => used.includes(x.key)).map(x =>
     `${e ? x.nameEn : x.name} · ${x.from} · ${e ? 'read' : 'อ่าน'} ${dateLabel(x.readOn, lang)}`);
@@ -212,8 +227,7 @@ export function placesSection(entry, meta, {title, scope, view, chip, lang = 'th
   const views = placeViewsOf(entry);
   const bkk = entry.bkk === 'all' ? `<p class="hint place-history-bkk">${esc(`${e ? 'Students' : 'นักเรียน'}: ${e ? BKK_FACT[1] : BKK_FACT[0]}`)}</p>` : '';
   if (!views.length) {
-    const none = entry.bkk === 'all' ? (e ? 'No centre with a point is counted here' : 'ไม่มีศูนย์ที่มีพิกัดในขอบนี้')
-      : (e ? 'No school or centre with a point is counted here' : 'ไม่มีโรงเรียนหรือศูนย์ที่มีพิกัดในขอบนี้');
+    const none = e ? 'No place with a point is counted here' : 'ไม่มีสถานที่ที่มีพิกัดในขอบนี้';
     return `${start}${rings}<p class="hint" data-state="no_data">${none}</p>${bkk}${healthLine(entry, meta, lang)}${methodFold(entry, meta, '', lang)}${sourceLine(meta, '', scopeWords, lang)}</section>`;
   }
   const selected = views.includes(view) ? view : views[0];
@@ -224,14 +238,15 @@ export function placesSection(entry, meta, {title, scope, view, chip, lang = 'th
     `<button type="button" class="trend-chip" data-place-view="${v}" aria-pressed="${v === selected}">${esc(e ? meta.series[v].en : meta.series[v].th)}</button>`).join('')}</div>`;
   const nameOf = () => scopeWords;
   const chips = doc ? chipsOf(doc, at) : [];
-  const range = chips.includes(chip) ? chip : s.kind === 'opened' || s.kind === 'monthly' ? 'all' : chips.includes('10y') ? '10y' : 'all';
+  const range = chips.includes(chip) ? chip : isBars(s.kind) || s.kind === 'monthly' ? 'all' : chips.includes('10y') ? '10y' : 'all';
   const w = doc && windowOf(doc, at, range);
   if (!w) {
     const none = s.kind === 'opened' ? (e ? 'No centre here has a known year opened' : 'ไม่รู้ปีที่เปิดของศูนย์ในขอบนี้')
+      : s.kind === 'events' ? (e ? `No ${s.place[1]} here have a known year` : `ไม่รู้ปีของ${s.place[0]}ในขอบนี้`)
       : (e ? `No ${s.place[1]} here have a figure in this period` : `ไม่มี${s.place[0]}ในขอบนี้ที่มีตัวเลขในช่วงนี้`);
     return `${start}${rings}${switches}<p class="hint" data-state="no_data">${none}</p>${bkk}${healthLine(entry, meta, lang)}${methodFold(entry, meta, selected, lang)}${sourceLine(meta, selected, scopeWords, lang)}</section>`;
   }
-  const summary = s.kind === 'opened' ? coverLine(entry, meta, selected, w, lang) : summaryText(doc, at, {chip: range, lang, nameOf});
+  const summary = isBars(s.kind) ? coverLine(entry, meta, selected, w, lang) : summaryText(doc, at, {chip: range, lang, nameOf});
   const inRange = seriesOf(doc, at).filter(p => p.period >= w.start && p.period <= w.end);
   const chart = chartHtml(doc, at, {chip: range, lang, nameOf});
   const unit = e ? s.unitEn : s.unit;
@@ -239,8 +254,8 @@ export function placesSection(entry, meta, {title, scope, view, chip, lang = 'th
     `<tr><th scope="row">${esc(periodLabel(p.period, lang))}</th><td data-state="${p.state}">${esc(p.value === null ? cellText(p, lang) : numberText(p.value, lang))}</td></tr>`).join('');
   const table = `<details class="trend-table-fold place-history-table"><summary>${e ? 'Show as a table' : 'ดูเป็นตาราง'}</summary>
     <table class="trend-table"><caption>${esc(e ? s.en : s.th)} · ${esc(scopeWords)}</caption>
-      <thead><tr><th scope="col">${s.kind === 'monthly' ? (e ? 'Month' : 'เดือน') : (e ? 'Year' : 'ปี')}</th><th scope="col">${esc(unit)}</th></tr></thead>
+      <thead><tr><th scope="col">${s.kind === 'monthly' ? (e ? 'Month' : 'เดือน') : s.fiscal ? (e ? 'Fiscal year' : 'ปีงบประมาณ') : (e ? 'Year' : 'ปี')}</th><th scope="col">${esc(unit)}</th></tr></thead>
       <tbody>${rows}</tbody></table></details>`;
-  const cover = s.kind === 'opened' ? '' : `<p class="hint place-history-cover">${esc(coverLine(entry, meta, selected, w, lang))}</p>`;
+  const cover = isBars(s.kind) ? '' : `<p class="hint place-history-cover">${esc(coverLine(entry, meta, selected, w, lang))}</p>`;
   return `${start}${rings}${switches}${bkk}<p class="trend-summary">${esc(summary)}</p>${chart}${chipsHtml(doc, at, {chip: range, lang})}${table}${cover}${healthLine(entry, meta, lang)}${methodFold(entry, meta, selected, lang)}${sourceLine(meta, selected, scopeWords, lang)}</section>`;
 }
