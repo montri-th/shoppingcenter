@@ -1145,3 +1145,45 @@ The canonical ledger now contains the owner's replies to all 19 held MLA cases a
 71 Mookata, ANGPANG and the old Dadfa Ohkajhu are closed according to the owner and excluded from the current roster. LOPIA is not open, planned for February 2027 (month only) and remains explicitly hidden with no automatic release. Grill & Ground by Ohkajhu is a separate owner-confirmed new concept at Dadfa; no exact opening day, legal operator, category or logo is inferred. Gravity coffee remains reviewed-unconfirmed and excluded. Moon/Monn is one identity; MitPlaJum corroborates its existing Lasalle outlet; The Fitness host correction does not assert a relocation or a current opening. Historical observations remain in the private ledger.
 
 The public roster preserves original source-qualified entries and their dates. Dated memberships and owner confirmations remain partial coverage, not a current census. The original nine-dataset graph and all primary venue/map/area totals are unchanged.
+
+## 42. Places around the center over time (0.19.0, 2026-12-17, time-series plan TS-101)
+
+At the owner's request, place-level series are added up from each place before any area total: the series a place
+carries is put in its research sheet first, then this page reads it and sums the places whose point stands within 1, 3 or 5 km of the
+center's point, in a straight line (not walking or driving), the center itself not counted among the centers around it.
+`scripts/build-place-history.py` (the same bytes in Commercial District) writes `data/place-history/meta.json` and 16
+shards `data/place-history/NN.json` (FNV-1a of the venue id modulo 16, as `js/details.js#shardOf`) for the located
+centers «รอบศูนย์นี้» reads. Inputs stay outside the repository in `.cache/place-history`;
+the meta records each one's rows, bytes, SHA-256, where it came from and the day it was read.
+
+| Series | Places | Unit | Period | Input |
+| --- | --- | --- | --- | --- |
+| Students in OBEC schools | schools of type 111 | students | academic years 2007–2026 | students per school and year from CityMETER production's school dataset (School place-history research sheet, tab `01_PLACE_HISTORY_STUDENTS`), points from the School demo |
+| Students in every affiliation | every school | students | academic years 2022–2026 | the same rows; the source has every affiliation from 2022 only, so this line never joins the OBEC one |
+| Airport Rail Link station entries and exits | Airport Rail Link stations | entries and exits | months 2022-01 – 2026-03 | Department of Rail Transport passengers by station (Transit research sheet, tab `43_PLACE_HISTORY_RIDERSHIP`, read through a narrow copy whose row counts and figures were checked against the tab), points from the Transit demo by `canonicalStopId` |
+| Centers by year opened | shopping centers, community malls and outlets operating in the register | centers | the year each opened | the Shopping Center demo's register (`yearOpened` from its research sheet) |
+| Latest staff round | health facilities | full-time doctors, registered nurses | each facility's latest round | GIS Health personnel pages (Hospital research sheet, tab `27_HEALTH_STAFF_FACILITY_LATEST`, the same file Administrative Area reads), points from the Hospital demo |
+
+Rules:
+
+1. A value is the sum over the places with a figure in that period; the page says how many places it adds up and how
+   many stand inside. A place without a figure is left out of that value, never read as 0; a period without any is
+   `no_data`.
+2. Points are matched by id only (school uuid, the facility's main code, the station's canonical stop id, the venue
+   id), never by name. Distances are great-circle; the build checks every twelfth center against a full scan of every
+   point without the grid and stops when they differ.
+3. Nothing is summed across centers: rings overlap, and each counts the places inside it.
+4. The school source has no school in Bangkok. A ring wholly in Bangkok shows no student series and says the source has
+   no school there; one partly in Bangkok shows the schools outside it and says so (tested on the circle in a local
+   projection against the Bangkok outline of `data/provinces.geojson`).
+5. Centers by year opened are the centers operating today by the year they opened, not how many stood in a year (those
+   that closed are not known); a center without a year is counted apart.
+6. The staff round's dates differ by facility, so the line names the span of months; part-time doctors are left out
+   (they can be counted at several facilities).
+7. Only the Airport Rail Link has station figures in the source; a month in which a station has data on part of its days
+   is named under the chart.
+
+Housing-estate permits, condominium registrations, university students, hotel registrations and temple dates were
+collected place by place on 17 Dec 2026 but are not on this page: the permits and the university and hotel rows carry no
+id that places them (name candidates only), condominium points are display only by that dataset's own policy, and the
+temple register has no point.
