@@ -71,7 +71,8 @@ import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js
 import {createCodec, createNavigator} from './shell/url.js';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
-import {loadDetail, cachedDetail} from './details.js';
+import {loadDetail, cachedDetail, shardOf} from './details.js';
+import {placesSection, validPlacesMeta, validPlaceEntry, PLACES_SCHEMA} from './place-history.js';
 import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, tenantRole} from './tenants.js';
 import {loadProfileMeta, cachedProfileMeta, loadProfile, cachedProfile, profileMeta, profileFacts, whoExtras, alikeBlockHTML, alikeIds} from './venue-profile.js';
 import {formatDensity, rampLegendHTML} from './scales.js';
@@ -94,6 +95,8 @@ const THEME_KEY = 'citymeter-shoppingcenter-theme';
 const state = {
   // (0.18.0 · TS-68) how the area has changed: the Administrative Area files loaded so far, the view and the range chip
   context: {docs: new Map(), loading: new Set(), failed: new Set(), view: '', chip: ''},
+  // (0.19.0 · TS-101) place histories within 1 · 3 · 5 km of a centre: data/place-history/meta.json once, shards by shardOf
+  places: {meta: null, metaState: 'idle', shards: new Map(), loading: new Set(), failed: new Set(), view: '', chip: '', radius: 0},
   data: null, all: [], byId: new Map(), districts: new Map(), districtGeo: null, provinceGeo: null, buildingData: null, pending: null,
   scopeRows: [], baseRows: [], rows: [], insight: null, districtModel: null, provinceModel: null,
   view: 'rank', page: 0,
@@ -435,7 +438,8 @@ function renderPanel() {
     const tenants = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
     const peers = state.tenantIndex ? comparePeers(state.tenantIndex, v, state.byId) : null;
     html = renderVenue(profile, {asOf, shops: shopMeta(), buildings: venueHostFeatures(), pinState: state.pinBuildings?.stateOf(v?.id), detailError: state.detailError, tenants, peers, site: state.sites.get(v?.id) || null, model: state.models?.entry(v?.id) || null, transit: state.stationMeta,
-      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)});
+      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v);
+    ensurePlaces(v);
     cardHtml = mapCardVenue(profile, {tenants}); cardLabel = 'สถานที่ที่เลือก';
   } else if (mode === 'pending') {
     const c = pendingCard();
@@ -1192,7 +1196,77 @@ function clearFilter(key) {
   update({fit: key !== 'search'});
 }
 
+/**
+ * (0.19.0 · TS-101) Place histories within 1 · 3 · 5 km of a centre (js/place-history.js, the same file in Commercial
+ * District): students by year, the other centres by the year they opened and the latest staff round of health
+ * facilities, straight-line rings from data/place-history/ (meta.json once, then the venue's shard). Only the centres
+ * «รอบศูนย์นี้» reads; a centre without a point says so. When a file arrives only the section is redrawn.
+ */
+function placesHTML(v) {
+  if (!v || !inLocaleSet(v)) return '';
+  const p = state.places;
+  const title = {th: 'สถานที่รอบศูนย์นี้เปลี่ยนไปอย่างไร', en: 'How the places around this center have changed'};
+  if (!v.located) return placesSection(null, null, {title, lang: LANG, unplaced: true});
+  const meta = p.meta;
+  const n = meta ? shardOf(v.id, meta.shards) : -1;
+  const shard = meta ? p.shards.get(n) : null;
+  if (shard && !shard[v.id]) return placesSection(null, null, {title, lang: LANG, unplaced: true});
+  const radius = meta?.radii?.includes(p.radius) ? p.radius : meta?.defaultRadius || 3000;
+  const km = radius / 1000;
+  return placesSection(shard ? shard[v.id][String(radius)] : null, meta, {title,
+    scope: {th: `ภายใน ${km} กม. จากจุดของศูนย์`, en: `within ${km} km of the center's point`},
+    view: p.view, chip: p.chip, lang: LANG, failed: p.metaState === 'error' || p.failed.has(n),
+    radius: meta ? {value: radius, options: meta.radii} : null});
+}
+function ensurePlaces(v) {
+  if (!v || !inLocaleSet(v) || !v.located) return;
+  const p = state.places;
+  const load = meta => {
+    const n = shardOf(v.id, meta.shards);
+    if (p.shards.has(n) || p.loading.has(n) || p.failed.has(n)) return;
+    p.loading.add(n);
+    fetchJSON(`data/place-history/${String(n).padStart(2, '0')}.json`, {timeout: 30000})
+      .then(doc => {
+        if (doc?.schema !== PLACES_SCHEMA || !doc.venues) throw new Error('Invalid place-history shard');
+        const rings = {};
+        for (const [id, x] of Object.entries(doc.venues)) {
+          if (!Object.values(x.rings || {}).every(e => validPlaceEntry(e, meta))) throw new Error(`Invalid place history of ${id}`);
+          rings[id] = x.rings;
+        }
+        p.shards.set(n, rings);
+      })
+      .catch(e => { p.failed.add(n); partial('data/place-history'); console.warn('Place history', e); })
+      .finally(() => { p.loading.delete(n); refreshPlaces(); });
+  };
+  if (p.meta) { load(p.meta); return; }
+  if (p.metaState !== 'idle') return;
+  p.metaState = 'loading';
+  fetchJSON('data/place-history/meta.json', {timeout: 30000})
+    .then(meta => { if (!validPlacesMeta(meta)) throw new Error('Invalid place-history meta'); p.meta = meta; p.metaState = 'ready'; })
+    .catch(e => { p.metaState = 'error'; partial('data/place-history'); console.warn('Place history', e); })
+    .finally(() => { const cur = currentVenue(); if (p.meta && cur) ensurePlaces(cur); refreshPlaces(); });
+}
+function refreshPlaces() {
+  if (state.panel.mode !== 'venue') return;
+  const el = document.getElementById('place-history');
+  const html = placesHTML(currentVenue());
+  if (el && html) el.outerHTML = html;
+  else if (html) renderPanel();
+}
+
 function onPanelAction(event) {
+  // (0.19.0 · TS-101) the distance, the views and the range chips of the place histories
+  const placeView = event.target.closest('#place-history [data-place-view]');
+  const placeChip = event.target.closest('#place-history [data-trend-chip]');
+  const placeRadius = event.target.closest('#place-history [data-place-radius]');
+  if (placeView || placeChip || placeRadius) {
+    const attr = placeView ? 'data-place-view' : placeChip ? 'data-trend-chip' : 'data-place-radius';
+    const value = (placeView || placeChip || placeRadius).getAttribute(attr);
+    if (placeView) { state.places.view = value; state.places.chip = ''; } else if (placeChip) state.places.chip = value; else state.places.radius = Number(value);
+    refreshPlaces();
+    document.querySelector(`#place-history [${attr}="${CSS.escape(value)}"]`)?.focus({preventScroll: true});
+    return;
+  }
   // (0.18.0 · TS-68) the switch of the area's views and the range chips of the view on show
   const ctxView = event.target.closest('#ctx-trend [data-context-view]');
   const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
@@ -1270,6 +1344,7 @@ function onPanelAction(event) {
       }
       break;
     }
+    case 'places-retry': if (state.panel.mode === 'venue') { const p = state.places; if (p.metaState === 'error') p.metaState = 'idle'; p.failed.clear(); ensurePlaces(currentVenue()); refreshPlaces(); document.getElementById('place-history-title')?.focus({preventScroll: true}); } break;
     case 'locale-retry': if (state.panel.mode === 'venue') { state.locale.metaState = state.locale.metaState === 'error' ? 'idle' : state.locale.metaState; state.locale.factsState = 'idle'; ensureLocale(state.panel.id); refreshLocale(); } break;
     case 'locale-retry-priors': if (state.panel.mode === 'venue') { state.locale.priorsState = 'idle'; ensureLocalePriors(state.panel.id, {focus: '.who-tile, [data-action="locale-retry-priors"]'}); refreshLocalePriors(); } break;
     case 'locale-retry-residents': if (state.panel.mode === 'venue') { state.locale.resState = 'idle'; ensureLocaleResidents(state.panel.id, {focus: '.res-title, [data-action="locale-retry-residents"]'}); refreshLocaleResidents(); } break;
@@ -2122,6 +2197,7 @@ const PARTIAL = {
   'data/venue-buildings.geojson': ['อาคารของศูนย์การค้า', 'ศูนย์การค้าไม่แสดงเป็นอาคารบนแผนที่', 'Venue buildings', 'Venues are not drawn as buildings on the map'],
   'data/districts.geojson': ['ขอบเขตเขต/อำเภอ', 'ผลไม่ได้แบ่งตามเขต/อำเภอ มุมมองเริ่มต้นจึงต่างจากปกติ', 'District outlines', 'Results are not divided by district, so the opening view differs'],
   'data/stations.json': ['สถานีรถไฟฟ้า', 'ไม่แสดงสถานีใกล้เคียงและมุมมองตามสถานี', 'Rail stations', 'Nearby stations and the station view are not shown'],
+  'data/place-history': ['ประวัติสถานที่รอบศูนย์', 'แผงศูนย์ไม่แสดงกราฟสถานที่รอบศูนย์ ตัวเลขอื่นยังครบ', 'Place histories around the center', 'The center panel shows no chart of the places around it; its other figures are complete'],
   'data/locale': ['ข้อมูลรอบศูนย์', 'แผงสถานที่ไม่แสดงสิ่งที่อยู่รอบศูนย์และพื้นที่ที่ศูนย์ตั้งอยู่', 'Around the centre', 'The venue panel does not show what is around the centre or the area it sits in'],
   'data/residents': ['คนที่มีชื่อในทะเบียนบ้านรอบศูนย์', 'ส่วนรอบศูนย์นี้ไม่แสดงจำนวนคนที่มีชื่อในทะเบียนบ้านรอบศูนย์ (แบบจำลอง) และแผนที่ของจำนวนนั้น', 'Registered residents around the center', 'Around this center does not show the registered residents around it (modelled) or their map'],
   'data/compare': ['การเทียบกับศูนย์อื่น', 'ส่วนรอบศูนย์นี้ไม่แสดงกราฟเทียบคนอยู่ใกล้และคนทำงานใกล้กับศูนย์อื่น', 'Comparison with other centers', 'Around this center does not show the chart of people living and working nearby against the other centers'],
