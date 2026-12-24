@@ -191,7 +191,8 @@ test('venue sites publish interior points only, within 600 m of the venue, with 
   for (const [id, site] of Object.entries(doc.sites)) {
     const r = byId.get(id);
     assert.ok(r && Number.isFinite(r.lat) && Number.isFinite(r.lon), `${id} is a venue with a point`);
-    assert.deepEqual(Object.keys(site).sort(), ['checkedOn', 'n', 'points', 'source', 'url'], `${id} publishes only points, count, source, link and date`);
+    assert.deepEqual(Object.keys(site).filter(k => k !== 'near').sort(), ['checkedOn', 'n', 'points', 'source', 'url'], `${id} publishes only points, count, source, link and date`);
+    assert.ok(!site.near || (site.near.length && site.near.every(p => p.length === 2 && p.every(Number.isFinite))), `${id} near: bare points, no id or name`);
     assert.equal(site.n, site.points.length);
     const kx = 111320 * Math.cos(r.lat * Math.PI / 180);
     for (const [lon, lat] of site.points) assert.ok(Math.hypot((lon - r.lon) * kx, (lat - r.lat) * 110574) <= 600, `${id} point ${lon},${lat}`);

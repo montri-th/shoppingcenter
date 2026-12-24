@@ -1216,3 +1216,9 @@ Factory starts and closures and condominium registrations wait for a file from t
 point (0.21.0: the series the factory and company demos carry are counts by area, not points). The first version of this paragraph (0.19.0) said
 the permits carried no id that places them; they carry the record id the Housing Estate demo's records use (19,753 of
 19,846).
+
+## 43. `near` ในไฟล์ไซต์
+
+- **ทำไม:** เดโมร้านค้าอื่นอ่าน `data/venue-sites.json` เพื่อวาดอาคารทั้งไซต์ของศูนย์ (`js/shell/venue-campus.js`) แต่ไม่มีรายชื่อสถานที่ของตัวเองให้กันอาคารเพื่อนบ้าน
+- **สิ่งที่เพิ่ม:** `near` ต่อไซต์ = จุดของสถานที่อื่นภายใน 800 ม. ตามกติกาเดียวกับ `js/site-guard.js` และจุดภายในรอยอาคารที่ตรวจแล้วของสถานที่อื่นรอยละหนึ่งจุด (1,034 จุดใน 309 จาก 394 ไซต์) อาคารของไซต์ที่มีจุดเหล่านี้อยู่ไม่ถูกวาด
+- **คำสั่ง:** `python3 scripts/build-venue-sites.py --near` หลัง `data/venues.json` หรือ `data/venue-buildings.geojson` เปลี่ยน · `tests/site-guard.test.js` ตรวจว่าไฟล์ตรงกับกติกาของหน้า
