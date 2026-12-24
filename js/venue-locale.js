@@ -105,7 +105,7 @@ export const cachedLocalePriors = (id, shards = 64) => resolved.get(localeShardP
 export const cachedLocaleSignals = (id, shards = 64) => resolved.get(localeShardPath('signals', id, shards))?.venues?.[id] || null;
 
 /**
- * Registered residents around the center (modelled; owner 2026-11-20 08:26 “ขึ้นเลย”): data/residents/, the serving
+ * Registered residents around the center (modelled; at the owner's request of 2026-11-20): data/residents/, the serving
  * derivative of bundle venue-locale-residents-488-20261120-v1 (scripts/build-residents.py). meta.json once; one record
  * per located center in NNN.json (shardOf(id, meta.shards)).
  */
@@ -121,8 +121,7 @@ export async function loadResidents(id, {shards = 128, fetchImpl = (...a) => fet
 export const cachedResidents = (id, shards = 128) => underRule(resolved.get(residentsShardPath(id, shards))?.venues?.[id] || null, 'res', id);
 
 /**
- * What a reader finds their way by on the 5 km map (owner 2026-11-20 16:35: “อย่างน้อยควรแสดงแนวถนน overlay ใน heatmap
- * ด้วย”): data/residents-map/, written by scripts/build-residents-map.py from OpenStreetMap and CityMETER Transit — the
+ * What a reader finds their way by on the 5 km map (at the owner's request of 2026-11-20): data/residents-map/, written by scripts/build-residents-map.py from OpenStreetMap and CityMETER Transit — the
  * major roads, rail lines, rivers, stations and a few names, in the 25 m frame of the subdistrict lines. Optional: the
  * map reads without it (PARTIAL['data/residents-map']).
  */
@@ -137,9 +136,7 @@ export async function loadResidentsMap(id, {shards = 128, fetchImpl = (...a) => 
 export const cachedResidentsMap = (id, shards = 128) => resolved.get(residentsMapShardPath(id, shards))?.venues?.[id] || null;
 
 /**
- * Places visitors use around the center (0.9.4; owner 2026-11-20 19:35 “และขอ heatmap แบบนี้สำหรับ visitor ด้วย”, and
- * the answer to the data question “infer/imply จากจุดกิจกรรมต่างๆได้มั้ย เช่น POI จาก datasets ต่างๆที่เชื่อมโยงกับ
- * registry sheet สามารถในหน่วยอะไรก็ได้ที่สามารถบอกเชิงปริมาณได้”): data/visitors-map/, written by
+ * Places visitors use around the center (0.9.4; at the owner's request of 2026-11-20: visitors inferred from places of activity): data/visitors-map/, written by
  * scripts/build-visitors-map.py — the located places of the release's “visit” and “retail” datasets per 250 m cell
  * within 5 km, their count at 1 · 3 · 5 km (equal to the rings, dataset by dataset) and its rank among the reference.
  * Optional: the section reads without it (PARTIAL['data/visitors-map']).
@@ -155,9 +152,7 @@ export async function loadVisitors(id, {shards = 128, fetchImpl = (...a) => fetc
 export const cachedVisitors = (id, shards = 128) => underRule(resolved.get(visitorsShardPath(id, shards))?.venues?.[id] || null, 'vis', id);
 
 /**
- * Places people come to work and study (0.9.5; owner 2026-11-20 20:33 “นอกจากสถานที่พัก ก็ยังมีสถานศึกษา ที่ทำงาน โรงงาน
- * ร้านค้า ร้านอาหาร กิจกรรมต่างๆที่คนต้องเดินทางออกจากบ้านมาใช้บริการด้วย จากจุดที่เรามีมากพอสมควร น่าจะใช้ infer/imply ได้ดี
- * พอสมควรมั้ย”; answers “แยกเป็นแผนที่ที่สอง”, “นับแห่ง + บอกจำนวนคนประกอบ”): data/work-study-map/, written by
+ * Places people come to work and study (0.9.5; at the owner's request of 2026-11-20: a map of its own, places counted with the people beside them): data/work-study-map/, written by
  * scripts/build-visitors-map.py --map workstudy from the release's “work” and “live” datasets without the rail stations.
  * Optional (PARTIAL['data/work-study-map']).
  */
@@ -172,9 +167,7 @@ export async function loadWork(id, {shards = 128, fetchImpl = (...a) => fetch(..
 export const cachedWork = (id, shards = 128) => underRule(resolved.get(workShardPath(id, shards))?.venues?.[id] || null, 'work', id);
 
 /**
- * Across a river through the nearest crossing (0.12.0; owner 2026-11-26 14:12, VERBATIM: “รัศมี 1,3,5km ถ้ากรณีคร่อมไป
- * คนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/context ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มี
- * คุณภาพสูงขึ้น”; his answer the same afternoon: “อ้อมผ่านทางข้าม (Recommended)”): data/crossing/, written by
+ * Across a river through the nearest crossing (0.12.0; at the owner's request of 2026-11-26: round by the crossing): data/crossing/, written by
  * scripts/build-crossing.py. One record per located center: the ranks under the rule (`p`, every center), the figures the
  * rule changes (`res`, `vis`, `work`, `ring`) and, for a center a barrier river comes within 5 km of, what the page says
  * about the river (`x`). Once a center's record is loaded the cached facts, residents and places records read under the
@@ -917,7 +910,7 @@ const PRESENCE = Object.freeze({high: ['น่าจะมีมาก', 'Likely
 /** Short names of the groups on their tiles; the open card keeps the full name. */
 const SEG_SHORT = Object.freeze({residents: ['ผู้อยู่อาศัย', 'Residents'], students: ['นักเรียนและครอบครัว', 'Students and families'], workers: ['คนทำงาน', 'Workers'], visitors: ['นักท่องเที่ยวและผู้มาเยือน', 'Tourists and visitors']});
 const baht = n => `<span class="baht" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ''}>฿</i>`).join('')}</span>`;
-/** Prices of what is around the center as three ฿ marks and its words (a prior, never income or willingness to pay). Owner 2026-11-25 01:30: “ราคาแถวนี้”. */
+/** Prices of what is around the center as three ฿ marks and its words (a prior, never income or willingness to pay). At the owner's request of 2026-11-25. */
 function spendMeter(P, sp) {
   const n = sp && sp[0] !== 'insufficient' ? {low: 1, medium: 2, high: 3}[sp[0]] || 0 : 0;
   const w = n ? P.levels[sp[0]] : ['ยังไม่ประเมิน', 'Not rated'];
@@ -1266,10 +1259,10 @@ export const cellPeople = x => {
 
 /**
  * Colours of the 5 km map: the residents of each 250 m cell that holds a counted building, ranked on the 41 samples of
- * the LDS density LUT within this center's own map (owner 2026-11-20 08:26 “พี่ตัดสินใจเลย”: a colour compares the cells
+ * the LDS density LUT within this center's own map (at the owner's request of 2026-11-20: a colour compares the cells
  * of one map, never two centers — the rank track compares the centers). A cell under 0.05 residents (stored 0) takes
  * the lowest sample; a cell without a counted building (null) is not coloured. The legend reads people per cell
- * (0.9.2, owner 2026-11-20 17:19: “ถ้านับไปเลยว่าแต่ละ cell มีจำนวนนับกี่คน อาจจะดีกว่ามั้ย”): every cell is the same
+ * (0.9.2, at the owner's request of 2026-11-20): every cell is the same
  * 250 × 250 m, so people per cell and people per km² (× 16) rank the cells alike and every cell keeps its colour; the
  * cell is the stated area denominator of the density scale.
  */
@@ -1353,7 +1346,7 @@ export function residentsOverlayMethod(mm, id) {
 }
 
 /**
- * The center on the 5 km maps (0.9.4, owner 2026-11-20 19:35: “ขอปรับจุดของ venue ให้แสดงได้ชัดขึ้นหน่อย”): a pin in the
+ * The center on the 5 km maps (0.9.4, at the owner's request of 2026-11-20): a pin in the
  * map's selected role with the marker halo — its tip on the center's point, a head of 0.8 cell (200 m) 1.5 cells above
  * it — where the 0.9.2 dot of 105 m read like a station. Names stay off it (scripts/build-residents-map.py PIN_*).
  */
@@ -1464,7 +1457,7 @@ export function workMapHTML(row, rec, wmeta, radius = options.radius, model = wo
 
 const RING_WORDS = [['0–1 กม.', '0–1 km'], ['1–3 กม.', '1–3 km'], ['3–5 กม.', '3–5 km']];
 
-/* ---------- the map read as a table (owner 2026-11-20 11:27: “ตารางที่อ่านแทนแผนที่ได้”) ---------- */
+/* ---------- the map read as a table (at the owner's request of 2026-11-20) ---------- */
 
 export const DIRECTIONS = Object.freeze([['เหนือ', 'North'], ['ตะวันออกเฉียงเหนือ', 'Northeast'], ['ตะวันออก', 'East'], ['ตะวันออกเฉียงใต้', 'Southeast'],
   ['ใต้', 'South'], ['ตะวันตกเฉียงใต้', 'Southwest'], ['ตะวันตก', 'West'], ['ตะวันตกเฉียงเหนือ', 'Northwest']]);

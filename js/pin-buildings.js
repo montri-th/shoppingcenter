@@ -24,8 +24,7 @@
  * outward (at least DRAW_OFFSET_M) to enclose the basemap's own copy, lifted DRAW_LIFT_M, so the two never z-fight.
  * Heights are OpenMapTiles render_height / render_min_height: context for the picture, not a measurement.
  *
- * CityMETER Building V4 (owner 2026-11-05 00:34: “ใช้แหล่งข้อมูลอาคารเสริมจาก CityMETER: building ด้วย เพื่อซ่อมพื้นที่
- * ต่างจังหวัดที่ OSM มีข้อมูลอาคารจำกัด”): inside a CityMETER unit (js/building-units.js, the 1.15 rule) a point is
+ * CityMETER Building V4 (at the owner's request of 2026-11-05): inside a CityMETER unit (js/building-units.js, the 1.15 rule) a point is
  * matched to the CityMETER buildings of its z14 tile too, OpenStreetMap first and CityMETER only where OSM has no
  * building (D35, owner 2026-11-07 16:35, js/building-choice.js): OSM parts (LOD2, with the podium OSM gives the outline)
  * stay OSM; the OSM building the point stands in stays, always; a CityMETER building the point stands in gives way to the

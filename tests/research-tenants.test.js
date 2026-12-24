@@ -1,9 +1,7 @@
 // Named-host research datasets (scripts/link-research-tenants.py) on a small fixture: current, official, named-host rows
-// enter; candidates, stockists, held, far and conflicting rows stay out; one item per BRANCH (D23, owner 4 Nov 2026:
-// “เมกาบางนา มี Starbucks 3 สาขา”) — distinct entries of one brand at one venue are distinct branches, the same branch from
+// enter; candidates, stockists, held, far and conflicting rows stay out; one item per BRANCH (D23, at the owner's request of 4 Nov 2026) — distinct entries of one brand at one venue are distinct branches, the same branch from
 // another publisher or dataset is one item; an Apparel row that cites a Sport outlet is the same shop; reviewed datasets
-// (Beauty, Beauty Clinic, Playground, Car Service) enter only through scripts/review-candidate-hosts.py (owner 4 Nov 2026:
-// “ผูกกับศูนย์การค้าให้ถูกต้อง อย่าเดา”); canonical items stay byte for byte.
+// (Beauty, Beauty Clinic, Playground, Car Service) enter only through scripts/review-candidate-hosts.py (at the owner's request of 4 Nov 2026); canonical items stay byte for byte.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';

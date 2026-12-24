@@ -3,11 +3,10 @@
 
   python3 -I scripts/build-crossing.py --bundle <dir>
 
-Owner 2026-11-26 14:12 (VERBATIM): “รัศมี 1,3,5km ถ้ากรณีคร่อมไปคนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/
-context ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มีคุณภาพสูงขึ้น”; his answers the same afternoon: the method
-“อ้อมผ่านทางข้าม (Recommended)” and the road data “ดาวน์โหลดผ่าน Chrome (Recommended)” (Geofabrik's Thailand extract).
+At the owner's request of 2026-11-26: the method is round by the
+crossing, the road data is Geofabrik's Thailand extract.
 
-Owner 2026-11-29 11:13 (VERBATIM, release 0.15.0): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน commercial district”
+At the owner's request of 2026-11-29
 — the crossings of Commercial District's D-19 (its owner's answer «ไม่นับเรือ (แนะนำ)»): ferries are not crossings. Every
 other part of the rule is D70's below; bundle v3 recounts every figure with it.
 
@@ -85,10 +84,8 @@ RINGS = ((0, 1000), (1000, 3000), (3000, 5000))
 GROUPS = ('mall', 'community', 'outlet')
 RELEASE = 'venue-locale-crossing-506-20261214-v4'
 BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v4__2026-12-14'
-OWNER = ('2026-11-26 14:12 (VERBATIM): “รัศมี 1,3,5km ถ้ากรณีคร่อมไปคนละฝั่งแม่น้ำ หรือมี physical barrier ขวางแบบนี้เราควรนับคน/จุด/context '
-         'ฝั่งตรงข้ามยังไงครับ ช่วยแนะนำหน่อยแล้วปรับให้ได้ค่าที่มีคุณภาพสูงขึ้น”; answers: “อ้อมผ่านทางข้าม (Recommended)” · '
-         '“ดาวน์โหลดผ่าน Chrome (Recommended)”; 2026-11-29 11:13 (VERBATIM): “2. ทำกติกาเดียวกันทุก demo web ทุก dataset ใช้เหมือน '
-         'commercial district” (Commercial District D-19: no ferries)')
+OWNER = ("at the owner's request of 2026-11-26: what lies across a river counts round by the crossing; and of "
+         '2026-11-29: the same rule in every dataset, as in Commercial District (D-19: no ferries)')
 RULE = {
     'th': 'ฝั่งเดียวกับศูนย์วัดเส้นตรงเหมือนเดิม ฝั่งตรงข้ามแม่น้ำวัดระยะผ่านทางข้ามที่ใกล้ที่สุด (ศูนย์ → ทางข้าม → จุด แต่ละช่วงเป็นเส้นตรง) '
           'ทางข้ามคือสะพานและอุโมงค์ถนนทุกระดับ สะพานคนเดิน และรถไฟฟ้า ไม่นับเรือข้ามฟาก ไม่ใช่เวลาเดินหรือขับรถ',

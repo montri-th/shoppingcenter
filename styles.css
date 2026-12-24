@@ -70,7 +70,7 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 #map { position: absolute; inset: 0; }
 /* .map-panel: the vendor stylesheet (loaded later by js/vendors.js) sets bottom: 0, which hid the credit behind the bar. */
 .map-panel .maplibregl-ctrl-bottom-right, .map-panel .maplibregl-ctrl-bottom-left { bottom: var(--bottom-panel-height); }
-/* Map credit (owner 2026-11-07 14:02: “โดน ป้าย ที่มาข้อมูล บังมากเกินไป แย่มาก ตัดออกให้หมด เอาไปซ่อนไว้ที่อื่น ให้เห็นแผนที่ใหญ่ๆ”):
+/* Map credit (at the owner's request of 2026-11-07):
    nothing on the map. MapLibre's control keeps collecting the credits but is not drawn; the short credit is one quiet line
    at the foot of the bottom bar, under the map (#map-credit, section 6), and the live list is in the help dialog
    (#map-credits; js/map-credits.js). */
@@ -325,6 +325,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .chip-link:focus-visible { outline: 3px solid var(--interaction-focus-ring); outline-offset: 2px; }
 .chip-link.is-text { cursor: default; }
 .chip-link.is-text:hover { background: var(--surface-card); }
+.source-held { overflow-wrap: anywhere; }
+.source-held small { color: var(--text-metadata); }
 .chip-link .pictogram { width: 16px; height: 16px; font-size: 16px; flex: 0 0 16px; }
 /* D37: next steps in Google (AI Mode, Google Maps, Street View facing the building) under the venue's own links. */
 .look-links { margin-top: 6px; }
@@ -410,6 +412,7 @@ code { font-family: var(--font-mono); font-size: 11px; padding: 0 3px; border-ra
 .ev-label { color: var(--text-metadata); }
 .ev-text { color: var(--text-secondary); overflow-wrap: anywhere; }
 .ev-links { display: inline-flex; gap: 6px; }
+.ev-source { display: block; color: var(--text-metadata); }
 .ids { margin-top: 8px; overflow-wrap: anywhere; }
 .strong-link { font-weight: 600; }
 .detail-head .eyebrow .cue-swatch { margin-right: 2px; }
@@ -480,7 +483,7 @@ code { font-family: var(--font-mono); font-size: 11px; padding: 0 3px; border-ra
 #category-key span { display: inline-flex; align-items: center; gap: 6px; }
 .category-swatch { display: inline-block; width: 9px; height: 9px; flex: 0 0 9px; border: 1px solid var(--map-marker-stroke); border-radius: 50%; background: var(--pin-fill, var(--text-muted)); }
 /* The pin and logo counter is a diagnostic, not a reading: kept in the page (data-* for checks), never drawn over the map
-   (owner 2026-11-07 14:02, “ให้เห็นแผนที่ใหญ่ๆ”). */
+   (at the owner's request of 2026-11-07). */
 .map-status { display: none; }
 .map-failure { position: absolute; inset: 25%; z-index: 8; padding: 20px; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); display: grid; gap: 12px; align-content: center; justify-items: center; text-align: center; }
 
@@ -650,7 +653,7 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
   .map-toolbar button#mobile-panel { display: inline-flex; }
   .legend-marks { display: none; }
   .map-status { display: none; }
-  /* Map dock (D33 declutter, owner 2026-11-07 11:56 “หน้าจอ … รกมาก”; the pattern of CityMETER · Hotel 0.3.5): the card
+  /* Map dock (D33 declutter, at the owner's request of 2026-11-07; the pattern of CityMETER · Hotel 0.3.5): the card
      of the current level and the area legend read as one compact card at the foot of the map, just above the bottom bar
      (the map credit is a line in that bar, not on the map: owner 14:02). */
   .map-dock { position: absolute; left: 8px; right: 8px; bottom: calc(var(--bottom-panel-height) + 8px); z-index: 5; display: flex; flex-direction: column; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; transition: bottom .2s ease; }
@@ -953,8 +956,7 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
 .pips i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--text-secondary); }
 .pips i.on { background: var(--text-secondary); }
 .locale-mini { display: flex; align-items: center; gap: 6px; margin: 12px 0 6px; font-size: 13px; font-weight: 600; }
-/* Venue Locale Insight 0.6 — the prior zone, visual first (owner 2026-11-18: “ถ้าเน้นภาพ, charts, icon, symbol ก่อนแล้วค่อย
-   อธิบายทีหลังได้มั้ยครับ”): four group tiles that open into their cards, the 7×24 grid, formats against the checked
+/* Venue Locale Insight 0.6 — the prior zone, visual first (at the owner's request of 2026-11-18): four group tiles that open into their cards, the 7×24 grid, formats against the checked
    shop list. Neutral foundation tones only: a generated prior never takes a data colour (AGENTS.md 0.4.0 rule; LDS: an
    estimate must not look like a measured value). Shapes and words carry every level beside the tone. */
 .prior-note { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px dashed var(--border-default); font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }

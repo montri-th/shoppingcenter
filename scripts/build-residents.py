@@ -3,7 +3,7 @@
 
   python3 scripts/build-residents.py --bundle <dir> --outlines <touched.json>
 
-Owner 2026-11-20 08:26 (VERBATIM): “1 ขึ้นเลย / 2 พี่ตัดสินใจเลย” — put the row “คนที่มีชื่อในทะเบียนบ้านรอบศูนย์
+At the owner's request of 2026-11-20 — put the row “คนที่มีชื่อในทะเบียนบ้านรอบศูนย์
 (แบบจำลอง)” of the approved mock into the section, TH/EN; the colours of its map were left to Claude (per center: the
 cells of the center's own 5 km map ranked on the 41 samples of the LDS `density.area` LUT, js/scales.js buildRamp).
 
@@ -30,7 +30,7 @@ Published per center (shardOf(id, SHARDS), FNV-1a as js/details.js; one record p
         bundle's own value, which the build checks)
   p     mid-rank percentile among the reference [all], and among those of the same type [type], per radius: the 488
         located centers of bundle v1 less those the registry no longer counts (477 since 0.13.0). The reference is
-        fixed otherwise (owner 2026-11-20 11:57, “อันดับแบบแนะนำ”): a center placed later is ranked against it and
+        fixed otherwise (at the owner's request of 2026-11-20): a center placed later is ranked against it and
         moves no one else's rank
   age   shares 0–14 · 15–59 · 60+ per radius (the subdistricts' age structure weighted by the residents inside)
   b     buildings counted per radius · sd subdistricts with a counted building per radius
@@ -62,7 +62,7 @@ GROUPS = ('mall', 'community', 'outlet')
 CELL_M, HALF = 250, 20  # cells -20..19 on both axes: 40 × 40 around the center
 OUTLINE_UNIT_M, SNAP_M, SIMPLIFY_M = 25, 40, 60
 RELEASE = 'venue-locale-residents-506-20261214-v5'
-# 0.13.0 (owner 2026-11-27 about 09:00, “ตัดแถวซ้ำ เหลือ 477 (Recommended)”): the registry of 27 Nov no longer counts 14 centres
+# 0.13.0 (at the owner's request of 2026-11-27): the registry of 27 Nov no longer counts 14 centres
 # of the bundle (13 held as possible duplicates, one review closed unconfirmed). They are left out; the 11 of them in the
 # bundle's reference leave it, so ranks are recounted among the 477 left (the bundle's stored ranks, against its own 488,
 # are still checked first). Every other value is the bundle's own.

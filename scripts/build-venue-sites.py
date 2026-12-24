@@ -14,7 +14,7 @@ Published per venue: the interior points, their count, the source in words, a pu
 date. The boundary, deed numbers, parcel data, notes and reviewers stay in the sheet. A building more than 600 m from
 the venue's own point, or a point outside Thailand, stops the build (a sheet error, not a site); so does a site point
 in another venue's validated host footprint, or a building in the sites of two venues of different families (D42,
-owner 2026-11-08 08:22: “เลือก Emporium แล้วมันขึ้น 2 อาคาร รวม EmQuatier ด้วย ต้องแยกกัน”).
+at the owner's request of 2026-11-08).
 
 `near`: the points a site must not draw a building at — other venues within 800 m of the venue (js/site-guard.js, the same
 rule) and one point inside another venue's validated host footprint there. The other CityMETER demos read this file to show
@@ -23,7 +23,7 @@ a shop's whole mall (js/shell/venue-campus.js) and have no venue list of their o
 Without --sites the file lists no site and the page draws none. The site tab opened on 5 Nov 2026 with no checked
 row. --staged: the CSV is sites/site_rows.csv (rows that `site-candidates.mjs row` staged for the tab), not an export
 of the tab — the meta says so (input.kind, status) until the tab holds the same rows and the file is rebuilt from its
-export (owner 2026-11-05 23:57 “พี่ทำให้จบเลยได้มั้ย”: Claude reviewed the drafts; writing the team's tab waits for the
+export (at the owner's request of 2026-11-05: Claude reviewed the drafts; writing the team's tab waits for the
 owner's explicit OK).
 """
 import argparse
@@ -49,7 +49,7 @@ SITE_SOURCES = {  # boundary_source codes → the words of the evidence line
     'dol_parcels': 'รูปแปลงกรมที่ดิน',
     'osm_outline': 'ขอบเขตพื้นที่จาก OpenStreetMap',
     'osm_outline+site_layout': 'ขอบเขตพื้นที่จาก OpenStreetMap + ผังโครงการ',
-    # a draft that Claude's automated checks passed (owner 2026-11-05 23:57 “พี่ทำให้จบเลยได้มั้ย”); a person's later
+    # a draft that Claude's automated checks passed (at the owner's request of 2026-11-05); a person's later
     # check turns it into osm_outline
     'osm_outline_auto': 'ขอบเขตพื้นที่จาก OpenStreetMap · ตรวจด้วยกฎอัตโนมัติ',
     # every building of a block the data owner drew by its roads (D44, owner 2026-11-08 11:40, Siam Square: Rama I –

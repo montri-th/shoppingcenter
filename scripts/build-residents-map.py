@@ -4,8 +4,7 @@ the major roads with a few names, the rail lines with the nearest stations, and 
 
   python3 -I scripts/build-residents-map.py --osm <thailand-latest.osm.pbf>
 
-Owner 2026-11-20 16:35 (VERBATIM): “heatmap วงกลมอันนี้ดี แต่ยังดูยากอยู่เพราะว่า user ดูไม่ออก ว่าอะไรอยู่ตรงไหน
-อย่างน้อยควรแสดงแนวถนน overlay ใน heatmap ด้วย หรือ ทำวิธีอื่นๆที่ช่วย user จะได้เข้าใจง่ายขึ้น”
+At the owner's request of 2026-11-20
 
 Inputs
   --osm             the Geofabrik extract of Thailand (OpenStreetMap, ODbL); kept outside the repository, only its SHA-256,
@@ -81,7 +80,7 @@ CLASS_WEIGHT = (0.8, 1.0, 1.0, 0.75)
 NEAR_M = 3000
 LABEL_RING_M = (900, 4500, 2000)  # a name sits between 0.9 and 4.5 km from the center, nearest 2 km first
 CENTER_CLEAR_M = 150  # no name over the center point (owner 2026-11-20 17:19 review: the station at the center was not named)
-# The center pin the page draws (0.9.4, owner 2026-11-20 19:35: “ขอปรับจุดของ venue ให้แสดงได้ชัดขึ้นหน่อย”): its tip at the
+# The center pin the page draws (0.9.4, at the owner's request of 2026-11-20): its tip at the
 # center, a head of 0.8 cell (200 m) radius 1.5 cells (375 m) above it, and its halo; no name covers it.
 PIN_HALF_W_M, PIN_TOP_M = 270, 650
 

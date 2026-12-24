@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {terrarium, TERRAIN, hillshadePaint, stillScheduler, installTerrain, HILLSHADE_LAYER, TERRAIN_SOURCES, DEM_ATTRIBUTION} from '../js/terrain.js';
 import {installDistrictLayers, FILL_MAX_ZOOM} from '../js/map-layers.js';
 
-// Owner 2026-11-05 00:34: 3D building mass with terrain “ในรูปแบบเดียวกับ https://montri-th.github.io/hotel”.
+// At the owner's request of 2026-11-05: 3D building mass with terrain, as the Hotel demo draws it.
 test('terrarium decoding and the terrain-mode constants of CityMETER · Hotel: site scale only, exaggeration disclosed', () => {
   assert.equal(terrarium(128, 0, 0), 0);
   assert.equal(terrarium(129, 44, 128), 300.5);

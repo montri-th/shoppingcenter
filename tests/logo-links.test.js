@@ -1,6 +1,5 @@
 /**
- * D64 (owner 2026-11-24 07:53, VERBATIM: “ทำไมหลายร้านในศูนย์การค้าเราควรจะมี logo แล้ว แต่เวบเดโมไม่แสดงโลโก้ แก้ให้ครบทุก
- * venue และตรวจใน dataset อื่นๆด้วยในเคสนี้หาวิธีแก้ที่แก้ได้ทุกที่เหมือนกัน”): shop logos the CityMETER family already
+ * D64 (at the owner's request of 2026-11-24): shop logos the CityMETER family already
  * verified, attached beside the bound shop lists (data/logo-links/, scripts/attach-family-logos.py, kit
  * scripts/logo-kit/citymeter_logos.py). The lists, the logo manifest and their receipts stay byte-identical.
  */

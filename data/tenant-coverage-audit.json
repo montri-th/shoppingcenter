@@ -63,9 +63,9 @@
     "Detailed identities, venue queues and evidence remain private.",
     "Native inventory audit date is asOf. Later CI hash checks bind this reviewed projection; they do not refresh native sources or conduct a nightly field census."
   ],
-  "publicRosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
+  "publicRosterSha256": "6f93b327e7d50e86a1a0fd60fd576e6f7946e9331d9778ca318f61f77a2f0fe9",
   "publicRosterShardCount": 32,
-  "reviewedMembershipReceiptSha256": "401eba8affa0d2780f61d363b4fc41cd56f3bb1a3332d073675590aa220362e9",
+  "reviewedMembershipReceiptSha256": "5ecc716ad915c194f414979746a59fc0c2c62d86389c9a7d0e0dc328ace02224",
   "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
   "sourceBaselineCommit": "25a9337707bc93ea70046f57b3319a5aed0ced15",
   "venueCoreRefresh": {
@@ -301,7 +301,7 @@
         "coreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
         "rowsChanged": 229,
         "ownerRefresh": {
-          "decision": "Project chat 02 CityMETER for the owner, 2026-12-14 13:59 (owner VERBATIM 11:15: “ช่วยสั่งให้ ChatGPT ปรับปรุงข้อมูลศูนย์การค้านี้ให้สมบูรณ์ ใน google sheet เสร็จแล้วพี่ update and publish demo web”; 13:48 “chrome มาแล้ว ทำให้จบ”): export the sheet the usual way and rebuild; the export of 14 Dec 2026 adds Thyme Bangna and 14 markets and fills the English name of 8 centres and the reported opening year of 226",
+          "decision": "at the owner's request of 2026-12-14: export the sheet the usual way and rebuild; the export of 14 Dec 2026 adds Thyme Bangna and 14 markets and fills the English name of 8 centres and the reported opening year of 226",
           "added": [
             {
               "venueId": "VN-0abcb1198e20be",
@@ -2047,5 +2047,9 @@
         }
       }
     ]
+  },
+  "builtFrom": {
+    "publicRosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
+    "reviewedMembershipReceiptSha256": "401eba8affa0d2780f61d363b4fc41cd56f3bb1a3332d073675590aa220362e9"
   }
 }

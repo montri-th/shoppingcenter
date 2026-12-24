@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shops as each centre's own official directory lists them (D38, owner 7 Nov 2026 23:49: “รับครับ”).
+"""Shops as each centre's own official directory lists them (D38, at the owner's request of 7 Nov 2026).
 
   python3 -I scripts/build-directory-listings.py --directory <18_OFFICIAL_TENANTS.csv> --exported-on YYYY-MM-DD \
       [--receipt <private per-row receipt.csv>]
@@ -44,10 +44,14 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARDS = 32
@@ -440,7 +444,7 @@ def refresh_venue(data_dir, host, shards, counts, report, disposition, logo_mani
     published_shard['venues'][host] = after
     published_counts['venues'][host] = counts[host]
     for target, value in ((path, published_shard), (counts_path, published_counts)):
-        content = json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
+        content = json.dumps(clean(value, f'data/directory/{target.name}'), ensure_ascii=False, separators=(',', ':')) + '\n'
         if target.read_text() != content:
             target.write_text(content)
     report_path.write_text(json.dumps(published_report, ensure_ascii=False, indent=2) + '\n')
@@ -500,7 +504,7 @@ def main():
         label = r['tenant_label'].strip()
         reason = ''
         if r['outlet_match_status'] == COUNTER:
-            # D40 (owner 8 Nov 2026 01:18, “separate category”): a brand counter inside the department store is listed
+            # D40 (at the owner's request of 8 Nov 2026): a brand counter inside the department store is listed
             # as the store's brand, never as a shop of the centre.
             brand, store = counter_parts(label, r['category_raw'])
             if not brand:
@@ -633,8 +637,7 @@ def main():
             }
             if g['child']:
                 item['registeredChildVenueId'] = g['child']
-                # D43 (owner 8 Nov 2026 09:17, One Bangkok: “ในที่สุดน่าจะเหลือชื่อเดียวคือ One Bangkok … ควรเอา directory มา
-                # รวมกันเป็นจุดเดียว”): a zone without a point of its own is not named on the shop row; the shop reads as
+                # D43 (at the owner's request of 8 Nov 2026: One Bangkok reads as one place, with one directory): a zone without a point of its own is not named on the shop row; the shop reads as
                 # the place's own. A zone the map shows (a point of its own) keeps its name.
                 if venues[g['child']].get('lat') is not None:
                     item['displayQualifier'] = f"ใน {venues[g['child']]['name']}"
@@ -711,7 +714,7 @@ def main():
     else:
         for n, venues_in in enumerate(shards):
             body = {'meta': meta, 'venues': dict(sorted(venues_in.items()))}
-            (data_dir / f'{n:02d}.json').write_text(json.dumps(body, ensure_ascii=False, separators=(',', ':')) + '\n')
+            (data_dir / f'{n:02d}.json').write_text(json.dumps(clean(body, f'data/directory/{n:02d}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
         (data_dir / 'counts.json').write_text(json.dumps({'meta': meta, 'venues': dict(sorted(counts.items()))},
                                                          ensure_ascii=False, separators=(',', ':')) + '\n')
         if observation_logo_sha:

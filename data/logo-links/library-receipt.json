@@ -3,7 +3,10 @@
   "kit": "citymeter-logos 1.1.0",
   "exportedOn": "2026-11-24",
   "rule": "a research master logo file is added only when its bytes equal the sheet logo_sha256 of a brand the shop lists name, status collected, role brand_primary; an existing manifest entry is never replaced; backing as scripts/collect-research-logos.py",
-  "manifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  "manifestSha256": "3d7247022b7ffc90445b58c59f34e6675a508321761668019476fd9dc7321bd3",
+  "builtFrom": {
+   "manifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  }
  },
  "masters": {
   "research.TH.optical": {

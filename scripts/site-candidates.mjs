@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Research helper for the shopping-centre site tab (multi-building sites, "campus style"; owner 2026-11-05
-// “Megabangna มีหลายอาคาร ในที่ดินใหญ่มาก แต่ปัจจุบันแสดงไม่ครบ ควรทำยังไง” → brief the research team). Same method as
+// Research helper for the shopping-centre site tab (multi-building sites, "campus style"; at the owner's request of 2026-11-05 → brief the research team). Same method as
 // CityMETER · Hotel (scripts/site-candidates.mjs there). Run from the root of a clone of this repo (Node 20+, no
 // packages). It reads the buildings with the code the map uses (js/mvt.js, js/building-units.js, js/pin-buildings.js),
 // so every point it writes stands inside a building the map draws. It writes nothing in data/ — the research sheet

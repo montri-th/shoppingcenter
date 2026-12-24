@@ -44,7 +44,7 @@ test('overview: Aha numbers, metrics and provenance come from the rows', () => {
   assert.ok(!/caveat|ข้อจำกัด|ไม่ใช่|ไม่นับในจำนวน/.test(html), 'no caveat on the first view');
   const ratio = densityRatio(insight);
   assert.ok(Math.abs(ratio - (insight.count / insight.areaKm2) / (insight.total / insight.provinceAreaKm2)) < 1e-9, 'share ÷ area share = density ratio');
-  // D33: the area share stays; the density ratio left the first view (fewer numbers, owner 2026-11-07 “รกมาก”).
+  // D33: the area share stays; the density ratio left the first view (fewer numbers, at the owner's request of 2026-11-07).
   assert.ok(html.includes(`>${insight.areaShare.toLocaleString('th-TH', {maximumFractionDigits: 1})}%<`));
   assert.ok(!html.includes('แน่นกว่าค่าเฉลี่ยของ'));
   assert.ok(!html.includes('aha-rail'), 'no rail line without stations');

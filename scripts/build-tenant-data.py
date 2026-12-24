@@ -24,10 +24,14 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARDS = 32
@@ -478,7 +482,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for n, output in enumerate(outputs):
-        (out / f'{n:02d}.json').write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n')
+        (out / f'{n:02d}.json').write_text(json.dumps(clean(output, f'data/tenants/{n:02d}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
     (out / 'build-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({**{k: report[k] for k in ('publishedVenueHosts', 'publishedObservations', 'withLogo')},
                       'summaryDifferenceHosts': len(report['summaryDifferences'])}))

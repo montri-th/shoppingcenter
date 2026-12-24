@@ -42,7 +42,7 @@ export function createDirectoryLoader(fetchImpl = (...args) => fetch(...args)) {
 }
 
 /**
- * D64 (owner 24 Nov 2026 07:53, “ทำไมหลายร้านในศูนย์การค้าเราควรจะมี logo แล้ว แต่เวบเดโมไม่แสดงโลโก้ แก้ให้ครบทุก venue”): the
+ * D64 (at the owner's request of 24 Nov 2026): the
  * logo the CityMETER demo family already verified for a shop's brand (data/logo-links/NN.json, written by
  * scripts/attach-family-logos.py with the shared kit scripts/logo-kit/citymeter_logos.py) — by the same brand id, the
  * same id in another dataset, or a name the research sheets confirmed. Same FNV-1a shard as the roster. Optional: a shard

@@ -10,7 +10,7 @@
     "rows": 31988,
     "hosts": 268
   },
-  "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
+  "rosterSha256": "6f93b327e7d50e86a1a0fd60fd576e6f7946e9331d9778ca318f61f77a2f0fe9",
   "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
   "rows": {
     "shownAsDirectoryItems": 19597,
@@ -2422,5 +2422,8 @@
     "reason": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
     "on": "2026-12-16",
     "check": "directory and roster shard bytes unchanged"
+  },
+  "builtFrom": {
+    "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d"
   }
 }

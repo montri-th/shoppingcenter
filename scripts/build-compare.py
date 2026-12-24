@@ -3,7 +3,7 @@
 
   python3 -I scripts/build-compare.py
 
-Owner 2026-11-20 11:27 (VERBATIM): “ทำเฉพาะ "หาพิกัด 11 ศูนย์" และ * กราฟเทียบหลายศูนย์ * ตารางที่อ่านแทนแผนที่ได้”.
+At the owner's request of 2026-11-20.
 The chart is the one in the approved method (venue-locale-residents-in-radius-method v1 §4, “เทียบหลายศูนย์”): one axis is
 people living near the center, the other people working near it, both as ranks, read in four quarters.
 
@@ -20,8 +20,8 @@ Published per located center: [type, x of 1 · 3 · 5 km among all, x among the 
   y  the workers score as a mid-rank percentile among the centers of the rank reference (ties counted half),
      1 decimal — a rank of a generated prior, read in neutral tones on the page, never a count of workers
 
-Rank reference (owner 2026-11-20 11:57, “อันดับแบบแนะนำ”): both axes rank against the centers located in release
-0.2.0 that the registry still counts (488; 477 since 0.13.0, owner 2026-11-27 “ตัดแถวซ้ำ เหลือ 477 (Recommended)”, meta
+Rank reference (at the owner's request of 2026-11-20): both axes rank against the centers located in release
+0.2.0 that the registry still counts (488; 477 since 0.13.0, at the owner's request of 2026-11-27, meta
 `reference.removed`); a center placed later (meta `reference.added` of data/residents and data/locale, which must agree) is ranked
 against them, plotted with them, and moves no one else's rank.
 

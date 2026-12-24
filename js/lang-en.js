@@ -518,7 +518,13 @@ export default {
     'ดูรายละเอียด': 'Details',
     'อยู่ใน': 'Part of',
     'ที่อยู่': 'Address',
-    'บันทึกใน CityMETER': 'Recorded in CityMETER',
+    'ระเบียนศูนย์การค้าของ CityMETER': 'CityMETER shopping centre record',
+    'ชั้นอาคารของ CityMETER': 'CityMETER building layer',
+    'ระเบียนเขตของ CityMETER': 'CityMETER area record',
+    'ระเบียนร้านของ CityMETER': 'CityMETER shop record',
+    'ระเบียนของ CityMETER': 'CityMETER record',
+    'ไม่แสดงลิงก์': 'Link not shown',
+    'ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ': 'Link not shown: the address of that page carries contact details',
     // Pending, station, brand
     'แบรนด์ที่เลือก': 'Chosen brand',
     'สถานีที่เลือก': 'Chosen station',
@@ -815,8 +821,6 @@ export default {
     [re('CityMETER Building V4 และ OpenStreetMap \\(OpenFreeMap\\)'), 'CityMETER Building V4 and OpenStreetMap (OpenFreeMap)'],
     [re('OpenStreetMap ผ่าน OpenFreeMap'), 'OpenStreetMap through OpenFreeMap'],
     [re('SRTM 30 ม\\. \\(สำรวจ พ\\.ศ\\. 2543\\)'), 'SRTM 30 m (surveyed 2000)'],
-    // ---- Phone numbers with an extension (“02-980-7171 ต่อ 6003, 6005”); other notes stay as the source writes them
-    [re('([\\d+][\\d\\s,-]*?) ต่อ ([\\d\\s,]+)'), '$1 ext. $2'],
     // ---- Opening hours in the forms the registry writes most (other source text stays Thai)
     [re('ทุกวัน (\\d{1,2}[:.]\\d{2}) ?[-–] ?(\\d{1,2}[:.]\\d{2})(?: น\\.)?'), 'Daily $1–$2'],
     [re('ทุกวัน (\\d{1,2})[-–](\\d{1,2}) น\\.'), 'Daily $1:00–$2:00'],

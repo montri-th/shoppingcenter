@@ -13,11 +13,13 @@
 The boundary inputs are pinned (OpenGISData by commit, RTSD by content hash) so area membership only changes when
 someone moves a pin on purpose. RTSD replaced OpenGISData as the polygons on 4 Nov 2026 (owner: the coarse
 Samphanthawong outline crossed the Chao Phraya); they are the polygons CityMETER production uses.
+The address of the CityMETER service is not written here: give it in the environment (CITYMETER_SERVICE).
 Downloads go through curl (the same client used for the first build) and stop on the first HTTP error.
 """
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -26,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OGD_COMMIT = 'fafcea179cda88b689f5697c3866a449e79cd298'
 OGD_URL = f'https://raw.githubusercontent.com/chingchai/OpenGISData-Thailand/{OGD_COMMIT}/districts.geojson'
-API = 'https://landometer.com/api/v2/citymeter-v3/base/info'
+API = os.environ.get('CITYMETER_SERVICE', '').rstrip('/') + '/base/info'
 RTSD_URL = ('https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/THA/ADM2/'
             'geoBoundaries-THA-ADM2.geojson')
 RTSD_SHA256 = 'd3496a7a342e6b895afaa7c2b6710afac243cd45359d3ecb0adec487e4bd3d59'  # boundaryID THA-ADM2-78962969, build 2023-12-12
@@ -46,6 +48,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', default=str(ROOT / '.cache' / 'reference'))
     args = ap.parse_args()
+    if not API.startswith('https://'):
+        sys.exit('set CITYMETER_SERVICE to the address of the CityMETER service (https://…), as the team keeps it')
     out = Path(args.out)
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()

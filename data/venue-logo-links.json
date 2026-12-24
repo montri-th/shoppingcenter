@@ -7,7 +7,10 @@
   "rights": "โลโก้ใช้ระบุชื่อศูนย์บนจอ ไม่เปลี่ยนการนับร้านหรือข้อมูลศูนย์ การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ",
   "inputs": {
    "venuesSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
-   "registrySha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a"
+   "registrySha256": "d4b11e35349001170da63ec561c7e791b2efcdd0f9dd46f32ac054c65f6faca9",
+   "builtFrom": {
+    "registrySha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a"
+   }
   },
   "pool": {
    "kit": "citymeter-logos 1.1.0",

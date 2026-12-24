@@ -7,9 +7,14 @@
   "rule": "D64: own id → same id in another dataset → a name the research sheets confirmed → one fixed rewrite; two different files give none; a shop that has a logo keeps it"
  },
  "inputs": {
-  "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "directorySha256": "b6b3c3ccb6b205fb14c3856cd7389026e8a21b0b7f552ac79928acd12b284c6c",
-  "logoManifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  "rosterSha256": "6f93b327e7d50e86a1a0fd60fd576e6f7946e9331d9778ca318f61f77a2f0fe9",
+  "directorySha256": "5ef9d6e7f06c01158ae59dcd6d3a1ee64a0187487b30830bd9edae843005a90e",
+  "logoManifestSha256": "3d7247022b7ffc90445b58c59f34e6675a508321761668019476fd9dc7321bd3",
+  "builtFrom": {
+   "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
+   "directorySha256": "b6b3c3ccb6b205fb14c3856cd7389026e8a21b0b7f552ac79928acd12b284c6c",
+   "logoManifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  }
  },
  "pool": {
   "kit": "citymeter-logos 1.1.0",

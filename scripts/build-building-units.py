@@ -4,9 +4,8 @@
   python3 -I scripts/build-building-units.py --api <base info cache> --geom <LAO geometry cache> \
       --counts <building-source counts JSON> --reuse <montri-th/hotel checkout> [--venues data/venues.json] --out .
 
-Owner 2026-11-05 00:34: “ช่วยปรับการแสดงผล 3d building mass พร้อม terrain ในรูปแบบเดียวกับ https://montri-th.github.io/hotel
-… รวมถึงการใช้แหล่งข้อมูลอาคารเสริมจาก CityMETER: building ด้วย เพื่อซ่อมพื้นที่ต่างจังหวัดที่ OSM มีข้อมูลอาคารจำกัด”. The
-rule is CityMETER · Hotel's (owner decision 2026-11-01, “ใช้เกณฑ์ 15% … ได้”, “กรุงเทพฯ ใช้เขตเป็นหน่วย … ได้”):
+At the owner's request of 2026-11-05. The
+rule is CityMETER · Hotel's (at the owner's request of 2026-11-01):
   - unit = a CityMETER local administration (อปท., production base info `municipalityInfos`, outline from production
     `base/info/geom/{id}/MUNICIPALITY`) that holds at least one venue with a point; in Bangkok a เขต (`districtInfos`,
     buildings read per แขวง);

@@ -1,7 +1,7 @@
 /**
- * Which buildings the map draws in each area — the rule of CityMETER · Hotel (owner 2026-11-01, point 3: “ใช้เกณฑ์ 15%
- * … ได้”, “กรุงเทพฯ ใช้เขตเป็นหน่วย … ได้”), brought here by the owner 2026-11-05 00:34 (“ใช้แหล่งข้อมูลอาคารเสริมจาก
- * CityMETER: building ด้วย เพื่อซ่อมพื้นที่ต่างจังหวัดที่ OSM มีข้อมูลอาคารจำกัด”).
+ * Which buildings the map draws in each area — the rule of CityMETER · Hotel (at the owner's request of
+ * 2026-11-01: the 15% rule, and the district as the unit in Bangkok), brought here at the owner's request of
+ * 2026-11-05, so that places outside the cities where OpenStreetMap has few buildings show theirs.
  *
  * data/building-units/index.json (meta, rule, per-province summary) and data/building-units/{PROV}.json
  * (scripts/build-building-units.py): one record per อปท. that holds a venue with a point — in Bangkok one per เขต —

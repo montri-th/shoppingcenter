@@ -1,5 +1,4 @@
-// English page (citymeter-shell js/shell/i18n.js; owner 2026-11-18: “ทำ demo web Shopping center ให้เป็น TH/EN ด้วย
-// เหมือน dataset อื่นๆ”): every Thai text the page renders has an English — from js/lang-en.js, a name the data gives in
+// English page (citymeter-shell js/shell/i18n.js; at the owner's request of 2026-11-18): every Thai text the page renders has an English — from js/lang-en.js, a name the data gives in
 // English, or a name kept Thai because no source gives one (js/lang.js). The views are rendered from the real data files;
 // text nodes are read with the element they sit in, so the dictionary's context entries apply as they do in a browser.
 import test from 'node:test';

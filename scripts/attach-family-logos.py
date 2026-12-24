@@ -3,8 +3,7 @@
 
   python3 -I scripts/attach-family-logos.py --family <dir holding the demo checkouts> --checked-on YYYY-MM-DD
 
-Owner 2026-11-24 07:53, VERBATIM: “ทำไมหลายร้านในศูนย์การค้าเราควรจะมี logo แล้ว แต่เวบเดโมไม่แสดงโลโก้ แก้ให้ครบทุก venue
-และตรวจใน dataset อื่นๆด้วยในเคสนี้หาวิธีแก้ที่แก้ได้ทุกที่เหมือนกัน”.
+At the owner's request of 2026-11-24.
 
 Why logos were missing: a shop got a logo only when its own dataset id was in this repository's
 assets/tenant-logos-manifest.json, which held 22 of the 563 restaurant files of CityMETER · Restaurants, none of Hobby,

@@ -153,8 +153,8 @@
     },
     {
       "path": "assets/tenant-logos-manifest.json",
-      "sha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475",
-      "bytes": 367381
+      "sha256": "3d7247022b7ffc90445b58c59f34e6675a508321761668019476fd9dc7321bd3",
+      "bytes": 367806
     },
     {
       "path": "assets/tenant-logos/00381023bd5383b96aad.jpg",
@@ -5468,23 +5468,23 @@
     },
     {
       "path": "data/districts.geojson",
-      "sha256": "51d635ab9f9d570f4e3eb4ab31480e70d0f2224bce2856c41e414c4c480fa911",
-      "bytes": 628615
+      "sha256": "3c23edd6336797ec82ce0f3113c0db45529521e4297926eb38a3054180730c92",
+      "bytes": 584071
     },
     {
       "path": "data/provinces.geojson",
-      "sha256": "16f4a422c76bfe74285ec1e5069782817ea66f58af3e22a53a124950b573fe97",
-      "bytes": 148905
+      "sha256": "c632136eae3cd3fee1a5dd3a64fcb6a3d3264f9fad8ca9bc52ea40cf6bc79005",
+      "bytes": 145209
     },
     {
       "path": "data/venue-logo-links.json",
-      "sha256": "e6b397bc2019610bac7c015eae5a7aea4c8725b999249616b3494e7cc44039ad",
-      "bytes": 13239
+      "sha256": "5083ffbf7c7cb6745a840bd1d941d08f8f291e5e11dbd18299d1aaf9bbe2af35",
+      "bytes": 13319
     },
     {
       "path": "data/venue-logos.json",
-      "sha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a",
-      "bytes": 60658
+      "sha256": "d4b11e35349001170da63ec561c7e791b2efcdd0f9dd46f32ac054c65f6faca9",
+      "bytes": 60703
     }
   ]
 }

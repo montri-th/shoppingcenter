@@ -26,8 +26,7 @@ Every venue not named must be unchanged except for the point fields; a named ven
 
   python3 -I scripts/refresh-coverage-receipt.py --previous <core> --added ID,… --changed ID,… --decision "<owner decision>"
 
-An owner decision to publish the sheet's later venue rows before the next private audit (owner 2026-11-20: “ทุกอย่างที่
-ชีตมีตอนนี้”, release 0.9.1). --added names venues new to the core: rows the registry gained after the audit's asOf. They
+An owner decision to publish the sheet's later venue rows before the next private audit (at the owner's request of 2026-11-20, release 0.9.1). --added names venues new to the core: rows the registry gained after the audit's asOf. They
 have no item in the roster (the shards must still hash to publicRosterSha256) and the audit never read them, so they are
 listed under ownerRefresh.added and stay out of the audited counts, which keep the audit's asOf. --changed names existing
 venues whose non-accounting fields changed (NON_ACCOUNTING_FIELDS: the operation group read from operation evidence, and

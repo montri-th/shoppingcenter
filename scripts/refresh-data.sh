@@ -10,7 +10,8 @@
 #                         sheet's logo_sha256. The logos already in assets/venue-logos/ are always kept.
 #
 # Reference inputs (boundary polygons and codes at pinned versions, production province/district codes, the published
-# Luxury Brands data) are fetched once into .cache/ and reused. Delete .cache/reference to refetch.
+# Luxury Brands data) are fetched once into .cache/ and reused. Delete .cache/reference to refetch (the address of the
+# CityMETER service is read from CITYMETER_SERVICE; it stands in no file of the repository).
 # Nothing here commits or publishes: read data/build-report.json, then commit and push yourself.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -79,5 +80,9 @@ if [ -n "${FAMILY_DIR:-}" ]; then
   python3 -I scripts/attach-family-logos.py --family "$FAMILY_DIR" --checked-on "$(TZ=Asia/Bangkok date +%F)"
   python3 -I scripts/attach-family-venue-logos.py --family "$FAMILY_DIR" --checked-on "$(TZ=Asia/Bangkok date +%F)"
 fi
+
+# The last step (DATA_METHOD.md, contact data): nothing published carries contact data or the address of a service. The
+# builders above already write through the same rule; this reads every file once more and rebinds the receipts.
+python3 -I scripts/publication_filter.py
 
 npm test

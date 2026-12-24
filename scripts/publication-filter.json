@@ -1,0 +1,25 @@
+{
+  "about": "What scripts/publication_filter.py reads in this repository, and what it leaves out besides contact data and service addresses.",
+  "files": ["data/**/*.json", "data/**/*.geojson", "assets/*-manifest.json", "scripts/reviewed-venue-memberships-2026-11-07.json"],
+  "drop": [
+    {"file": "data/details/*.json", "path": "venues.*.phone", "why": "a venue's telephone number"},
+    {"file": "data/details/*.json", "path": "venues.*.citymeterId", "why": "the venue's id inside CityMETER; the page and its links use the registry id"},
+    {"file": "data/districts.geojson", "path": "features[].properties.prodId", "why": "a district's id inside CityMETER; the page uses the official code"},
+    {"file": "data/provinces.geojson", "path": "features[].properties.prodId", "why": "a province's id inside CityMETER; the page uses the province code"}
+  ],
+  "stamps": [
+    {"file": "data/directory/build-report.json", "at": "rosterSha256", "of": "data/tenants/[0-9][0-9].json"},
+    {"file": "data/logo-links/build-report.json", "at": "inputs.rosterSha256", "of": "data/tenants/[0-9][0-9].json"},
+    {"file": "data/logo-links/build-report.json", "at": "inputs.directorySha256", "of": "data/directory/[0-9][0-9].json"},
+    {"file": "data/logo-links/build-report.json", "at": "inputs.logoManifestSha256", "of": "assets/tenant-logos-manifest.json"},
+    {"file": "data/logo-links/library-receipt.json", "at": "meta.manifestSha256", "of": "assets/tenant-logos-manifest.json"},
+    {"file": "data/venue-logo-links.json", "at": "meta.inputs.registrySha256", "of": "data/venue-logos.json"},
+    {"file": "data/tenant-coverage-audit.json", "at": "publicRosterSha256", "of": "data/tenants/[0-9][0-9].json"},
+    {"file": "data/tenant-coverage-audit.json", "at": "reviewedMembershipReceiptSha256", "of": "scripts/reviewed-venue-memberships-2026-11-07.json"}
+  ],
+  "assetManifest": "assets/manifest.json",
+  "except": [
+    {"file": "js/building-units.js", "rule": "service", "why": "the page draws the buildings of CityMETER from this public tile address, as the Hotel demo does"},
+    {"file": "data/directory/*", "rule": "internal", "why": "a shop in a centre's own directory bears the word as its name"}
+  ]
+}

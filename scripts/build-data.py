@@ -42,6 +42,9 @@ import pandas as pd
 from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 SCHEMA_VERSION = '1.0.0'
@@ -231,10 +234,10 @@ TYPE_GROUP_ADDED_2026_10_25 = {
 TYPE_GROUP_ADDED_2026_11_07 = {'component': {'office_retail_component'}}
 # Food courts (owner 2026-11-24 22:40: they count as places, rule food_court; 23:55: at least 10 vendors, and a food
 # court inside a university, hospital or government agency is shown but not counted). The group is Claude's technical
-# decision under the owner's delegation of 2026-11-20 08:34 (“ให้ยืนยันอะไรผมไม่เข้าใจอยู่แล้ว พี่ตัดสินใจไปเลย”): a
+# decision, left to Claude by the owner on 2026-11-20: a
 # food court reads as `other` by its own type, no longer by the keyword fallback. Walking streets stay markets: every
 # walking-street type the registry uses is already in the market set above. Not used: a group of its own (one counted
-# food court in the 25 Nov export; the other 25 are reviewed_definition_unconfirmed), `market` (Yolk counts markets and
+# food court in the 25 Nov export; the other 25 are reviewed_definition_unconfirmed), `market` (another CityMETER data service counts markets and
 # food courts apart, owner 2026-11-25 01:52) and `community` (it would join the shopping-centre set of “รอบศูนย์นี้”).
 TYPE_GROUP_ADDED_2026_11_25 = {'other': {'food_court'}}
 for _added in (TYPE_GROUP_ADDED_2026_10_25, TYPE_GROUP_ADDED_2026_11_07, TYPE_GROUP_ADDED_2026_11_25):
@@ -408,8 +411,7 @@ TYPE_KEYWORDS = [
 ]
 
 
-# D36 (owner 2026-11-07 16:35: “พวกอาคาร mixed use ตอนนี้ยังดูสับสนอยู่ … จามจุรีสแควร์ ก็ไม่แสดงเป็นศูนย์การค้า … ให้ consistent
-# เข้าใจง่าย หาสาเหตุให้เจอ จะได้แก้เคสแบบเดียวกันนี้ที่เกิดกับอาคารอื่นๆด้วยให้ครบ”). The registry's venue_type says where a place
+# D36 (at the owner's request of 2026-11-07). The registry's venue_type says where a place
 # sits (a retail component of a larger site); the display group says what kind of place it is for a shopper. Before
 # D36 every component type read as `component`, which the first view (D33, centres) leaves out — Chamchuri Square, Park
 # Silom and other named centres were counted yet never shown with the centres. A component-typed row now keeps the
@@ -423,7 +425,7 @@ TYPE_KEYWORDS = [
 COMPONENT_CHILD_ROLES = {'child_zone', 'child_venue', 'child_component_not_independent_center_count',
                          'retail_subarea_do_not_count_as_separate_parent_mall'}
 
-# D41 (owner 8 Nov 2026 01:18, “Yes”: Siam Square One, Siam Scape and the other places in the Siam Square block are its
+# D41 (at the owner's request of 8 Nov 2026: Siam Square One, Siam Scape and the other places in the Siam Square block are its
 # sub-areas; the block the owner defined on 7 Nov 20:58 counts once as Siam Square). A counted place whose own type reads
 # `other` (a retail precinct or district) and whose sub-areas (non-counted children) include shopping centres shows with
 # them: on the map and in the first view (D33) the block is the one place that holds those centres, so it must not drop
@@ -596,6 +598,7 @@ def compact(value):
 
 
 def write_json(path, obj):
+    obj = clean(obj, f'data/details/{path.name}' if path.parent.name == 'details' else f'data/{path.name}')
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
 
 
@@ -645,7 +648,7 @@ def load_boundaries(boundaries_dir, production_dir):
     return districts, feats, geoms, lv0['provinceInfos'], problems, remapped
 
 
-# Owner, 27 Nov 2026 08:47 (relayed from the Project chat): three seaside markets (SC-003768, SC-003859, SC-003887)
+# At the owner's request of 27 Nov 2026: three seaside markets (SC-003768, SC-003859, SC-003887)
 # had no provinceCode or districtCode because their pins sit just off the district polygons, while the registry names
 # their province, district and subdistrict as the source does — "ให้ใช้รหัสจากชื่อจังหวัดและอำเภอในทะเบียนเมื่อหมุด
 # ไม่ตกในรูปเขตใด". Only a pin inside no polygon takes the district named by the registry's province and district; the
@@ -828,8 +831,8 @@ def write_boundary_files(districts_geojson, district_meta, district_geoms, prod_
                            'areaKm2': round(prov_area[pm['abbrEn']], 3), 'prodId': pm['id'],
                            'labelLon': round(rp.x, 5), 'labelLat': round(rp.y, 5)}
     p_geo['metadata'] = {'source': BOUNDARY, 'dissolvedFrom': 'data/districts.geojson', 'features': len(p_geo['features'])}
-    (data / 'districts.geojson').write_text(json.dumps(d_geo, ensure_ascii=False, separators=(',', ':')))
-    (data / 'provinces.geojson').write_text(json.dumps(p_geo, ensure_ascii=False, separators=(',', ':')))
+    write_json(data / 'districts.geojson', d_geo)
+    write_json(data / 'provinces.geojson', p_geo)
     detail_dir = data / 'districts'
     detail_dir.mkdir(exist_ok=True)
     for old in detail_dir.glob('*.geojson'):
@@ -989,7 +992,6 @@ def main():
             'operatorLabel': op_label,
             'website': public_url(r['official_website']),
             'directory': public_url(r['tenant_directory_url']),
-            'phone': text(r['phone']),
             'hours': text(r['opening_hours']),
             'hoursScope': text(r['opening_hours_scope']),
             'yearOpened': number(r['year_opened_reported']),
@@ -1266,7 +1268,7 @@ def main():
         'rows': sorted(pending, key=lambda r: r[0]),
     }, ensure_ascii=False, separators=(',', ':')))
     write_boundary_files(districts_geojson, district_meta, district_geoms, prod_provinces, prov_area, args.mapshaper, args.simplify)
-    (DATA / 'venue-buildings.geojson').write_text(json.dumps({
+    write_json(DATA / 'venue-buildings.geojson', {
         'type': 'FeatureCollection',
         'metadata': {'as_of': (host.get('metadata') or {}).get('checked_on'), 'scope': 'Qualified retained host context, not national building coverage',
                      'geometry_license': 'ODbL-1.0 (OpenStreetMap-derived) unless a feature states otherwise',
@@ -1277,7 +1279,7 @@ def main():
                      'rights_note': 'Bundle README: CityMETER production availability does not by itself establish an open '
                                     'redistribution licence; feature licence fields are retained.'},
         'features': buildings,
-    }, ensure_ascii=False, separators=(',', ':')))
+    })
 
     # Review file for the next refresh (not loaded by the page): every status value and the rule that read it,
     # the coordinate vocabulary of qualified rows, and the evidence types that only a keyword rule placed.

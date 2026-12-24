@@ -5,9 +5,8 @@
         --registry-points <private folder of the registers' points> --osm-points <private folder of parks and worship> \
         --out <private folder outside the repository> [--built-on YYYY-MM-DD]
 
-Owner 2026-11-29 11:13, VERBATIM, his answers to the open items of 0.14.0: “1. add folder downloads ให้แล้ว / 2. ทำกติกา
-เดียวกันทุก demo web ทุก dataset ใช้เหมือน commercial district / 3. update เลยใช้ทุก dataset ทั้ง demo web และ google sheet จะใช้
-ข้อมูลจาก CityMETER บน production ด้วยก็ยังได้ / 4. OK”.
+At the owner's request of 2026-11-29, on the open items of 0.14.0: the park and temple files are used, every demo and
+dataset follows the rule of Commercial District, every dataset is read from its newest file (CityMETER production included).
 
 So every dataset is read the way Commercial District 0.9.1 reads it (montri-th/commercialdistrict, DATA_METHOD.md §2 and
 §20 there), from the newest files:

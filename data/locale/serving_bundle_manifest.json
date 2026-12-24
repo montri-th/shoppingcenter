@@ -337,8 +337,8 @@
     },
     {
       "path": "meta.json",
-      "sha256": "cd9a58f7e967098e67da6a0150d1fae7dc09ce1bd8722b1ae3c54cbd22845205",
-      "size_bytes": 179173
+      "sha256": "529517e5c9cafe87b25b4cae8c9fa8ec1b6c98ae11e28bae7e8f72b488451582",
+      "size_bytes": 179254
     },
     {
       "path": "priors/00.json",

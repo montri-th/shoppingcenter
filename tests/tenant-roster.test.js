@@ -10,6 +10,9 @@ const core = new Map(read('data/venues.json').rows.map(row => [row.id, row]));
 const shards = readdirSync(new URL('../data/tenants/', import.meta.url)).filter(f => /^\d{2}\.json$/.test(f));
 const profiles = read('data/tenant-profiles.json');
 
+/** A source page whose own address carries a contact detail is named by its site (scripts/publication_filter.py). */
+const siteNamed = item => !item.sourceUrl && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(item.sourceSite || '') && ['telephone', 'email', 'line_id', 'account_handle'].includes(item.sourceWithheld);
+
 test('published tenant shards, source roles, counts and local logo bytes reconcile; no candidate enters the panel', () => {
   assert.equal(shards.length, 32);
   const seen = new Set(), logos = new Map();
@@ -34,7 +37,7 @@ test('published tenant shards, source roles, counts and local logo bytes reconci
           assert.match(item.ownerAssertionDate, /^\d{4}-\d{2}-\d{2}$/);
           assert.match(item.sourceSha256, /^[a-f0-9]{64}$/);
           assert.ok(['owner_reported_open', 'current_operation_unconfirmed'].includes(item.status));
-        } else assert.ok(item.sourceUrl && /^https?:\/\/\S+$/.test(item.sourceUrl));
+        } else assert.ok(siteNamed(item) || (item.sourceUrl && /^https?:\/\/\S+$/.test(item.sourceUrl)));
         assert.ok(!['owner_reported_closed', 'owner_reported_not_yet_open', 'permanently_closed'].includes(item.status));
         assert.ok(!/candidate|unreviewed|nearby/.test(item.sourceRole || ''));
         sourceCount += item.sourceObservationCount || 1;
@@ -85,7 +88,7 @@ test('linked datasets (build-report.linkedDatasets): pinned release, only gated 
       assert.equal(item.sourceArtifactKey, `montri-th/fitness@${receipt.commit.slice(0, 7)}:data/fitness.json`);
       assert.equal(item.sourceSha256, receipt.files['data/fitness.json']);
       assert.equal(item.id, `${dataset}:02_STORES:${item.sourceRowKey}`);
-      assert.ok(/^https:\/\/\S+$/.test(item.sourceUrl) && !/google\.com\/maps|docs\.google|drive\.google/.test(item.sourceUrl));
+      assert.ok(siteNamed(item) || (/^https:\/\/\S+$/.test(item.sourceUrl) && !/google\.com\/maps|docs\.google|drive\.google/.test(item.sourceUrl)));
       assert.ok(!/ชั้น|floor|unit|โทร/i.test(item.unitFloor || ''), 'no floors, units or phone numbers from the linked dataset');
       if (item.logo) assert.deepEqual(item.logo.file, manifest[`${dataset}|${item.brandId}`].file);
     }
@@ -93,7 +96,7 @@ test('linked datasets (build-report.linkedDatasets): pinned release, only gated 
 });
 
 const NAMED = ['research.TH.sport', 'research.TH.apparel', 'research.TH.furniture', 'research.TH.pet', 'research.TH.massage_spa', 'research.TH.salon_barber', 'research.TH.nail'];
-// Candidate hosts confirmed by scripts/review-candidate-hosts.py (owner 4 Nov 2026 21:23: “ผูกกับศูนย์การค้าให้ถูกต้อง อย่าเดา”).
+// Candidate hosts confirmed by scripts/review-candidate-hosts.py (at the owner's request of 4 Nov 2026).
 const REVIEWED = ['research.TH.beauty', 'research.TH.beauty_clinic', 'research.TH.playground', 'research.TH.car_service'];
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('th-TH').replace(/[\s​'’"`.,·\-–—/()]+/g, '');
 
@@ -129,7 +132,7 @@ test('named-host research datasets: receipts, gated items, one item per branch (
       assert.ok(item.sourceArtifactKey.endsWith(`02_STORES export ${receipt.exportedOn}`));
       assert.equal(item.id, `${dataset}:02_STORES:${item.sourceRowKey}`);
       assert.ok(item.checkedOn <= receipt.exportedOn);
-      assert.ok(/^https?:\/\/\S+$/.test(item.sourceUrl) && !/google\.[a-z.]+\/maps|docs\.google|drive\.google/.test(item.sourceUrl));
+      assert.ok(siteNamed(item) || (/^https?:\/\/\S+$/.test(item.sourceUrl) && !/google\.[a-z.]+\/maps|docs\.google|drive\.google/.test(item.sourceUrl)));
       assert.ok(!/(?:\+66|0)\s?\d[\d\s-]{6,}/.test(item.unitFloor || ''), 'no phone numbers as units');
       assert.ok(!/held|historical|planned|announced|closed|candidate/.test(item.status), item.status);
       if (receipt.kind === 'reviewed_candidate_host') {

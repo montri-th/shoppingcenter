@@ -7,8 +7,7 @@
  *    scaleVersion 4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980.
  *  - `activity` (the 5 km map of the places visitors use, 0.9.4) — sequential, mint/blue. LDS gives it to activity or
  *    usage in a period; this map counts places per 250 m cell (an area denominator, density.area by the family rule).
- *    Owner exception 2026-11-20 (VERBATIM question “visitor heatmap ใช้ คนละสีกับ residents ดีมั้ย”, answer
- *    “เปลี่ยนเป็นฟ้า-เขียว (activity) เลย”): it keeps the visitors map apart from the residents map at a glance; its
+ *    Exception at the owner's request of 2026-11-20: it keeps the visitors map apart from the residents map at a glance; its
  *    legend states the unit and the cell. scaleVersion b1cf83edb8a7a0ad787c032feae9d65fa3a1674daf419412c7e6db78cddfb485.
  *
  * Both LUTs are the exact approved 41-sample light tables, consumed unchanged on both

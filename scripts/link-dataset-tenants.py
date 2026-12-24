@@ -25,7 +25,11 @@ import json
 import math
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('tenant_builder', Path(__file__).with_name('build-tenant-data.py'))
@@ -156,7 +160,7 @@ def main():
         manifest[f'{DATASET}|{brand_id}'] = {k: v for k, v in entry.items() if v is not None}
         logo_counts['files'] += 1
     # Same layout as the canonical manifest (indent 1, existing order); the linked dataset's entries follow, by brand id.
-    Path(a.manifest).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    Path(a.manifest).write_text(json.dumps(clean(manifest, 'assets/tenant-logos-manifest.json'), ensure_ascii=False, indent=1) + '\n')
 
     # Gate and clean exactly as the roster builder does; one item per accepted branch.
     venue_doc = json.loads(Path(a.venues).read_text())
@@ -194,7 +198,7 @@ def main():
                                                      'sourceObservationCount': sum(x.get('sourceObservationCount', 1) for x in items),
                                                      'items': items}
     for n, shard in enumerate(out):
-        (tenants / f'{n:02d}.json').write_text(json.dumps(shard, ensure_ascii=False, separators=(',', ':')) + '\n')
+        (tenants / f'{n:02d}.json').write_text(json.dumps(clean(shard, f'data/tenants/{n:02d}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
 
     # Published aggregates from the final shards; the canonical build's input counts stay as they were.
     items = [x for vid, xs in sorted(rosters.items()) for x in xs]

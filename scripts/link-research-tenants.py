@@ -9,7 +9,7 @@ header row (plus 01_BRANDS.csv for the reviewed datasets, beauty/14_DATASET_MEMB
 apparel/17_CROSS_DATASET_LINKS.csv). The exports stay outside this repository (internal working files); only their
 SHA-256, the export date and the derived public facts are published.
 
-Unit (D23, owner 4 Nov 2026 21:24: “มีบางร้าน อาจจะมีหลายสาขาในศูนย์การค้าเดียว เช่น เมกาบางนา มี Starbucks 3 สาขา”):
+Unit (D23, at the owner's request of 4 Nov 2026):
 one BRANCH — a shop or counter the official source lists as its own entry. A brand with two entries at one venue
 (adidas Store and adidas Originals, a Men and a Women counter, a shop and a counter) is two branches; two sources
 describing the same branch (same entry text, or the same floor from another publisher) are one branch with every
@@ -18,7 +18,7 @@ listed (or with no floor to tell) is the same branch and stays out (omitted.same
 
 Gate, sheet-named datasets (D20): the dataset's own sheet matched the official host label to exactly one registry
 venue by exact or reviewed unique alias (the standard of the canonical official_chain_exact_named_host_listing).
-Gate, reviewed datasets (owner 4 Nov 2026 21:23: “ช่วย research ให้ดี ผูกกับศูนย์การค้าให้ถูกต้อง อย่าเดา”): Beauty,
+Gate, reviewed datasets (at the owner's request of 4 Nov 2026): Beauty,
 Beauty Clinic, Playground and Car Service recorded their host only as a candidate; scripts/review-candidate-hosts.py
 accepts a candidate only when the source is official, the published branch label names the candidate venue and no
 unrelated venue, the province agrees and the row's own point is near the venue or inside its footprint
@@ -41,8 +41,12 @@ import importlib.util
 import json
 import math
 import re
+import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('tenant_builder', Path(__file__).with_name('build-tenant-data.py'))
@@ -691,7 +695,7 @@ def main():
                                                      'sourceObservationCount': sum(x.get('sourceObservationCount', 1) for x in items),
                                                      'items': items}
     for n, shard in enumerate(out):
-        (tenants / f'{n:02d}.json').write_text(json.dumps(shard, ensure_ascii=False, separators=(',', ':')) + '\n')
+        (tenants / f'{n:02d}.json').write_text(json.dumps(clean(shard, f'data/tenants/{n:02d}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
 
     items = [x for vid, xs in sorted(rosters.items()) for x in xs]
     report.update({

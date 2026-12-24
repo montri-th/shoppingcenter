@@ -23,8 +23,7 @@
  * a flat view, so fitPitched starts from that answer and zooms out in 0.1 steps
  * until every corner of the box projects inside the padded viewport.
  *
- * Venue view (owner instruction 2026-10-25 18:49: “tap a pin or a building → the 3D building
- * in two-point perspective, zoomed to fit the viewport, always”): fitBuilding turns the eye
+ * Venue view (at the owner's request of 2026-10-25): fitBuilding turns the eye
  * camera corner-on to the building — bearing = dominant wall direction + 45°, so two faces and
  * two vanishing points show — and re-centres and zooms until the projected box of every
  * footprint and roof vertex fills the free part of the map (below the toolbar, above the
@@ -38,7 +37,7 @@ export const CAMERA = Object.freeze({
   city: {pitch: 56, bearing: 28, fov: DEFAULT_FOV, fitShift: 0.2},
   // The overview on a portrait phone: north up and a gentler pitch, so the focus districts fill the narrow free box
   // (at 390 × 844 their outline covers about 47 % of it, against 20 % under `city`, whose bearing lays them out as
-  // a wide band; owner 5 Nov 2026 08:34 “หน้าแรก เปิดมาเจอแบบนี้ ให้ดูอะไรเหรอ”).
+  // a wide band; at the owner's request of 5 Nov 2026).
   cityPortrait: {pitch: 40, bearing: 0, fov: DEFAULT_FOV, fitShift: 0.12},
   model: {pitch: 60, bearing: 28, fov: 14, fitShift: 0.16},
   eye: {pitch: 75, bearing: 28, fov: 24, fitShift: 0.1},
@@ -197,8 +196,7 @@ function screenBox(map, points) {
 
 /**
  * Frame `points` ([lng, lat]) as large as they fit inside `box` ({left, top, right, bottom}, pixels of the map
- * container) under a preset, their screen box centred in it (0.9.4, owner 2026-11-20 19:47: “เปิดมาหน้าแรก ก็ควรจะ
- * zoom to fit ส่วนพื้นที่ที่ highlight กับ viewport”). fitPitched keeps the area inside a padded viewport but zooms
+ * container) under a preset, their screen box centred in it (0.9.4, at the owner's request of 2026-11-20). fitPitched keeps the area inside a padded viewport but zooms
  * round a fixed point, so a pitched first view left the districts low with empty city above them. Here the centre and
  * the zoom move together: each jump re-centres the area's screen box on the box centre and scales by the room left
  * (a pitched camera draws the far side smaller, so a few jumps settle it; no frame is rendered). The start camera is

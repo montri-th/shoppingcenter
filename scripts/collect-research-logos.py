@@ -3,8 +3,7 @@
 
   python3 -I scripts/collect-research-logos.py --brands <dir> --exported-on YYYY-MM-DD --files <dir|zip> [--files …]
 
-Owner 2026-11-05 00:34: “เช็ค Logo จากแบรนด์ต่างๆใน dataset อื่นๆใน dataset registry ที่มีการ update เมื่อสักครู่นี้ แล้วเพิ่ม
-logo ให้ครบถ้วน”. <dir>/<folder>/01_BRANDS.csv is the 01_BRANDS tab of each research master of
+At the owner's request of 2026-11-05. <dir>/<folder>/01_BRANDS.csv is the 01_BRANDS tab of each research master of
 scripts/link-research-tenants.py#ADAPTERS (UTF-8 CSV with its header). `--files` are folders or ZIP packs holding the
 logo files the research team collected; a file is used only when its bytes have the SHA-256 the sheet records for the
 brand (`logo_sha256`), never by name. Only the brand's own primary mark: shared chain banners, parent-complex or
@@ -19,8 +18,11 @@ on a transparent canvas get the dark plate; an SVG is read from its Chromium ren
 given). Run after scripts/link-dataset-tenants.py and before
 scripts/link-research-tenants.py, which attaches the verified logos to the items.
 """
-import argparse, collections, csv, glob, hashlib, importlib.util, io, json, re, zipfile
+import argparse, collections, csv, glob, hashlib, importlib.util, io, json, re, sys, zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('research_link', Path(__file__).with_name('link-research-tenants.py'))
@@ -305,7 +307,7 @@ def main():
             manifest[f'{dataset}|{brand_id}'] = {k: v for k, v in entry.items() if v is not None}
             counts['files'] += 1
         report[dataset] = {'brands': len(used[dataset]), **dict(counts)}
-    Path(a.manifest).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    Path(a.manifest).write_text(json.dumps(clean(manifest, 'assets/tenant-logos-manifest.json'), ensure_ascii=False, indent=1) + '\n')
     # Receipt in the roster's build report (scripts/link-research-tenants.py keeps it and counts the items with a logo).
     report_path = Path(a.tenants) / 'build-report.json'
     build_report = json.loads(report_path.read_text())

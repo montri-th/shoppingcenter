@@ -8,20 +8,14 @@ river rule without ferries; DATA_METHOD.md §35 and §36).
         --osm-points <private points of parks and places of worship> --bundle <crossing bundle v3> \
         --osm <its OpenStreetMap cache: ways_water_rail_ferry.pkl, crossings.pkl> [--out data/profile] [--built-on YYYY-MM-DD]
 
-Owner 2026-11-29 11:13 (release 0.15.0), VERBATIM: “1. add folder downloads ให้แล้ว / 2. ทำกติกาเดียวกันทุก demo web ทุก
-dataset ใช้เหมือน commercial district / 3. update เลยใช้ทุก dataset ทั้ง demo web และ google sheet จะใช้ข้อมูลจาก CityMETER บน
-production ด้วยก็ยังได้ / 4. OK”: parks (OpenStreetMap leisure=park, in ไร่) and places of worship (amenity=place_of_worship)
+At the owner's request of 2026-11-29 (release 0.15.0): parks (OpenStreetMap leisure=park, in ไร่) and places of worship (amenity=place_of_worship)
 join the profile's datasets, read as Commercial District reads them; every count — the profile's datasets, the attributes
 of the price readings and the profiles' rules — is measured under the river rule without ferries, exactly as the crossing
 bundle v3 measures it (its scripts/barrier/regions.py, one distance per record: no 250 m cell reading any more); the
 profiles take Commercial District's rules where they need places of worship (a local community, culture) and its lists
 of what each profile uses nearby, parks and places of worship included.
 
-Owner 2026-11-29 09:40, VERBATIM: “จาก https://citymeter.pages.dev/commercialdistrict/ และ https://github.com/montri-th/
-commercialdistrict ที่มีการปรับปรุงเรื่องการนำเสนอ locale insight ด้วย visualization รวมทั้งการสั่ง ChatGPT ไปปรับปรุงข้อมูลใน
-datasets ทั้ง 41 ชุด ทั้งชุดข้อมูลที่สร้าง web demo แล้ว และที่มีแต่ google sheet research master ก็นำมาใช้เป็นฐานใน logic ของ
-dataviz ทั้งหมด / ช่วยนำแนวทางมาปรับใช้กับ https://citymeter.pages.dev/shoppingcenter/ จน publish ใหม่ / ให้สามารถสร้าง value แก่
-user ได้ตาม product statement เอาชนะคู่แข่งหรือทางเลือกปัจจุบันของ user ในการแก้ปัญหาเดียวกันนี้ได้ดีกว่ามากๆอย่างขาดลอย”
+At the owner's request of 2026-11-29
 
 The method is Commercial District 0.9.1's (montri-th/commercialdistrict scripts/build-profile.py, DATA_METHOD.md §20 and
 §22) read around a centre's point instead of a neighbourhood's outline: "near" is the radius the reader picks (1 · 3 ·

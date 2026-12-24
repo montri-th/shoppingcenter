@@ -1,4 +1,4 @@
-// D41 (owner 8 Nov 2026 01:18, “Yes”): Siam Square One, Siam Scape and Centerpoint are sub-areas of Siam Square. The block
+// D41 (at the owner's request of 8 Nov 2026): Siam Square One, Siam Scape and Centerpoint are sub-areas of Siam Square. The block
 // counts once, shows with the shopping centres it holds, and its sub-areas' listed shops show at Siam Square too.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,6 +1,6 @@
 /**
- * Separate venues (D42, owner 8 Nov 2026 08:22, with a phone screenshot of Emporium: “เลือก Emporium แล้วมันขึ้น 2 อาคาร
- * รวม EmQuatier ด้วย ต้องแยกกัน … แก้ไขเคสนี้ทุก venue ทั่วประเทศ”): a venue's research site (data/venue-sites.json) never
+ * Separate venues (D42, at the owner's request of 8 Nov 2026: choosing Emporium also lit
+ * EmQuartier; the two stay apart, and so does every such case in the country): a venue's research site (data/venue-sites.json) never
  * draws another venue's building.
  *
  * Cause: an OpenStreetMap outline can hold more than one venue (Emporium's, “The Em District”, crosses Sukhumvit Road to

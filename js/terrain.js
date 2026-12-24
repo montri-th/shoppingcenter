@@ -1,6 +1,5 @@
 /**
- * Terrain mode, as in CityMETER · Hotel 0.3 (owner 2026-11-05 00:34: “ช่วยปรับการแสดงผล 3d building mass พร้อม terrain
- * ในรูปแบบเดียวกับ https://montri-th.github.io/hotel”).
+ * Terrain mode, as in CityMETER · Hotel 0.3 (at the owner's request of 2026-11-05).
  *
  * Terrain mode switches on by itself at site scale only where the land has relief: 3D view on, zoom ≥
  * TERRAIN.minZoom and the visible ground spans at least TERRAIN.reliefOn metres (p95 − p5 of a DEM sample of the
@@ -116,8 +115,7 @@ export function siteRelief(lon, lat, {halfM = 1000} = {}) {
 /**
  * Mount terrain mode on a map (after style.load). options.colors: {shadow, highlight, accent}; options.onChange(active);
  * options.onLoaded() once the DEM under the view has loaded; options.site() → [lon, lat] of a building or stay being
- * looked at, or null: then the relief round that point decides (siteRelief, ±1 km; owner 2026-11-01: “อยากให้เห็น
- * อาคารบนภูมิประเทศ”) — the building camera's view is too close, and its pitched bounds too far, to read the land.
+ * looked at, or null: then the relief round that point decides (siteRelief, ±1 km; at the owner's request of 2026-11-01) — the building camera's view is too close, and its pitched bounds too far, to read the land.
  * Returns {setEnabled(on3d), evaluate(), active(), retheme(colors), dispose()}.
  */
 export function installTerrain(map, {beforeId = 'water', colors = {}, onChange = null, onLoaded = null, site = null, exaggeration = TERRAIN.exaggeration} = {}) {

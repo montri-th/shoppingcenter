@@ -17,10 +17,14 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / 'assets' / 'venue-logos'
@@ -155,7 +159,7 @@ def main():
                  'licenseNote': 'การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ'},
         'assets': assets, 'venues': venues,
     }
-    (ROOT / 'data' / 'venue-logos.json').write_text(json.dumps(registry, ensure_ascii=False, indent=1) + '\n')
+    (ROOT / 'data' / 'venue-logos.json').write_text(json.dumps(clean(registry, 'data/venue-logos.json'), ensure_ascii=False, indent=1) + '\n')
     (ROOT / 'assets' / 'venue-logos-manifest.json').write_text(json.dumps(
         {'checkedOn': checked, 'source': registry['meta']['registry'], 'status': status, 'files': manifest_files,
          'pending': pending}, ensure_ascii=False, indent=1) + '\n')

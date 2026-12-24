@@ -1,4 +1,4 @@
-// D38 (owner 7 Nov 2026 23:49, “รับครับ”): shops as each centre's own official directory lists them, beside the brand roster.
+// D38 (at the owner's request of 7 Nov 2026): shops as each centre's own official directory lists them, beside the brand roster.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
@@ -174,8 +174,9 @@ test('published directory: 32 shards by the roster shard function, one dataset, 
         assert.ok(item.name && item.name.trim() === item.name, `${item.id}: a listed name`);
         assert.ok(Object.hasOwn(TENANT_ROLE_LABELS, item.directoryRole), `${item.id}: role ${item.directoryRole}`);
         assert.match(item.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
-        assert.match(item.sourceUrl, /^https:\/\/[^\s]+$/);
-        assert.doesNotMatch(item.sourceUrl, /docs\.google\.com|drive\.google\.com|sheets\.google\.com|googleusercontent|api[_-]?key|token=|password/i);
+        if (item.sourceWithheld) { assert.match(item.sourceSite, /^[a-z0-9.-]+\.[a-z]{2,}$/, 'a withheld link names its site'); assert.equal(item.sourceUrl, undefined); }
+        else assert.match(item.sourceUrl, /^https:\/\/[^\s]+$/);
+        assert.doesNotMatch(item.sourceUrl || '', /docs\.google\.com|drive\.google\.com|sheets\.google\.com|googleusercontent|api[_-]?key|token=|password/i);
         assert.equal(item.sourceObservationCount, item.sourceObservationIds.length);
         assert.ok(!/coming|planned|closed/.test(item.status), `${item.id}: ${item.status}`);
         assert.ok(!/^\W*(atm|toilets?|restrooms?|parking|information|lifts?|prayer)\b|ห้องน้ำ|ที่จอดรถ|ตู้เอทีเอ็ม/i.test(item.name), `${item.id}: ${item.name} is a facility`);

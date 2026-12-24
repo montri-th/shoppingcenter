@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review the host links that research datasets recorded only as candidates — accept a row only on evidence.
 
-Owner, 4 Nov 2026 21:23: “ช่วย research ให้ดี ผูกกับศูนย์การค้าให้ถูกต้อง อย่าเดา” (research carefully, link to the
+At the owner's request of 4 Nov 2026 (research carefully, link to the
 right shopping centre, do not guess). Used by scripts/link-research-tenants.py for Beauty, Beauty Clinic, Playground and
 Car Service, whose sheets name a candidate registry venue (common_retail_venue_candidate_ids) but never confirmed it.
 

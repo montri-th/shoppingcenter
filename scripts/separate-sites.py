@@ -3,8 +3,8 @@
 
   python3 -I scripts/separate-sites.py --sites <CSV of the site tab> --out <dir> [--sites-dir sites]
 
-Owner 2026-11-08 08:22, with a phone screenshot of Emporium: “เลือก Emporium แล้วมันขึ้น 2 อาคาร รวม EmQuatier ด้วย
-ต้องแยกกัน / เช็คว่าเคสนี้เกิดกับ venue อื่นอันไหนอีกบ้าง / วิเคราะห์ว่าเกิดจากสาเหตุอะไร / แก้ไขเคสนี้ทุก venue ทั่วประเทศ”.
+At the owner's request of 2026-11-08 (choosing Emporium also lit EmQuartier): the two stay apart, the cause is found, and
+every such case in the country is fixed.
 
 Cause: an OpenStreetMap outline can hold more than one venue (Emporium's crosses Sukhumvit Road to EmQuartier). The
 D28 draft check looked only for another venue's pin inside the outline, and EmQuartier's pin stands 19 m outside its own
