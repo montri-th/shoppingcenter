@@ -1426,8 +1426,7 @@ export function residentsMapHTML(row, rec, rmeta, radius = options.radius, model
  * Colours of a places map (visitors 0.9.4, work and study 0.9.5): the places of each cell ranked within this center's 5 km
  * on the 41 samples of one LDS LUT (whole numbers). The cell is an area, which the LDS family rule gives to density.area;
  * the visitors map takes `activity` by the owner's choice so it reads apart from the residents map at a glance
- * (2026-11-20, “visitor heatmap ใช้ คนละสีกับ residents ดีมั้ย” → “เปลี่ยนเป็นฟ้า-เขียว (activity) เลย”). The legend states the
- * unit and the cell.
+ * (2026-11-20). The legend states the unit and the cell.
  */
 export function placesMapModel(rec, pmeta, kind) {
   const n = pmeta?.cell?.n || 40, m = pmeta?.cell?.m || 250;

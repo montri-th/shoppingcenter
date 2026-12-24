@@ -17,9 +17,10 @@ nothing.
 2. A telephone number, an e-mail address or a LINE account written into a name, an address or a note is cut from it.
 3. The address of a CityMETER service, with the area ids in it, becomes the plain name of that source. The record's
    dates stay.
-4. A field the configuration drops (a shop's telephone, an area id nothing reads) is left out.
-5. A receipt that binds a cleaned file by its SHA-256 (`stamps`, `assetManifest`) names the published bytes; the hash of
-   the file the receipt was made from stays beside it (`builtFrom`).
+4. A field the configuration drops (a shop's telephone, an area id nothing reads) is left out: a key (`drop`), or a
+   column of a table of rows (`columns`).
+5. A receipt that binds a cleaned file by its SHA-256 names the published bytes: one hash (`stamps`; the hash of the file
+   the receipt was made from stays beside it in `builtFrom`) or a list of files (`manifests`, `assetManifest`).
 """
 import argparse, fnmatch, hashlib, json, re, sys
 from collections import Counter
@@ -32,11 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(__file__).resolve().with_name('publication-filter.json')
 
 LINK = re.compile(r'^https?://\S+$')
-LINK_IN_TEXT = re.compile(r'https?://[^\s"\'<>)\]}|]+')
+LINK_IN_TEXT = re.compile(r'https?://(?:\{[a-z]\}|[^\s"\'<>)\]}|])+')     # {z}/{x}/{y} of a tile address belongs to it
 # The words for a CityMETER service address, by what the service answers; a link into the service's own source code, which
 # is not public, reads the same way.
 SERVICE = re.compile(r'https?://(?:(?:[a-z0-9.-]+\.)?' + re.escape(SERVICE_HOST) + r'/api|github\.com/(?!montri-th/)[\w.-]+/'
-                     + re.escape(SERVICE_HOST.split('.')[0]) + r'(?=[/?#]))[^\s"\'<>)\]}|]*', re.I)
+                     + re.escape(SERVICE_HOST.split('.')[0]) + r'(?=[/?#]))(?:\{[a-z]\}|[^\s"\'<>)\]}|])*', re.I)
 SERVICE_WORDS = [(r'/shopping-center\b', 'CityMETER shopping centre record'), (r'/building\b', 'CityMETER production building layer'),
                  (r'/base/mvt\b', 'CityMETER production neighbourhood layer'), (r'/base\b|/info/geom\b', 'CityMETER production boundary record'),
                  (r'/grocery\b', 'CityMETER grocery record'), (r'/restaurant\b', 'CityMETER restaurant record'), (r'', 'CityMETER production record')]
@@ -103,7 +104,8 @@ def suspicious(raw, name, config):
     """Whether the text of a file holds anything this step may have to take out (a quick look; `clean` decides)."""
     plain = link_text(raw) if '%' in raw else raw
     return bool(SERVICE.search(raw) or any(look.search(plain) for look in LOOK) or (config.get('countsIn') or {}).get('file') == name
-                or any(fnmatch.fnmatchcase(name, d['file']) and f'"{d["path"].rsplit(".", 1)[-1]}"' in raw for d in config.get('drop', [])))
+                or any(fnmatch.fnmatchcase(name, d['file']) and f'"{d["path"].rsplit(".", 1)[-1]}"' in raw for d in config.get('drop', []))
+                or any(fnmatch.fnmatchcase(name, c['file']) and any(f'"{field}"' in raw for field in c['drop']) for c in config.get('columns', [])))
 
 
 def matches(path, patterns):
@@ -117,6 +119,18 @@ def clean(obj, name, counts=None, config=None):
     drops = [d for d in config.get('drop', []) if fnmatch.fnmatchcase(name, d['file'])]
     keep = [k['path'] for k in config.get('keep', []) if fnmatch.fnmatchcase(name, k['file'])]
     tables = [t['path'] for t in config.get('tables', []) if fnmatch.fnmatchcase(name, t['file'])]
+    for c in config.get('columns', []):
+        if fnmatch.fnmatchcase(name, c['file']):
+            node = obj
+            for key in filter(None, c.get('at', '').split('.')):
+                node = node[key]
+            gone = [i for i, field in enumerate(node['fields']) if field in c['drop']]
+            if gone:
+                short = lambda row: [v for i, v in enumerate(row) if i not in gone]
+                rows = node['rows']
+                node['rows'] = {k: short(r) for k, r in rows.items()} if isinstance(rows, dict) else [short(r) for r in rows]
+                counts.update({'dropped:' + node['fields'][i]: len(rows) for i in gone})
+                node['fields'] = short(node['fields'])
 
     def walk(node, path):
         if isinstance(node, dict):
@@ -276,29 +290,37 @@ def main():
         touched.append(s['file'])
         node.setdefault('builtFrom', {}).setdefault(field, node[field])
         node[field] = now
-        if 'bytes' in node and '*' not in s['of']:
-            node['bytes'] = len((ROOT / s['of']).read_bytes())
+        for size in ('bytes', re.sub(r'(?i)sha256$', 'Bytes', field)):
+            if size in node and size != field and '*' not in s['of']:
+                node[size] = len((ROOT / s['of']).read_bytes())
         if not a.check:
             path.write_text(dumps(obj, *style) + end, encoding='utf-8')
         print(f"{s['file']}: {field} names {s['of']} as published")
-    # The manifest of delivered bytes, when the repository keeps one: the entries of the files this step reads.
-    if config.get('assetManifest'):
-        path = ROOT / config['assetManifest']
+    # A list of files with their bytes (the manifest of delivered assets, a receipt's outputs): the entries of the files
+    # this step reads. `each` is the path to the entries (`*` for every key), `name` the field with the file's path ('' = the key).
+    manifests = config.get('manifests', []) + ([{'file': config['assetManifest'], 'each': 'files.*', 'name': 'path'}] if config.get('assetManifest') else [])
+    ours = {name for _, name in files(config)} | {s['file'] for s in config.get('stamps', [])} | {m['file'] for m in manifests}
+    for m in manifests:
+        path = ROOT / m['file']
         obj, style, end = read(path)
-        ours, changed = {name for _, name in files(config)} | {s['file'] for s in config.get('stamps', [])}, 0
-        for entry in obj['files']:
-            if entry['path'] in ours:
-                raw = (ROOT / entry['path']).read_bytes()
-                now = hashlib.sha256(raw).hexdigest()
-                if entry['sha256'] != now:
-                    entry['sha256'], changed = now, changed + 1
-                    if 'bytes' in entry:
-                        entry['bytes'] = len(raw)
+        entries, changed = [('', obj)], 0
+        for key in m['each'].split('.'):
+            entries = [(k, v) for _, node in entries for k, v in (node.items() if isinstance(node, dict) else enumerate(node)) if key in ('*', str(k))]
+        for key, entry in entries:
+            name = entry.get(m['name'], '') if m['name'] else key
+            if name not in ours or not isinstance(entry.get('sha256'), str):
+                continue
+            raw = (ROOT / name).read_bytes()
+            now = hashlib.sha256(raw).hexdigest()
+            if entry['sha256'] != now:
+                entry['sha256'], changed = now, changed + 1
+                if 'bytes' in entry:
+                    entry['bytes'] = len(raw)
         if changed:
-            touched.append(config['assetManifest'])
+            touched.append(m['file'])
             if not a.check:
                 path.write_text(dumps(obj, *style) + end, encoding='utf-8')
-            print(f"{config['assetManifest']}: {changed} entries name the published bytes")
+            print(f"{m['file']}: {changed} entries name the published bytes")
     print(json.dumps({'files': len(touched), **{k: v for k, v in sorted(total.items())}}, ensure_ascii=False))
     if a.check and touched:
         sys.exit(1)
