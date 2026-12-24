@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {siteExclusions, otherVenueOf, familyOf, isOtherVenue, GUARD_REACH_M} from '../js/site-guard.js';
+import {pointInRing} from '../js/building-choice.js';
 
 const LAT = 13.73, LON = 100.57;
 const kx = 111320 * Math.cos((LAT * Math.PI) / 180), ky = 110574;
@@ -66,4 +67,21 @@ test('the corrected sites of 8 Nov 2026: no site point of data/venue-sites.json 
   }
   assert.deepEqual(hits, [], 'Emporium held a point in EmQuartier\'s footprint before 8 Nov 2026');
   assert.equal(sites['SC-000288'], undefined, 'Emporium is one building again (single_building)');
+});
+
+test('`near` of data/venue-sites.json is this guard for the demos that read the file: every other venue\'s point, and a point in every other validated footprint', () => {
+  const read = f => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
+  const rows = read('venues.json').rows, byId = new Map(rows.map(r => [r.id, r])), hosts = read('venue-buildings.geojson').features, sites = read('venue-sites.json').sites;
+  const key = p => p.map(x => x.toFixed(6)).join();
+  let sitesWithNear = 0;
+  for (const [id, site] of Object.entries(sites)) {
+    const ex = siteExclusions(byId.get(id), rows, hosts), near = new Set((site.near || []).map(key));
+    const missing = (ex?.pins || []).filter(p => !near.has(key(p.point))).map(p => p.id);
+    assert.deepEqual(missing, [], `${id}: run python3 scripts/build-venue-sites.py --near`);
+    const pins = new Set((ex?.pins || []).map(p => key(p.point))), rest = (site.near || []).filter(p => !pins.has(key(p)));
+    assert.ok(rest.every(p => (ex?.hosts || []).some(h => pointInRing(p, h.ring))), `${id}: a near point that is no venue's and in no footprint`);
+    assert.ok((ex?.hosts || []).every(h => (site.near || []).some(p => pointInRing(p, h.ring))), `${id}: a footprint without its point`);
+    sitesWithNear += near.size > 0;
+  }
+  assert.ok(sitesWithNear > 300, `${sitesWithNear} sites have neighbours`);
 });

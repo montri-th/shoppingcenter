@@ -2,6 +2,7 @@
 """Write data/venue-sites.json: the buildings of each checked multi-building site (campus style) as interior points.
 
   python3 scripts/build-venue-sites.py [--sites <CSV of the research site tab>] [--exported-on YYYY-MM-DD] [--staged]
+  python3 scripts/build-venue-sites.py --near        (only `near`, after data/venues.json or data/venue-buildings.geojson changed)
 
 Input: a CSV export of the research site tab SITE_BOUNDARY_CHECK (the columns of CityMETER · Hotel's
 49_SITE_BOUNDARY_CHECK), filled with the campus-site-join workflow and scripts/site-candidates.mjs (by hand, or from a
@@ -14,6 +15,10 @@ date. The boundary, deed numbers, parcel data, notes and reviewers stay in the s
 the venue's own point, or a point outside Thailand, stops the build (a sheet error, not a site); so does a site point
 in another venue's validated host footprint, or a building in the sites of two venues of different families (D42,
 owner 2026-11-08 08:22: “เลือก Emporium แล้วมันขึ้น 2 อาคาร รวม EmQuatier ด้วย ต้องแยกกัน”).
+
+`near`: the points a site must not draw a building at — other venues within 800 m of the venue (js/site-guard.js, the same
+rule) and one point inside another venue's validated host footprint there. The other CityMETER demos read this file to show
+a shop's whole mall (js/shell/venue-campus.js) and have no venue list of their own; this page keeps its own guard.
 
 Without --sites the file lists no site and the page draws none. The site tab opened on 5 Nov 2026 with no checked
 row. --staged: the CSV is sites/site_rows.csv (rows that `site-candidates.mjs row` staged for the tab), not an export
@@ -35,6 +40,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'venue-sites.json'
 SITE_STATUS = ('checked',)
 SITE_MAX_M = 600  # same limit as the page (js/app.js SITE_MAX_M) and CityMETER · Hotel
+GUARD_REACH_M = 800  # js/site-guard.js GUARD_REACH_M
+NEAR_RULE = ('near: points of other venues within 800 m and one point inside each other validated host footprint there; '
+             'a building of the site that holds one of them is another venue\'s and is not drawn')
 SITE_SOURCES = {  # boundary_source codes → the words of the evidence line
     'dol_parcels+site_layout': 'รูปแปลงกรมที่ดิน + ผังโครงการ',
     'site_layout': 'ผังโครงการ',
@@ -128,14 +136,62 @@ def other_venue_stops(sites, venues):
     return stops
 
 
+def interior_point(ring):
+    """A point inside a ring: the middle of its corners, else the middle of a diagonal that lies inside."""
+    n = len(ring) - 1
+    c = [sum(p[0] for p in ring[:n]) / n, sum(p[1] for p in ring[:n]) / n]
+    if point_in_ring(c, ring):
+        return c
+    for k in range(2, n):
+        m = [(ring[0][0] + ring[k][0]) / 2, (ring[0][1] + ring[k][1]) / 2]
+        if point_in_ring(m, ring):
+            return m
+    return list(ring[0][:2])
+
+
+def near_points(sites, venues):
+    """Per site, the points of other venues round it (js/site-guard.js siteExclusions: isOtherVenue, GUARD_REACH_M)."""
+    located = [v for v in venues.values() if v.get('lat') is not None and v.get('lon') is not None]
+    hosts = []
+    for f in json.loads((ROOT / 'data' / 'venue-buildings.geojson').read_text())['features']:
+        if f['properties'].get('geometry_role') == 'host_building_footprint_not_shop_unit' and f['properties'].get('venue_ids'):
+            g = f['geometry']
+            hosts += [(set(f['properties']['venue_ids']), poly[0]) for poly in ([g['coordinates']] if g['type'] == 'Polygon' else g['coordinates'])]
+    for vid, site in sites.items():
+        v, fam = venues[vid], family(venues[vid], venues)
+        at = (v['lon'], v['lat'])
+        pts = [[round(w['lon'], 6), round(w['lat'], 6)] for w in located
+               if w['id'] not in fam and w.get('countHold') != 'duplicate' and not (w.get('name') and w.get('name') == v.get('name'))
+               and (w.get('countable') or w.get('countHold') == 'component') and metres(at, (w['lon'], w['lat'])) <= GUARD_REACH_M]
+        pts += [[round(x, 6) for x in interior_point(ring)] for ids, ring in hosts
+                if not ids & fam and any(metres(at, p) <= GUARD_REACH_M for p in ring)]
+        seen, near = set(), []
+        for p in pts:
+            if tuple(p) not in seen:
+                seen.add(tuple(p))
+                near.append(p)
+        site.pop('near', None)
+        if near:
+            site['near'] = near
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--sites', default='', help='CSV of the research site tab (its SHA-256 is recorded)')
     ap.add_argument('--exported-on', default='', help='date of the export, or of the staged rows (YYYY-MM-DD)')
     ap.add_argument('--staged', action='store_true', help='the CSV holds rows staged for the site tab, not its export')
+    ap.add_argument('--near', action='store_true', help='recompute `near` of the published sites and nothing else')
     a = ap.parse_args()
 
     venues = {r['id']: r for r in json.loads((ROOT / 'data' / 'venues.json').read_text())['rows']}
+    if a.near:
+        doc = json.loads(OUT.read_text())
+        near_points(doc['sites'], venues)
+        doc['meta']['near'] = NEAR_RULE
+        OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(f"{OUT.relative_to(ROOT)}: near {sum(len(s.get('near', [])) for s in doc['sites'].values())} points in "
+              f"{sum(1 for s in doc['sites'].values() if s.get('near'))} of {len(doc['sites'])} sites")
+        return
     sites, counts, source_file = {}, {'rowsRead': 0, 'notChecked': 0, 'unmatched': 0, 'noPoint': 0, 'noBuildings': 0}, None
     if a.sites:
         raw = Path(a.sites).read_bytes()
@@ -170,6 +226,7 @@ def main():
         if stops:
             sys.exit('a site holds another venue\'s building (D42; run scripts/separate-sites.py and correct the tab):\n  '
                      + '\n  '.join(stops))
+        near_points(sites, venues)
     doc = {
         'meta': {
             'dataset': 'CityMETER Shopping centers — multi-building sites',
@@ -179,6 +236,7 @@ def main():
             'published': 'interior points, building count, source, public layout link, check date; the boundary, deed '
                          'numbers, parcel data and notes stay in the research sheet',
             'maxDistanceM': SITE_MAX_M,
+            'near': NEAR_RULE,
             'input': source_file,
             'counts': {**counts, 'sites': len(sites), 'buildings': sum(s['n'] for s in sites.values())},
             'builtOn': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat(),  # ICT
