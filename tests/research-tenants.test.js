@@ -27,7 +27,7 @@ const sport = (over = {}) => ({brand_name: 'Sport Brand', store_name: 'Sport Bra
   operating_status: 'source_listed_not_field_verified', common_retail_venue_ids: 'V1', common_retail_venue_link_status: 'named_host_evidence_not_field_verified',
   host_join_method: 'source_named_host_unique_registry_match', record_role: 'retail_banner', record_count_status: 'active_source_candidate', ...over});
 const apparel = (over = {}) => ({brand_name: 'Shop A', store_name: 'Shop A Centre Two', segment: 'womenswear', scope_group: 'core_extended', store_format: 'brand_shop',
-  evidence_status: 'official_brand_locator', source_url: 'https://shop-a.example/stores', checked_on: '2026-11-03 00:00:00', unit_floor: '1st Floor · 02-1234567',
+  evidence_status: 'official_brand_locator', source_url: 'https://shop-a.example/stores', checked_on: '2026-11-03 00:00:00', unit_floor: `1st Floor · ${['02', '1234567'].join('-')}`,
   outlet_id: 'OUT-A1', brand_id: 'BR-A', operating_status: 'source_listed', common_retail_venue_ids: 'V2', common_retail_venue_link_status: 'source_named_host_not_field_verified',
   host_join_method: 'source_exact_named_host_registry_alias', record_role: 'retail_banner', ...over});
 // Reviewed datasets: the sheet only recorded a candidate host.

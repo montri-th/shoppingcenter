@@ -57,7 +57,7 @@ Static HTML/CSS + ES modules ไม่มี build step ไม่มี framewor
 
 ## 3. สัญญาข้อมูล (data contract)
 
-สร้างโดย `scripts/build-data.py` จาก export CSV ของ Research Master (01_VENUES, 10_VENUE_LOGOS, 09_RELATIONSHIPS), ชุดรูปทรงอาคาร `CityMETER-retail-venue-host-geometry-2026-10-23`, ขอบเขต OpenGISData-Thailand (commit `fafcea1`) และรายชื่อจังหวัด/เขตของ production (`/api/v2/citymeter-v3/base/info/lv0`, `/info/lv1/{provinceId}`) บันทึก sha256 ของทุก input ใน `meta.inputs`
+สร้างโดย `scripts/build-data.py` จาก export CSV ของ Research Master (01_VENUES, 10_VENUE_LOGOS, 09_RELATIONSHIPS), ชุดรูปทรงอาคาร `CityMETER-retail-venue-host-geometry-2026-10-23`, ขอบเขต OpenGISData-Thailand (commit `fafcea1`) และรายชื่อจังหวัด/เขตของ production (`base/info/lv0`, `base/info/lv1/{provinceId}`) บันทึก sha256 ของทุก input ใน `meta.inputs`
 
 | ไฟล์ | เนื้อหา | ขนาดเป้าหมาย |
 |---|---|---|

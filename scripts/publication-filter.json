@@ -7,6 +7,12 @@
     {"file": "data/districts.geojson", "path": "features[].properties.prodId", "why": "a district's id inside CityMETER; the page uses the official code"},
     {"file": "data/provinces.geojson", "path": "features[].properties.prodId", "why": "a province's id inside CityMETER; the page uses the province code"}
   ],
+  "blank": [
+    {"file": "data/locale/facts/*.json", "path": "venues.*.units.subdistrict", "at": 0, "why": "the unit's id inside CityMETER; the page reads its official code and names, which follow it"},
+    {"file": "data/locale/facts/*.json", "path": "venues.*.units.municipality", "at": 0, "why": "the same"},
+    {"file": "data/locale/facts/*.json", "path": "venues.*.units.district", "at": 0, "why": "the same"},
+    {"file": "data/locale/facts/*.json", "path": "venues.*.units.province", "at": 0, "why": "the same"}
+  ],
   "stamps": [
     {"file": "data/directory/build-report.json", "at": "rosterSha256", "of": "data/tenants/[0-9][0-9].json"},
     {"file": "data/logo-links/build-report.json", "at": "inputs.rosterSha256", "of": "data/tenants/[0-9][0-9].json"},
@@ -17,6 +23,8 @@
     {"file": "data/tenant-coverage-audit.json", "at": "publicRosterSha256", "of": "data/tenants/[0-9][0-9].json"},
     {"file": "data/tenant-coverage-audit.json", "at": "reviewedMembershipReceiptSha256", "of": "scripts/reviewed-venue-memberships-2026-11-07.json"}
   ],
+  "manifests": [{"file": "data/locale/serving_bundle_manifest.json", "each": "files.*", "name": "path", "base": "data/locale/"}],
+  "checksums": [{"file": "data/locale/checksums.sha256", "base": "data/locale/"}],
   "assetManifest": "assets/manifest.json",
   "except": [
     {"file": "js/building-units.js", "rule": "service", "why": "the page draws the buildings of CityMETER from this public tile address, as the Hotel demo does"},
