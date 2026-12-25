@@ -266,6 +266,9 @@ def main():
             if role != 'brand_primary' or status in HELD_STATUS:
                 counts['heldNotBrandPrimary'] += 1
                 continue
+            if sha in builder.WITHHELD_LOGOS:
+                counts['withheldPicture'] += 1  # The picture shows contact data: the shop shows its name.
+                continue
             data = files.get(sha)
             if data is None:
                 counts['fileNotSupplied'] += 1

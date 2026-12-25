@@ -20,8 +20,10 @@
     {"file": "data/logo-links/build-report.json", "at": "inputs.logoManifestSha256", "of": "assets/tenant-logos-manifest.json"},
     {"file": "data/logo-links/library-receipt.json", "at": "meta.manifestSha256", "of": "assets/tenant-logos-manifest.json"},
     {"file": "data/venue-logo-links.json", "at": "meta.inputs.registrySha256", "of": "data/venue-logos.json"},
-    {"file": "data/tenant-coverage-audit.json", "at": "publicRosterSha256", "of": "data/tenants/[0-9][0-9].json"},
     {"file": "data/tenant-coverage-audit.json", "at": "reviewedMembershipReceiptSha256", "of": "scripts/reviewed-venue-memberships-2026-11-07.json"}
+  ],
+  "notStamped": [
+    {"file": "data/tenant-coverage-audit.json", "at": "publicRosterSha256", "why": "the coverage audit names another roster only after scripts/refresh-coverage-receipt.py has accounted for every published shop; cleaning a file never does that"}
   ],
   "manifests": [{"file": "data/locale/serving_bundle_manifest.json", "each": "files.*", "name": "path", "base": "data/locale/"}],
   "checksums": [{"file": "data/locale/checksums.sha256", "base": "data/locale/"}],

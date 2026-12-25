@@ -139,7 +139,8 @@ export const STORE_DATASETS = Object.freeze({
   'research.TH.playground': 'เครื่องเล่นและครอบครัว',
   'research.TH.car_service': 'บริการรถยนต์',
   'research.TH.miscellaneous': 'ร้านค้าและบริการอื่น',
-  'research.TH.hobby': 'งานอดิเรกและของสะสม',
+  'research.TH.hobby': 'ของขวัญ หนังสือ และงานอดิเรก',
+  'research.TH.cinema_theatre': 'โรงภาพยนตร์และโรงละคร',
   'research.TH.hospital': 'บริการสุขภาพและทันตกรรม',
   'research.TH.school': 'การเรียนรู้และคลาสเรียน',
   // D38: entries of the centre's own official directory that no brand dataset lists yet (scripts/build-directory-listings.py).

@@ -1,0 +1,78 @@
+{
+ "about": "Pictures that no logo step may use: the picture itself shows contact data (a telephone number, or the name of a LINE or social account), which no published file may carry. The shop shows its name instead. Each picture is known by the SHA-256 of the file its research register records and of the renditions other demos made of it. Read by scripts/build-tenant-data.py, scripts/collect-research-logos.py, scripts/add-library-logos.py and scripts/attach-family-logos.py.",
+ "since": "0.22.0",
+ "files": [
+  {
+   "brand": "Som Beauty Studio",
+   "dataset": "research.TH.salon_barber",
+   "shows": "telephone number",
+   "sha256": [
+    "a292ae72ba50c9b8873091bb74ab1e68768cf158ba41a0c55b3ca284058a162c",
+    "ba26964019fed221162183d2db5558be795b649e44782519cda00934705d56fa"
+   ]
+  },
+  {
+   "brand": "Good Old Days Barbershop",
+   "dataset": "research.TH.salon_barber",
+   "shows": "account names",
+   "sha256": [
+    "48c4b33827bf7127099d9361a7b8d35c7e6902882d1add671b2f3df67f0039e9",
+    "be2a2454a43a65526c31228e635f3eb82e64063d6621ad9e1c49df56eda513c9"
+   ]
+  },
+  {
+   "brand": "Gold nail & spa",
+   "dataset": "research.TH.nail",
+   "shows": "telephone number",
+   "sha256": [
+    "77e8b3d5b0977bef6dcb26b0e511cb3ca9f7b68e4773ecfa6df039020bb3da1a",
+    "4a567b8a77e2d44756c2731c85f09d731b395cac000666124b678d1ac9ece607"
+   ]
+  },
+  {
+   "brand": "Fabulous Beauty Salon Phuket",
+   "dataset": "research.TH.salon_barber",
+   "shows": "telephone number",
+   "sha256": [
+    "5ec4a1239abe75c4a9cc766b5fff27683df15f752d3adde8b26fca557638465d",
+    "830f72ee134e8bb8a83b69b2819c5823b30072cda5dbd6c6f1e8131e94b0d833"
+   ]
+  },
+  {
+   "brand": "Kroowruen",
+   "dataset": "research.TH.furniture",
+   "shows": "telephone number",
+   "sha256": [
+    "1750cd58ac6b66c139f8f700b922a8e24df15d5d608d51260ba73a6653fd4b46",
+    "6f41ccd9d57484e618d5d95fa26d28a50c054641479301660fe9ad7c63fdad96"
+   ]
+  },
+  {
+   "brand": "Nontri Pet Hospital",
+   "dataset": "research.TH.pet",
+   "shows": "telephone number",
+   "sha256": [
+    "1313d3d98cf5eb9a2e90c45f44d8bf739971b1fea23ba084eff2d18a3fedcbee",
+    "6ca15f5336de8aeb966ec59357f843a11b3438ad2160beec3889f0b0c2264ffe"
+   ]
+  },
+  {
+   "brand": "Shamu Shamu Pet Center",
+   "dataset": "research.TH.pet",
+   "shows": "telephone number",
+   "sha256": [
+    "1f9e0df3f95d85983621cc7a9ab4052ebe28141ebbf93e3865c38eb60b6128a2",
+    "178f5110bcf126a11d9ea5a06c385183c13feb7fbf5fc49ca6ef0e765c648b4b"
+   ]
+  },
+  {
+   "brand": "Rayong Badminton Shop",
+   "dataset": "research.TH.sport",
+   "shows": "telephone number",
+   "sha256": [
+    "ac36fc5e4d3986ac565bb460e2c8b813f7687fc3f7b588c692dafa7f095b4757",
+    "c7f059da1f639d76b78109e8b6c65a993fab8045c62eb053f0697671bab08630"
+   ]
+  }
+ ]
+}

@@ -37,8 +37,21 @@ export function createDirectoryLoader(fetchImpl = (...args) => fetch(...args)) {
     const items = json.venues[id]?.items;
     // D40: the brands with a counter inside the centre's department stores — a list of their own, never shop items.
     const counters = json.venues[id]?.counters;
-    return {items: Array.isArray(items) ? items : [], counters: Array.isArray(counters) ? counters : [], meta: json.meta};
+    const floors = json.venues[id]?.floors;
+    return {items: Array.isArray(items) ? items : [], counters: Array.isArray(counters) ? counters : [], floors: floors && typeof floors === 'object' ? floors : {}, meta: json.meta};
   };
+}
+
+/**
+ * A shop both lists hold shows once, as the brand roster's item. Where that item names no floor, the floor and unit the
+ * centre's own directory gives for it stand in (`floors` of the directory shard, by roster item id).
+ */
+export function withDirectoryFloors(items, floors) {
+  if (!floors || !Array.isArray(items)) return items;
+  return items.map(item => {
+    const place = item && !item.unitFloor ? floors[item.id] : null;
+    return place?.unitFloor ? {...item, unitFloor: place.unitFloor, floorSource: {sourceUrl: place.sourceUrl || '', checkedOn: place.checkedOn || ''}} : item;
+  });
 }
 
 /**
@@ -106,7 +119,8 @@ export function createTenantLoader(fetchImpl = (...args) => fetch(...args), {dir
     // D38: the centre's directory entries follow the brand roster's items; a directory that failed to load adds none.
     const extra = listed?.items?.length ? listed.items : [];
     // D64: logos the family verified for these shops' brands; a shop that has its own keeps it.
-    const items = withLogoLinks(extra.length ? [...roster.items, ...extra] : roster.items, linked);
+    const placed = withDirectoryFloors(roster.items, listed?.floors);
+    const items = withLogoLinks(extra.length ? [...placed, ...extra] : placed, linked);
     return {...roster, items,
       directory: listed ? {items: extra.length, meta: listed.meta || {}} : null,
       counters: listed?.counters?.length ? listed.counters : [],
@@ -215,8 +229,30 @@ export const DATASET_ROLES = Object.freeze({
   'research.th.furniture': 'home', 'research.th.pet': 'pet', 'research.th.massage_spa': 'spa',
   'research.th.salon_barber': 'hair', 'research.th.nail': 'nail',
   'research.th.beauty': 'beauty', 'research.th.beauty_clinic': 'clinic', 'research.th.playground': 'family',
-  'research.th.car_service': 'car',
+  'research.th.car_service': 'car', 'research.th.cinema_theatre': 'entertainment', 'research.th.hobby': 'hobby',
 });
+
+/**
+ * The list the panel shows, as the section around the center reads it: shops by role, shops by brand dataset and the last
+ * check day of those. The section names the hobby dataset “book and stationery stores”, so only those of its shops count
+ * there; a book or stationery shop the center's own directory lists counts as `books` beside the roles.
+ */
+const BOOK_SHOP = /หนังสือ|เครื่องเขียน|\bbooks?\b|stationer/i;
+export function shopListSummary(items) {
+  const roles = {}, datasets = {};
+  let checkedTo = '';
+  for (const item of items || []) {
+    const role = tenantRole(item);
+    roles[role] = (roles[role] || 0) + 1;
+    const books = BOOK_SHOP.test(item.category || '');
+    if (item.dataset === DIRECTORY_DATASET && books) roles.books = (roles.books || 0) + 1;
+    if (!item.dataset || item.dataset === DIRECTORY_DATASET) continue;
+    if (String(item.checkedOn || '') > checkedTo) checkedTo = item.checkedOn;
+    if (item.dataset === 'research.TH.hobby' && !books) continue;
+    datasets[item.dataset] = (datasets[item.dataset] || 0) + 1;
+  }
+  return {roles, datasets, checkedTo, total: (items || []).length};
+}
 
 /** Role is a display judgement, not a footfall score. No network size, sales, GLA or logo bonus. */
 export function tenantRole(item) {
@@ -248,12 +284,12 @@ export function tenantRole(item) {
 export const TENANT_ROLE_LABELS = Object.freeze({
   entertainment: 'ความบันเทิง', department: 'ห้างสรรพสินค้า', grocery: 'ซูเปอร์มาร์เก็ตและของใช้',
   convenience: 'ร้านสะดวกซื้อ', destination: 'แฟชั่นและแบรนด์หรู', apparel: 'เสื้อผ้าและแฟชั่น', sport: 'กีฬาและเอาท์ดอร์', beauty: 'ความงาม', dining: 'ร้านอาหาร', food: 'อาหารและเครื่องดื่ม', cafe: 'คาเฟ่และเครื่องดื่ม', technology: 'เทคโนโลยีและอุปกรณ์',
-  camera: 'กล้องและอุปกรณ์', home: 'บ้านและเฟอร์นิเจอร์', gold: 'ทองและเครื่องประดับ', spa: 'นวดและสปา', hair: 'ทำผมและตัดผม', nail: 'ทำเล็บ', pharmacy: 'ยาและสุขภาพ', pet: 'สัตว์เลี้ยง', optical: 'แว่นตา', bank: 'บริการธนาคาร', fitness: 'ฟิตเนสและสตูดิโอ',
+  camera: 'กล้องและอุปกรณ์', home: 'บ้านและเฟอร์นิเจอร์', hobby: 'ของขวัญ หนังสือ และงานอดิเรก', gold: 'ทองและเครื่องประดับ', spa: 'นวดและสปา', hair: 'ทำผมและตัดผม', nail: 'ทำเล็บ', pharmacy: 'ยาและสุขภาพ', pet: 'สัตว์เลี้ยง', optical: 'แว่นตา', bank: 'บริการธนาคาร', fitness: 'ฟิตเนสและสตูดิโอ',
   family: 'เครื่องเล่นและครอบครัว', clinic: 'คลินิกความงาม', car: 'บริการรถยนต์', shop: 'ร้านค้าและบริการ',
 });
 
 // Editorial display priority, not visits or sales: anchors and destinations first, then everyday shopping and services.
-const BASE = {department: 100, entertainment: 95, grocery: 90, destination: 85, apparel: 80, sport: 76, family: 74, beauty: 72, dining: 70, food: 68, technology: 67, fitness: 66, camera: 65, home: 64, gold: 60, spa: 58, clinic: 57, cafe: 55, hair: 52, nail: 51, pharmacy: 50, pet: 48, optical: 45, convenience: 40, bank: 35, car: 33, shop: 30};
+const BASE = {department: 100, entertainment: 95, grocery: 90, destination: 85, apparel: 80, sport: 76, family: 74, beauty: 72, dining: 70, food: 68, technology: 67, fitness: 66, camera: 65, home: 64, hobby: 63, gold: 60, spa: 58, clinic: 57, cafe: 55, hair: 52, nail: 51, pharmacy: 50, pet: 48, optical: 45, convenience: 40, bank: 35, car: 33, shop: 30};
 
 export function tenantPriority(item, venue = {}, profile = null) {
   const role = tenantRole(item);

@@ -64,6 +64,18 @@ for title, items in (('status values read by the fallback rule', fallback),
             print('  ', i)
 PY
 
+# The shops of the research sheets (DATA_METHOD.md §45): a refresh of the published roster from their exports, then the index
+# and the centres' directories fitted to it: ROSTER_EXPORTS=<dir with <dataset>/02_STORES.csv …> ROSTER_EXPORTED_ON=<date>.
+# With the export of 18_OFFICIAL_TENANTS at hand, run scripts/build-directory-listings.py instead of the last line.
+if [ -n "${ROSTER_EXPORTS:-}" ]; then
+  BEFORE=$(mktemp -d) && cp data/tenants/[0-9][0-9].json "$BEFORE"/
+  python3 -I scripts/link-research-tenants.py --exports "$ROSTER_EXPORTS" --exported-on "${ROSTER_EXPORTED_ON:?the date of the exports}" \
+    ${ROSTER_CROSSWALK:+--crosswalk "$ROSTER_CROSSWALK"}
+  python3 -I scripts/build-tenant-index.py
+  python3 -I scripts/refresh-directory-roster.py --previous "$BEFORE" --brands "$ROSTER_EXPORTS" \
+    --reason "The brand roster was refreshed from the research sheets exported on $ROSTER_EXPORTED_ON"
+fi
+
 # D66: brand logos from the research masters' logo libraries (scripts/add-library-logos.py), after
 # scripts/collect-research-logos.py and before the family links:
 # LIBRARY_ARGS="--master optical=<xlsx> … --files <dir> --exported-on <date> --svg-renders <dir>".
@@ -74,10 +86,12 @@ fi
 
 # D64 / D65: shop and centre logos the CityMETER demo family already verified (scripts/attach-family-logos.py,
 # scripts/attach-family-venue-logos.py). They read the demo checkouts
-# side by side: FAMILY_DIR=<folder holding shoppingcenter/, restaurant/, fitness/, …>. Without it the logo links stay as
+# side by side: FAMILY_DIR=<folder holding shoppingcenter/, restaurant/, fitness/, …>, and the marks of the research-dataset
+# demos from RESEARCH_DEMOS_DIR=<folder holding sportstores/, apparel/, bank/, …>. Without FAMILY_DIR the logo links stay as
 # built, and tests/logo-links.test.js fails once data/tenants/ or data/directory/ changed.
 if [ -n "${FAMILY_DIR:-}" ]; then
-  python3 -I scripts/attach-family-logos.py --family "$FAMILY_DIR" --checked-on "$(TZ=Asia/Bangkok date +%F)"
+  python3 -I scripts/attach-family-logos.py --family "$FAMILY_DIR" ${RESEARCH_DEMOS_DIR:+--research "$RESEARCH_DEMOS_DIR"} \
+    --checked-on "$(TZ=Asia/Bangkok date +%F)"
   python3 -I scripts/attach-family-venue-logos.py --family "$FAMILY_DIR" --checked-on "$(TZ=Asia/Bangkok date +%F)"
 fi
 

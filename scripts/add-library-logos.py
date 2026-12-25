@@ -211,6 +211,9 @@ def main():
             if role_of(r) != 'brand_primary' and not excepted:
                 counts['heldRole'] += 1
                 continue
+            if sha in collect.builder.WITHHELD_LOGOS:
+                counts['withheldPicture'] += 1  # The picture shows contact data: the shop shows its name.
+                continue
             if excepted:
                 counts['ownerRoleException'] += 1
             if key in manifest:

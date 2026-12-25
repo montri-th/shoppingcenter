@@ -85,6 +85,12 @@ test('role order responds to the venue, never to logo availability or network si
   for (const category of ['gym_chain', 'dance_fitness', 'kids_activity', 'climbing_bouldering', 'yoga'])
     assert.equal(tenantRole({dataset: 'research.TH.fitness', category, storeFormat: 'fitness_or_studio_branch_listing'}), 'fitness');
   assert.equal(TENANT_ROLE_LABELS.fitness, 'ฟิตเนสและสตูดิโอ');
+  // Cinemas and theatres, and the shops of the hobby dataset (gifts, books, stationery, toys), take their role the same way.
+  for (const category of ['commercial_cinema_chain', 'multipurpose_performance_hall', 'resident_cabaret_theatre'])
+    assert.equal(tenantRole({dataset: 'research.TH.cinema_theatre', category}), 'entertainment');
+  for (const category of ['หนังสือ / มังงะ', 'ของขวัญ / ไลฟ์สไตล์ / ร้านวาไรตี้', 'เครื่องเขียน / ศิลปะ / งานฝีมือ', 'อาร์ตทอย / โมเดล / ของสะสม', 'hobby'])
+    assert.equal(tenantRole({dataset: 'research.TH.hobby', category}), 'hobby');
+  assert.equal(TENANT_ROLE_LABELS.hobby, 'ของขวัญ หนังสือ และงานอดิเรก');
   const gym = {id: 'gym', brand: 'Gym', dataset: 'research.TH.fitness', category: 'gym_chain'};
   assert.deepEqual(rankTenants([gym, rows[1], rows[0]], venue).map(x => x.id), ['lux', 'gym', 'camera'], 'between fashion and specialist retail; an editorial order, not footfall');
 });

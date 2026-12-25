@@ -332,7 +332,7 @@ test('D22: shop figures from the shop list everywhere; missing is not zero; â€œà
   const fitness = filterVenues(rows, {role: 'fitness'});
   assert.ok(fitness.length > 0 && fitness.every(r => shopIndex.venues.get(r.id)?.roles.has('fitness')));
   assert.equal(fitness.length, roles.find(r => r.role === 'fitness').venues - rows.filter(r => r.countable && r.status !== 'supply' && shopIndex.venues.get(r.id)?.roles.has('fitness')).length);
-  for (const role of ['beauty', 'clinic', 'family', 'car']) assert.ok(roles.some(r => r.role === role), `${role}: the reviewed datasets have their own role`);
+  for (const role of ['beauty', 'clinic', 'family', 'car', 'hobby', 'gold', 'bank', 'entertainment']) assert.ok(roles.some(r => r.role === role), `${role}: the research datasets have their own role`);
   // Centre facilities: the five pet areas with an official host page (or the owner's report), dated.
   const pets = filterVenues(rows, {role: 'pet-area'});
   assert.equal(pets.length, 5);

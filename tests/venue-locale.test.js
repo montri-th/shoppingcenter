@@ -17,6 +17,7 @@ import {
   loadLocaleFacts, cachedLocaleFacts, loadResidents, cachedResidents, loadVisitors, cachedVisitors, loadWork, cachedWork,
 } from '../js/venue-locale.js';
 import {shardOf} from '../js/details.js';
+import {shopListSummary, DIRECTORY_DATASET} from '../js/tenants.js';
 import {COUNT_SCALE, DENSITY_SCALE, ACTIVITY_SCALE, buildRamp, classify, isPaleSample, contrastRatio} from '../js/scales.js';
 import {translate} from '../js/shell/i18n.js';
 import {localeDictionary, registerLocaleDictionary, registerLocaleNames, registerLocaleSignalNames} from '../js/venue-locale-i18n.js';
@@ -1282,6 +1283,26 @@ test('formats block: seen in the list, in the center’s own list by role, check
   assert.match(fit, /class="fit-row is-listed"[\s\S]*?บริการธนาคาร 2[\s\S]*?ตามรายชื่อของศูนย์/);
   assert.match(fit, /class="fit-row is-check"[\s\S]*?ยังไม่เห็นในรายชื่อ 166 ร้าน ควรตรวจหน้างาน/);
   assert.match(fit, /class="fit-row is-nodata"[\s\S]*?ยังไม่มีชุดข้อมูลให้เทียบ[\s\S]*?กวดวิชาและสอนภาษา/);
+  // the same list by brand dataset: the block counts the shops the panel shows, not those of the day the release was built
+  const books = Object.keys(meta.priors.pmf).filter(f => (meta.priors.pmf[f][2] || []).includes('research.TH.hobby'));
+  assert.ok(books.length, 'a format reads the hobby dataset as book and stationery stores');
+  const live = shopListSummary([
+    {dataset: 'research.TH.hobby', category: 'หนังสือ / มังงะ', checkedOn: '2026-11-05'}, {dataset: 'research.TH.hobby', category: 'ของขวัญ / ไลฟ์สไตล์ / ร้านวาไรตี้', checkedOn: '2026-12-20'},
+    {dataset: 'research.TH.bank', category: 'ธนาคารพาณิชย์', checkedOn: '2026-12-19'}, {dataset: DIRECTORY_DATASET, directoryRole: 'hobby', category: 'Book & Stationeries', checkedOn: '2026-12-24'}]);
+  assert.deepEqual(live, {roles: {hobby: 3, bank: 1, books: 1}, datasets: {'research.TH.hobby': 1, 'research.TH.bank': 1}, checkedTo: '2026-12-20', total: 4}, 'a variety store is no book shop; the directory has a role but no brand dataset');
+  const now = fitRows(meta, pr, sg, {roles: live.roles, datasets: live.datasets});
+  assert.ok(now.found.some(r => r.ids.includes('services_bank') && r.n === 1) && !now.check.includes('services_bank'));
+  assert.deepEqual(fitRows(meta, pr, {...sg, ten: {'research.TH.bank': 9}}, {datasets: {'research.TH.bank': 1}}).found.map(r => r.n), [1], 'the live list wins over the release');
+  setLocaleShopList(id, live);
+  const fresh = priorsHTML(meta, pr, sg, row, shard('facts', id));
+  const block = fresh.slice(fresh.indexOf('class="locale-block fit-block"'));
+  assert.match(block, /ตรวจถึง 20 ธ\.ค\. 2569/, 'the check day of the list on screen');
+  assert.match(block, /checked to 20 Dec 2026/);
+  // only the center's own directory has a book shop: “in the center’s own list”, not “not seen”
+  const seg = Object.keys(pr.seg)[0];
+  const only = {...pr, seg: {...Object.fromEntries(Object.keys(pr.seg).map(k => [k, ['low', ...pr.seg[k].slice(1)]])), [seg]: ['high', ...pr.seg[seg].slice(1)]}, say: {...pr.say, [seg]: {...pr.say?.[seg], pmf: [books[0]]}}};
+  const byDirectory = fitRows(meta, only, sg, {roles: {books: 2}, datasets: {}});
+  assert.deepEqual([byDirectory.listed.map(r => r.roles), byDirectory.check], [[[['books', 2]]], []]);
   setLocaleShopList(id, null);
   // a center without any shop list never reads “checked”
   const none = set.filter(x => x.located).find(r => { const g = shard('signals', r.id); return g && !Object.values(g.ten || {}).some(n => n > 0) && fitRows(meta, shard('priors', r.id), g).check.length; });

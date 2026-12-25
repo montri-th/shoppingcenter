@@ -5,7 +5,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {createTenantLoader, createDirectoryLoader, createTenantIndexLoader, createDirectoryCountsLoader, mergeDirectoryCounts, buildTenantIndex,
+import {createTenantLoader, createDirectoryLoader, withDirectoryFloors, createTenantIndexLoader, createDirectoryCountsLoader, mergeDirectoryCounts, buildTenantIndex,
   tenantRole, tenantMix, rankTenants, TENANT_ROLE_LABELS, DIRECTORY_DATASET} from '../js/tenants.js';
 import {shardOf} from '../js/details.js';
 import {renderTenantList, renderVenue, renderCounters, dataLine} from '../js/panel.js';
@@ -48,6 +48,24 @@ test('a venue roster gets its directory entries after the brand roster; a failed
   const none = await createTenantLoader(fetchRoster, {directory})('V2');
   assert.equal(none.items.length, 0);
   assert.equal(none.directory.items, 0);
+});
+
+test('a shop both lists hold shows once: the brand dataset’s item, with the centre’s own floor when it names none', async () => {
+  const floors = {'research.TH.hobby:02_STORES:H1': {unitFloor: 'ชั้น L3 · ยูนิต 305', sourceUrl: 'https://example.com/naiin', checkedOn: '2026-12-14'}};
+  const roster = [{id: 'research.TH.hobby:02_STORES:H1', brand: 'นายอินทร์ / Naiin', branch: 'เซ็นทรัล วัน', dataset: 'research.TH.hobby', sourceUrl: 'https://naiin.example/', checkedOn: '2026-11-05'},
+    {id: 'research.TH.apparel:02_STORES:U1', brand: 'UNIQLO', unitFloor: 'ชั้น 2', dataset: 'research.TH.apparel', sourceUrl: 'https://uniqlo.example/'}];
+  const load = createTenantLoader(async path => /profiles/.test(path) ? {ok: false, status: 404} : {ok: true, json: async () => ({meta: {asOf: '2026-11-07', sheetsReadOn: '2026-12-25', sheetDatasets: 15}, venues: {V1: {items: roster}}})},
+    {directory: createDirectoryLoader(async () => ({ok: true, json: async () => ({meta, venues: {V1: {items: [dirItem('a')], floors}}})}))});
+  const list = await load('V1');
+  assert.equal(list.items.length, 3);
+  assert.deepEqual([list.items[0].unitFloor, list.items[0].floorSource], ['ชั้น L3 · ยูนิต 305', {sourceUrl: 'https://example.com/naiin', checkedOn: '2026-12-14'}]);
+  assert.deepEqual([list.items[1].unitFloor, list.items[1].floorSource], ['ชั้น 2', undefined], 'a floor the dataset names stays');
+  assert.equal(roster[0].unitFloor, undefined, 'the cached roster is not written');
+  assert.equal(withDirectoryFloors(roster, null), roster);
+  const row = {id: 'V1', name: 'Centre One', group: 'mall', countable: true, status: 'supply', located: true, lat: 13.7, lon: 100.5};
+  assert.match(renderTenantList(row, {roster: list, limit: 10}), /นายอินทร์ \/ Naiin<\/strong><small>ของขวัญ หนังสือ และงานอดิเรก · ชั้น L3 · ยูนิต 305/);
+  const html = renderVenue({row, detail: {checkedOn: '2026-11-07', ev: {}}, group: {id: 'mall', th: 'ศูนย์การค้า'}, children: []}, {asOf: '2026-11-07', tenants: {roster: list, limit: 10}});
+  assert.match(html, /<details[\s\S]*ตรวจทะเบียน 7 พ\.ย\. 2569 · 15 ชุดข้อมูลอ่านใหม่เมื่อ 25 ธ\.ค\. 2569[\s\S]*ให้ชั้นของอีก 1 ร้านในชุดข้อมูลแบรนด์[\s\S]*<\/details>/);
 });
 
 test('directory entries take the role their build read from the centre’s category; an unknown role falls back', () => {
@@ -139,10 +157,11 @@ const core = read('data/venues.json');
 const venues = new Map(core.rows.map(r => [r.id, r]));
 const shards = readdirSync(new URL('../data/directory/', import.meta.url)).filter(f => /^\d{2}\.json$/.test(f)).sort();
 const published = shards.map(f => [f, read(`data/directory/${f}`)]);
-const rosterKeys = new Map();
+const rosterKeys = new Map(), rosterItems = new Map();
 for (let n = 0; n < 32; n++) {
   for (const [vid, v] of Object.entries(read(`data/tenants/${String(n).padStart(2, '0')}.json`).venues)) {
     const keys = rosterKeys.get(vid) || new Set();
+    rosterItems.set(vid, new Map(v.items.map(item => [item.id, item])));
     for (const item of v.items) {
       keys.add(item.id);
       for (const k of item.sourceObservationIds || []) keys.add(k);
@@ -154,14 +173,23 @@ for (let n = 0; n < 32; n++) {
 test('published directory: 32 shards by the roster shard function, one dataset, counted venues only', () => {
   assert.equal(shards.length, 32);
   assert.equal(counts.meta.dataset, DIRECTORY_DATASET);
-  let items = 0;
+  let items = 0, floors = 0;
   const seen = new Set();
   for (const [file, shard] of published) {
     assert.deepEqual(shard.meta, counts.meta, `${file}: one meta`);
     for (const [vid, v] of Object.entries(shard.venues)) {
       assert.equal(String(shardOf(vid, 32)).padStart(2, '0') + '.json', file, `${vid} in its shard`);
       assert.ok(venues.get(vid)?.countable, `${vid}: a counted venue of data/venues.json`);
-      assert.equal(v.items.length, counts.venues[vid].items, `${vid}: counts.json matches the shard`);
+      assert.equal(v.items.length, counts.venues[vid]?.items ?? 0, `${vid}: counts.json matches the shard`);
+      // the floors the centre gives for shops the roster shows without one
+      for (const [id, place] of Object.entries(v.floors || {})) {
+        floors++;
+        assert.equal(rosterItems.get(vid)?.get(id)?.unitFloor, undefined, `${vid} ${id}: a roster item without a floor of its own`);
+        assert.ok(rosterItems.get(vid).has(id), `${vid} ${id}: still in the roster`);
+        assert.match(place.unitFloor, /^(ชั้น|ยูนิต|unit|ห้อง|room)/i);
+        assert.match(place.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(place.sourceWithheld || /^https:\/\/\S+$/.test(place.sourceUrl), id);
+      }
       if (!v.items.length) continue;
       const roles = {};
       for (const item of v.items) {
@@ -191,6 +219,7 @@ test('published directory: 32 shards by the roster shard function, one dataset, 
     }
   }
   assert.equal(items, counts.meta.items);
+  assert.equal(floors, counts.meta.rosterFloors);
   // D40: department-store brands, per store and floor; each count matches its floors
   let brands = 0, venuesWith = 0;
   for (const [, shard] of published) {
@@ -225,8 +254,12 @@ test('published directory: every exported row has one disposition, bound to the 
   assert.match(report.input.sha256, /^[a-f0-9]{64}$/);
   const roster = createHash('sha256');
   for (let n = 0; n < 32; n++) roster.update(bytes(`data/tenants/${String(n).padStart(2, '0')}.json`));
-  assert.equal(report.rosterSha256, roster.digest('hex'), 'the roster changed: rebuild data/directory (scripts/build-directory-listings.py)');
+  assert.equal(report.rosterSha256, roster.digest('hex'), 'the roster changed: rebuild data/directory (scripts/build-directory-listings.py), or fit it without the export (scripts/refresh-directory-roster.py)');
   assert.equal(report.venueCoreSha256, createHash('sha256').update(bytes('data/venues.json')).digest('hex'), 'the venue core changed: rebuild data/directory');
+  const e = report.entries;
+  assert.equal(e.shownByRoster + e.directoryItems, e.directoryEntries, 'every listed entry shows once, as the roster’s item or as its own');
+  assert.equal(report.coverage.reduce((n, c) => n + c.directoryItems, 0), e.directoryItems);
+  assert.equal(report.coverage.reduce((n, c) => n + c.shownByRoster, 0), e.shownByRoster);
   const text = shards.map(f => readFileSync(new URL(`../data/directory/${f}`, import.meta.url), 'utf8')).join('') + JSON.stringify(report) + JSON.stringify(counts);
   assert.doesNotMatch(text, /docs\.google\.com|drive\.google\.com|googleusercontent|\/Users\/|\/private\/|\/mnt\/|scratchpad/);
   // the export's brand references carry the research sheets' file ids; only brand ids may reach the page

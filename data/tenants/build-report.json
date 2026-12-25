@@ -2,64 +2,80 @@
   "asOf": "2026-11-07",
   "inputObservations": 2341,
   "eligibleSourceObservations": 2336,
-  "publishedVenueHosts": 639,
-  "publishedObservations": 7218,
-  "publishedItems": 7218,
-  "publishedSourceObservations": 7250,
+  "publishedVenueHosts": 794,
+  "publishedObservations": 10224,
+  "publishedItems": 10224,
+  "publishedSourceObservations": 10261,
   "datasets": {
     "research.MLA.PARC": 92,
-    "research.TH.apparel": 698,
-    "research.TH.bank": 254,
-    "research.TH.beauty": 1106,
-    "research.TH.beauty_clinic": 443,
+    "research.TH.apparel": 1010,
+    "research.TH.bank": 866,
+    "research.TH.beauty": 1454,
+    "research.TH.beauty_clinic": 571,
     "research.TH.camera": 184,
-    "research.TH.car_service": 147,
+    "research.TH.car_service": 199,
+    "research.TH.cinema_theatre": 207,
     "research.TH.fitness": 140,
-    "research.TH.furniture": 110,
-    "research.TH.gold": 322,
+    "research.TH.furniture": 315,
+    "research.TH.gold": 515,
     "research.TH.grocery": 63,
-    "research.TH.hobby": 19,
+    "research.TH.hobby": 682,
     "research.TH.hospital": 1,
     "research.TH.luxury": 299,
-    "research.TH.massage_spa": 22,
+    "research.TH.massage_spa": 48,
     "research.TH.miscellaneous": 908,
-    "research.TH.nail": 29,
+    "research.TH.nail": 37,
     "research.TH.optical": 412,
-    "research.TH.pet": 58,
+    "research.TH.pet": 84,
     "research.TH.pharmacy": 98,
-    "research.TH.playground": 105,
+    "research.TH.playground": 209,
     "research.TH.restaurants": 1313,
-    "research.TH.salon_barber": 68,
+    "research.TH.salon_barber": 121,
     "research.TH.school": 1,
-    "research.TH.sport": 326
+    "research.TH.sport": 395
   },
   "statuses": {
     "association_listed_not_field_verified": 19,
     "closure_conflict_review": 4,
+    "current_official_active_branch_listed": 2,
     "current_operation_unconfirmed": 3,
+    "current_screening_observed": 126,
     "dated_listing_current_operation_unconfirmed": 78,
-    "listed_on_official_booking_directory_not_field_verified": 1,
-    "listed_on_official_locator_not_field_verified": 174,
+    "listed_no_current_screening_operation_unconfirmed": 2,
+    "listed_on_official_booking_directory_not_field_verified": 109,
+    "listed_on_official_locator_not_field_verified": 493,
     "listed_on_official_website_not_field_verified": 1,
     "not_field_verified": 97,
     "not_revalidated": 60,
-    "official_locator_and_bot_registry_listed_not_field_verified": 39,
+    "official_current_facility": 4,
+    "official_current_listing": 66,
+    "official_current_november_2026_programme": 1,
+    "official_current_programme": 1,
+    "official_current_screenings_2026_11_13": 1,
+    "official_current_show_booking": 1,
+    "official_current_venue_listing": 1,
+    "official_current_venue_roster_and_2026_programme": 1,
+    "official_live_programme_2026_11_13": 1,
+    "official_locator_and_bot_registry_listed_not_field_verified": 117,
+    "official_locator_only_not_in_current_bot_registry_review": 5,
     "owner_reported_open": 12,
-    "publisher_OPEN_current_operation_unverified": 52,
+    "publisher_OPEN_current_operation_unverified": 55,
     "publisher_listed_not_field_verified": 1724,
+    "registry_listed_not_field_verified": 102,
     "source_filtered_operational_not_revalidated": 1,
-    "source_listed": 2457,
-    "source_listed_current_operation_not_field_verified": 205,
+    "source_listed": 4048,
+    "source_listed_current_operation_not_field_verified": 240,
     "source_listed_current_operation_not_independently_verified": 644,
-    "source_listed_current_operation_unconfirmed": 334,
-    "source_listed_current_operation_unverified": 63,
-    "source_listed_not_field_verified": 1246,
-    "source_listed_operation_not_field_verified": 1,
+    "source_listed_current_operation_unconfirmed": 501,
+    "source_listed_current_operation_unverified": 74,
+    "source_listed_not_field_verified": 1607,
+    "source_listed_operation_not_field_verified": 19,
+    "source_listed_operation_unverified": 1,
     "status_recheck_required_after_temporary_notice": 3
   },
   "sourceRoles": {
     "dataset_accepted_host_link": 139,
-    "dataset_source_named_host_listing": 3032,
+    "dataset_source_named_host_listing": 6038,
     "mla_dated_public_tenant_listing": 78,
     "official_brand_exact_named_host_listing": 102,
     "official_chain_exact_named_host_listing": 1311,
@@ -78,7 +94,7 @@
     "newDisplayedListings": 14,
     "corroboratingExistingListings": 1
   },
-  "withLogo": 4374,
+  "withLogo": 6902,
   "retailerIdentity": {
     "manufacturerLogosSuppressed": 8,
     "monoBrandRetailerNames": 4,
@@ -102,6 +118,11 @@
     },
     {
       "venueId": "0e9d9e02-7f89-4ca6-9ba4-e78db779f2b0",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "13b09598-dcc1-4789-9591-d789f2cc22e8",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
@@ -223,42 +244,42 @@
     {
       "venueId": "SC-000067",
       "summaryObservations": 4,
-      "rosterObservations": 31
+      "rosterObservations": 38
     },
     {
       "venueId": "SC-000218",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-000229",
       "summaryObservations": 42,
-      "rosterObservations": 158
+      "rosterObservations": 172
     },
     {
       "venueId": "SC-000244",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-000250",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-000269",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-000288",
       "summaryObservations": 23,
-      "rosterObservations": 67
+      "rosterObservations": 82
     },
     {
       "venueId": "SC-000289",
       "summaryObservations": 29,
-      "rosterObservations": 56
+      "rosterObservations": 70
     },
     {
       "venueId": "SC-000314",
@@ -268,37 +289,37 @@
     {
       "venueId": "SC-000322",
       "summaryObservations": 0,
-      "rosterObservations": 7
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-000324",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-000327",
       "summaryObservations": 2,
-      "rosterObservations": 32
+      "rosterObservations": 43
     },
     {
       "venueId": "SC-000337",
       "summaryObservations": 28,
-      "rosterObservations": 102
+      "rosterObservations": 137
     },
     {
       "venueId": "SC-000369",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-000401",
       "summaryObservations": 16,
-      "rosterObservations": 95
+      "rosterObservations": 158
     },
     {
       "venueId": "SC-000426",
       "summaryObservations": 0,
-      "rosterObservations": 9
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-000445",
@@ -306,29 +327,44 @@
       "rosterObservations": 3
     },
     {
+      "venueId": "SC-000456",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-000463",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-000534",
       "summaryObservations": 3,
-      "rosterObservations": 14
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-000573",
       "summaryObservations": 19,
-      "rosterObservations": 24
+      "rosterObservations": 30
     },
     {
       "venueId": "SC-000587",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-000612",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-000620",
+      "summaryObservations": 0,
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-000631",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-000647",
@@ -338,7 +374,7 @@
     {
       "venueId": "SC-000660",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-000686",
@@ -348,17 +384,17 @@
     {
       "venueId": "SC-000710",
       "summaryObservations": 8,
-      "rosterObservations": 67
+      "rosterObservations": 83
     },
     {
       "venueId": "SC-000717",
       "summaryObservations": 4,
-      "rosterObservations": 7
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-000761",
       "summaryObservations": 20,
-      "rosterObservations": 130
+      "rosterObservations": 176
     },
     {
       "venueId": "SC-000788",
@@ -368,7 +404,7 @@
     {
       "venueId": "SC-000799",
       "summaryObservations": 19,
-      "rosterObservations": 159
+      "rosterObservations": 191
     },
     {
       "venueId": "SC-000802",
@@ -378,17 +414,17 @@
     {
       "venueId": "SC-000808",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-000887",
       "summaryObservations": 17,
-      "rosterObservations": 126
+      "rosterObservations": 156
     },
     {
       "venueId": "SC-000934",
       "summaryObservations": 0,
-      "rosterObservations": 7
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-000976",
@@ -403,27 +439,27 @@
     {
       "venueId": "SC-000992",
       "summaryObservations": 14,
-      "rosterObservations": 66
+      "rosterObservations": 97
     },
     {
       "venueId": "SC-001052",
       "summaryObservations": 0,
-      "rosterObservations": 23
+      "rosterObservations": 24
     },
     {
       "venueId": "SC-001065",
       "summaryObservations": 2,
-      "rosterObservations": 10
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-001066",
       "summaryObservations": 5,
-      "rosterObservations": 64
+      "rosterObservations": 68
     },
     {
       "venueId": "SC-001069",
       "summaryObservations": 9,
-      "rosterObservations": 36
+      "rosterObservations": 51
     },
     {
       "venueId": "SC-001077",
@@ -443,72 +479,82 @@
     {
       "venueId": "SC-001109",
       "summaryObservations": 7,
-      "rosterObservations": 38
+      "rosterObservations": 46
     },
     {
       "venueId": "SC-001123",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-001164",
       "summaryObservations": 15,
-      "rosterObservations": 137
+      "rosterObservations": 158
     },
     {
       "venueId": "SC-001179",
       "summaryObservations": 2,
-      "rosterObservations": 4
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "SC-001213",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-001222",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-001223",
       "summaryObservations": 2,
-      "rosterObservations": 27
+      "rosterObservations": 31
+    },
+    {
+      "venueId": "SC-001236",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-001237",
       "summaryObservations": 0,
-      "rosterObservations": 7
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-001242",
       "summaryObservations": 2,
-      "rosterObservations": 44
+      "rosterObservations": 56
     },
     {
       "venueId": "SC-001243",
       "summaryObservations": 1,
-      "rosterObservations": 21
+      "rosterObservations": 24
     },
     {
       "venueId": "SC-001244",
       "summaryObservations": 73,
-      "rosterObservations": 148
+      "rosterObservations": 180
     },
     {
       "venueId": "SC-001245",
       "summaryObservations": 37,
-      "rosterObservations": 185
+      "rosterObservations": 216
     },
     {
       "venueId": "SC-001260",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-001261",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-001262",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-001278",
@@ -518,17 +564,22 @@
     {
       "venueId": "SC-001279",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 9
     },
     {
       "venueId": "SC-001282",
       "summaryObservations": 23,
-      "rosterObservations": 54
+      "rosterObservations": 69
     },
     {
       "venueId": "SC-001283",
       "summaryObservations": 29,
-      "rosterObservations": 51
+      "rosterObservations": 58
+    },
+    {
+      "venueId": "SC-001291",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-001292",
@@ -538,12 +589,12 @@
     {
       "venueId": "SC-001299",
       "summaryObservations": 8,
-      "rosterObservations": 22
+      "rosterObservations": 40
     },
     {
       "venueId": "SC-001304",
       "summaryObservations": 2,
-      "rosterObservations": 16
+      "rosterObservations": 22
     },
     {
       "venueId": "SC-001313",
@@ -558,27 +609,27 @@
     {
       "venueId": "SC-001340",
       "summaryObservations": 10,
-      "rosterObservations": 30
+      "rosterObservations": 47
     },
     {
       "venueId": "SC-001360",
       "summaryObservations": 16,
-      "rosterObservations": 38
+      "rosterObservations": 75
     },
     {
       "venueId": "SC-001370",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-001384",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-001395",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-001412",
@@ -591,6 +642,11 @@
       "rosterObservations": 6
     },
     {
+      "venueId": "SC-001430",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "SC-001431",
       "summaryObservations": 0,
       "rosterObservations": 1
@@ -598,22 +654,32 @@
     {
       "venueId": "SC-001440",
       "summaryObservations": 1,
-      "rosterObservations": 122
+      "rosterObservations": 125
     },
     {
       "venueId": "SC-001469",
       "summaryObservations": 18,
-      "rosterObservations": 53
+      "rosterObservations": 65
+    },
+    {
+      "venueId": "SC-001497",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-001522",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-001528",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-001536",
       "summaryObservations": 15,
-      "rosterObservations": 94
+      "rosterObservations": 108
     },
     {
       "venueId": "SC-001540",
@@ -623,42 +689,57 @@
     {
       "venueId": "SC-001547",
       "summaryObservations": 7,
-      "rosterObservations": 16
+      "rosterObservations": 18
     },
     {
       "venueId": "SC-001554",
       "summaryObservations": 4,
-      "rosterObservations": 5
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-001560",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-001569",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-001576",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "SC-001655",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-001664",
       "summaryObservations": 13,
-      "rosterObservations": 82
+      "rosterObservations": 109
+    },
+    {
+      "venueId": "SC-001666",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-001667",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-001695",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-001701",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-001702",
@@ -666,14 +747,19 @@
       "rosterObservations": 2
     },
     {
-      "venueId": "SC-001735",
+      "venueId": "SC-001730",
       "summaryObservations": 0,
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-001735",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "SC-001761",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-001762",
@@ -683,37 +769,32 @@
     {
       "venueId": "SC-001765",
       "summaryObservations": 17,
-      "rosterObservations": 78
+      "rosterObservations": 88
     },
     {
       "venueId": "SC-001783",
       "summaryObservations": 3,
-      "rosterObservations": 35
+      "rosterObservations": 49
     },
     {
       "venueId": "SC-001798",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-001801",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-001806",
       "summaryObservations": 0,
-      "rosterObservations": 1
-    },
-    {
-      "venueId": "SC-001896",
-      "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-001904",
       "summaryObservations": 0,
-      "rosterObservations": 7
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-002005",
@@ -721,44 +802,84 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-002006",
+      "summaryObservations": 1,
+      "rosterObservations": 4
+    },
+    {
       "venueId": "SC-002015",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
-      "venueId": "SC-002060",
-      "summaryObservations": 14,
-      "rosterObservations": 88
-    },
-    {
-      "venueId": "SC-002206",
-      "summaryObservations": 0,
-      "rosterObservations": 1
-    },
-    {
-      "venueId": "SC-002835",
-      "summaryObservations": 13,
-      "rosterObservations": 88
-    },
-    {
-      "venueId": "SC-002950",
-      "summaryObservations": 7,
-      "rosterObservations": 35
-    },
-    {
-      "venueId": "SC-002961",
+      "venueId": "SC-002048",
       "summaryObservations": 0,
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-002049",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-002060",
+      "summaryObservations": 14,
+      "rosterObservations": 109
+    },
+    {
+      "venueId": "SC-002201",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-002206",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-002835",
+      "summaryObservations": 13,
+      "rosterObservations": 110
+    },
+    {
+      "venueId": "SC-002849",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-002950",
+      "summaryObservations": 7,
+      "rosterObservations": 44
+    },
+    {
+      "venueId": "SC-002961",
+      "summaryObservations": 0,
+      "rosterObservations": 6
+    },
+    {
       "venueId": "SC-003076",
       "summaryObservations": 7,
-      "rosterObservations": 50
+      "rosterObservations": 60
+    },
+    {
+      "venueId": "SC-003078",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-003386",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-003680",
       "summaryObservations": 9,
-      "rosterObservations": 57
+      "rosterObservations": 72
+    },
+    {
+      "venueId": "SC-003681",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-003688",
@@ -768,32 +889,42 @@
     {
       "venueId": "SC-003690",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-003800",
       "summaryObservations": 6,
-      "rosterObservations": 13
+      "rosterObservations": 23
+    },
+    {
+      "venueId": "SC-003846",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-003895",
       "summaryObservations": 11,
-      "rosterObservations": 82
+      "rosterObservations": 101
     },
     {
       "venueId": "SC-004343",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "SC-005064",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-005123",
       "summaryObservations": 9,
-      "rosterObservations": 74
+      "rosterObservations": 92
     },
     {
       "venueId": "SC-005210",
       "summaryObservations": 9,
-      "rosterObservations": 67
+      "rosterObservations": 82
     },
     {
       "venueId": "SC-005483",
@@ -803,37 +934,37 @@
     {
       "venueId": "SC-005612",
       "summaryObservations": 8,
-      "rosterObservations": 68
+      "rosterObservations": 79
     },
     {
       "venueId": "SC-005645",
       "summaryObservations": 7,
-      "rosterObservations": 56
+      "rosterObservations": 69
     },
     {
       "venueId": "SC-005792",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-005868",
       "summaryObservations": 4,
-      "rosterObservations": 38
+      "rosterObservations": 59
     },
     {
       "venueId": "SC-005923",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-006150",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-006188",
       "summaryObservations": 11,
-      "rosterObservations": 61
+      "rosterObservations": 77
     },
     {
       "venueId": "SC-006195",
@@ -843,52 +974,77 @@
     {
       "venueId": "SC-006255",
       "summaryObservations": 0,
-      "rosterObservations": 6
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "SC-006328",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-006349",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-006353",
       "summaryObservations": 10,
-      "rosterObservations": 64
+      "rosterObservations": 81
+    },
+    {
+      "venueId": "SC-006401",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-006410",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-006418",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-006426",
       "summaryObservations": 20,
-      "rosterObservations": 145
+      "rosterObservations": 169
+    },
+    {
+      "venueId": "SC-006429",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-006455",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-006469",
       "summaryObservations": 16,
-      "rosterObservations": 78
+      "rosterObservations": 98
     },
     {
       "venueId": "SC-006489",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-006497",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-006510",
       "summaryObservations": 10,
-      "rosterObservations": 16
+      "rosterObservations": 30
     },
     {
       "venueId": "SC-006549",
       "summaryObservations": 5,
-      "rosterObservations": 43
+      "rosterObservations": 55
     },
     {
       "venueId": "SC-006551",
@@ -903,32 +1059,52 @@
     {
       "venueId": "SC-006590",
       "summaryObservations": 17,
-      "rosterObservations": 86
+      "rosterObservations": 119
     },
     {
-      "venueId": "SC-007223",
+      "venueId": "SC-007212",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-007222",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-007223",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "SC-007245",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-007290",
       "summaryObservations": 14,
-      "rosterObservations": 70
+      "rosterObservations": 133
     },
     {
       "venueId": "SC-007325",
       "summaryObservations": 3,
-      "rosterObservations": 5
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-007333",
       "summaryObservations": 4,
-      "rosterObservations": 13
+      "rosterObservations": 19
+    },
+    {
+      "venueId": "SC-007388",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-007396",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-007932",
@@ -938,67 +1114,107 @@
     {
       "venueId": "SC-008030",
       "summaryObservations": 11,
-      "rosterObservations": 20
+      "rosterObservations": 25
     },
     {
       "venueId": "SC-008039",
       "summaryObservations": 11,
-      "rosterObservations": 61
+      "rosterObservations": 73
     },
     {
       "venueId": "SC-008636",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-008771",
       "summaryObservations": 7,
-      "rosterObservations": 60
+      "rosterObservations": 74
     },
     {
-      "venueId": "SC-008955",
-      "summaryObservations": 0,
-      "rosterObservations": 7
-    },
-    {
-      "venueId": "SC-009298",
-      "summaryObservations": 10,
-      "rosterObservations": 53
-    },
-    {
-      "venueId": "SC-009446",
-      "summaryObservations": 5,
-      "rosterObservations": 14
-    },
-    {
-      "venueId": "SC-010097",
+      "venueId": "SC-008901",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-008902",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-008955",
+      "summaryObservations": 0,
+      "rosterObservations": 10
+    },
+    {
+      "venueId": "SC-009298",
+      "summaryObservations": 10,
+      "rosterObservations": 103
+    },
+    {
+      "venueId": "SC-009359",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-009446",
+      "summaryObservations": 5,
+      "rosterObservations": 28
+    },
+    {
+      "venueId": "SC-009492",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-009543",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-010097",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "SC-010265",
       "summaryObservations": 9,
-      "rosterObservations": 64
+      "rosterObservations": 83
     },
     {
       "venueId": "SC-010307",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-010934",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "SC-011214",
       "summaryObservations": 7,
-      "rosterObservations": 43
+      "rosterObservations": 54
     },
     {
       "venueId": "SC-011331",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-011541",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-011757",
       "summaryObservations": 12,
-      "rosterObservations": 71
+      "rosterObservations": 102
+    },
+    {
+      "venueId": "SC-011823",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-011874",
@@ -1006,39 +1222,59 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-012105",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-012142",
       "summaryObservations": 7,
-      "rosterObservations": 21
+      "rosterObservations": 30
     },
     {
       "venueId": "SC-012155",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-012178",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-012204",
       "summaryObservations": 22,
-      "rosterObservations": 172
+      "rosterObservations": 218
     },
     {
       "venueId": "SC-012208",
       "summaryObservations": 0,
-      "rosterObservations": 11
+      "rosterObservations": 22
+    },
+    {
+      "venueId": "SC-012226",
+      "summaryObservations": 13,
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-012240",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-012256",
       "summaryObservations": 2,
-      "rosterObservations": 17
+      "rosterObservations": 19
+    },
+    {
+      "venueId": "SC-012259",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-012295",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-012309",
@@ -1046,14 +1282,34 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-012368",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-012597",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-012645",
       "summaryObservations": 11,
-      "rosterObservations": 57
+      "rosterObservations": 68
+    },
+    {
+      "venueId": "SC-013003",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-013547",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-013641",
       "summaryObservations": 6,
-      "rosterObservations": 52
+      "rosterObservations": 69
     },
     {
       "venueId": "SC-014435",
@@ -1063,27 +1319,47 @@
     {
       "venueId": "SC-014484",
       "summaryObservations": 11,
-      "rosterObservations": 68
+      "rosterObservations": 109
     },
     {
-      "venueId": "SC-014673",
+      "venueId": "SC-014486",
       "summaryObservations": 0,
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-014673",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "SC-014906",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-014933",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "SC-014972",
       "summaryObservations": 7,
-      "rosterObservations": 47
+      "rosterObservations": 68
+    },
+    {
+      "venueId": "SC-015057",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-015142",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-015253",
       "summaryObservations": 13,
-      "rosterObservations": 59
+      "rosterObservations": 70
     },
     {
       "venueId": "SC-015338",
@@ -1093,7 +1369,7 @@
     {
       "venueId": "SC-015609",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-015677",
@@ -1103,12 +1379,17 @@
     {
       "venueId": "SC-015770",
       "summaryObservations": 7,
-      "rosterObservations": 42
+      "rosterObservations": 54
     },
     {
       "venueId": "SC-015800",
       "summaryObservations": 22,
-      "rosterObservations": 99
+      "rosterObservations": 131
+    },
+    {
+      "venueId": "SC-015898",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-015964",
@@ -1116,14 +1397,19 @@
       "rosterObservations": 4
     },
     {
+      "venueId": "SC-016089",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-016126",
       "summaryObservations": 2,
-      "rosterObservations": 10
+      "rosterObservations": 25
     },
     {
       "venueId": "SC-016195",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-016693",
@@ -1133,52 +1419,57 @@
     {
       "venueId": "SC-C0015",
       "summaryObservations": 14,
-      "rosterObservations": 97
+      "rosterObservations": 134
+    },
+    {
+      "venueId": "SC-C0024",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-C0025",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 9
     },
     {
       "venueId": "SC-C0039",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-C0053",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 22
     },
     {
       "venueId": "SC-C0055",
       "summaryObservations": 12,
-      "rosterObservations": 27
+      "rosterObservations": 43
     },
     {
       "venueId": "SC-C0057",
       "summaryObservations": 0,
-      "rosterObservations": 10
+      "rosterObservations": 24
     },
     {
       "venueId": "SC-C0059",
       "summaryObservations": 4,
-      "rosterObservations": 15
+      "rosterObservations": 33
     },
     {
       "venueId": "SC-C0063",
       "summaryObservations": 7,
-      "rosterObservations": 13
+      "rosterObservations": 22
     },
     {
       "venueId": "SC-C0064",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 19
     },
     {
       "venueId": "SC-C0072",
       "summaryObservations": 2,
-      "rosterObservations": 13
+      "rosterObservations": 32
     },
     {
       "venueId": "SC-C0073",
@@ -1186,29 +1477,44 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-C0075",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "SC-C0076",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 16
     },
     {
       "venueId": "SC-C0079",
       "summaryObservations": 1,
-      "rosterObservations": 7
+      "rosterObservations": 19
     },
     {
-      "venueId": "SC-C0124",
+      "venueId": "SC-C0086",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-C0094",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-C0124",
+      "summaryObservations": 0,
+      "rosterObservations": 6
+    },
+    {
       "venueId": "SC-C0129",
       "summaryObservations": 0,
-      "rosterObservations": 25
+      "rosterObservations": 26
     },
     {
       "venueId": "SC-C0160",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-C0207",
@@ -1221,9 +1527,14 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-C0220",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-C0221",
       "summaryObservations": 6,
-      "rosterObservations": 27
+      "rosterObservations": 40
     },
     {
       "venueId": "SC-C0242",
@@ -1233,17 +1544,17 @@
     {
       "venueId": "SC-C0252",
       "summaryObservations": 0,
-      "rosterObservations": 9
+      "rosterObservations": 33
     },
     {
-      "venueId": "SC-C0259",
+      "venueId": "SC-C0253",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-C0262",
       "summaryObservations": 9,
-      "rosterObservations": 82
+      "rosterObservations": 107
     },
     {
       "venueId": "SC-C0264",
@@ -1258,22 +1569,22 @@
     {
       "venueId": "SC-C0288",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 29
     },
     {
       "venueId": "SC-C0316",
       "summaryObservations": 5,
-      "rosterObservations": 24
+      "rosterObservations": 40
     },
     {
       "venueId": "SC-C0339",
       "summaryObservations": 8,
-      "rosterObservations": 15
+      "rosterObservations": 28
     },
     {
       "venueId": "SC-C0355",
       "summaryObservations": 8,
-      "rosterObservations": 49
+      "rosterObservations": 60
     },
     {
       "venueId": "SC-C0356",
@@ -1288,77 +1599,82 @@
     {
       "venueId": "SC-C0390",
       "summaryObservations": 7,
-      "rosterObservations": 20
+      "rosterObservations": 31
+    },
+    {
+      "venueId": "SC-C0393",
+      "summaryObservations": 2,
+      "rosterObservations": 16
     },
     {
       "venueId": "SC-C0398",
       "summaryObservations": 5,
-      "rosterObservations": 10
+      "rosterObservations": 14
     },
     {
       "venueId": "SC-C0399",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-C0403",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-C0423",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-C0450",
       "summaryObservations": 10,
-      "rosterObservations": 36
+      "rosterObservations": 47
     },
     {
       "venueId": "SC-C0514",
       "summaryObservations": 2,
-      "rosterObservations": 10
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-C0543",
       "summaryObservations": 0,
-      "rosterObservations": 5
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-C0590",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-C0596",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-C0645",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-C0670",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-C0675",
       "summaryObservations": 2,
-      "rosterObservations": 10
+      "rosterObservations": 19
     },
     {
       "venueId": "SC-C0677",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-C0773",
       "summaryObservations": 1,
-      "rosterObservations": 8
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-C0845",
@@ -1368,7 +1684,12 @@
     {
       "venueId": "SC-C0857",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "SC-C0871",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-C0908",
@@ -1378,7 +1699,7 @@
     {
       "venueId": "SC-C0977",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-C0991",
@@ -1388,47 +1709,62 @@
     {
       "venueId": "SC-C0999",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-C1005",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-C1008",
       "summaryObservations": 3,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-C1100",
       "summaryObservations": 0,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-C1138",
       "summaryObservations": 6,
-      "rosterObservations": 14
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-C1143",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-C1174",
+      "summaryObservations": 2,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-C1223",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "SC-C1232",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-C1290",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-C1345",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "SC-C1489",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-C1527",
@@ -1443,47 +1779,52 @@
     {
       "venueId": "SC-C1709",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
-      "venueId": "SC-C1965",
+      "venueId": "SC-C1877",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-C1919",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "SC-C2261",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-C2326",
+      "summaryObservations": 0,
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-C2443",
       "summaryObservations": 5,
-      "rosterObservations": 16
+      "rosterObservations": 33
     },
     {
       "venueId": "SC-C2584",
       "summaryObservations": 0,
-      "rosterObservations": 8
+      "rosterObservations": 25
     },
     {
       "venueId": "SC-C2641",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-C2661",
       "summaryObservations": 5,
-      "rosterObservations": 9
+      "rosterObservations": 20
     },
     {
       "venueId": "SC-C3031",
       "summaryObservations": 4,
-      "rosterObservations": 10
-    },
-    {
-      "venueId": "SC-C3135",
-      "summaryObservations": 0,
-      "rosterObservations": 7
+      "rosterObservations": 22
     },
     {
       "venueId": "SC-C3157",
@@ -1491,9 +1832,14 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "SC-C3486",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-C3650",
       "summaryObservations": 5,
-      "rosterObservations": 33
+      "rosterObservations": 43
     },
     {
       "venueId": "SC-C3713",
@@ -1503,12 +1849,22 @@
     {
       "venueId": "SC-C3836",
       "summaryObservations": 3,
-      "rosterObservations": 5
+      "rosterObservations": 17
+    },
+    {
+      "venueId": "SC-C3945",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-SM-01721",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-01722",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-03846",
@@ -1516,9 +1872,24 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-SM-03858",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "SC-SM-03859",
       "summaryObservations": 1,
       "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-SM-04019",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "SC-SM-04081",
+      "summaryObservations": 1,
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04121",
@@ -1528,7 +1899,17 @@
     {
       "venueId": "SC-SM-04145",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-SM-04147",
+      "summaryObservations": 3,
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "SC-SM-04160",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-SM-04176",
@@ -1543,12 +1924,12 @@
     {
       "venueId": "SC-SM-04178",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04180",
       "summaryObservations": 3,
-      "rosterObservations": 5
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04181",
@@ -1558,37 +1939,42 @@
     {
       "venueId": "SC-SM-04182",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "SC-SM-04183",
+      "summaryObservations": 4,
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04184",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04185",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-04187",
       "summaryObservations": 2,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04188",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04189",
       "summaryObservations": 3,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04190",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04191",
@@ -1598,27 +1984,27 @@
     {
       "venueId": "SC-SM-04192",
       "summaryObservations": 3,
-      "rosterObservations": 6
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04193",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04194",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04195",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04196",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04197",
@@ -1626,64 +2012,84 @@
       "rosterObservations": 3
     },
     {
-      "venueId": "SC-SM-04199",
-      "summaryObservations": 1,
-      "rosterObservations": 5
-    },
-    {
-      "venueId": "SC-SM-04200",
-      "summaryObservations": 1,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04202",
-      "summaryObservations": 2,
-      "rosterObservations": 3
-    },
-    {
-      "venueId": "SC-SM-04203",
-      "summaryObservations": 1,
-      "rosterObservations": 4
-    },
-    {
-      "venueId": "SC-SM-04205",
-      "summaryObservations": 1,
-      "rosterObservations": 4
-    },
-    {
-      "venueId": "SC-SM-04206",
+      "venueId": "SC-SM-04198",
       "summaryObservations": 1,
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-SM-04199",
+      "summaryObservations": 1,
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-SM-04200",
+      "summaryObservations": 1,
+      "rosterObservations": 8
+    },
+    {
+      "venueId": "SC-SM-04202",
+      "summaryObservations": 2,
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "SC-SM-04203",
+      "summaryObservations": 1,
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "SC-SM-04205",
+      "summaryObservations": 1,
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-SM-04206",
+      "summaryObservations": 1,
+      "rosterObservations": 4
+    },
+    {
       "venueId": "SC-SM-04207",
       "summaryObservations": 0,
-      "rosterObservations": 5
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04208",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04210",
       "summaryObservations": 4,
-      "rosterObservations": 7
+      "rosterObservations": 14
     },
     {
       "venueId": "SC-SM-04215",
       "summaryObservations": 3,
-      "rosterObservations": 5
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "SC-SM-04216",
+      "summaryObservations": 1,
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04217",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-04221",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-SM-04222",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "SC-SM-04223",
+      "summaryObservations": 1,
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04224",
@@ -1693,27 +2099,32 @@
     {
       "venueId": "SC-SM-04225",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04226",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-04229",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04230",
       "summaryObservations": 1,
-      "rosterObservations": 8
+      "rosterObservations": 12
+    },
+    {
+      "venueId": "SC-SM-04231",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-SM-04233",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04234",
@@ -1738,7 +2149,7 @@
     {
       "venueId": "SC-SM-04242",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04244",
@@ -1753,7 +2164,7 @@
     {
       "venueId": "SC-SM-04248",
       "summaryObservations": 4,
-      "rosterObservations": 5
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04249",
@@ -1763,7 +2174,7 @@
     {
       "venueId": "SC-SM-04251",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04253",
@@ -1773,27 +2184,32 @@
     {
       "venueId": "SC-SM-04257",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "SC-SM-04260",
+      "summaryObservations": 1,
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04262",
       "summaryObservations": 2,
-      "rosterObservations": 9
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04263",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04264",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04265",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04266",
@@ -1803,67 +2219,77 @@
     {
       "venueId": "SC-SM-04267",
       "summaryObservations": 3,
-      "rosterObservations": 8
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04268",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04269",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04270",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04271",
       "summaryObservations": 4,
-      "rosterObservations": 9
+      "rosterObservations": 19
     },
     {
       "venueId": "SC-SM-04273",
       "summaryObservations": 3,
-      "rosterObservations": 4
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04274",
       "summaryObservations": 0,
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "SC-SM-04275",
+      "summaryObservations": 1,
       "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04276",
       "summaryObservations": 3,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04277",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04278",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04279",
       "summaryObservations": 3,
-      "rosterObservations": 8
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04280",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 11
+    },
+    {
+      "venueId": "SC-SM-04281",
+      "summaryObservations": 1,
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04282",
       "summaryObservations": 4,
-      "rosterObservations": 7
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04283",
@@ -1873,27 +2299,27 @@
     {
       "venueId": "SC-SM-04284",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04285",
       "summaryObservations": 2,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04286",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04287",
       "summaryObservations": 3,
-      "rosterObservations": 7
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04288",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-SM-04289",
@@ -1906,69 +2332,74 @@
       "rosterObservations": 7
     },
     {
+      "venueId": "SC-SM-04291",
+      "summaryObservations": 0,
+      "rosterObservations": 4
+    },
+    {
       "venueId": "SC-SM-04292",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04293",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04294",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04295",
       "summaryObservations": 2,
-      "rosterObservations": 5
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-SM-04296",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 5
     },
     {
       "venueId": "SC-SM-04297",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04298",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04299",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-SM-04300",
       "summaryObservations": 1,
-      "rosterObservations": 8
+      "rosterObservations": 16
     },
     {
       "venueId": "SC-SM-04302",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-SM-04303",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-SM-04304",
       "summaryObservations": 5,
-      "rosterObservations": 9
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-SM-04305",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 4
     },
     {
       "venueId": "SC-SM-04306",
@@ -1976,99 +2407,104 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "SC-SM-04307",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "SC-SM-04308",
       "summaryObservations": 1,
-      "rosterObservations": 6
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04309",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04310",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04311",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04312",
       "summaryObservations": 2,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04313",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04314",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04315",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04316",
       "summaryObservations": 4,
-      "rosterObservations": 9
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-SM-04317",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04318",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-04319",
       "summaryObservations": 0,
-      "rosterObservations": 5
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-SM-04320",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04322",
       "summaryObservations": 1,
-      "rosterObservations": 7
+      "rosterObservations": 14
     },
     {
       "venueId": "SC-SM-04323",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 17
     },
     {
       "venueId": "SC-SM-04324",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 9
     },
     {
       "venueId": "SC-SM-04325",
       "summaryObservations": 2,
-      "rosterObservations": 6
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04326",
       "summaryObservations": 2,
-      "rosterObservations": 9
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04327",
       "summaryObservations": 1,
-      "rosterObservations": 8
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04328",
@@ -2078,237 +2514,242 @@
     {
       "venueId": "SC-SM-04329",
       "summaryObservations": 2,
-      "rosterObservations": 4
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04331",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-04332",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04333",
       "summaryObservations": 3,
-      "rosterObservations": 11
+      "rosterObservations": 13
     },
     {
       "venueId": "SC-SM-04334",
       "summaryObservations": 2,
-      "rosterObservations": 3
+      "rosterObservations": 6
     },
     {
       "venueId": "SC-SM-04335",
       "summaryObservations": 4,
-      "rosterObservations": 8
+      "rosterObservations": 9
     },
     {
       "venueId": "SC-SM-04336",
       "summaryObservations": 3,
-      "rosterObservations": 10
+      "rosterObservations": 15
     },
     {
       "venueId": "SC-SM-04337",
       "summaryObservations": 0,
-      "rosterObservations": 6
+      "rosterObservations": 9
     },
     {
       "venueId": "SC-SM-04338",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 10
     },
     {
       "venueId": "SC-SM-04339",
       "summaryObservations": 2,
-      "rosterObservations": 17
+      "rosterObservations": 28
     },
     {
       "venueId": "SC-SM-04340",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04341",
       "summaryObservations": 1,
-      "rosterObservations": 7
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04342",
       "summaryObservations": 3,
-      "rosterObservations": 7
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04343",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04344",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04345",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04346",
       "summaryObservations": 2,
-      "rosterObservations": 17
+      "rosterObservations": 26
     },
     {
       "venueId": "SC-SM-04347",
       "summaryObservations": 1,
-      "rosterObservations": 9
+      "rosterObservations": 14
     },
     {
       "venueId": "SC-SM-04348",
       "summaryObservations": 4,
-      "rosterObservations": 11
+      "rosterObservations": 15
     },
     {
-      "venueId": "SC-SM-04350",
-      "summaryObservations": 1,
-      "rosterObservations": 2
-    },
-    {
-      "venueId": "SC-SM-04351",
-      "summaryObservations": 3,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04352",
-      "summaryObservations": 0,
-      "rosterObservations": 5
-    },
-    {
-      "venueId": "SC-SM-04353",
-      "summaryObservations": 1,
-      "rosterObservations": 4
-    },
-    {
-      "venueId": "SC-SM-04354",
-      "summaryObservations": 4,
-      "rosterObservations": 11
-    },
-    {
-      "venueId": "SC-SM-04355",
-      "summaryObservations": 4,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04356",
-      "summaryObservations": 2,
-      "rosterObservations": 5
-    },
-    {
-      "venueId": "SC-SM-04357",
-      "summaryObservations": 3,
-      "rosterObservations": 10
-    },
-    {
-      "venueId": "SC-SM-04358",
-      "summaryObservations": 4,
-      "rosterObservations": 7
-    },
-    {
-      "venueId": "SC-SM-04359",
-      "summaryObservations": 1,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04360",
-      "summaryObservations": 2,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04361",
-      "summaryObservations": 2,
-      "rosterObservations": 7
-    },
-    {
-      "venueId": "SC-SM-04362",
-      "summaryObservations": 3,
-      "rosterObservations": 8
-    },
-    {
-      "venueId": "SC-SM-04363",
-      "summaryObservations": 4,
-      "rosterObservations": 8
-    },
-    {
-      "venueId": "SC-SM-04364",
-      "summaryObservations": 7,
-      "rosterObservations": 12
-    },
-    {
-      "venueId": "SC-SM-04365",
-      "summaryObservations": 2,
-      "rosterObservations": 6
-    },
-    {
-      "venueId": "SC-SM-04366",
-      "summaryObservations": 1,
-      "rosterObservations": 5
-    },
-    {
-      "venueId": "SC-SM-04367",
-      "summaryObservations": 4,
-      "rosterObservations": 19
-    },
-    {
-      "venueId": "SC-SM-04368",
-      "summaryObservations": 1,
-      "rosterObservations": 4
-    },
-    {
-      "venueId": "SC-SM-04369",
-      "summaryObservations": 4,
-      "rosterObservations": 9
-    },
-    {
-      "venueId": "SC-SM-04371",
+      "venueId": "SC-SM-04349",
       "summaryObservations": 1,
       "rosterObservations": 3
     },
     {
-      "venueId": "SC-SM-04372",
+      "venueId": "SC-SM-04350",
+      "summaryObservations": 1,
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "SC-SM-04351",
       "summaryObservations": 3,
-      "rosterObservations": 7
+      "rosterObservations": 12
     },
     {
-      "venueId": "SC-SM-04373",
+      "venueId": "SC-SM-04352",
+      "summaryObservations": 0,
+      "rosterObservations": 10
+    },
+    {
+      "venueId": "SC-SM-04353",
+      "summaryObservations": 1,
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "SC-SM-04354",
+      "summaryObservations": 4,
+      "rosterObservations": 16
+    },
+    {
+      "venueId": "SC-SM-04355",
+      "summaryObservations": 4,
+      "rosterObservations": 10
+    },
+    {
+      "venueId": "SC-SM-04356",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 10
     },
     {
-      "venueId": "SC-SM-04374",
+      "venueId": "SC-SM-04357",
+      "summaryObservations": 3,
+      "rosterObservations": 14
+    },
+    {
+      "venueId": "SC-SM-04358",
       "summaryObservations": 4,
       "rosterObservations": 9
     },
     {
+      "venueId": "SC-SM-04359",
+      "summaryObservations": 1,
+      "rosterObservations": 8
+    },
+    {
+      "venueId": "SC-SM-04360",
+      "summaryObservations": 2,
+      "rosterObservations": 8
+    },
+    {
+      "venueId": "SC-SM-04361",
+      "summaryObservations": 2,
+      "rosterObservations": 11
+    },
+    {
+      "venueId": "SC-SM-04362",
+      "summaryObservations": 3,
+      "rosterObservations": 10
+    },
+    {
+      "venueId": "SC-SM-04363",
+      "summaryObservations": 4,
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "SC-SM-04364",
+      "summaryObservations": 7,
+      "rosterObservations": 18
+    },
+    {
+      "venueId": "SC-SM-04365",
+      "summaryObservations": 2,
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-SM-04366",
+      "summaryObservations": 1,
+      "rosterObservations": 15
+    },
+    {
+      "venueId": "SC-SM-04367",
+      "summaryObservations": 4,
+      "rosterObservations": 31
+    },
+    {
+      "venueId": "SC-SM-04368",
+      "summaryObservations": 1,
+      "rosterObservations": 10
+    },
+    {
+      "venueId": "SC-SM-04369",
+      "summaryObservations": 4,
+      "rosterObservations": 17
+    },
+    {
+      "venueId": "SC-SM-04371",
+      "summaryObservations": 1,
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "SC-SM-04372",
+      "summaryObservations": 3,
+      "rosterObservations": 11
+    },
+    {
+      "venueId": "SC-SM-04373",
+      "summaryObservations": 2,
+      "rosterObservations": 15
+    },
+    {
+      "venueId": "SC-SM-04374",
+      "summaryObservations": 4,
+      "rosterObservations": 12
+    },
+    {
       "venueId": "SC-SM-04375",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 7
     },
     {
       "venueId": "SC-SM-04376",
       "summaryObservations": 1,
-      "rosterObservations": 7
+      "rosterObservations": 12
     },
     {
       "venueId": "SC-SM-04377",
       "summaryObservations": 2,
-      "rosterObservations": 4
+      "rosterObservations": 8
     },
     {
       "venueId": "SC-SM-04378",
       "summaryObservations": 2,
-      "rosterObservations": 7
+      "rosterObservations": 11
     },
     {
       "venueId": "SC-SM-04379",
@@ -2318,7 +2759,7 @@
     {
       "venueId": "SC-SM-06098",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "SC-SM-06695",
@@ -2328,7 +2769,12 @@
     {
       "venueId": "SC-SM-06699",
       "summaryObservations": 2,
-      "rosterObservations": 5
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "SC-SM-06738",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "SC-SM-06788",
@@ -2343,7 +2789,7 @@
     {
       "venueId": "SC-SM-06792",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "SC-SM-06793",
@@ -2361,6 +2807,36 @@
       "rosterObservations": 3
     },
     {
+      "venueId": "VN-0215892568a654",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-031229c0f13efb",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-034a74340d6358",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-079a7d975a8088",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-0b7a9454257fe0",
+      "summaryObservations": 4,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-0c443188942a29",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "VN-0dbd33da6e3816",
       "summaryObservations": 1,
       "rosterObservations": 2
@@ -2368,6 +2844,21 @@
     {
       "venueId": "VN-0ecc255214e293",
       "summaryObservations": 1,
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "VN-10789f04039e6e",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-143d40460073d5",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-15c8aa2e47ae47",
+      "summaryObservations": 0,
       "rosterObservations": 3
     },
     {
@@ -2378,17 +2869,47 @@
     {
       "venueId": "VN-18695d62a83507",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "VN-196399221108fc",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-1a718c831c8273",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-1e014bc478ff90",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-1e45311ddfc743",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-1e964ab6e93faa",
       "summaryObservations": 0,
+      "rosterObservations": 5
+    },
+    {
+      "venueId": "VN-2029982af8f836",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-2035b1282089fe",
+      "summaryObservations": 1,
       "rosterObservations": 2
     },
     {
       "venueId": "VN-217e02824eb151",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "VN-23c2cdf592bb54",
@@ -2403,7 +2924,7 @@
     {
       "venueId": "VN-26c7ef3ce0ab83",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-2907c7785df564",
@@ -2413,7 +2934,12 @@
     {
       "venueId": "VN-2a4f9db4d5d60d",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-2b23701aa6d234",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-2bb67a05adf4bc",
@@ -2421,12 +2947,37 @@
       "rosterObservations": 3
     },
     {
+      "venueId": "VN-2d371df2968f51",
+      "summaryObservations": 3,
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "VN-2fddcfa7fc06ec",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-30cef3ac830283",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-3321e200e1c19c",
       "summaryObservations": 1,
-      "rosterObservations": 7
+      "rosterObservations": 8
     },
     {
       "venueId": "VN-37cf550ef0b53b",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-39368bf19cd59a",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-39c77d82d8c66e",
       "summaryObservations": 0,
       "rosterObservations": 3
     },
@@ -2436,9 +2987,29 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "VN-3e0a2a40e17892",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-3f724b615945ac",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-4089b7d2e1a2f8",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-4560c3316ef093",
       "summaryObservations": 1,
       "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-45e17824a92a07",
+      "summaryObservations": 0,
+      "rosterObservations": 6
     },
     {
       "venueId": "VN-4b7077aa455e9d",
@@ -2448,12 +3019,12 @@
     {
       "venueId": "VN-4cad0a236f5676",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "VN-4da8ba8f00d94b",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-4f3d17b787bb48",
@@ -2466,14 +3037,19 @@
       "rosterObservations": 4
     },
     {
+      "venueId": "VN-50df7ede0bb346",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-53076260c099e4",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 6
     },
     {
       "venueId": "VN-5523fa4482b213",
       "summaryObservations": 6,
-      "rosterObservations": 13
+      "rosterObservations": 36
     },
     {
       "venueId": "VN-557684c7b7edc0",
@@ -2486,9 +3062,14 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "VN-5789edf015aecb",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-580b36c73e6e3c",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 5
     },
     {
       "venueId": "VN-5891f486a136cb",
@@ -2496,19 +3077,74 @@
       "rosterObservations": 4
     },
     {
+      "venueId": "VN-5910b25c6bc4af",
+      "summaryObservations": 2,
+      "rosterObservations": 8
+    },
+    {
+      "venueId": "VN-5b244266287a5d",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-5cfea32124d5f8",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-5dabd91670f24e",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-62769275e2d138",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-62a21463715a3a",
       "summaryObservations": 1,
       "rosterObservations": 2
     },
     {
+      "venueId": "VN-6519e1923138da",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-66b09e7dfaab6e",
       "summaryObservations": 0,
-      "rosterObservations": 6
+      "rosterObservations": 18
+    },
+    {
+      "venueId": "VN-6718be3866d773",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-68dde492fa858e",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-69caaa88b788a7",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-6a4b407272c014",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-6adcac70ce9604",
+      "summaryObservations": 0,
+      "rosterObservations": 3
     },
     {
       "venueId": "VN-6d9cda6f972846",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 11
     },
     {
       "venueId": "VN-6e04d3285f71d8",
@@ -2516,14 +3152,49 @@
       "rosterObservations": 5
     },
     {
+      "venueId": "VN-6fd36f6caa8046",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-724f2490c2c691",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-72602f13fcc3c8",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-73298ae2719ef9",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-75086dde2322a8",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-76b3c63823c8d2",
       "summaryObservations": 0,
       "rosterObservations": 6
     },
     {
+      "venueId": "VN-76eac912c12818",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-773bca11fdbd88",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-78fa0a6dc045a7",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-794a723a07bbce",
@@ -2531,34 +3202,59 @@
       "rosterObservations": 4
     },
     {
+      "venueId": "VN-7a0e044bad7374",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-7a1719654a5a17",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 5
     },
     {
       "venueId": "VN-7bb5b3abd9f811",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-7d2356ce2ef6ab",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-7d708d9af65e54",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
     {
       "venueId": "VN-7e2155ac67fe96",
       "summaryObservations": 0,
-      "rosterObservations": 17
+      "rosterObservations": 20
     },
     {
       "venueId": "VN-7e2e2b9558eca4",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-803a88e77a96a5",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-81603d67e7a34a",
+      "summaryObservations": 3,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-84729ea268d764",
+      "summaryObservations": 0,
+      "rosterObservations": 7
     },
     {
       "venueId": "VN-84a39e7032f789",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "VN-84a8274b3cff4c",
@@ -2576,7 +3272,22 @@
       "rosterObservations": 5
     },
     {
+      "venueId": "VN-8bd36381bf659f",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-8f7ad79ca43692",
+      "summaryObservations": 0,
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "VN-9161e5d5038ac5",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-937423fcb7000f",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
@@ -2593,10 +3304,25 @@
     {
       "venueId": "VN-9a24815cf0f8d5",
       "summaryObservations": 1,
-      "rosterObservations": 4
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "VN-9d3ebcde84c7a5",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-a0eb65b8ac32fa",
+      "summaryObservations": 4,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-a263de54d31372",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-a8e772a8b02b3b",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
@@ -2606,9 +3332,29 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "VN-aa920f3630a79d",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-aab46641076d54",
+      "summaryObservations": 0,
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "VN-af4f622ce91579",
+      "summaryObservations": 1,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "VN-af6f8f302b8c83",
       "summaryObservations": 0,
       "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-b087a1c12376a4",
+      "summaryObservations": 0,
+      "rosterObservations": 9
     },
     {
       "venueId": "VN-b30110fb0a7443",
@@ -2618,7 +3364,7 @@
     {
       "venueId": "VN-b320a7935f03ab",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-b32d6d7fc5e230",
@@ -2626,9 +3372,19 @@
       "rosterObservations": 3
     },
     {
+      "venueId": "VN-b333a7407aa268",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-b39b4567db1210",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "VN-b3aed6991e2f6e",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-b577a6924dfdc4",
@@ -2638,12 +3394,37 @@
     {
       "venueId": "VN-b5cfabac579ede",
       "summaryObservations": 0,
-      "rosterObservations": 3
+      "rosterObservations": 8
+    },
+    {
+      "venueId": "VN-b72215d73025a6",
+      "summaryObservations": 0,
+      "rosterObservations": 1
     },
     {
       "venueId": "VN-b81a8854c80de4",
       "summaryObservations": 1,
-      "rosterObservations": 2
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-bd0ea0790f7b88",
+      "summaryObservations": 3,
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "VN-be65583a43cacd",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-c164e2be7123be",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-c1e5cd1b901919",
+      "summaryObservations": 1,
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-c35311e456ef98",
@@ -2651,7 +3432,27 @@
       "rosterObservations": 6
     },
     {
+      "venueId": "VN-c51362c077608f",
+      "summaryObservations": 0,
+      "rosterObservations": 8
+    },
+    {
       "venueId": "VN-c5699042f57a95",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-c584c11b3563ac",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-c5f415de3147f3",
+      "summaryObservations": 0,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-c60763419d1952",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
@@ -2661,7 +3462,17 @@
       "rosterObservations": 3
     },
     {
+      "venueId": "VN-c71353c84d5330",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
       "venueId": "VN-c7ee27bb3bd350",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-c984e955baf35f",
       "summaryObservations": 1,
       "rosterObservations": 2
     },
@@ -2683,7 +3494,7 @@
     {
       "venueId": "VN-d21092cf23784a",
       "summaryObservations": 3,
-      "rosterObservations": 16
+      "rosterObservations": 19
     },
     {
       "venueId": "VN-d2f54504e46f92",
@@ -2698,15 +3509,25 @@
     {
       "venueId": "VN-d4c6f72513a3db",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
     },
     {
       "venueId": "VN-d68c41c0b6fb3a",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
+    },
+    {
+      "venueId": "VN-d935af6e523f70",
+      "summaryObservations": 1,
+      "rosterObservations": 6
     },
     {
       "venueId": "VN-da3a415543b05b",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-da5d3410c48716",
       "summaryObservations": 0,
       "rosterObservations": 1
     },
@@ -2726,24 +3547,64 @@
       "rosterObservations": 2
     },
     {
+      "venueId": "VN-e10d691dcc17e5",
+      "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
       "venueId": "VN-e5e930bbc56485",
       "summaryObservations": 1,
-      "rosterObservations": 3
+      "rosterObservations": 4
     },
     {
       "venueId": "VN-ea2a93d5fd90a5",
       "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-eabf92ed6535f0",
+      "summaryObservations": 4,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-eb4638c6f54969",
+      "summaryObservations": 4,
       "rosterObservations": 1
     },
     {
       "venueId": "VN-ee1ab30948d4af",
       "summaryObservations": 0,
-      "rosterObservations": 1
+      "rosterObservations": 2
+    },
+    {
+      "venueId": "VN-f09755b5dbf43a",
+      "summaryObservations": 0,
+      "rosterObservations": 7
+    },
+    {
+      "venueId": "VN-f2470bfdd7a9f2",
+      "summaryObservations": 0,
+      "rosterObservations": 3
     },
     {
       "venueId": "VN-f26a0d31225b5a",
       "summaryObservations": 0,
+      "rosterObservations": 3
+    },
+    {
+      "venueId": "VN-f3811af64f27db",
+      "summaryObservations": 2,
       "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-f4c819a2f8f140",
+      "summaryObservations": 0,
+      "rosterObservations": 1
+    },
+    {
+      "venueId": "VN-f70249272a7122",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "VN-f95b9ebab25945",
@@ -2751,19 +3612,34 @@
       "rosterObservations": 1
     },
     {
+      "venueId": "VN-fab210e398a97a",
+      "summaryObservations": 2,
+      "rosterObservations": 9
+    },
+    {
+      "venueId": "VN-fc41168b2455a3",
+      "summaryObservations": 1,
+      "rosterObservations": 2
+    },
+    {
       "venueId": "VN-fc8f0e850b7597",
       "summaryObservations": 0,
-      "rosterObservations": 2
+      "rosterObservations": 3
     },
     {
       "venueId": "VN-fcc1acda6cd3bf",
       "summaryObservations": 0,
-      "rosterObservations": 4
+      "rosterObservations": 6
+    },
+    {
+      "venueId": "VN-fd7b9819ea03de",
+      "summaryObservations": 0,
+      "rosterObservations": 2
     },
     {
       "venueId": "VN-ff8c5fa64ad519",
       "summaryObservations": 1,
-      "rosterObservations": 5
+      "rosterObservations": 7
     },
     {
       "venueId": "a8a17baa-f472-4410-8ae2-9316b55689b3",
@@ -2855,7 +3731,7 @@
     "Dated MLA membership does not establish current operation; existing-outlet corroboration is evidence, not another displayed/source-card count.",
     "Owner assertions are dated owner-reported facts, not new website or field verification; identity or host confirmation alone does not establish current opening.",
     "Linked research datasets (linkedDatasets) add branches their own sheet of record accepted as located in one registry venue; they are source listings, not field checks, and never change venue cores or primary counts.",
-    "Named-host research datasets (linkedDatasets kind named_host_listing, reviewed_candidate_host) add branches whose official source names the host — matched by the dataset's own sheet, or a candidate confirmed by scripts/review-candidate-hosts.py; they are source listings, not field checks, one item per branch (D23), and never change venue cores.",
+    "Research datasets whose own sheet confirmed the registry venue (linkedDatasets kind named_host_listing) add branches their official source lists; they are source listings, not field checks, one item per branch (D23), and never change venue cores.",
     "Venue core rows and aggregate store counts are not rewritten by this build."
   ],
   "inputSha256": "8d3b37a7fc696b645483e16b27969402704a4c6fd390fce96e04b998af937ba7",
@@ -2887,265 +3763,831 @@
     "research.TH.sport": {
       "kind": "named_host_listing",
       "source": "CityMETER Sport Stores Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "3584aeddf5ba6d4bec14ecdcc5c0657476c0727078aeeed03098e504c2048f35"
+        "02_STORES.csv": "72ef48ec3a89546ec9e64bb472c0e35c875e375ef735bf4a36a286ad31a53b00"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 468,
-      "publishedItems": 319,
-      "publishedVenueHosts": 100,
-      "publishedSourceObservations": 322,
-      "withLogo": 303,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 552,
+      "confirmedRows": 552,
+      "publishedItems": 388,
+      "publishedVenueHosts": 112,
+      "publishedSourceObservations": 391,
+      "corroboratingBranches": 2,
+      "withLogo": 363,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 67,
+        "named_host_evidence_not_field_verified": 321
+      },
       "omitted": {
+        "held": 117,
         "map_audit_status_out_of_scope": 5,
         "named_far_point_conflict": 23,
-        "not_operating_status": 1,
-        "not_record_count_status": 4,
-        "not_record_role": 40,
-        "not_scope_group": 66,
-        "not_source_type": 1,
-        "same_branch_already_listed_at_venue": 6
+        "not_count_level": 4,
+        "not_record_count_status": 1
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 319,
+        "kept": 319,
+        "added": 69,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
       }
     },
     "research.TH.apparel": {
       "kind": "named_host_listing",
       "source": "CityMETER Apparel Stores Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "a3c750a13e7514c91d5d9feb3ed1fbf038614c7b647af1eef1c881a8b58905bb",
-        "17_CROSS_DATASET_LINKS.csv": "aa92dbef5d791909170bfd5911b7b356c6ef1ee862bf27f1ecc477aa7542062f"
+        "02_STORES.csv": "d66b2ec2fe8c0e3bef625a60fc2f17b1b440e0f33caa6d157ae358bb1adeb811",
+        "17_CROSS_DATASET_LINKS.csv": "c60314164ed644ebc39db8b87fd73be25b7cfc6896ed24eb70532dd216631808"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 1036,
-      "publishedItems": 681,
-      "publishedVenueHosts": 137,
-      "publishedSourceObservations": 681,
-      "withLogo": 681,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 1400,
+      "confirmedRows": 1400,
+      "publishedItems": 993,
+      "publishedVenueHosts": 198,
+      "publishedSourceObservations": 993,
+      "corroboratingBranches": 103,
+      "withLogo": 919,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 307,
+        "source_named_host_not_field_verified": 685,
+        "source_qualified_named_host_identity": 1
+      },
       "omitted": {
-        "cross_dataset_outlet_reference": 100,
-        "named_far_point_conflict": 35,
-        "not_evidence_status": 40,
-        "not_operating_status": 60,
-        "not_record_role": 2,
-        "not_scope_group": 108,
-        "same_branch_already_listed_at_venue": 10
+        "cross_dataset_outlet_reference": 5,
+        "held": 237,
+        "named_far_point_conflict": 38,
+        "not_count_level": 1
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 681,
+        "kept": 681,
+        "added": 312,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
       }
     },
     "research.TH.furniture": {
       "kind": "named_host_listing",
       "source": "CityMETER Furniture, DIY & Kitchenware Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "d153d918914c1893b0c76dbc601f6ef6c924ec3fa16600819821b4a70a835c02"
+        "02_STORES.csv": "c365484d41e7ed68a6241b4974b5023b91c67e2668d349df449b26bf5460127e"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 141,
-      "publishedItems": 107,
-      "publishedVenueHosts": 74,
-      "publishedSourceObservations": 110,
-      "withLogo": 106,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 413,
+      "confirmedRows": 413,
+      "publishedItems": 312,
+      "publishedVenueHosts": 221,
+      "publishedSourceObservations": 315,
+      "corroboratingBranches": 0,
+      "withLogo": 238,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 183,
+        "named_host_exact_or_curated_alias": 129
+      },
       "omitted": {
+        "held": 41,
         "named_far_point_conflict": 5,
-        "not_counting_status": 17,
-        "not_source_type": 8,
+        "not_counting_status": 34,
+        "not_source_type": 12,
+        "source_not_official": 2,
         "store_format_out_of_scope": 1
-      }
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 107,
+        "kept": 107,
+        "added": 205,
+        "removed": [],
+        "moved": [],
+        "rekeyed": [
+          {
+            "from": "research.TH.furniture:02_STORES:POS-8bad6abddccafb",
+            "to": "research.TH.furniture:02_STORES:POS-91ac9527ba9940",
+            "venueId": "SC-C0675"
+          },
+          {
+            "from": "research.TH.furniture:02_STORES:POS-c31a3d272634b7",
+            "to": "research.TH.furniture:02_STORES:POS-dfcae9501bc5cd",
+            "venueId": "SC-C2641"
+          }
+        ]
+      },
+      "keptOutsideCountRule": [
+        {
+          "id": "research.TH.furniture:02_STORES:POS-63a740a539cac6",
+          "name": "Le Creuset · เอ็มโพเรียม ชั้น 4",
+          "venueId": "SC-000288",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-b3ce071a76c759",
+          "name": "Verasu · วีรสุ ดิเอ็มโพเรียม",
+          "venueId": "SC-000288",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-92d96a4efe2351",
+          "name": "Future Living · Fashion Island",
+          "venueId": "SC-000337",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-dbed15d33f88ac",
+          "name": "Le Creuset · เซ็นทรัลลาดพร้าว ชั้น 5",
+          "venueId": "SC-000401",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-7f830af80f7be4",
+          "name": "Le Creuset · เซ็นทรัลปิ่นเกล้า ชั้น 4",
+          "venueId": "SC-000761",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-286e7f9e2b1b85",
+          "name": "Verasu · วีรสุ เดอะมอลล์บางกะปิ",
+          "venueId": "SC-000799",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-f975928b9ef75e",
+          "name": "Le Creuset · เซ็นทรัลบางนา ชั้น 4",
+          "venueId": "SC-000992",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-ccfdb439b44bc1",
+          "name": "Verasu · วีรสุ เดอะมอลล์บางแค",
+          "venueId": "SC-001164",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-0d7a754b28a03a",
+          "name": "Le Creuset · สยามพารากอน ชั้น 4",
+          "venueId": "SC-001244",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-7e3db26bb98046",
+          "name": "Villeroy & Boch · Siam Paragon - 4th FL.",
+          "venueId": "SC-001244",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-ca18b230cff987",
+          "name": "Verasu · วีรสุ สยามพารากอน",
+          "venueId": "SC-001244",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-8063728ee4803f",
+          "name": "Future Living · Central World",
+          "venueId": "SC-001245",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-a100ae00e44680",
+          "name": "Le Creuset · เซ็นทรัลเวิลด์ ชั้น 7",
+          "venueId": "SC-001245",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-4105fb83814807",
+          "name": "Le Creuset · เซ็นทรัลชิดลม ชั้น 5",
+          "venueId": "SC-001282",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-49b261e353d4ee",
+          "name": "Le Creuset · เซ็นทรัลพระราม 3 ชั้น 6",
+          "venueId": "SC-001536",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-8442a42f8fe938",
+          "name": "Le Creuset · เซ็นทรัลอีสต์วิลล์ ชั้น 3",
+          "venueId": "SC-001664",
+          "count": "brand_counter"
+        },
+        {
+          "id": "research.TH.furniture:02_STORES:POS-cd9cc5f7cba60f",
+          "name": "ZWILLING · Central Phuket",
+          "venueId": "SC-009298",
+          "count": "brand_counter"
+        }
+      ]
     },
     "research.TH.pet": {
       "kind": "named_host_listing",
       "source": "CityMETER Pet Thailand — Research Master 2026-11-04 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+        "02_STORES.csv": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 81,
-      "publishedItems": 58,
-      "publishedVenueHosts": 48,
-      "publishedSourceObservations": 58,
-      "withLogo": 45,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 114,
+      "confirmedRows": 111,
+      "publishedItems": 84,
+      "publishedVenueHosts": 73,
+      "publishedSourceObservations": 84,
+      "corroboratingBranches": 1,
+      "withLogo": 51,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 1,
+        "exact_host_primary_branch_evidence": 21,
+        "source_explicit_named_host": 62
+      },
       "omitted": {
+        "closed": 1,
+        "held": 15,
+        "host_link_not_confirmed": 3,
         "named_far_point_conflict": 1,
-        "not_count_role": 17,
-        "same_branch_already_listed_at_venue": 1,
+        "not_count_role": 1,
+        "not_operating_status": 2,
+        "not_source_type": 1,
+        "source_is_an_account_page": 1,
         "store_format_out_of_scope": 4
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 58,
+        "kept": 58,
+        "added": 26,
+        "removed": [],
+        "moved": [
+          {
+            "id": "research.TH.pet:02_STORES:OUT-1d5e2352166d8e8a",
+            "name": "PETMALL · คริสตัล พาร์ค",
+            "from": "SC-001695",
+            "to": "SC-001666",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.pet:02_STORES:OUT-13efaadd12e41317",
+            "name": "PETMALL · พีเพิล พาร์ค",
+            "from": "SC-C0259",
+            "to": "SC-001806",
+            "why": "venue_corrected_in_the_sheet"
+          }
+        ],
+        "rekeyed": []
       }
     },
     "research.TH.massage_spa": {
       "kind": "named_host_listing",
       "source": "CityMETER Massage, Spa & Onsen Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "c3759e906663cd07c1bd9aa4756a5356dd8dd2d2ad1d8c879f9f968541c64b45"
+        "02_STORES.csv": "55af13aca4a8d509eb7b9d472a1b3745a413767d23f791734d7041f0e60b80cd"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 21,
-      "publishedItems": 21,
-      "publishedVenueHosts": 16,
-      "publishedSourceObservations": 21,
-      "withLogo": 18,
-      "omitted": {}
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 58,
+      "confirmedRows": 58,
+      "publishedItems": 47,
+      "publishedVenueHosts": 41,
+      "publishedSourceObservations": 47,
+      "corroboratingBranches": 1,
+      "withLogo": 26,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 4,
+        "host_venue_linked": 17,
+        "linked_primary_located_in_evidence": 1,
+        "source_qualified_named_host_identity": 25
+      },
+      "omitted": {
+        "held": 6,
+        "host_outside_public_qualified_population": 2,
+        "not_count_level": 1
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 21,
+        "kept": 18,
+        "added": 29,
+        "removed": [
+          {
+            "id": "research.TH.massage_spa:02_STORES:OUT-MS-75cbcf9af84bc978",
+            "name": "SCape by HARNN · Central Pinklao",
+            "venueId": "SC-000761",
+            "reason": "held"
+          },
+          {
+            "id": "research.TH.massage_spa:02_STORES:OUT-MS-870ec54f53053536",
+            "name": "SCape by HARNN · CentralwOrld",
+            "venueId": "SC-001245",
+            "reason": "held"
+          },
+          {
+            "id": "research.TH.massage_spa:02_STORES:OUT-MS-d3f7598ff7442349",
+            "name": "SCape by HARNN · EmQuartier",
+            "venueId": "SC-001765",
+            "reason": "held"
+          }
+        ],
+        "moved": [],
+        "rekeyed": []
+      },
+      "keptOutsideCountRule": [
+        {
+          "id": "research.TH.massage_spa:02_STORES:OUT-MS-ea0ad93677673f8b",
+          "name": "WellnessME Clinic · Central Park",
+          "venueId": "SC-001066",
+          "count": "R0"
+        },
+        {
+          "id": "research.TH.massage_spa:02_STORES:OUT-MS-f8c7a3955df3ad80",
+          "name": "Stretch•me Clinic / Stretch me by Let's Relax · Stretch me Clinic Central World",
+          "venueId": "SC-001245",
+          "count": "R0"
+        }
+      ]
     },
     "research.TH.salon_barber": {
       "kind": "named_host_listing",
       "source": "CityMETER Salon & Barber Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "6df6a2e518a6c5ee5cae75a5db87da34f0777591a96bfaf51da1a01aab8487e6"
+        "02_STORES.csv": "8574e056f6fbcff08011696558f88e2b4c766792cc8ebfd6c21f7a2b41da95fa"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 102,
-      "publishedItems": 62,
-      "publishedVenueHosts": 41,
-      "publishedSourceObservations": 62,
-      "withLogo": 62,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 182,
+      "confirmedRows": 181,
+      "publishedItems": 115,
+      "publishedVenueHosts": 75,
+      "publishedSourceObservations": 115,
+      "corroboratingBranches": 0,
+      "withLogo": 81,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 14,
+        "unique_registry_name_with_source_host_context": 101
+      },
       "omitted": {
-        "duplicate_review_recorded": 2,
-        "not_evidence_status": 5,
-        "not_location_context": 2,
-        "not_operating_status": 15,
-        "not_source_type": 16
+        "duplicate_review_recorded": 5,
+        "held": 13,
+        "historical": 2,
+        "host_link_not_confirmed": 1,
+        "host_outside_public_qualified_population": 1,
+        "not_evidence_status": 6,
+        "not_location_context": 6,
+        "not_source_type": 27,
+        "source_not_official": 1
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 62,
+        "kept": 62,
+        "added": 53,
+        "removed": [],
+        "moved": [],
+        "rekeyed": [],
+        "logosWithheld": [
+          {
+            "id": "research.TH.salon_barber:02_STORES:SAL-OUT-cd4295958e9f70ad",
+            "venueId": "SC-001299",
+            "reason": "logo_picture_shows_contact_data"
+          },
+          {
+            "id": "research.TH.salon_barber:02_STORES:SAL-OUT-0094b3684d0dcd0a",
+            "venueId": "SC-C0773",
+            "reason": "logo_picture_shows_contact_data"
+          }
+        ]
       }
     },
     "research.TH.nail": {
       "kind": "named_host_listing",
       "source": "CityMETER Nail, Manicure & Pedicure Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "d8e32a617d95ec5d07cbf0dcb5348bcca0be6987189ba108477ad2581fed8564"
+        "02_STORES.csv": "62d4c82fae8694057f75ba6bc0d54b1075eb4649087cf1a930e2d6c4bd33b4b4"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing: own sheet named-host link by exact or reviewed unique alias · current source listing in approved scope · official public source URL · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint",
-      "linkedRows": 79,
-      "publishedItems": 23,
-      "publishedVenueHosts": 14,
-      "publishedSourceObservations": 23,
-      "withLogo": 18,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 109,
+      "confirmedRows": 108,
+      "publishedItems": 31,
+      "publishedVenueHosts": 22,
+      "publishedSourceObservations": 31,
+      "corroboratingBranches": 5,
+      "withLogo": 23,
+      "hostIdentityStatuses": {
+        "source_named_host_unique_canonical_alias": 31
+      },
       "omitted": {
-        "not_evidence_status": 3,
-        "not_operating_status": 39,
-        "not_scope_status": 11,
-        "same_branch_already_listed_at_venue": 3
+        "held": 53,
+        "historical": 3,
+        "host_link_not_confirmed": 1,
+        "not_evidence_status": 11
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 23,
+        "kept": 23,
+        "added": 8,
+        "removed": [],
+        "moved": [],
+        "rekeyed": [],
+        "logosWithheld": [
+          {
+            "id": "research.TH.nail:02_STORES:NLOC-44b639de14c11e4e",
+            "venueId": "SC-001783",
+            "reason": "logo_picture_shows_contact_data"
+          }
+        ]
       }
     },
     "research.TH.beauty": {
-      "kind": "reviewed_candidate_host",
+      "kind": "named_host_listing",
       "source": "CityMETER Beauty Stores Thailand — Research Master 2026-11-03 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "67403d5ddae7b3596283929e9ff897e4c130f00f5806b18ffb59e30c377fbd74",
-        "01_BRANDS.csv": "b7e1bc25a1172700792656a6d348b8c7210fba5da7c9070610ee17dddf9d48d8",
-        "14_DATASET_MEMBERSHIP.csv": "59ac0889f33bdc3c7485e0607986a025f8ff67c632b9615ec331faccc8f83711"
+        "02_STORES.csv": "be38a0cb8924d89bcb16b315fe34e428d20b18334c991bd1c37a5c1c28b77312",
+        "14_DATASET_MEMBERSHIP.csv": "26678f3938d5c1514c49a6aa5c157ef127855ad70a000647ec9665e5649bc0ae"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing · candidate host confirmed by scripts/review-candidate-hosts.py: official source, the published branch label names the candidate venue and no unrelated venue, province agrees, own point within 300 m or inside the host footprint · current source listing in approved scope that counts",
-      "linkedRows": 1790,
-      "publishedItems": 1075,
-      "publishedVenueHosts": 357,
-      "publishedSourceObservations": 1075,
-      "withLogo": 1075,
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 1632,
+      "confirmedRows": 1632,
+      "publishedItems": 1423,
+      "publishedVenueHosts": 406,
+      "publishedSourceObservations": 1424,
+      "corroboratingBranches": 116,
+      "withLogo": 1376,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 1395,
+        "linked_primary_located_in_evidence": 1,
+        "source_qualified_named_host_identity": 27
+      },
       "omitted": {
         "dedup_review_status_out_of_scope": 1,
-        "label_also_names_another_venue": 4,
-        "label_names_another_venue": 12,
-        "no_registry_host_name_in_label": 53,
-        "not_count_role": 553,
-        "not_scope_group": 4,
-        "not_source_type": 5,
-        "own_point_far_from_venue": 71,
-        "province_differs": 1,
-        "same_branch_already_listed_at_venue": 8,
-        "store_format_out_of_scope": 3
+        "duplicate": 13,
+        "held": 14,
+        "named_far_point_conflict": 3,
+        "not_source_type": 17,
+        "store_format_out_of_scope": 4
       },
-      "candidateRows": 1790,
-      "reviewAccepted": 1083
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 1075,
+        "kept": 1074,
+        "added": 349,
+        "removed": [],
+        "moved": [
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-5026837ace755de9a2",
+            "name": "Watsons · AC Saimai Market",
+            "from": "SC-001896",
+            "to": "SC-C0075",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-78b6ca12f74c561ca0",
+            "name": "Yves Rocher · 101 The Third Place",
+            "from": "SC-C1965",
+            "to": "SC-001440",
+            "why": "venue_corrected_in_the_sheet",
+            "joinedItem": "research.TH.beauty:02_STORES:BEOU-78b6ca12f74c561ca0"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-02ac04a9883c52b4bd",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section25soi2/4",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-0baa3582e19d57ec81",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section24soi34/2",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-2c011fe6ea855d6fbe",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section14soi22/1",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-2e4c5fe1639c55b2bc",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section4soi48/2",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-6b2b388d52ab544ea3",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section10soi20/3",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-b2c5b1fc916e541ead",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – MRTZone",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:BEOU-baf465d8162655feb2",
+            "name": "PHUTAWAN · Chatuchak Weekend Market – Section19soi6/3",
+            "from": "SC-C3135",
+            "to": "VN-f09755b5dbf43a",
+            "why": "venue_corrected_in_the_sheet"
+          },
+          {
+            "id": "research.TH.beauty:02_STORES:PHO-df1e66004edb7bb6",
+            "name": "Watsons · Lotus's Rama III",
+            "from": "SC-SM-04372",
+            "to": "SC-SM-04356",
+            "why": "venue_corrected_in_the_sheet"
+          }
+        ],
+        "rekeyed": []
+      }
     },
     "research.TH.beauty_clinic": {
-      "kind": "reviewed_candidate_host",
+      "kind": "named_host_listing",
       "source": "CityMETER Beauty Clinic Thailand — Research Master 2026-11-04 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "a5fc2c9155918f2390b058606e0bdbaac8d8c18af8bb37aec9ae72ca75557fc0",
-        "01_BRANDS.csv": "8726b8c726f0edebc50052b9cd1b44402cc1cd733d906c2e3ba5f4ff5d334573"
+        "02_STORES.csv": "82ed2ad8c40b1b81fb6e415840624f1b60c18c40860d6bd30a549fbbc2658e5f",
+        "01_BRANDS.csv": "ae57fd35b6ea366437589bb7cabdb909faf1d53ed9fe493249a8ce3db880be49"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing · candidate host confirmed by scripts/review-candidate-hosts.py: official source, the published branch label names the candidate venue and no unrelated venue, province agrees, own point within 300 m or inside the host footprint · current source listing in approved scope that counts",
-      "linkedRows": 627,
-      "publishedItems": 436,
-      "publishedVenueHosts": 100,
-      "publishedSourceObservations": 436,
-      "withLogo": 0,
-      "omitted": {
-        "closure_source_conflict_recorded": 6,
-        "label_also_names_another_venue": 1,
-        "label_names_another_venue": 3,
-        "no_registry_host_name_in_label": 54,
-        "not_clinic_count_role": 74,
-        "not_operating_status": 8,
-        "source_not_official": 45
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 739,
+      "confirmedRows": 590,
+      "publishedItems": 564,
+      "publishedVenueHosts": 136,
+      "publishedSourceObservations": 564,
+      "corroboratingBranches": 0,
+      "withLogo": 541,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 399,
+        "source_qualified_named_host_identity": 27,
+        "source_supported_match": 138
       },
-      "candidateRows": 627,
-      "reviewAccepted": 436
+      "omitted": {
+        "closure_source_conflict_recorded": 2,
+        "host_link_not_confirmed": 149,
+        "host_outside_public_qualified_population": 2,
+        "source_not_official": 15
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 436,
+        "kept": 436,
+        "added": 128,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
     },
     "research.TH.playground": {
-      "kind": "reviewed_candidate_host",
+      "kind": "named_host_listing",
       "source": "CityMETER Playground & Family Entertainment Thailand — Research Master 2026-11-04 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "7ac4441c55610bb0b40781e7d41ebfb2a4ca75ea38bf53164ac18bc66226548d",
-        "01_BRANDS.csv": "c0a950219838f9ff17b1b01e4eaba22426a6a7cb1d070a235873c8eedd863947"
+        "02_STORES.csv": "3d397e7a7080d1d26d5b6cd637efa0fdb29d30f5469bb1457b4852f30e073632",
+        "01_BRANDS.csv": "07b098a43f073029d66f71b3572f2d2a418288fd3ef46a9ac118b068f28c27ca"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing · candidate host confirmed by scripts/review-candidate-hosts.py: official source, the published branch label names the candidate venue and no unrelated venue, province agrees, own point within 300 m or inside the host footprint · current source listing in approved scope that counts",
-      "linkedRows": 161,
-      "publishedItems": 103,
-      "publishedVenueHosts": 68,
-      "publishedSourceObservations": 103,
-      "withLogo": 92,
-      "omitted": {
-        "no_registry_host_name_in_label": 4,
-        "not_common_retail_venue_link_status": 1,
-        "not_count_role": 39,
-        "not_operating_status": 8,
-        "source_not_official": 6
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 240,
+      "confirmedRows": 240,
+      "publishedItems": 207,
+      "publishedVenueHosts": 133,
+      "publishedSourceObservations": 207,
+      "corroboratingBranches": 0,
+      "withLogo": 150,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 7,
+        "host_venue_linked": 199,
+        "source_qualified_named_host_identity": 1
       },
-      "candidateRows": 160,
-      "reviewAccepted": 103
+      "omitted": {
+        "duplicate": 21,
+        "host_outside_public_qualified_population": 1,
+        "source_not_official": 9
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 103,
+        "kept": 103,
+        "added": 104,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
     },
     "research.TH.car_service": {
-      "kind": "reviewed_candidate_host",
+      "kind": "named_host_listing",
       "source": "CityMETER Car Service Thailand — Research Master 2026-11-04 · 02_STORES (internal research master; exported CSV)",
-      "exportedOn": "2026-11-04",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
       "files": {
-        "02_STORES.csv": "21791de8499dd6a5c5fe1593a2edadb8340153876e14889a355d7e7d3c00b66f",
-        "01_BRANDS.csv": "d64f58ad1ce47888914d0abecdc20dafd51bc07bd35c534bd8c4e6ecb44781a8"
+        "02_STORES.csv": "740d9bbb8e912c9d32d7545d84ccdc2b060d60be1bda40f1ad3dabc56091c509",
+        "01_BRANDS.csv": "637c48d852bbfc41f0ddb07fc20245316f9e5617ae1c914395f975e1d1aff4b5"
       },
       "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
-      "gate": "dataset_source_named_host_listing · candidate host confirmed by scripts/review-candidate-hosts.py: official source, the published branch label names the candidate venue and no unrelated venue, province agrees, own point within 300 m or inside the host footprint · current source listing in approved scope that counts",
-      "linkedRows": 212,
-      "publishedItems": 147,
-      "publishedVenueHosts": 135,
-      "publishedSourceObservations": 147,
-      "withLogo": 106,
-      "omitted": {
-        "candidate_outside_public_registry": 33,
-        "label_places_shop_beside_host": 4,
-        "no_registry_host_name_in_label": 1,
-        "not_operating_status": 7,
-        "not_scope_group": 3,
-        "not_source_listing_role": 3,
-        "own_point_far_from_venue": 12,
-        "source_not_official": 2
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 201,
+      "confirmedRows": 201,
+      "publishedItems": 199,
+      "publishedVenueHosts": 174,
+      "publishedSourceObservations": 199,
+      "corroboratingBranches": 0,
+      "withLogo": 156,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 199
       },
-      "candidateRows": 212,
-      "reviewAccepted": 147
+      "omitted": {
+        "not_source_listing_role": 2
+      },
+      "refresh": {
+        "previousExportedOn": "2026-11-04",
+        "before": 147,
+        "kept": 147,
+        "added": 52,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
+    },
+    "research.TH.cinema_theatre": {
+      "kind": "named_host_listing",
+      "source": "CityMETER Cinema and Theatre Thailand — Research Master 2026-11-13 · 02_STORES (internal research master; exported CSV)",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
+      "files": {
+        "02_STORES.csv": "be56b078d8e70d3c9b18def28f264bbf96976613588300387553f670821f380c"
+      },
+      "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 221,
+      "confirmedRows": 221,
+      "publishedItems": 207,
+      "publishedVenueHosts": 203,
+      "publishedSourceObservations": 207,
+      "corroboratingBranches": 1,
+      "withLogo": 0,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 15,
+        "host_venue_linked": 192
+      },
+      "omitted": {
+        "held": 1,
+        "host_outside_public_qualified_population": 1,
+        "not_operating_status": 10,
+        "source_not_official": 1
+      },
+      "refresh": {
+        "previousExportedOn": "",
+        "before": 0,
+        "kept": 0,
+        "added": 207,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
+    },
+    "research.TH.hobby": {
+      "kind": "named_host_listing",
+      "source": "CityMETER Hobby Stores Thailand — Research Master 2026-11-05 · 02_STORES (internal research master; exported CSV)",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
+      "files": {
+        "02_STORES.csv": "d1b13f22beb72b35371c614bf15060f36a0065a917e6ed6e4b593500db0b22a7"
+      },
+      "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 1011,
+      "confirmedRows": 1010,
+      "publishedItems": 663,
+      "publishedVenueHosts": 308,
+      "publishedSourceObservations": 667,
+      "corroboratingBranches": 192,
+      "withLogo": 409,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 167,
+        "source_qualified_named_host_identity": 496
+      },
+      "omitted": {
+        "duplicate": 1,
+        "host_link_not_confirmed": 1,
+        "host_outside_public_qualified_population": 4,
+        "named_far_point_conflict": 1,
+        "not_source_type": 98,
+        "review_not_reproduced": 1,
+        "scope_group_out_of_scope": 4,
+        "source_not_official": 16,
+        "store_format_out_of_scope": 6
+      },
+      "refresh": {
+        "previousExportedOn": "",
+        "before": 0,
+        "kept": 0,
+        "added": 663,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
+    },
+    "research.TH.gold": {
+      "kind": "named_host_listing",
+      "source": "CityMETER Gold Shops Thailand — Research Master 2026-12-19 · 02_STORES (internal research master; exported CSV)",
+      "tab": "02_STORES",
+      "exportedOn": "2026-12-25",
+      "files": {
+        "02_STORES.csv": "3a11312f1dfbff5932faa7eaffa9a7ea9baae81fc6557080e5bae5a0f2f1b6d6"
+      },
+      "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 525,
+      "confirmedRows": 525,
+      "publishedItems": 193,
+      "publishedVenueHosts": 123,
+      "publishedSourceObservations": 193,
+      "corroboratingBranches": 0,
+      "withLogo": 191,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 117,
+        "host_reference_checked": 76
+      },
+      "omitted": {
+        "host_outside_public_qualified_population": 10
+      },
+      "refresh": {
+        "previousExportedOn": "",
+        "before": 0,
+        "kept": 0,
+        "added": 193,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
+    },
+    "research.TH.bank": {
+      "kind": "named_host_listing",
+      "source": "CityMETER Bank Thailand — BOT Registry & Venue Research Master 2026-10-26 · 02_VENUES (internal research master; exported CSV)",
+      "tab": "02_VENUES",
+      "exportedOn": "2026-12-25",
+      "files": {
+        "02_VENUES.csv": "4234ebddadb8404f3e29521de4954ae5c456d74c6bd33087660bad8c09d79e21"
+      },
+      "unit": "one branch: a shop or counter the official source lists as its own entry (D23); several outlet rows of the same branch are one item with every outlet id",
+      "gate": "dataset_source_named_host_listing: the registry id the sheet confirmed, never a name · a current listing the sheet counts, in approved scope · an official public source · the brand's own shop or counter · one registry venue in data/venues.json · own point within 300 m or inside the host footprint · no label that names another place (scripts/review-candidate-hosts.py)",
+      "linkedRows": 869,
+      "confirmedRows": 869,
+      "publishedItems": 612,
+      "publishedVenueHosts": 208,
+      "publishedSourceObservations": 612,
+      "corroboratingBranches": 0,
+      "withLogo": 510,
+      "hostIdentityStatuses": {
+        "candidate_confirmed_by_citymeter_review": 611,
+        "source_qualified_named_host_identity": 1
+      },
+      "omitted": {
+        "named_far_point_conflict": 2,
+        "not_operating_status": 1
+      },
+      "refresh": {
+        "previousExportedOn": "",
+        "before": 0,
+        "kept": 0,
+        "added": 612,
+        "removed": [],
+        "moved": [],
+        "rekeyed": []
+      }
     }
   },
   "excludedDatasets": {},
@@ -3157,7 +4599,7 @@
     "contextRowsChanged": 47
   },
   "reviewInputs": {
-    "R04_VENUE_CROSSWALK.csv": "856a170b8619635572b69edd94ba2a1fdea9e9e01fadec3c7341351406220147"
+    "R04_VENUE_CROSSWALK.csv": "014bc621e5d18fdd05654c7f07b6f81609c9c7649c070e519a216cb9a93ff865"
   },
   "researchLogos": {
     "exportedOn": "2026-11-05",
@@ -3781,5 +5223,7 @@
     "unit": "One source-listed consumer branch/card; native Misc component views of one canonical branch stay one item.",
     "pointGate": "Own selected point within 300 m, or contained in the exact retained host footprint; no nearest venue or point substitution.",
     "limits": "Source listings, no field operation/point/legal operator, industry POS or primary graph upgrade. Existing facts preserved; exact/unique same-floor corroborations do not add another shop."
-  }
+  },
+  "sheetsReadOn": "2026-12-25",
+  "sheetDatasets": 15
 }

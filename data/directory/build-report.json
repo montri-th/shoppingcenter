@@ -10,18 +10,18 @@
     "rows": 31988,
     "hosts": 268
   },
-  "rosterSha256": "6f93b327e7d50e86a1a0fd60fd576e6f7946e9331d9778ca318f61f77a2f0fe9",
+  "rosterSha256": "4649e31b9778daec1a0cc5e30a65f5dc94397a166b4dd3bb3742884f188d7817",
   "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
   "rows": {
-    "shownAsDirectoryItems": 19597,
+    "shownAsDirectoryItems": 18785,
     "shownAsDepartmentStoreBrands": 7735,
-    "alreadyShownByRoster": 3695,
+    "alreadyShownByRoster": 4507,
     "held": 961,
     "byReason": {
-      "directory_item": 19597,
+      "directory_item": 18785,
       "department_store_brand": 7735,
       "shown_by_roster_identity": 1864,
-      "shown_by_roster_name_floor": 1831,
+      "shown_by_roster_name_floor": 2643,
       "held_counter_or_component": 674,
       "held_consumer_location_or_visibility": 165,
       "centre_facility_not_a_shop": 27,
@@ -38,614 +38,614 @@
   },
   "entries": {
     "directoryEntries": 22956,
-    "shownByRoster": 3659,
-    "directoryItems": 19297,
+    "shownByRoster": 4465,
+    "directoryItems": 18491,
     "departmentStoreBrands": 7268
   },
-  "venues": 243,
+  "venues": 236,
   "counterVenues": 18,
   "coverage": [
     {
       "venueId": "SC-000337",
       "name": "แฟชั่นไอส์แลนด์",
       "directoryEntries": 937,
-      "shownByRoster": 66,
-      "directoryItems": 871,
-      "rosterItems": 102,
-      "shownTotal": 973
+      "shownByRoster": 92,
+      "directoryItems": 845,
+      "rosterItems": 137,
+      "shownTotal": 982
     },
     {
       "venueId": "SC-007290",
       "name": "ฟิวเจอร์พาร์ค และ สเปลล์",
       "directoryEntries": 881,
-      "shownByRoster": 38,
-      "directoryItems": 843,
-      "rosterItems": 70,
-      "shownTotal": 913
+      "shownByRoster": 72,
+      "directoryItems": 809,
+      "rosterItems": 133,
+      "shownTotal": 942
     },
     {
       "venueId": "SC-001245",
       "name": "เซ็นทรัลเวิลด์",
       "directoryEntries": 708,
-      "shownByRoster": 122,
-      "directoryItems": 586,
-      "rosterItems": 185,
-      "shownTotal": 771
+      "shownByRoster": 137,
+      "directoryItems": 571,
+      "rosterItems": 216,
+      "shownTotal": 787
     },
     {
       "venueId": "SC-006426",
       "name": "เซ็นทรัล เวสต์เกต",
       "directoryEntries": 620,
-      "shownByRoster": 111,
-      "directoryItems": 509,
-      "rosterItems": 145,
-      "shownTotal": 654
+      "shownByRoster": 127,
+      "directoryItems": 493,
+      "rosterItems": 169,
+      "shownTotal": 662
     },
     {
       "venueId": "SC-012204",
       "name": "เมกาบางนา",
       "directoryEntries": 592,
-      "shownByRoster": 129,
-      "directoryItems": 463,
-      "rosterItems": 172,
-      "shownTotal": 635
+      "shownByRoster": 156,
+      "directoryItems": 436,
+      "rosterItems": 218,
+      "shownTotal": 654
     },
     {
       "venueId": "SC-000401",
       "name": "เซ็นทรัล ลาดพร้าว",
       "directoryEntries": 484,
-      "shownByRoster": 50,
-      "directoryItems": 434,
-      "rosterItems": 95,
-      "shownTotal": 529
+      "shownByRoster": 77,
+      "directoryItems": 407,
+      "rosterItems": 158,
+      "shownTotal": 565
     },
     {
       "venueId": "SC-000887",
       "name": "เซ็นทรัล พระราม2",
       "directoryEntries": 445,
-      "shownByRoster": 92,
-      "directoryItems": 353,
-      "rosterItems": 126,
-      "shownTotal": 479
+      "shownByRoster": 111,
+      "directoryItems": 334,
+      "rosterItems": 156,
+      "shownTotal": 490
     },
     {
       "venueId": "SC-001360",
       "name": "ซีคอนสแควร์ ศรีนครินทร์",
       "directoryEntries": 444,
-      "shownByRoster": 21,
-      "directoryItems": 423,
-      "rosterItems": 38,
-      "shownTotal": 461
+      "shownByRoster": 42,
+      "directoryItems": 402,
+      "rosterItems": 75,
+      "shownTotal": 477
     },
     {
       "venueId": "SC-000761",
       "name": "เซ็นทรัล ปิ่นเกล้า",
       "directoryEntries": 418,
-      "shownByRoster": 80,
-      "directoryItems": 338,
-      "rosterItems": 130,
-      "shownTotal": 468
+      "shownByRoster": 100,
+      "directoryItems": 318,
+      "rosterItems": 176,
+      "shownTotal": 494
     },
     {
       "venueId": "SC-001244",
       "name": "สยามพารากอน",
       "directoryEntries": 417,
-      "shownByRoster": 65,
-      "directoryItems": 352,
-      "rosterItems": 148,
-      "shownTotal": 500
+      "shownByRoster": 78,
+      "directoryItems": 339,
+      "rosterItems": 180,
+      "shownTotal": 519
     },
     {
       "venueId": "SC-015800",
       "name": "เซ็นทรัล เชียงใหม่",
       "directoryEntries": 399,
-      "shownByRoster": 78,
-      "directoryItems": 321,
-      "rosterItems": 99,
-      "shownTotal": 420
+      "shownByRoster": 91,
+      "directoryItems": 308,
+      "rosterItems": 131,
+      "shownTotal": 439
     },
     {
       "venueId": "SC-001783",
       "name": "เทอร์มินอล21 อโศก",
       "directoryEntries": 390,
-      "shownByRoster": 25,
-      "directoryItems": 365,
-      "rosterItems": 35,
-      "shownTotal": 400
+      "shownByRoster": 34,
+      "directoryItems": 356,
+      "rosterItems": 49,
+      "shownTotal": 405
     },
     {
       "venueId": "SC-C0221",
       "name": "เทอร์มินอล 21 โคราช",
       "directoryEntries": 386,
-      "shownByRoster": 19,
-      "directoryItems": 367,
-      "rosterItems": 27,
-      "shownTotal": 394
+      "shownByRoster": 29,
+      "directoryItems": 357,
+      "rosterItems": 40,
+      "shownTotal": 397
     },
     {
       "venueId": "SC-002060",
       "name": "เซ็นทรัล พระราม9",
       "directoryEntries": 382,
-      "shownByRoster": 70,
-      "directoryItems": 312,
-      "rosterItems": 88,
-      "shownTotal": 400
+      "shownByRoster": 84,
+      "directoryItems": 298,
+      "rosterItems": 109,
+      "shownTotal": 407
     },
     {
       "venueId": "SC-009298",
       "name": "เซ็นทรัล ภูเก็ต",
       "directoryEntries": 372,
-      "shownByRoster": 27,
-      "directoryItems": 345,
-      "rosterItems": 53,
-      "shownTotal": 398
+      "shownByRoster": 51,
+      "directoryItems": 321,
+      "rosterItems": 103,
+      "shownTotal": 424
     },
     {
       "venueId": "SC-011757",
       "name": "เซ็นทรัล หาดใหญ่",
       "directoryEntries": 367,
-      "shownByRoster": 62,
-      "directoryItems": 305,
-      "rosterItems": 71,
-      "shownTotal": 376
+      "shownByRoster": 77,
+      "directoryItems": 290,
+      "rosterItems": 102,
+      "shownTotal": 392
     },
     {
       "venueId": "SC-001536",
       "name": "เซ็นทรัล พระราม3",
       "directoryEntries": 353,
-      "shownByRoster": 68,
-      "directoryItems": 285,
-      "rosterItems": 94,
-      "shownTotal": 379
+      "shownByRoster": 77,
+      "directoryItems": 276,
+      "rosterItems": 108,
+      "shownTotal": 384
     },
     {
       "venueId": "SC-002835",
       "name": "เซ็นทรัล ขอนแก่น",
       "directoryEntries": 347,
-      "shownByRoster": 71,
-      "directoryItems": 276,
-      "rosterItems": 88,
-      "shownTotal": 364
+      "shownByRoster": 83,
+      "directoryItems": 264,
+      "rosterItems": 110,
+      "shownTotal": 374
     },
     {
       "venueId": "SC-000799",
       "name": "เดอะมอลล์ไลฟ์สโตร์ บางกะปิ",
       "directoryEntries": 338,
-      "shownByRoster": 137,
-      "directoryItems": 201,
-      "rosterItems": 159,
-      "shownTotal": 360
+      "shownByRoster": 139,
+      "directoryItems": 199,
+      "rosterItems": 191,
+      "shownTotal": 390
     },
     {
       "venueId": "SC-014484",
       "name": "เซ็นทรัล อุดร",
       "directoryEntries": 325,
-      "shownByRoster": 52,
-      "directoryItems": 273,
-      "rosterItems": 68,
-      "shownTotal": 341
+      "shownByRoster": 73,
+      "directoryItems": 252,
+      "rosterItems": 109,
+      "shownTotal": 361
     },
     {
       "venueId": "SC-006549",
       "name": "เซ็นทรัล นอร์ทวิลล์",
       "directoryEntries": 324,
-      "shownByRoster": 39,
-      "directoryItems": 285,
-      "rosterItems": 43,
+      "shownByRoster": 51,
+      "directoryItems": 273,
+      "rosterItems": 55,
       "shownTotal": 328
     },
     {
       "venueId": "SC-003895",
       "name": "เซ็นทรัล ชลบุรี",
       "directoryEntries": 314,
-      "shownByRoster": 71,
-      "directoryItems": 243,
-      "rosterItems": 82,
-      "shownTotal": 325
+      "shownByRoster": 86,
+      "directoryItems": 228,
+      "rosterItems": 101,
+      "shownTotal": 329
     },
     {
       "venueId": "SC-005645",
       "name": "เซ็นทรัล โคราช",
       "directoryEntries": 313,
-      "shownByRoster": 48,
-      "directoryItems": 265,
-      "rosterItems": 56,
-      "shownTotal": 321
+      "shownByRoster": 54,
+      "directoryItems": 259,
+      "rosterItems": 69,
+      "shownTotal": 328
     },
     {
       "venueId": "SC-C0355",
       "name": "เทอร์มินอล 21 พัทยา",
       "directoryEntries": 308,
-      "shownByRoster": 33,
-      "directoryItems": 275,
-      "rosterItems": 49,
-      "shownTotal": 324
+      "shownByRoster": 41,
+      "directoryItems": 267,
+      "rosterItems": 60,
+      "shownTotal": 327
     },
     {
       "venueId": "SC-C0262",
       "name": "เซ็นทรัล พัทยา",
       "directoryEntries": 304,
-      "shownByRoster": 64,
-      "directoryItems": 240,
-      "rosterItems": 82,
-      "shownTotal": 322
+      "shownByRoster": 78,
+      "directoryItems": 226,
+      "rosterItems": 107,
+      "shownTotal": 333
     },
     {
       "venueId": "SC-000229",
       "name": "ไอคอนสยาม",
       "directoryEntries": 300,
-      "shownByRoster": 124,
-      "directoryItems": 176,
-      "rosterItems": 158,
-      "shownTotal": 334
+      "shownByRoster": 133,
+      "directoryItems": 167,
+      "rosterItems": 172,
+      "shownTotal": 339
     },
     {
       "venueId": "SC-001664",
       "name": "เซ็นทรัล อีสต์วิลล์",
       "directoryEntries": 289,
-      "shownByRoster": 54,
-      "directoryItems": 235,
-      "rosterItems": 82,
-      "shownTotal": 317
+      "shownByRoster": 67,
+      "directoryItems": 222,
+      "rosterItems": 109,
+      "shownTotal": 331
     },
     {
       "venueId": "SC-015770",
       "name": "เซ็นทรัล เชียงใหม่ แอร์พอร์ต",
       "directoryEntries": 288,
-      "shownByRoster": 35,
-      "directoryItems": 253,
-      "rosterItems": 42,
-      "shownTotal": 295
+      "shownByRoster": 44,
+      "directoryItems": 244,
+      "rosterItems": 54,
+      "shownTotal": 298
     },
     {
       "venueId": "SC-C0015",
       "name": "วัน แบงค็อก (พื้นที่ค้าปลีก)",
       "directoryEntries": 279,
-      "shownByRoster": 84,
-      "directoryItems": 195,
-      "rosterItems": 97,
-      "shownTotal": 292
+      "shownByRoster": 107,
+      "directoryItems": 172,
+      "rosterItems": 134,
+      "shownTotal": 306
     },
     {
       "venueId": "SC-015253",
       "name": "เซ็นทรัล เชียงราย",
       "directoryEntries": 273,
-      "shownByRoster": 53,
-      "directoryItems": 220,
-      "rosterItems": 59,
-      "shownTotal": 279
+      "shownByRoster": 62,
+      "directoryItems": 211,
+      "rosterItems": 70,
+      "shownTotal": 281
     },
     {
       "venueId": "SC-010265",
       "name": "เซ็นทรัล ระยอง",
       "directoryEntries": 270,
-      "shownByRoster": 57,
-      "directoryItems": 213,
-      "rosterItems": 64,
-      "shownTotal": 277
+      "shownByRoster": 72,
+      "directoryItems": 198,
+      "rosterItems": 83,
+      "shownTotal": 281
     },
     {
       "venueId": "SC-000289",
       "name": "เอ็มสเฟียร์",
       "directoryEntries": 263,
-      "shownByRoster": 44,
-      "directoryItems": 219,
-      "rosterItems": 56,
-      "shownTotal": 275
+      "shownByRoster": 52,
+      "directoryItems": 211,
+      "rosterItems": 70,
+      "shownTotal": 281
     },
     {
       "venueId": "SC-005868",
       "name": "เซ็นทรัล นครศรี",
       "directoryEntries": 263,
-      "shownByRoster": 37,
-      "directoryItems": 226,
-      "rosterItems": 38,
-      "shownTotal": 264
+      "shownByRoster": 55,
+      "directoryItems": 208,
+      "rosterItems": 59,
+      "shownTotal": 267
     },
     {
       "venueId": "SC-001164",
       "name": "เดอะมอลล์ไลฟ์สโตร์ บางแค",
       "directoryEntries": 262,
-      "shownByRoster": 121,
-      "directoryItems": 141,
-      "rosterItems": 137,
-      "shownTotal": 278
+      "shownByRoster": 124,
+      "directoryItems": 138,
+      "rosterItems": 158,
+      "shownTotal": 296
     },
     {
       "venueId": "SC-005210",
       "name": "เซ็นทรัล นครปฐม",
       "directoryEntries": 256,
-      "shownByRoster": 59,
-      "directoryItems": 197,
-      "rosterItems": 67,
-      "shownTotal": 264
+      "shownByRoster": 69,
+      "directoryItems": 187,
+      "rosterItems": 82,
+      "shownTotal": 269
     },
     {
       "venueId": "SC-003680",
       "name": "เซ็นทรัล ศรีราชา",
       "directoryEntries": 254,
-      "shownByRoster": 44,
-      "directoryItems": 210,
-      "rosterItems": 57,
-      "shownTotal": 267
+      "shownByRoster": 55,
+      "directoryItems": 199,
+      "rosterItems": 72,
+      "shownTotal": 271
     },
     {
       "venueId": "SC-002950",
       "name": "เซ็นทรัล ขอนแก่น แคมปัส",
       "directoryEntries": 241,
-      "shownByRoster": 28,
-      "directoryItems": 213,
-      "rosterItems": 35,
-      "shownTotal": 248
+      "shownByRoster": 34,
+      "directoryItems": 207,
+      "rosterItems": 44,
+      "shownTotal": 251
     },
     {
       "venueId": "SC-001066",
       "name": "เซ็นทรัล พาร์ค",
       "directoryEntries": 239,
-      "shownByRoster": 54,
-      "directoryItems": 185,
-      "rosterItems": 64,
+      "shownByRoster": 58,
+      "directoryItems": 181,
+      "rosterItems": 68,
       "shownTotal": 249
     },
     {
       "venueId": "SC-013641",
       "name": "เซ็นทรัล สุราษฎร์ธานี",
       "directoryEntries": 239,
-      "shownByRoster": 51,
-      "directoryItems": 188,
-      "rosterItems": 52,
-      "shownTotal": 240
+      "shownByRoster": 64,
+      "directoryItems": 175,
+      "rosterItems": 69,
+      "shownTotal": 244
     },
     {
       "venueId": "SC-005123",
       "name": "เซ็นทรัล ศาลายา",
       "directoryEntries": 237,
-      "shownByRoster": 62,
-      "directoryItems": 175,
-      "rosterItems": 74,
-      "shownTotal": 249
+      "shownByRoster": 74,
+      "directoryItems": 163,
+      "rosterItems": 92,
+      "shownTotal": 255
     },
     {
       "venueId": "SC-006469",
       "name": "เซ็นทรัล แจ้งวัฒนะ",
       "directoryEntries": 234,
-      "shownByRoster": 53,
-      "directoryItems": 181,
-      "rosterItems": 78,
-      "shownTotal": 259
+      "shownByRoster": 62,
+      "directoryItems": 172,
+      "rosterItems": 98,
+      "shownTotal": 270
     },
     {
       "venueId": "SC-C0316",
       "name": "มาร์เก็ตวิลเลจ หัวหิน",
       "directoryEntries": 233,
-      "shownByRoster": 19,
-      "directoryItems": 214,
-      "rosterItems": 24,
-      "shownTotal": 238
+      "shownByRoster": 28,
+      "directoryItems": 205,
+      "rosterItems": 40,
+      "shownTotal": 245
     },
     {
       "venueId": "SC-006188",
       "name": "เซ็นทรัล นครสวรรค์",
       "directoryEntries": 232,
-      "shownByRoster": 50,
-      "directoryItems": 182,
-      "rosterItems": 61,
-      "shownTotal": 243
+      "shownByRoster": 61,
+      "directoryItems": 171,
+      "rosterItems": 77,
+      "shownTotal": 248
     },
     {
       "venueId": "SC-001765",
       "name": "เอ็มควอเทียร์",
       "directoryEntries": 225,
-      "shownByRoster": 34,
-      "directoryItems": 191,
-      "rosterItems": 78,
-      "shownTotal": 269
+      "shownByRoster": 41,
+      "directoryItems": 184,
+      "rosterItems": 88,
+      "shownTotal": 272
     },
     {
       "venueId": "SC-008771",
       "name": "เซ็นทรัล พิษณุโลก",
       "directoryEntries": 219,
-      "shownByRoster": 58,
-      "directoryItems": 161,
-      "rosterItems": 60,
-      "shownTotal": 221
+      "shownByRoster": 67,
+      "directoryItems": 152,
+      "rosterItems": 74,
+      "shownTotal": 226
     },
     {
       "venueId": "SC-012645",
       "name": "เซ็นทรัล มหาชัย",
       "directoryEntries": 219,
-      "shownByRoster": 54,
-      "directoryItems": 165,
-      "rosterItems": 57,
-      "shownTotal": 222
+      "shownByRoster": 64,
+      "directoryItems": 155,
+      "rosterItems": 68,
+      "shownTotal": 223
     },
     {
       "venueId": "SC-008039",
       "name": "เซ็นทรัล อยุธยา",
       "directoryEntries": 213,
-      "shownByRoster": 50,
-      "directoryItems": 163,
-      "rosterItems": 61,
-      "shownTotal": 224
+      "shownByRoster": 60,
+      "directoryItems": 153,
+      "rosterItems": 73,
+      "shownTotal": 226
     },
     {
       "venueId": "SC-014972",
       "name": "เซ็นทรัล อุบล",
       "directoryEntries": 211,
-      "shownByRoster": 46,
-      "directoryItems": 165,
-      "rosterItems": 47,
-      "shownTotal": 212
+      "shownByRoster": 61,
+      "directoryItems": 150,
+      "rosterItems": 68,
+      "shownTotal": 218
     },
     {
       "venueId": "SC-006353",
       "name": "เซ็นทรัล เวสต์วิลล์",
       "directoryEntries": 201,
-      "shownByRoster": 49,
-      "directoryItems": 152,
-      "rosterItems": 64,
-      "shownTotal": 216
+      "shownByRoster": 58,
+      "directoryItems": 143,
+      "rosterItems": 81,
+      "shownTotal": 224
     },
     {
       "venueId": "SC-003076",
       "name": "เซ็นทรัล จันทบุรี",
       "directoryEntries": 190,
-      "shownByRoster": 47,
-      "directoryItems": 143,
-      "rosterItems": 50,
-      "shownTotal": 193
+      "shownByRoster": 53,
+      "directoryItems": 137,
+      "rosterItems": 60,
+      "shownTotal": 197
     },
     {
       "venueId": "SC-C0450",
       "name": "เทอร์มินอล 21 พระราม 3",
       "directoryEntries": 176,
-      "shownByRoster": 20,
-      "directoryItems": 156,
-      "rosterItems": 36,
-      "shownTotal": 192
+      "shownByRoster": 29,
+      "directoryItems": 147,
+      "rosterItems": 47,
+      "shownTotal": 194
     },
     {
       "venueId": "SC-012208",
       "name": "เซ็นทรัล วิลเลจ",
       "directoryEntries": 160,
-      "shownByRoster": 11,
-      "directoryItems": 149,
-      "rosterItems": 11,
-      "shownTotal": 160
+      "shownByRoster": 17,
+      "directoryItems": 143,
+      "rosterItems": 22,
+      "shownTotal": 165
     },
     {
       "venueId": "SC-001304",
       "name": "สามย่านมิตรทาวน์",
       "directoryEntries": 158,
-      "shownByRoster": 9,
-      "directoryItems": 149,
-      "rosterItems": 16,
-      "shownTotal": 165
+      "shownByRoster": 13,
+      "directoryItems": 145,
+      "rosterItems": 22,
+      "shownTotal": 167
     },
     {
       "venueId": "SC-012142",
       "name": "มาร์เก็ตวิลเลจ สุวรรณภูมิ",
       "directoryEntries": 157,
-      "shownByRoster": 11,
-      "directoryItems": 146,
-      "rosterItems": 21,
-      "shownTotal": 167
+      "shownByRoster": 14,
+      "directoryItems": 143,
+      "rosterItems": 30,
+      "shownTotal": 173
     },
     {
       "venueId": "SC-000710",
       "name": "เดอะมอลล์ไลฟ์สโตร์ ท่าพระ",
       "directoryEntries": 150,
-      "shownByRoster": 57,
-      "directoryItems": 93,
-      "rosterItems": 67,
-      "shownTotal": 160
+      "shownByRoster": 62,
+      "directoryItems": 88,
+      "rosterItems": 83,
+      "shownTotal": 171
     },
     {
       "venueId": "SC-001440",
       "name": "ทรู ดิจิทัล พาร์ค",
       "directoryEntries": 149,
-      "shownByRoster": 118,
-      "directoryItems": 31,
-      "rosterItems": 122,
-      "shownTotal": 153
+      "shownByRoster": 120,
+      "directoryItems": 29,
+      "rosterItems": 125,
+      "shownTotal": 154
     },
     {
       "venueId": "SC-C0124",
       "name": "เดอะพาซิโอ สาขาลาดกระบัง",
       "directoryEntries": 145,
-      "shownByRoster": 0,
-      "directoryItems": 145,
-      "rosterItems": 1,
-      "shownTotal": 146
+      "shownByRoster": 4,
+      "directoryItems": 141,
+      "rosterItems": 6,
+      "shownTotal": 147
     },
     {
       "venueId": "SC-000327",
       "name": "เดอะ พรอมานาด",
       "directoryEntries": 143,
-      "shownByRoster": 19,
-      "directoryItems": 124,
-      "rosterItems": 32,
-      "shownTotal": 156
+      "shownByRoster": 25,
+      "directoryItems": 118,
+      "rosterItems": 43,
+      "shownTotal": 161
     },
     {
       "venueId": "SC-C0543",
       "name": "เซ็นทรัล มารีนา เอาต์เล็ต",
       "directoryEntries": 141,
-      "shownByRoster": 5,
-      "directoryItems": 136,
-      "rosterItems": 5,
-      "shownTotal": 141
+      "shownByRoster": 9,
+      "directoryItems": 132,
+      "rosterItems": 12,
+      "shownTotal": 144
     },
     {
       "venueId": "SC-000992",
       "name": "เซ็นทรัล บางนา",
       "directoryEntries": 140,
-      "shownByRoster": 17,
-      "directoryItems": 123,
-      "rosterItems": 66,
-      "shownTotal": 189
+      "shownByRoster": 25,
+      "directoryItems": 115,
+      "rosterItems": 97,
+      "shownTotal": 212
     },
     {
       "venueId": "SC-011214",
       "name": "เซ็นทรัล ลำปาง",
       "directoryEntries": 137,
-      "shownByRoster": 38,
-      "directoryItems": 99,
-      "rosterItems": 43,
-      "shownTotal": 142
+      "shownByRoster": 45,
+      "directoryItems": 92,
+      "rosterItems": 54,
+      "shownTotal": 146
     },
     {
       "venueId": "SC-001109",
       "name": "เซ็นทรัล รามอินทรา",
       "directoryEntries": 134,
-      "shownByRoster": 30,
-      "directoryItems": 104,
-      "rosterItems": 38,
+      "shownByRoster": 38,
+      "directoryItems": 96,
+      "rosterItems": 46,
       "shownTotal": 142
     },
     {
       "venueId": "SC-001242",
       "name": "สยามเซ็นเตอร์",
       "directoryEntries": 130,
-      "shownByRoster": 33,
-      "directoryItems": 97,
-      "rosterItems": 44,
-      "shownTotal": 141
+      "shownByRoster": 42,
+      "directoryItems": 88,
+      "rosterItems": 56,
+      "shownTotal": 144
     },
     {
       "venueId": "SC-000631",
       "name": "เดอะเซอร์เคิล ราชพฤกษ์",
       "directoryEntries": 125,
-      "shownByRoster": 4,
-      "directoryItems": 121,
-      "rosterItems": 6,
-      "shownTotal": 127
+      "shownByRoster": 9,
+      "directoryItems": 116,
+      "rosterItems": 12,
+      "shownTotal": 128
     },
     {
       "venueId": "VN-7e2155ac67fe96",
       "name": "เอสพลานาด รัชดา",
       "directoryEntries": 124,
-      "shownByRoster": 11,
-      "directoryItems": 113,
-      "rosterItems": 17,
-      "shownTotal": 130
+      "shownByRoster": 12,
+      "directoryItems": 112,
+      "rosterItems": 20,
+      "shownTotal": 132
     },
     {
       "venueId": "SC-000067",
       "name": "เซ็นทรัล กระบี่",
       "directoryEntries": 121,
-      "shownByRoster": 31,
-      "directoryItems": 90,
-      "rosterItems": 31,
-      "shownTotal": 121
+      "shownByRoster": 37,
+      "directoryItems": 84,
+      "rosterItems": 38,
+      "shownTotal": 122
     },
     {
       "venueId": "SC-000660",
       "name": "เดอะพาซิโอ พาร์ค กาญจนาภิเษก",
       "directoryEntries": 118,
-      "shownByRoster": 2,
-      "directoryItems": 116,
-      "rosterItems": 3,
+      "shownByRoster": 5,
+      "directoryItems": 113,
+      "rosterItems": 6,
       "shownTotal": 119
     },
     {
@@ -661,19 +661,19 @@
       "venueId": "VN-fc8f0e850b7597",
       "name": "มิกซ์ จตุจักร",
       "directoryEntries": 117,
-      "shownByRoster": 1,
-      "directoryItems": 116,
-      "rosterItems": 2,
+      "shownByRoster": 2,
+      "directoryItems": 115,
+      "rosterItems": 3,
       "shownTotal": 118
     },
     {
       "venueId": "SC-006590",
       "name": "เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน",
       "directoryEntries": 116,
-      "shownByRoster": 48,
-      "directoryItems": 68,
-      "rosterItems": 86,
-      "shownTotal": 154
+      "shownByRoster": 50,
+      "directoryItems": 66,
+      "rosterItems": 119,
+      "shownTotal": 185
     },
     {
       "venueId": "VN-938c7726e93cf8",
@@ -688,10 +688,10 @@
       "venueId": "SC-C3650",
       "name": "เซ็นทรัล สมุย",
       "directoryEntries": 113,
-      "shownByRoster": 28,
-      "directoryItems": 85,
-      "rosterItems": 33,
-      "shownTotal": 118
+      "shownByRoster": 33,
+      "directoryItems": 80,
+      "rosterItems": 43,
+      "shownTotal": 123
     },
     {
       "venueId": "SC-001429",
@@ -706,55 +706,55 @@
       "venueId": "SC-002015",
       "name": "ชาน แอทดิอเวนิว",
       "directoryEntries": 99,
-      "shownByRoster": 3,
-      "directoryItems": 96,
-      "rosterItems": 3,
+      "shownByRoster": 6,
+      "directoryItems": 93,
+      "rosterItems": 6,
       "shownTotal": 99
     },
     {
       "venueId": "SC-000269",
       "name": "เค วิลเลจ",
       "directoryEntries": 84,
-      "shownByRoster": 2,
-      "directoryItems": 82,
-      "rosterItems": 4,
-      "shownTotal": 86
+      "shownByRoster": 4,
+      "directoryItems": 80,
+      "rosterItems": 8,
+      "shownTotal": 88
     },
     {
       "venueId": "SC-000534",
       "name": "เดอะ สตรีท รัชดา",
       "directoryEntries": 83,
-      "shownByRoster": 2,
-      "directoryItems": 81,
-      "rosterItems": 14,
-      "shownTotal": 95
+      "shownByRoster": 3,
+      "directoryItems": 80,
+      "rosterItems": 17,
+      "shownTotal": 97
     },
     {
       "venueId": "SC-000717",
       "name": "ริเวอร์ไซด์ พลาซ่า",
       "directoryEntries": 77,
-      "shownByRoster": 6,
-      "directoryItems": 71,
-      "rosterItems": 7,
-      "shownTotal": 78
+      "shownByRoster": 9,
+      "directoryItems": 68,
+      "rosterItems": 11,
+      "shownTotal": 79
     },
     {
       "venueId": "SC-001801",
       "name": "เดอะไนน์ เซ็นเตอร์ พระราม 9",
       "directoryEntries": 77,
-      "shownByRoster": 2,
-      "directoryItems": 75,
-      "rosterItems": 2,
-      "shownTotal": 77
+      "shownByRoster": 5,
+      "directoryItems": 72,
+      "rosterItems": 7,
+      "shownTotal": 79
     },
     {
       "venueId": "SC-001576",
       "name": "แพลทินัม แฟชั่น มอลล์",
       "directoryEntries": 72,
-      "shownByRoster": 3,
-      "directoryItems": 69,
-      "rosterItems": 3,
-      "shownTotal": 72
+      "shownByRoster": 4,
+      "directoryItems": 68,
+      "rosterItems": 5,
+      "shownTotal": 73
     },
     {
       "venueId": "VN-c87c200db5d079",
@@ -769,46 +769,46 @@
       "venueId": "SC-C0160",
       "name": "เดอะโฟร์ท",
       "directoryEntries": 68,
-      "shownByRoster": 0,
-      "directoryItems": 68,
-      "rosterItems": 3,
+      "shownByRoster": 3,
+      "directoryItems": 65,
+      "rosterItems": 6,
       "shownTotal": 71
     },
     {
       "venueId": "VN-c51362c077608f",
       "name": "บลูพอร์ต หัวหิน รีสอร์ท มอลล์",
       "directoryEntries": 68,
-      "shownByRoster": 0,
-      "directoryItems": 68,
-      "rosterItems": 0,
-      "shownTotal": 68
+      "shownByRoster": 2,
+      "directoryItems": 66,
+      "rosterItems": 8,
+      "shownTotal": 74
     },
     {
       "venueId": "SC-001243",
       "name": "สยามดิสคัฟเวอรี่",
       "directoryEntries": 67,
-      "shownByRoster": 10,
-      "directoryItems": 57,
-      "rosterItems": 21,
-      "shownTotal": 78
+      "shownByRoster": 12,
+      "directoryItems": 55,
+      "rosterItems": 24,
+      "shownTotal": 79
     },
     {
       "venueId": "SC-016089",
       "name": "พรีเมี่ยมเอาท์เล็ทชะอำ",
       "directoryEntries": 67,
-      "shownByRoster": 0,
-      "directoryItems": 67,
-      "rosterItems": 0,
+      "shownByRoster": 1,
+      "directoryItems": 66,
+      "rosterItems": 1,
       "shownTotal": 67
     },
     {
       "venueId": "SC-006489",
       "name": "คอสโม บาซาร์",
       "directoryEntries": 66,
-      "shownByRoster": 1,
-      "directoryItems": 65,
-      "rosterItems": 4,
-      "shownTotal": 69
+      "shownByRoster": 2,
+      "directoryItems": 64,
+      "rosterItems": 6,
+      "shownTotal": 70
     },
     {
       "venueId": "SC-C1197",
@@ -832,9 +832,9 @@
       "venueId": "SC-003681",
       "name": "ตึกคอม ช้อปปิ้ง พลาซ่า ศรีราชา",
       "directoryEntries": 59,
-      "shownByRoster": 0,
-      "directoryItems": 59,
-      "rosterItems": 0,
+      "shownByRoster": 2,
+      "directoryItems": 57,
+      "rosterItems": 2,
       "shownTotal": 59
     },
     {
@@ -843,8 +843,8 @@
       "directoryEntries": 57,
       "shownByRoster": 0,
       "directoryItems": 57,
-      "rosterItems": 3,
-      "shownTotal": 60
+      "rosterItems": 6,
+      "shownTotal": 63
     },
     {
       "venueId": "SC-C0159",
@@ -868,9 +868,9 @@
       "venueId": "SC-003846",
       "name": "ตึกคอม ช้อปปิ้ง พลาซ่า ชลบุรี",
       "directoryEntries": 53,
-      "shownByRoster": 0,
-      "directoryItems": 53,
-      "rosterItems": 0,
+      "shownByRoster": 1,
+      "directoryItems": 52,
+      "rosterItems": 1,
       "shownTotal": 53
     },
     {
@@ -879,8 +879,8 @@
       "directoryEntries": 52,
       "shownByRoster": 22,
       "directoryItems": 30,
-      "rosterItems": 23,
-      "shownTotal": 53
+      "rosterItems": 24,
+      "shownTotal": 54
     },
     {
       "venueId": "SC-007932",
@@ -906,8 +906,8 @@
       "directoryEntries": 47,
       "shownByRoster": 2,
       "directoryItems": 45,
-      "rosterItems": 2,
-      "shownTotal": 47
+      "rosterItems": 3,
+      "shownTotal": 48
     },
     {
       "venueId": "SC-005612",
@@ -915,8 +915,8 @@
       "directoryEntries": 46,
       "shownByRoster": 23,
       "directoryItems": 23,
-      "rosterItems": 68,
-      "shownTotal": 91
+      "rosterItems": 79,
+      "shownTotal": 102
     },
     {
       "venueId": "SC-001045",
@@ -933,8 +933,8 @@
       "directoryEntries": 42,
       "shownByRoster": 0,
       "directoryItems": 42,
-      "rosterItems": 0,
-      "shownTotal": 42
+      "rosterItems": 1,
+      "shownTotal": 43
     },
     {
       "venueId": "SC-C0220",
@@ -942,16 +942,16 @@
       "directoryEntries": 42,
       "shownByRoster": 0,
       "directoryItems": 42,
-      "rosterItems": 0,
-      "shownTotal": 42
+      "rosterItems": 1,
+      "shownTotal": 43
     },
     {
       "venueId": "SC-C1008",
       "name": "สวนเพลิน มาร์เก็ต",
       "directoryEntries": 42,
-      "shownByRoster": 1,
-      "directoryItems": 41,
-      "rosterItems": 4,
+      "shownByRoster": 2,
+      "directoryItems": 40,
+      "rosterItems": 5,
       "shownTotal": 45
     },
     {
@@ -967,19 +967,19 @@
       "venueId": "SC-014486",
       "name": "ตึกคอม แลนด์มาร์ค ช้อปปิ้ง พลาซ่า อุดรธานี",
       "directoryEntries": 40,
-      "shownByRoster": 0,
-      "directoryItems": 40,
-      "rosterItems": 0,
-      "shownTotal": 40
+      "shownByRoster": 1,
+      "directoryItems": 39,
+      "rosterItems": 2,
+      "shownTotal": 41
     },
     {
       "venueId": "VN-f26a0d31225b5a",
       "name": "สิงห์ คอมเพล็กซ์",
       "directoryEntries": 40,
-      "shownByRoster": 1,
-      "directoryItems": 39,
-      "rosterItems": 1,
-      "shownTotal": 40
+      "shownByRoster": 2,
+      "directoryItems": 38,
+      "rosterItems": 3,
+      "shownTotal": 41
     },
     {
       "venueId": "SC-001262",
@@ -987,8 +987,8 @@
       "directoryEntries": 38,
       "shownByRoster": 3,
       "directoryItems": 35,
-      "rosterItems": 3,
-      "shownTotal": 38
+      "rosterItems": 4,
+      "shownTotal": 39
     },
     {
       "venueId": "SC-001735",
@@ -996,17 +996,17 @@
       "directoryEntries": 35,
       "shownByRoster": 0,
       "directoryItems": 35,
-      "rosterItems": 2,
-      "shownTotal": 37
+      "rosterItems": 3,
+      "shownTotal": 38
     },
     {
       "venueId": "SC-C1143",
       "name": "ศูนย์การค้าไดอาน่าคอมเพล็กซ์ หาดใหญ่",
       "directoryEntries": 31,
-      "shownByRoster": 1,
-      "directoryItems": 30,
-      "rosterItems": 1,
-      "shownTotal": 31
+      "shownByRoster": 2,
+      "directoryItems": 29,
+      "rosterItems": 3,
+      "shownTotal": 32
     },
     {
       "venueId": "SC-C1565",
@@ -1023,8 +1023,8 @@
       "directoryEntries": 29,
       "shownByRoster": 0,
       "directoryItems": 29,
-      "rosterItems": 1,
-      "shownTotal": 30
+      "rosterItems": 4,
+      "shownTotal": 33
     },
     {
       "venueId": "SC-000314",
@@ -1059,8 +1059,8 @@
       "directoryEntries": 21,
       "shownByRoster": 0,
       "directoryItems": 21,
-      "rosterItems": 2,
-      "shownTotal": 23
+      "rosterItems": 3,
+      "shownTotal": 24
     },
     {
       "venueId": "VN-ea2a93d5fd90a5",
@@ -1068,8 +1068,8 @@
       "directoryEntries": 21,
       "shownByRoster": 1,
       "directoryItems": 20,
-      "rosterItems": 1,
-      "shownTotal": 21
+      "rosterItems": 3,
+      "shownTotal": 23
     },
     {
       "venueId": "SC-000979",
@@ -1102,10 +1102,10 @@
       "venueId": "SC-001283",
       "name": "เซ็นทรัล เอ็มบาสซี",
       "directoryEntries": 17,
-      "shownByRoster": 0,
-      "directoryItems": 17,
-      "rosterItems": 51,
-      "shownTotal": 68
+      "shownByRoster": 1,
+      "directoryItems": 16,
+      "rosterItems": 58,
+      "shownTotal": 74
     },
     {
       "venueId": "VN-1a47ea13ca5321",
@@ -1158,17 +1158,17 @@
       "directoryEntries": 8,
       "shownByRoster": 2,
       "directoryItems": 6,
-      "rosterItems": 53,
-      "shownTotal": 59
+      "rosterItems": 65,
+      "shownTotal": 71
     },
     {
       "venueId": "SC-006497",
       "name": "คอสโม่ วอล์ก",
       "directoryEntries": 8,
-      "shownByRoster": 1,
-      "directoryItems": 7,
-      "rosterItems": 1,
-      "shownTotal": 8
+      "shownByRoster": 2,
+      "directoryItems": 6,
+      "rosterItems": 3,
+      "shownTotal": 9
     },
     {
       "venueId": "SC-009044",
@@ -1183,9 +1183,9 @@
       "venueId": "SC-015609",
       "name": "กาดฝรั่ง วิลเลจ",
       "directoryEntries": 8,
-      "shownByRoster": 0,
-      "directoryItems": 8,
-      "rosterItems": 3,
+      "shownByRoster": 1,
+      "directoryItems": 7,
+      "rosterItems": 4,
       "shownTotal": 11
     },
     {
@@ -1194,8 +1194,8 @@
       "directoryEntries": 8,
       "shownByRoster": 1,
       "directoryItems": 7,
-      "rosterItems": 3,
-      "shownTotal": 10
+      "rosterItems": 7,
+      "shownTotal": 14
     },
     {
       "venueId": "VN-909d444f9f798b",
@@ -1221,8 +1221,8 @@
       "directoryEntries": 7,
       "shownByRoster": 2,
       "directoryItems": 5,
-      "rosterItems": 7,
-      "shownTotal": 12
+      "rosterItems": 8,
+      "shownTotal": 13
     },
     {
       "venueId": "SC-001291",
@@ -1230,8 +1230,8 @@
       "directoryEntries": 6,
       "shownByRoster": 0,
       "directoryItems": 6,
-      "rosterItems": 0,
-      "shownTotal": 6
+      "rosterItems": 2,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-006455",
@@ -1239,26 +1239,26 @@
       "directoryEntries": 6,
       "shownByRoster": 1,
       "directoryItems": 5,
-      "rosterItems": 1,
-      "shownTotal": 6
+      "rosterItems": 2,
+      "shownTotal": 7
     },
     {
       "venueId": "SC-C0596",
       "name": "โรบินสันไลฟ์สไตล์ ฉลอง",
       "directoryEntries": 6,
-      "shownByRoster": 3,
-      "directoryItems": 3,
-      "rosterItems": 7,
-      "shownTotal": 10
+      "shownByRoster": 4,
+      "directoryItems": 2,
+      "rosterItems": 17,
+      "shownTotal": 19
     },
     {
       "venueId": "SC-C2261",
       "name": "สุนีย์ทาวเวอร์",
       "directoryEntries": 6,
-      "shownByRoster": 1,
-      "directoryItems": 5,
-      "rosterItems": 2,
-      "shownTotal": 7
+      "shownByRoster": 2,
+      "directoryItems": 4,
+      "rosterItems": 7,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-000324",
@@ -1266,8 +1266,8 @@
       "directoryEntries": 5,
       "shownByRoster": 0,
       "directoryItems": 5,
-      "rosterItems": 1,
-      "shownTotal": 6
+      "rosterItems": 2,
+      "shownTotal": 7
     },
     {
       "venueId": "SC-000505",
@@ -1284,17 +1284,17 @@
       "directoryEntries": 5,
       "shownByRoster": 0,
       "directoryItems": 5,
-      "rosterItems": 1,
-      "shownTotal": 6
+      "rosterItems": 0,
+      "shownTotal": 5
     },
     {
       "venueId": "SC-SM-06699",
       "name": "ท็อปส์ พลาซ่า พะเยา",
       "directoryEntries": 5,
-      "shownByRoster": 1,
-      "directoryItems": 4,
-      "rosterItems": 5,
-      "shownTotal": 9
+      "shownByRoster": 2,
+      "directoryItems": 3,
+      "rosterItems": 7,
+      "shownTotal": 10
     },
     {
       "venueId": "SC-001701",
@@ -1302,17 +1302,17 @@
       "directoryEntries": 4,
       "shownByRoster": 3,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-C0053",
       "name": "โรบินสัน ไลฟ์สไตล์ ลพบุรี",
       "directoryEntries": 4,
-      "shownByRoster": 2,
-      "directoryItems": 2,
-      "rosterItems": 8,
-      "shownTotal": 10
+      "shownByRoster": 3,
+      "directoryItems": 1,
+      "rosterItems": 22,
+      "shownTotal": 23
     },
     {
       "venueId": "SC-SM-04347",
@@ -1320,8 +1320,8 @@
       "directoryEntries": 4,
       "shownByRoster": 2,
       "directoryItems": 2,
-      "rosterItems": 9,
-      "shownTotal": 11
+      "rosterItems": 14,
+      "shownTotal": 16
     },
     {
       "venueId": "SC-SM-04355",
@@ -1329,17 +1329,17 @@
       "directoryEntries": 4,
       "shownByRoster": 2,
       "directoryItems": 2,
-      "rosterItems": 6,
-      "shownTotal": 8
+      "rosterItems": 10,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-SM-04356",
       "name": "โลตัส พระราม 3",
       "directoryEntries": 4,
-      "shownByRoster": 1,
-      "directoryItems": 3,
-      "rosterItems": 5,
-      "shownTotal": 8
+      "shownByRoster": 2,
+      "directoryItems": 2,
+      "rosterItems": 10,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-000426",
@@ -1347,17 +1347,17 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 9,
-      "shownTotal": 12
+      "rosterItems": 13,
+      "shownTotal": 16
     },
     {
       "venueId": "SC-000934",
       "name": "ศูนย์การค้าเกทเวย์ แอท บางซื่อ",
       "directoryEntries": 3,
-      "shownByRoster": 0,
-      "directoryItems": 3,
-      "rosterItems": 7,
-      "shownTotal": 10
+      "shownByRoster": 1,
+      "directoryItems": 2,
+      "rosterItems": 10,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-001092",
@@ -1374,26 +1374,26 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 6,
-      "shownTotal": 9
+      "rosterItems": 9,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-C0079",
       "name": "โรบินสัน ไลฟ์สไตล์ ลาดกระบัง",
       "directoryEntries": 3,
-      "shownByRoster": 2,
-      "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "shownByRoster": 3,
+      "directoryItems": 0,
+      "rosterItems": 19,
+      "shownTotal": 19
     },
     {
       "venueId": "SC-C0252",
       "name": "โรบินสัน ไลฟ์สไตล์ สุพรรณบุรี",
       "directoryEntries": 3,
-      "shownByRoster": 1,
-      "directoryItems": 2,
-      "rosterItems": 9,
-      "shownTotal": 11
+      "shownByRoster": 2,
+      "directoryItems": 1,
+      "rosterItems": 33,
+      "shownTotal": 34
     },
     {
       "venueId": "SC-C1632",
@@ -1419,8 +1419,8 @@
       "directoryEntries": 3,
       "shownByRoster": 2,
       "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "rosterItems": 6,
+      "shownTotal": 7
     },
     {
       "venueId": "SC-SM-04262",
@@ -1428,8 +1428,8 @@
       "directoryEntries": 3,
       "shownByRoster": 2,
       "directoryItems": 1,
-      "rosterItems": 9,
-      "shownTotal": 10
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-SM-04319",
@@ -1437,8 +1437,8 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 5,
-      "shownTotal": 8
+      "rosterItems": 10,
+      "shownTotal": 13
     },
     {
       "venueId": "SC-SM-04322",
@@ -1446,8 +1446,8 @@
       "directoryEntries": 3,
       "shownByRoster": 2,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 14,
+      "shownTotal": 15
     },
     {
       "venueId": "SC-SM-04344",
@@ -1455,8 +1455,8 @@
       "directoryEntries": 3,
       "shownByRoster": 2,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 8,
+      "shownTotal": 9
     },
     {
       "venueId": "VN-1e014bc478ff90",
@@ -1464,8 +1464,8 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 0,
-      "shownTotal": 3
+      "rosterItems": 1,
+      "shownTotal": 4
     },
     {
       "venueId": "VN-6e04d3285f71d8",
@@ -1482,8 +1482,8 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 0,
-      "shownTotal": 3
+      "rosterItems": 2,
+      "shownTotal": 5
     },
     {
       "venueId": "VN-937423fcb7000f",
@@ -1491,8 +1491,8 @@
       "directoryEntries": 3,
       "shownByRoster": 0,
       "directoryItems": 3,
-      "rosterItems": 0,
-      "shownTotal": 3
+      "rosterItems": 1,
+      "shownTotal": 4
     },
     {
       "venueId": "SC-001237",
@@ -1518,8 +1518,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 8,
+      "shownTotal": 9
     },
     {
       "venueId": "SC-001523",
@@ -1536,17 +1536,17 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 7,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-001554",
       "name": "เซ็นเตอร์วัน ช้อปปิ้ง พลาซ่า",
       "directoryEntries": 2,
-      "shownByRoster": 1,
-      "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "shownByRoster": 2,
+      "directoryItems": 0,
+      "rosterItems": 7,
+      "shownTotal": 7
     },
     {
       "venueId": "SC-001904",
@@ -1554,8 +1554,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 8,
+      "shownTotal": 9
     },
     {
       "venueId": "SC-002961",
@@ -1563,8 +1563,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 2,
-      "shownTotal": 3
+      "rosterItems": 6,
+      "shownTotal": 7
     },
     {
       "venueId": "SC-005792",
@@ -1572,8 +1572,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 1,
-      "shownTotal": 3
+      "rosterItems": 4,
+      "shownTotal": 6
     },
     {
       "venueId": "SC-005923",
@@ -1581,8 +1581,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 2,
-      "shownTotal": 4
+      "rosterItems": 6,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-006349",
@@ -1590,8 +1590,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "rosterItems": 10,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-007322",
@@ -1617,8 +1617,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 1,
-      "shownTotal": 2
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-014957",
@@ -1633,10 +1633,10 @@
       "venueId": "SC-C0253",
       "name": "เอ สแควร์",
       "directoryEntries": 2,
-      "shownByRoster": 0,
-      "directoryItems": 2,
-      "rosterItems": 0,
-      "shownTotal": 2
+      "shownByRoster": 1,
+      "directoryItems": 1,
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-C0288",
@@ -1644,8 +1644,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 4,
-      "shownTotal": 6
+      "rosterItems": 29,
+      "shownTotal": 31
     },
     {
       "venueId": "SC-C0714",
@@ -1669,10 +1669,10 @@
       "venueId": "SC-C0857",
       "name": "เดอะ แจส รามอินทรา",
       "directoryEntries": 2,
-      "shownByRoster": 0,
-      "directoryItems": 2,
-      "rosterItems": 3,
-      "shownTotal": 5
+      "shownByRoster": 1,
+      "directoryItems": 1,
+      "rosterItems": 5,
+      "shownTotal": 6
     },
     {
       "venueId": "SC-C1174",
@@ -1680,26 +1680,26 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 2,
-      "shownTotal": 4
+      "rosterItems": 3,
+      "shownTotal": 5
     },
     {
       "venueId": "SC-C2584",
       "name": "โรบินสัน ไลฟ์สไตล์ สุรินทร์",
       "directoryEntries": 2,
-      "shownByRoster": 1,
-      "directoryItems": 1,
-      "rosterItems": 8,
-      "shownTotal": 9
+      "shownByRoster": 2,
+      "directoryItems": 0,
+      "rosterItems": 25,
+      "shownTotal": 25
     },
     {
       "venueId": "SC-C3836",
       "name": "โรบินสัน ไลฟ์สไตล์ บ่อวิน",
       "directoryEntries": 2,
-      "shownByRoster": 1,
-      "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "shownByRoster": 2,
+      "directoryItems": 0,
+      "rosterItems": 17,
+      "shownTotal": 17
     },
     {
       "venueId": "SC-SM-04182",
@@ -1707,8 +1707,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 9,
+      "shownTotal": 10
     },
     {
       "venueId": "SC-SM-04230",
@@ -1716,8 +1716,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 8,
-      "shownTotal": 10
+      "rosterItems": 12,
+      "shownTotal": 14
     },
     {
       "venueId": "SC-SM-04303",
@@ -1725,8 +1725,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 8,
-      "shownTotal": 9
+      "rosterItems": 13,
+      "shownTotal": 14
     },
     {
       "venueId": "SC-SM-04308",
@@ -1734,8 +1734,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-SM-04324",
@@ -1743,8 +1743,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 6,
-      "shownTotal": 8
+      "rosterItems": 9,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-SM-04326",
@@ -1752,8 +1752,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 9,
-      "shownTotal": 10
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-SM-04335",
@@ -1761,8 +1761,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 8,
-      "shownTotal": 10
+      "rosterItems": 9,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-SM-04337",
@@ -1770,8 +1770,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 9,
+      "shownTotal": 10
     },
     {
       "venueId": "SC-SM-04341",
@@ -1779,8 +1779,8 @@
       "directoryEntries": 2,
       "shownByRoster": 0,
       "directoryItems": 2,
-      "rosterItems": 7,
-      "shownTotal": 9
+      "rosterItems": 11,
+      "shownTotal": 13
     },
     {
       "venueId": "SC-SM-04352",
@@ -1788,8 +1788,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "rosterItems": 10,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-SM-04361",
@@ -1797,8 +1797,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-SM-04362",
@@ -1806,8 +1806,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 8,
-      "shownTotal": 9
+      "rosterItems": 10,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-SM-04365",
@@ -1815,8 +1815,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "rosterItems": 7,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-SM-04369",
@@ -1824,8 +1824,8 @@
       "directoryEntries": 2,
       "shownByRoster": 1,
       "directoryItems": 1,
-      "rosterItems": 9,
-      "shownTotal": 10
+      "rosterItems": 17,
+      "shownTotal": 18
     },
     {
       "venueId": "SC-000218",
@@ -1833,8 +1833,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 1,
-      "shownTotal": 2
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-000244",
@@ -1842,8 +1842,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 1,
-      "shownTotal": 2
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-000322",
@@ -1869,8 +1869,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 1,
-      "shownTotal": 2
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-000750",
@@ -1950,8 +1950,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-002201",
@@ -1959,8 +1959,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 1,
+      "shownTotal": 2
     },
     {
       "venueId": "SC-006150",
@@ -1975,10 +1975,10 @@
       "venueId": "SC-006255",
       "name": "วี-สแควร์ พลาซ่า",
       "directoryEntries": 1,
-      "shownByRoster": 0,
-      "directoryItems": 1,
-      "rosterItems": 6,
-      "shownTotal": 7
+      "shownByRoster": 1,
+      "directoryItems": 0,
+      "rosterItems": 9,
+      "shownTotal": 9
     },
     {
       "venueId": "SC-006395",
@@ -2013,8 +2013,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 10,
+      "shownTotal": 11
     },
     {
       "venueId": "SC-009492",
@@ -2022,8 +2022,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-009799",
@@ -2058,8 +2058,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 1,
+      "shownTotal": 2
     },
     {
       "venueId": "SC-014673",
@@ -2119,10 +2119,10 @@
       "venueId": "SC-C0773",
       "name": "วันนิมมาน",
       "directoryEntries": 1,
-      "shownByRoster": 0,
-      "directoryItems": 1,
-      "rosterItems": 8,
-      "shownTotal": 9
+      "shownByRoster": 1,
+      "directoryItems": 0,
+      "rosterItems": 12,
+      "shownTotal": 12
     },
     {
       "venueId": "SC-C0991",
@@ -2139,8 +2139,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 1,
-      "shownTotal": 2
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "SC-C1255",
@@ -2166,8 +2166,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "rosterItems": 7,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-SM-04279",
@@ -2184,8 +2184,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 5,
-      "shownTotal": 6
+      "rosterItems": 7,
+      "shownTotal": 8
     },
     {
       "venueId": "SC-SM-04325",
@@ -2220,8 +2220,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 7,
-      "shownTotal": 8
+      "rosterItems": 11,
+      "shownTotal": 12
     },
     {
       "venueId": "VN-048ae113f08be8",
@@ -2238,8 +2238,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "VN-23c2cdf592bb54",
@@ -2265,17 +2265,17 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 1,
+      "shownTotal": 2
     },
     {
       "venueId": "VN-5cfea32124d5f8",
       "name": "ทรี ออน ธรี",
       "directoryEntries": 1,
-      "shownByRoster": 0,
-      "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "shownByRoster": 1,
+      "directoryItems": 0,
+      "rosterItems": 3,
+      "shownTotal": 3
     },
     {
       "venueId": "VN-76b3c63823c8d2",
@@ -2319,8 +2319,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 2,
+      "shownTotal": 3
     },
     {
       "venueId": "VN-cc97cf94acc741",
@@ -2337,8 +2337,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 1,
+      "shownTotal": 2
     },
     {
       "venueId": "VN-e08c399f3164d8",
@@ -2355,8 +2355,8 @@
       "directoryEntries": 1,
       "shownByRoster": 0,
       "directoryItems": 1,
-      "rosterItems": 0,
-      "shownTotal": 1
+      "rosterItems": 1,
+      "shownTotal": 2
     }
   ],
   "unit": "one entry = one listed name on one floor and unit of one centre; repeats of the same name, floor and unit are one entry",
@@ -2425,5 +2425,420 @@
   },
   "builtFrom": {
     "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d"
+  },
+  "linkedNames": {
+    "research.TH.apparel:BR-AP-0681c0b3731722d08f": [
+      "UNIQLO"
+    ],
+    "research.TH.apparel:BR-AP-0a1ee88fe9b5236535": [
+      "AMERICAN EAGLE"
+    ],
+    "research.TH.apparel:BR-AP-0bda61a54af46aaba2": [
+      "MLB"
+    ],
+    "research.TH.apparel:BR-AP-0dd0ddccaf41abc1a3": [
+      "SABINA"
+    ],
+    "research.TH.apparel:BR-AP-0fd6bce47971a0787e": [
+      "JELLY BUNNY",
+      "เจลลี่ บันนี่"
+    ],
+    "research.TH.apparel:BR-AP-1508b697895abf03d5": [
+      "ลี"
+    ],
+    "research.TH.apparel:BR-AP-283128acef14943c12": [
+      "MERGE",
+      "Merge"
+    ],
+    "research.TH.apparel:BR-AP-2c14b77ddc9e2b8261": [
+      "JIM THOMPSON"
+    ],
+    "research.TH.apparel:BR-AP-2d6f007491b6300ce5": [
+      "JASPAL",
+      "Jaspal"
+    ],
+    "research.TH.apparel:BR-AP-2f90cf1d2a8acd2d6f": [
+      "เอรา-วอน"
+    ],
+    "research.TH.apparel:BR-AP-318d297e7555b952fd": [
+      "Levi’s"
+    ],
+    "research.TH.apparel:BR-AP-52c6c0af1b713c8d8b": [
+      "BROOKS BROTHERS"
+    ],
+    "research.TH.apparel:BR-AP-7f532cdb8518e7b06c": [
+      "FRED PERRY",
+      "Fred perry"
+    ],
+    "research.TH.apparel:BR-AP-917c0a7b054bbbd3ef": [
+      "AERIE"
+    ],
+    "research.TH.apparel:BR-AP-9595b39e1f2b8a3cff": [
+      "MITR"
+    ],
+    "research.TH.apparel:BR-AP-a81d9ebad28b7d6224": [
+      "Smileyhound"
+    ],
+    "research.TH.apparel:BR-AP-b358f19add55e50c94": [
+      "ELEMENT72"
+    ],
+    "research.TH.apparel:BR-AP-b82e2178ecf4d0c585": [
+      "H&M"
+    ],
+    "research.TH.apparel:BR-AP-b9b03c81e0ddb84388": [
+      "LYN",
+      "ลิน"
+    ],
+    "research.TH.apparel:BR-AP-d2789f905442308bd0": [
+      "URTHE",
+      "Urthe"
+    ],
+    "research.TH.apparel:BR-AP-daab26b7c59b56ea1e": [
+      "AIIZ",
+      "เอทูแซด"
+    ],
+    "research.TH.apparel:BR-AP-e9b3da4215590b6b36": [
+      "Suitcube",
+      "สูทคิวบ์"
+    ],
+    "research.TH.apparel:BR-AP-ed671018dfa552e4a4": [
+      "LYN AROUND",
+      "Lyn Around",
+      "ลิน อราวนด์"
+    ],
+    "research.TH.apparel:BR-AP-f54344a0d2ec50a9cb": [
+      "ESP"
+    ],
+    "research.TH.apparel:BR-AP-f7f936fec209205c5a": [
+      "CLUB21"
+    ],
+    "research.TH.bank:BANK-0006": [
+      "KRUNG THAI BANK PUBLIC COMPANY LIMITED",
+      "ธนาคารกรุงไทย จำกัด (มหาชน)"
+    ],
+    "research.TH.bank:BANK-0014": [
+      "SCB",
+      "SIAM COMMERCIAL BANK"
+    ],
+    "research.TH.bank:BANK-0030": [
+      "Government Savings Bank"
+    ],
+    "research.TH.bank:BANK-0071": [
+      "Thai credit bank"
+    ],
+    "research.TH.beauty:BEB-09196d0d5eab56ce97": [
+      "ORIENTAL PRINCESS"
+    ],
+    "research.TH.beauty:BEB-10c277567621560e9c": [
+      "RITUALS"
+    ],
+    "research.TH.beauty:BEB-236cdaff74665c568d": [
+      "BATH & BODY WORKS"
+    ],
+    "research.TH.beauty:BEB-2b14483d84c85f69b9": [
+      "Banila Co"
+    ],
+    "research.TH.beauty:BEB-2e54eaf5ffa6599ca4": [
+      "EVEANDBOY",
+      "อีฟ แอนด์ บอย"
+    ],
+    "research.TH.beauty:BEB-575aaaa36ea155618e": [
+      "LALIL"
+    ],
+    "research.TH.beauty:BEB-5d85b3f827ee5d499a": [
+      "มิลเล่"
+    ],
+    "research.TH.beauty:BEB-9cd54473a56e59439c": [
+      "YVES ROCHER",
+      "Yves Rocher",
+      "อีฟ โรเช่"
+    ],
+    "research.TH.beauty:BEB-ac18147dc92f520b89": [
+      "บิวตี้ บุฟเฟ่ต์"
+    ],
+    "research.TH.beauty:BEB-c3d56f15ad9359ecbd": [
+      "CUTE PRESS"
+    ],
+    "research.TH.beauty:BEB-f6f2a95eb4eb5f8bb4": [
+      "INNISFREE"
+    ],
+    "research.TH.beauty:BEB-fa8de4b4ab775a9aa2": [
+      "HARNN"
+    ],
+    "research.TH.beauty:PHB-094826b42cd5691a": [
+      "Watsons"
+    ],
+    "research.TH.beauty_clinic:BCLB-5369fb5ab001": [
+      "V Square Clinic",
+      "V square Clinic"
+    ],
+    "research.TH.beauty_clinic:BCLB-6edfe47b173d": [
+      "Gangnam Clinic"
+    ],
+    "research.TH.beauty_clinic:BCLB-76818f3a3165": [
+      "INFINITY MEDICAL CLINIC"
+    ],
+    "research.TH.beauty_clinic:BCLB-acac86c0e609": [
+      "แอลล์ คลินิก"
+    ],
+    "research.TH.beauty_clinic:BCLB-b4e6e1a00222": [
+      "ROMRAWIN CLINIC"
+    ],
+    "research.TH.beauty_clinic:BCLB-ed1fbcca181e": [
+      "Aura Bangkok Clinic",
+      "ออร่า แบงคอก คลินิก"
+    ],
+    "research.TH.beauty_clinic:BCLB-fd7e1038b378": [
+      "AESTIMA CLINIC"
+    ],
+    "research.TH.car_service:CS-BR-002": [
+      "COCKPIT"
+    ],
+    "research.TH.furniture:BR-0d570063005951": [
+      "Nitori"
+    ],
+    "research.TH.furniture:BR-2b01ecae487877": [
+      "Officemate"
+    ],
+    "research.TH.furniture:BR-473deb92b0b595": [
+      "MLK Connect"
+    ],
+    "research.TH.furniture:BR-509398e69a50e4": [
+      "SMEG"
+    ],
+    "research.TH.furniture:BR-510bcb74ab0a8b": [
+      "SEAGULL",
+      "Seagull",
+      "ซีกัล"
+    ],
+    "research.TH.furniture:BR-664f5b9e902a06": [
+      "HomePro"
+    ],
+    "research.TH.furniture:BR-6d2b3c667cefd6": [
+      "วีรสุ"
+    ],
+    "research.TH.furniture:BR-96b76b169d0c8f": [
+      "BEWELL"
+    ],
+    "research.TH.furniture:BR-9ac9d92b588fc9": [
+      "HOMEBEST"
+    ],
+    "research.TH.furniture:BR-b777f4143d6c3a": [
+      "ERGOTREND",
+      "Ergotrend"
+    ],
+    "research.TH.furniture:BR-bb7f3c5bab1a31": [
+      "เอส.วี.เค.เซฟ แอนด์ เฟอร์นิเจอร์"
+    ],
+    "research.TH.gold:GOLD-B-1c828100b4108f": [
+      "AURORA",
+      "ออโรร่า"
+    ],
+    "research.TH.gold:GOLD-B-b1b7825651f48c": [
+      "เซ่งเฮง"
+    ],
+    "research.TH.hobby:HOB-BR-0001": [
+      "Kinokuniya"
+    ],
+    "research.TH.hobby:HOB-BR-0002": [
+      "ASIA BOOKS",
+      "Asia Books"
+    ],
+    "research.TH.hobby:HOB-BR-0008": [
+      "B2S"
+    ],
+    "research.TH.hobby:HOB-BR-0030": [
+      "Nintendo Authorized Store by SYNNEX"
+    ],
+    "research.TH.hobby:HOB-BR-0044": [
+      "MINISO",
+      "Miniso"
+    ],
+    "research.TH.hobby:HOB-BR-0045": [
+      "MOSHI MOSHI",
+      "Moshi Moshi",
+      "Moshi moshi"
+    ],
+    "research.TH.hobby:HOB-BR-0046": [
+      "GARLIC"
+    ],
+    "research.TH.hobby:HOB-BR-0049": [
+      "LOFT"
+    ],
+    "research.TH.hobby:HOB-BR-0050": [
+      "DAISO"
+    ],
+    "research.TH.hobby:HOB-BR-0054": [
+      "LEMONY",
+      "Lemony"
+    ],
+    "research.TH.hobby:HOB-BR-0064": [
+      "ECOTOPIA"
+    ],
+    "research.TH.hobby:HOB-BR-0072": [
+      "TOYS R US"
+    ],
+    "research.TH.hobby:HOB-BR-0073": [
+      "POP MART",
+      "Pop Mart"
+    ],
+    "research.TH.hobby:HOB-BR-0074": [
+      "LEGO CERTIFIED STORE",
+      "LEGO Certified Store"
+    ],
+    "research.TH.hobby:HOB-BR-0075": [
+      "TOP TOY"
+    ],
+    "research.TH.hobby:HOB-BR-0077": [
+      "TEDDY HOUSE"
+    ],
+    "research.TH.hobby:HOB-BR-0085": [
+      "At First",
+      "At first"
+    ],
+    "research.TH.hobby:HOB-BR-0089": [
+      "Yumeya"
+    ],
+    "research.TH.hobby:HOB-BR-0092": [
+      "BKK BRICK LUXURY"
+    ],
+    "research.TH.hobby:HOB-BR-0105": [
+      "Jakarade"
+    ],
+    "research.TH.massage_spa:BR-MS-c7428a722d01ddae": [
+      "BHU MHAI"
+    ],
+    "research.TH.massage_spa:BR-MS-ed43e168572efec7": [
+      "Yunomori Onsen & Spa"
+    ],
+    "research.TH.playground:PGB-002": [
+      "HARBORLAND",
+      "ฮาร์เบอร์แลนด์"
+    ],
+    "research.TH.playground:PGB-019": [
+      "LITTLE GAIA"
+    ],
+    "research.TH.playground:PGB-049": [
+      "FUN CITY"
+    ],
+    "research.TH.salon_barber:SALON-TH-Ba138de32b4bf": [
+      "HAIR D'CRAFT",
+      "Hair d'craft"
+    ],
+    "research.TH.salon_barber:SALON-TH-Ba6c482fece9d": [
+      "Kudos by Tarakorn"
+    ],
+    "research.TH.salon_barber:SALON-TH-Bfd9a9021210f": [
+      "The Lounge Hair Salon"
+    ],
+    "research.TH.salon_barber:SALON-TH-C001": [
+      "CUT & CURL",
+      "คัท แอนด์ เคิร์ล"
+    ],
+    "research.TH.salon_barber:SALON-TH-C012": [
+      "แฮร์แอทเนล ซาลอน อีโมชัน"
+    ],
+    "research.TH.salon_barber:SALON-TH-C013": [
+      "แฮร์เวิลด์แชมเปี้ยน"
+    ],
+    "research.TH.salon_barber:SALON-TH-C014": [
+      "แฮร์เอ็ท"
+    ],
+    "research.TH.salon_barber:SALON-TH-C016": [
+      "MIND HAIR"
+    ],
+    "research.TH.salon_barber:SALON-TH-C057": [
+      "ฟอร์ คิดส์ ซาลอน"
+    ],
+    "research.TH.sport:BR-SP-007": [
+      "Ari Football",
+      "อาริ ฟุตบอล"
+    ],
+    "research.TH.sport:BR-SP-008": [
+      "Sportsworld"
+    ],
+    "research.TH.sport:BR-SP-012": [
+      "SKECHERS",
+      "สเก็ตเชอร์ส"
+    ],
+    "research.TH.sport:BR-SP-021": [
+      "NEW BALANCE",
+      "นิวบาลานซ์"
+    ],
+    "research.TH.sport:BR-SP-025": [
+      "MLAB"
+    ],
+    "research.TH.sport:BR-SP-027": [
+      "REV RUNNR"
+    ],
+    "research.TH.sport:BR-SP-033": [
+      "CONVERSE",
+      "คอนเวิร์ส"
+    ],
+    "research.TH.sport:BR-SP-034": [
+      "ONITSUKA TIGER"
+    ],
+    "research.TH.sport:BR-SP-035": [
+      "เจดี สปอร์ตส์"
+    ],
+    "research.TH.sport:BR-SP-036": [
+      "FILA"
+    ]
+  },
+  "rosterRefresh": {
+    "on": "2026-12-25",
+    "by": "scripts/refresh-directory-roster.py",
+    "reason": "The brand roster was refreshed from the fifteen research sheets exported on 25 December 2026, at the owner's request",
+    "previousRosterSha256": "6f93b327e7d50e86a1a0fd60fd576e6f7946e9331d9778ca318f61f77a2f0fe9",
+    "brandRegisters": {
+      "apparel/01_BRANDS.csv": "cea80957d76d187478e4a8f4370db8479a1177eb1fc0b04429237113a76720c9",
+      "bank/01_BRANDS.csv": "b53371c32c54b972d0181da3dad8ceb6319844f664cb20eeb14839868baf92be",
+      "beauty/01_BRANDS.csv": "5e886cb9c8a52cac4da4f157145f24d5822564bcfbef37c1fb341fe91fe8e8fd",
+      "beauty_clinic/01_BRANDS.csv": "ae57fd35b6ea366437589bb7cabdb909faf1d53ed9fe493249a8ce3db880be49",
+      "car_service/01_BRANDS.csv": "637c48d852bbfc41f0ddb07fc20245316f9e5617ae1c914395f975e1d1aff4b5",
+      "cinema_theatre/01_BRANDS.csv": "b213f710df690833d487d475f1bbdf15dfa3ff270985d23388153b422e4f5d82",
+      "furniture/01_BRANDS.csv": "4ecb360837bc1eb5ea76b0ae17daf6f76266f8036907501e26798d50e12c2614",
+      "gold/01_BRANDS.csv": "5757f8253601a9ec77ca681f04062ff0d37b9de2cf421092c3f8ba7c4055bffb",
+      "hobby/01_BRANDS.csv": "7ef8b2f9d8cdc5b83fcbe32b7a28168d6247cd8eda56bcbe756885ea75a50b59",
+      "massage_spa/01_BRANDS.csv": "286fdcfddb765f44af8c9b541765e377b1a10adcd553ec3c2aac9ec97411f11b",
+      "nail/01_BRANDS.csv": "16451b3588cad772e197ab86ab3ed0fbb73aa206615a1bb45aa5c9fece99f2d7",
+      "pet/01_BRANDS.csv": "ab1460162b2e321499b091ceeb590c9324822f27550dba207a6ac960f6ac321f",
+      "playground/01_BRANDS.csv": "07b098a43f073029d66f71b3572f2d2a418288fd3ef46a9ac118b068f28c27ca",
+      "salon_barber/01_BRANDS.csv": "1a5b9da27b075a0dbe7f385583f75f917d32dee888dab0604e6fcebc68876e9d",
+      "sport/01_BRANDS.csv": "0d6d69d460a908ed425d6ebd7d51982fea796840d0b61659ba15f8f8237b23c6"
+    },
+    "rosterItemsNewToTheDirectory": 1757,
+    "entriesNowShownByRoster": {
+      "shown_by_roster_name_floor": 806
+    },
+    "floorsKeptForRosterItems": 475,
+    "entriesReadAsGiftsBooksAndHobbies": 190,
+    "sameNameOnAnotherFloor": 21,
+    "itemsGone": [
+      {
+        "venueId": "SC-000761",
+        "id": "research.TH.massage_spa:02_STORES:OUT-MS-75cbcf9af84bc978"
+      },
+      {
+        "venueId": "SC-001245",
+        "id": "research.TH.massage_spa:02_STORES:OUT-MS-870ec54f53053536"
+      },
+      {
+        "venueId": "SC-001765",
+        "id": "research.TH.massage_spa:02_STORES:OUT-MS-d3f7598ff7442349"
+      },
+      {
+        "venueId": "SC-C1965",
+        "id": "research.TH.beauty:02_STORES:BEOU-78b6ca12f74c561ca0"
+      },
+      {
+        "venueId": "SC-SM-04372",
+        "id": "research.TH.beauty:02_STORES:PHO-df1e66004edb7bb6"
+      }
+    ],
+    "limits": [
+      "Not a build from the export: the entries are the published ones, the input receipt above is unchanged.",
+      "An entry the build had hidden behind an item that is gone returns with the next build from the export."
+    ]
   }
 }

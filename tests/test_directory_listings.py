@@ -25,6 +25,18 @@ assert b.floor_text('', '') == ''
 assert b.floors_text(['G', 'G | L1 | L2 | L3 | L4', 'L1', 'L2', 'L4']) == 'ชั้น G, L1, L2, L3, L4'
 assert b.floors_text(['L1 | L2 | LG', 'B1']) == 'ชั้น B1, LG, L1, L2'
 assert b.floor_key(b.floor_code('3rd Floor')) == b.floor_key('3F') == b.floor_key('L3') == 'l3'
+# one shop under two spellings: a bank with and without the word bank and its legal form, the names its register gives, a
+# cinema's own banner by the operator's site — and never by a word they only share
+NAMES = b.RosterNames([
+    {'id': 'a', 'brand': 'กรุงศรี', 'brandId': 'BANK-1', 'dataset': 'research.TH.bank', 'sourceUrl': 'https://www.krungsri.example.com/'},
+    {'id': 'b', 'brand': 'CIMB THAI', 'brandId': 'BANK-2', 'dataset': 'research.TH.bank', 'unitFloor': 'ชั้น 3'},
+    {'id': 'c', 'brand': 'Westgate Cineplex', 'brandId': 'CIN-1', 'dataset': 'research.TH.cinema_theatre', 'sourceUrl': 'https://www.majorcineplex.com/cinema/westgate'},
+    {'id': 'd', 'brand': 'Bangkok Bank', 'brandId': 'BANK-3', 'dataset': 'research.TH.bank'}], {'research.TH.bank:BANK-1': {'ธนาคารกรุงศรีอยุธยา จำกัด (มหาชน)', 'BANK OF AYUDHYA PUBLIC COMPANY LIMITED'}})
+assert NAMES.take('KRUNGSRI FIRST CHOICE', 'l3') is None and NAMES.take('กรุงศรี เฟิร์สช้อยส์', 'l3') is None, 'another business of the group'
+assert NAMES.take('ธนาคารกรุงศรีอยุธยา', 'l3') == 0 and NAMES.take('Bank of Ayudhya', 'l3') is None, 'one item answers one entry'
+assert NAMES.take('CIMB THAI BANK', 'l2') is None and NAMES.take('CIMB THAI BANK', '') == 1, 'another floor is another shop; no floor cannot tell'
+assert NAMES.take('MAJOR CINEPLEX', 'l4') == 2 and NAMES.take('Bangkok Bank (BBL)', 'l1') == 3 and NAMES.take('Bank', 'l1') is None
+assert b.site_name('https://mapservice.kasikornbank.com/x') == 'kasikornbank' and b.site_name('https://www.scb.co.th/') == 'scb' and b.site_name('') == ''
 # names keep Thai marks; facilities are not shops, a shop whose name starts like one stays
 assert b.norm('ร้านกาแฟ') != b.norm('รานกาแฟ')
 for label in ('ATM Bangkok Bank', 'Toilet', 'ห้องน้ำชั้น 2', 'Customer Service', 'Parking B1', 'ตู้เอทีเอ็ม กสิกร', 'Prayer Room'):
@@ -45,12 +57,16 @@ assert b.role_of('LUXURY BRAND', 'LOUIS VUITTON') == 'destination'
 assert b.entry_role('Entertainment', 'FITNESS FIRST', [{'candidate_dataset_ids': 'research.TH.fitness'}]) == 'fitness'
 assert b.entry_role('', 'MK', [{'candidate_dataset_ids': 'research.TH.restaurants'}]) == 'dining'
 assert b.entry_role('', 'MIZUNO', [{'candidate_dataset_ids': 'research.TH.apparel | research.TH.sport'}]) == 'shop', 'datasets disagree'
-assert b.entry_role('', 'POP MART', [{'candidate_dataset_ids': 'research.TH.hobby'}]) == 'shop', 'a dataset of no single role'
+assert b.entry_role('', 'POP MART', [{'candidate_dataset_ids': 'research.TH.hobby'}]) == 'hobby', 'the hobby dataset has a role of its own since 0.22.0'
+assert b.entry_role('', 'Elsewhere', [{'candidate_dataset_ids': 'research.TH.miscellaneous'}]) == 'shop', 'a dataset of no single role'
 assert b.entry_role('Entertainment', 'SF CINEMA', [{'candidate_dataset_ids': ''}]) == 'entertainment'
 assert b.entry_role('Entertainment', 'SOUND CHECK KARAOKE', [{}]) == 'entertainment'
 assert b.entry_role('Entertainment', 'KIDZOOONA', [{}]) == 'family'
 assert b.entry_role('Entertainment', 'JETTS 24 HOUR FITNESS', [{}]) == 'fitness'
-assert b.entry_role('Entertainment', 'POP MART', [{'candidate_dataset_ids': 'research.TH.hobby'}]) == 'shop', 'a toy shop under the broad heading'
+assert b.entry_role('Entertainment', 'POP MART', [{'candidate_dataset_ids': 'research.TH.hobby'}]) == 'hobby', 'a toy shop under the broad heading'
+assert b.role_of('Book & Stationeries', 'B2S') == b.role_of('Other | Gift Shop', 'X') == b.role_of('Hobby & Lifestyle', 'X') == 'hobby'
+assert b.role_of('Hobby & Lifestyle | Home Decoration', 'X') == 'home' and b.role_of('TOYS & HOBBIES', 'X') == 'family', 'earlier rules keep what they read'
+assert b.role_of('Craft Beer', 'X') == 'shop'
 assert b.entry_role('Entertainment', 'MLB', [{'candidate_dataset_ids': 'research.TH.apparel'}]) == 'apparel'
 assert b.entry_role('Health & Beauty', 'X', [{'candidate_dataset_ids': 'research.TH.restaurants'}]) == 'beauty', 'the centre category wins'
 # no private or credential links (the private host is assembled so that no Docs link sits in a public file)
@@ -77,6 +93,8 @@ with tempfile.TemporaryDirectory() as tmp:
         'V1': {'items': [
             {'id': 'research.TH.apparel:02_STORES:U1', 'brand': 'UNIQLO', 'unitFloor': 'ชั้น 2', 'dataset': 'research.TH.apparel'},
             {'id': 'research.TH.misc:x:ID1', 'brand': 'Roster Identity', 'sourceObservationIds': ['o14'], 'dataset': 'research.TH.misc'},
+            # a brand written in two languages, without a floor: either side answers, and the centre's floor is kept for it
+            {'id': 'research.TH.hobby:02_STORES:H1', 'brand': 'นายอินทร์ / Naiin', 'dataset': 'research.TH.hobby'},
         ]},
     }
     for n in range(b.SHARDS):
@@ -119,6 +137,9 @@ with tempfile.TemporaryDirectory() as tmp:
         # a counter format the sheet could not resolve: stays held
         dict(ok, observation_id='o20', venue_id='V5', tenant_label='Counter Brand', public_projection_status='held_counter_or_component', relationship_status='exact_publisher_host_or_component_join'),
         dict(ok, observation_id='o21', venue_id='V6', parent_venue_id='V1', tenant_label='Zone Shop', floor_raw='L5'),
+        dict(ok, observation_id='o22', venue_id='V1', tenant_label='นายอินทร์', floor_raw='L3', unit_raw='305', category_raw='Book & Stationeries', detail_url='https://example.com/naiin',
+             brand_match_status=b.LINKED_BRAND, matched_brand_ids='research.TH.hobby:H1'),
+        dict(ok, observation_id='o23', venue_id='V5', tenant_label='Gift Corner', floor_raw='L2', unit_raw='21', category_raw='Other | Gift Shop'),
     ]
     export = tmp / 'export.csv'
     with export.open('w', newline='', encoding='utf-8') as f:
@@ -153,9 +174,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not any(i.get('brandId') for i in items if i is not linked), 'only a confirmed brand match carries a brand id'
     counts = json.loads((data / 'directory' / 'counts.json').read_text())
     assert counts['venues'] == {'V1': {'items': 6, 'roles': {'apparel': 1, 'department': 1, 'dining': 1, 'food': 1, 'shop': 2}, 'counterBrands': 2},
-                                'V5': {'items': 1, 'roles': {'shop': 1}}}, counts['venues']
+                                'V5': {'items': 2, 'roles': {'hobby': 1, 'shop': 1}}}, counts['venues']
     assert counts['meta']['counterBrands'] == 2 and counts['meta']['counterVenues'] == 1
-    assert counts['meta']['dataset'] == b.DATASET and counts['meta']['items'] == 7 and counts['meta']['venues'] == 2
+    assert counts['meta']['dataset'] == b.DATASET and counts['meta']['items'] == 8 and counts['meta']['venues'] == 2
     report = json.loads((data / 'directory' / 'build-report.json').read_text())
     assert report['input']['rows'] == len(rows)
     r = report['rows']
@@ -189,6 +210,66 @@ with tempfile.TemporaryDirectory() as tmp:
     assert out['o7'] == ('shown', 'directory_item', amazon['id']) and out['o8'][2] == amazon['id']
     assert out['o18'][0] == 'shown' and out['o19'][1] == out['o20'][1] == 'held_counter_or_component'
     v5 = json.loads((data / 'directory' / f'{b.shard_of("V5"):02d}.json').read_text())['venues']['V5']['items']
-    assert [i['name'] for i in v5] == ['Festival Shop']
+    assert [i['name'] for i in v5] == ['Festival Shop', 'Gift Corner']
     assert set(out) == {r['observation_id'] for r in rows}
+    # the floor of an entry the roster shows: kept for a roster item that names none, never over one that does
+    assert out['o22'] == ('represented', 'shown_by_roster_name_floor', 'research.TH.hobby:02_STORES:H1'), out['o22']
+    assert shard['venues']['V1']['floors'] == {
+        'research.TH.hobby:02_STORES:H1': {'unitFloor': 'ชั้น L3 · ยูนิต 305', 'sourceUrl': 'https://example.com/naiin', 'checkedOn': '2026-11-07'},
+        'research.TH.misc:x:ID1': {'unitFloor': 'ชั้น L4', 'sourceUrl': 'https://example.com/directory', 'checkedOn': '2026-11-07'}}
+    assert counts['meta']['rosterFloors'] == 2
+    assert report['linkedNames'] == {'research.TH.hobby:H1': ['นายอินทร์']}, 'a linked name the roster now shows stays readable for the logo step'
+
+    # ---- scripts/refresh-directory-roster.py: the published entries against a refreshed roster, without the export ----
+    REFRESH = ROOT / 'scripts' / 'refresh-directory-roster.py'
+    previous = tmp / 'previous'
+    previous.mkdir()
+    for n in range(b.SHARDS):
+        (previous / f'{n:02d}.json').write_bytes((data / 'tenants' / f'{n:02d}.json').read_bytes())
+    (data / 'tenants' / 'build-report.json').write_text(json.dumps({'sheetsReadOn': '2026-12-25'}))
+
+    def refresh(folder=previous):
+        return subprocess.run([sys.executable, '-I', str(REFRESH), '--previous', str(folder), '--reason', 'the sheets were read again', '--data', str(data)],
+                              capture_output=True, text=True)
+
+    def put(items):
+        for n in range(b.SHARDS):
+            venues_in = {vid: {'items': i} for vid, i in items.items() if b.shard_of(vid) == n}
+            (data / 'tenants' / f'{n:02d}.json').write_text(json.dumps({'meta': {}, 'venues': venues_in}))
+
+    assert 'nothing to do' in refresh().stdout
+    kept = [i for i in roster['V1']['items'] if not i['id'].endswith(':ID1')]
+    put({'V1': kept + [
+            {'id': 'research.TH.restaurants:02_STORES:A1', 'brand': 'คาเฟ่ อเมซอน / Café Amazon', 'dataset': 'research.TH.restaurants'},
+            {'id': 'research.TH.restaurants:02_STORES:N1', 'brand': 'Linked Noodle', 'brandId': 'R1', 'dataset': 'research.TH.restaurants'},
+            {'id': 'research.TH.apparel:02_STORES:U4', 'brand': 'UNIQLO', 'unitFloor': 'ชั้น 4', 'dataset': 'research.TH.apparel'}],
+         'V5': [{'id': 'research.TH.hobby:02_STORES:G1', 'brand': 'Gift Corner', 'unitFloor': 'ชั้น 2', 'dataset': 'research.TH.hobby'},
+                {'id': 'research.TH.hobby:02_STORES:F1', 'brand': 'Festival Shop', 'dataset': 'research.TH.hobby'}]})
+    before = {p.name: p.read_bytes() for p in (data / 'directory').iterdir()}
+    wrong = refresh(data / 'tenants')
+    assert wrong.returncode and 'is not the roster the directory report names' in wrong.stderr
+    assert before == {p.name: p.read_bytes() for p in (data / 'directory').iterdir()}, 'nothing is written'
+    done = refresh()
+    assert done.returncode == 0, done.stderr
+    shard = json.loads((data / 'directory' / f'{b.shard_of("V1"):02d}.json').read_text())['venues']['V1']
+    assert sorted(i['name'] for i in shard['items']) == ['Central Department Store', 'Parade Shop', 'Uniqlo', 'Zone Shop'], 'the café and the noodle shop show once'
+    assert shard['floors'] == {
+        'research.TH.hobby:02_STORES:H1': {'unitFloor': 'ชั้น L3 · ยูนิต 305', 'sourceUrl': 'https://example.com/naiin', 'checkedOn': '2026-11-07'},
+        'research.TH.restaurants:02_STORES:A1': {'unitFloor': 'ชั้น G · ยูนิต G01', 'sourceUrl': 'https://example.com/amazon', 'checkedOn': '2026-11-07'}}, 'floors of items that left are gone'
+    assert shard['counters'] == stores, 'department-store brands stay'
+    counts = json.loads((data / 'directory' / 'counts.json').read_text())
+    assert counts['venues'] == {'V1': {'items': 4, 'roles': {'apparel': 1, 'department': 1, 'shop': 2}, 'counterBrands': 2}}, counts['venues']
+    assert (counts['meta']['items'], counts['meta']['venues'], counts['meta']['rosterFloors']) == (4, 1, 2)
+    v5 = json.loads((data / 'directory' / f'{b.shard_of("V5"):02d}.json').read_text())['venues']
+    assert 'V5' not in v5 or not v5['V5']['items'], 'both shops of the second centre are in the roster now'
+    after = json.loads((data / 'directory' / 'build-report.json').read_text())
+    r = after['rows']
+    assert r['shownAsDirectoryItems'] + r['shownAsDepartmentStoreBrands'] + r['alreadyShownByRoster'] + r['held'] == sum(r['byReason'].values()) == len(rows)
+    assert after['entries']['shownByRoster'] + after['entries']['directoryItems'] == after['entries']['directoryEntries'] == report['entries']['directoryEntries']
+    assert after['linkedNames'] == {'research.TH.hobby:H1': ['นายอินทร์'], 'research.TH.restaurants:R1': ['Linked Noodle']}
+    note = after['rosterRefresh']
+    assert note['entriesNowShownByRoster'] == {'shown_by_roster_name_floor': 4} and note['sameNameOnAnotherFloor'] == 1 and note['on'] == '2026-12-25'
+    assert note['itemsGone'] == [{'venueId': 'V1', 'id': 'research.TH.misc:x:ID1'}] and note['previousRosterSha256'] == report['rosterSha256'] != after['rosterSha256']
+    assert after['input'] == report['input'], 'the receipt of the export stays'
+    assert 'nothing to do' in refresh().stdout
 print('directory listings: ok')

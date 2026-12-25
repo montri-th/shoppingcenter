@@ -73,7 +73,7 @@ import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre
 import {pageTitle} from './shell/title.js';
 import {loadDetail, cachedDetail, shardOf} from './details.js';
 import {placesSection, validPlacesMeta, validPlaceEntry, PLACES_SCHEMA} from './place-history.js';
-import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, tenantRole} from './tenants.js';
+import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, shopListSummary} from './tenants.js';
 import {loadProfileMeta, cachedProfileMeta, loadProfile, cachedProfile, profileMeta, profileFacts, whoExtras, alikeBlockHTML, alikeIds} from './venue-profile.js';
 import {formatDensity, rampLegendHTML} from './scales.js';
 import {cueSVG} from './cues.js';
@@ -698,13 +698,11 @@ function refreshLocaleGlance() {
   if (inHead && inHead.dataset.venue === v.id) { const html = renderLocaleGlance(v, args, {where: 'head'}); if (html) inHead.outerHTML = html; }
 }
 
-/** The shops of the list the panel shows, by role, for the formats block ({roles, total}); null until the list loads. */
+/** The shops of the list the panel shows, for the formats block (tenants.js#shopListSummary); null until the list loads. */
 function shopRolesOf(v) {
   const t = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
   if (!t?.roster) return null;
-  const roles = {};
-  for (const item of t.roster.items || []) { const r = tenantRole(item); roles[r] = (roles[r] || 0) + 1; }
-  return {roles, total: (t.roster.items || []).length};
+  return shopListSummary(t.roster.items);
 }
 
 /** Replace only the visitors zone (the rest of the section stays as it is). */

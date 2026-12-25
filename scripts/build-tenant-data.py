@@ -15,10 +15,9 @@ A linked research dataset (role dataset_accepted_host_link, e.g. research.TH.fit
 the dataset's sheet of record accepted the branch as identical with and located in exactly one registry venue
 (accepted_identity_and_located_in), its public source still lists it, and the published release it comes from is
 pinned by commit and SHA-256 (scripts/link-dataset-tenants.py). It never changes venue cores or primary counts.
-Named-host research datasets (role dataset_source_named_host_listing: Sport, Apparel, Furniture, Pet, Massage & Spa,
-Salon & Barber, Nail) enter through named_gate: the dataset's official source names the host and its own sheet matched it to
-one registry venue by exact or reviewed unique alias (the standard of official_chain_exact_named_host_listing), the row is
-a current source listing, and the exported 02_STORES file is pinned by SHA-256 (scripts/link-research-tenants.py).
+Research datasets of fifteen industries (role dataset_source_named_host_listing) enter through named_gate: the dataset's
+official source lists the branch, its own sheet confirmed one registry venue for it, the row is a current source listing, and
+the exported outlet tab is pinned by SHA-256 (scripts/link-research-tenants.py).
 """
 import argparse
 import hashlib
@@ -44,21 +43,28 @@ LINKED_BASIS = 'research_sheet_accepted_identity_and_located_in_single_registry_
 LINKED_HOST_STATUS = 'accepted_identity_and_located_in'
 LINKED_DATASETS = {'research.TH.fitness'}
 LINKED_STATUSES = {'source_listed'}
-# Named-host research datasets (scripts/link-research-tenants.py): the dataset's official source names the host and its
-# own sheet matched that name to exactly one registry venue by exact or reviewed unique alias — the standard of
-# official_chain_exact_named_host_listing below. Vocabularies are the datasets' own; anything else stays out.
+# Research datasets (scripts/link-research-tenants.py): the dataset's official source lists the branch and its own sheet
+# confirmed exactly one registry venue for it. Vocabularies are the datasets' own; anything else stays out.
 NAMED_ROLE = 'dataset_source_named_host_listing'
 NAMED_BASIS = 'research_dataset_official_source_explicit_host_label_unique_registry_alias_no_far_point_conflict'
 NAMED_DATASETS = {'research.TH.sport', 'research.TH.apparel', 'research.TH.furniture', 'research.TH.pet',
                   'research.TH.massage_spa', 'research.TH.salon_barber', 'research.TH.nail',
-                  # candidate host links confirmed by scripts/review-candidate-hosts.py (owner, 4 Nov 2026 21:23)
-                  'research.TH.beauty', 'research.TH.beauty_clinic', 'research.TH.playground', 'research.TH.car_service'}
+                  'research.TH.beauty', 'research.TH.beauty_clinic', 'research.TH.playground', 'research.TH.car_service',
+                  'research.TH.cinema_theatre', 'research.TH.hobby', 'research.TH.gold', 'research.TH.bank'}
+# the result of scripts/review-candidate-hosts.py, written back to the sheets as their link status
 REVIEWED_HOST_STATUS = 'candidate_confirmed_by_citymeter_review'
 REVIEWED_JOIN_METHOD = 'official_label_unique_registry_name'
+# The sheet confirmed the registry id by its own link status; its method column still tells the older, automatic join.
+CONFIRMED_ID_METHOD = 'registry_id_confirmed_in_the_sheet'
 NAMED_HOST_STATUSES = {'named_host_evidence_not_field_verified', 'source_named_host_not_field_verified',
                        'named_host_exact_or_curated_alias', 'source_explicit_named_host', 'source_qualified_named_host_identity',
                        'unique_registry_name_with_source_host_context', 'matched_exact_host_context',
-                       'source_named_host_unique_canonical_alias', REVIEWED_HOST_STATUS}
+                       'source_named_host_unique_canonical_alias', REVIEWED_HOST_STATUS,
+                       'linked_primary_located_in_evidence', 'accepted_identity_and_located_in', 'source_supported_match',
+                       'source_qualified_primary_host_identity', 'source_qualified_dated_host_identity',
+                       'exact_host_primary_branch_evidence', 'exact_primary_consumer_host_unit',
+                       'exact_named_host_via_07_and_RETAIL_VENUE_LINKS', 'host_venue_linked', 'host_identity_verified_no_selected_point',
+                       'source_qualified_exact_named_hotel_retail_component', 'host_reference_checked'}
 NAMED_JOIN_METHODS = {'source_named_host_unique_registry_match', 'reviewed_named_host_and_full_address',
                       'source_exact_named_host_registry_alias', 'source_exact_named_existing_registry_host_context',
                       'source_named_host_exact_or_curated_alias', 'source_explicit_host_label_normalized_exact_unique',
@@ -66,10 +72,21 @@ NAMED_JOIN_METHODS = {'source_named_host_unique_registry_match', 'reviewed_named
                       'source_explicit_host_normalized_exact_existing_context',
                       'explicit_primary_host_label_plus_unique_registry_name_province_and_postcode_agreement',
                       'unique_registry_name_with_source_host_context', 'matched_exact_host_context',
-                      'source_named_host_unique_canonical_alias', REVIEWED_JOIN_METHOD}
+                      'source_named_host_unique_canonical_alias', REVIEWED_JOIN_METHOD, CONFIRMED_ID_METHOD}
 NAMED_STATUSES = {'source_listed', 'source_listed_current_operation_not_field_verified', 'source_listed_current_operation_unconfirmed',
                   'source_listed_not_field_verified', 'source_listed_current_operation_unverified', 'publisher_OPEN_current_operation_unverified',
-                  'source_listed_operation_unverified', 'publisher_listed_not_field_verified', 'source_listed_operation_not_field_verified'}
+                  'source_listed_operation_unverified', 'publisher_listed_not_field_verified', 'source_listed_operation_not_field_verified',
+                  # Bank: the bank's own locator, booking directory or website, or the Bank of Thailand's branch register
+                  'listed_on_official_locator_not_field_verified', 'listed_on_official_booking_directory_not_field_verified',
+                  'listed_on_official_directory_not_field_verified', 'listed_on_official_website_not_field_verified',
+                  'official_locator_and_bot_registry_listed_not_field_verified', 'registry_listed_not_field_verified',
+                  'official_locator_only_not_in_current_bot_registry_review', 'relocated_on_official_locator',
+                  # Cinema and theatre: what the operator's or the venue's own page showed on the check date
+                  'current_screening_observed', 'official_current_listing', 'official_current_facility', 'official_current_venue_listing',
+                  'current_official_active_branch_listed', 'official_current_venue_roster_and_2026_programme',
+                  'official_live_programme_2026_11_13', 'official_current_show_booking', 'official_current_show_and_booking_site',
+                  'official_current_contact_and_booking_site', 'official_current_programme', 'official_current_november_2026_programme',
+                  'official_current_screenings_2026_11_13', 'listed_no_current_screening_operation_unconfirmed'}
 MLA_AUTHORITIES = {
     'google_business_profile_listing_observed_by_mla',
     'third_party_branch_directory_observed_by_mla',
@@ -319,8 +336,13 @@ def clean_item(observation):
     return item
 
 
+# Pictures that show contact data (scripts/withheld-logos.json): the shop shows its name, whatever a manifest says.
+WITHHELD_LOGOS = frozenset(h for f in json.loads(Path(__file__).with_name('withheld-logos.json').read_text(encoding='utf-8'))['files']
+                           for h in f['sha256'])
+
+
 def verified_logo(record, root):
-    if not record:
+    if not record or record.get('sha256') in WITHHELD_LOGOS:
         return None
     file = record.get('file', '')
     if not isinstance(file, str) or not file.startswith('assets/tenant-logos/') or '..' in Path(file).parts:
