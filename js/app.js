@@ -79,7 +79,8 @@ import {formatDensity, rampLegendHTML} from './scales.js';
 import {cueSVG} from './cues.js';
 import {mirrorMapCredits} from './map-credits.js';
 import {lookLinks, lookTarget, lookBBox, streetViewView, createLookReader} from './look-around.js';
-import {renderLocale, renderLocalePriors, renderLocaleResidents, renderLocaleGlance, setLocaleShopList, mountLocaleChart, loadLocaleMeta, cachedLocaleMeta, loadLocaleFacts, cachedLocaleFacts, loadLocalePriors, cachedLocalePriors, cachedLocaleSignals, loadResidentsMeta, cachedResidentsMeta, loadResidents, cachedResidents, loadCompare, cachedCompare, setLocaleOption, localeOptions, inLocaleSet, km, loadResidentsMapMeta, cachedResidentsMapMeta, loadResidentsMap, cachedResidentsMap, renderLocaleVisitors, loadVisitorsMeta, cachedVisitorsMeta, loadVisitors, cachedVisitors, renderLocaleWork, loadWorkMeta, cachedWorkMeta, loadWork, cachedWork, loadCrossingMeta, loadCrossing, setAdminUnits} from './venue-locale.js';
+import {PROVINCE_FIGURES_FILE, validProvinceFigures, provinceFiguresHTML} from './province-context.js';
+import {renderLocale, renderLocalePriors, renderLocaleResidents, renderLocaleGlance, setLocaleShopList, mountLocaleChart, loadLocaleMeta, cachedLocaleMeta, loadLocaleFacts, cachedLocaleFacts, loadLocalePriors, cachedLocalePriors, cachedLocaleSignals, loadResidentsMeta, cachedResidentsMeta, loadResidents, cachedResidents, loadCompare, cachedCompare, setLocaleOption, localeOptions, inLocaleSet, km, loadResidentsMapMeta, cachedResidentsMapMeta, loadResidentsMap, cachedResidentsMap, renderLocaleVisitors, loadVisitorsMeta, cachedVisitorsMeta, loadVisitors, cachedVisitors, renderLocaleWork, loadWorkMeta, cachedWorkMeta, loadWork, cachedWork, loadCrossingMeta, loadCrossing, setAdminUnits, adminURL} from './venue-locale.js';
 import {registerLocaleDictionary, registerLocaleNames, registerLocaleSignalNames} from './venue-locale-i18n.js';
 
 const $ = id => document.getElementById(id);
@@ -398,6 +399,35 @@ function openedName(at, lang = LANG) {
  * (0.23.0 · VP-04) A centre's panel ends with how its district has changed, as a district's view does (owner 2026-12-25
  * 09:27: the larger area is the context of the smaller, 3 > 2 > 1). Only a located centre with a district; redrawn alone.
  */
+/**
+ * (0.24.0 · VP-02) «จังหวัดนี้เทียบ 77 จังหวัด»: the province's figures against the 77 provinces from Administrative Area
+ * (js/province-context.js, the same file in Commercial District). Read once by URL, as the area trends; a site without
+ * Administrative Area shows no block. In a centre's panel the block is drawn alone when the file arrives.
+ */
+function provinceBlock(code) {
+  if (!code || code === 'TH') return '';
+  const s = state.pfig || (state.pfig = {doc: null, state: 'idle'});
+  if (s.state === 'idle') {
+    s.state = 'loading';
+    fetchJSON(PROVINCE_FIGURES_FILE, {timeout: 60000})
+      .then(doc => { if (!validProvinceFigures(doc)) throw new Error('Invalid province figures'); s.doc = doc; s.state = 'ready'; })
+      .catch(e => { s.state = 'error'; console.warn('province figures', e); })
+      .finally(() => { if (state.data) refreshProvinceBlock(); });
+  }
+  if (!s.doc) return '';
+  const p = provinceByCode(code);
+  const name = LANG === 'en' ? p?.en || code : code === 'BKK' ? p?.th || code : `จังหวัด${p?.th || code}`;
+  return provinceFiguresHTML(s.doc, code, {lang: LANG, name, href: adminURL(code)});
+}
+function refreshProvinceBlock() {
+  if (state.panel.mode !== 'venue') { renderPanel(); return; }
+  const v = currentVenue();
+  const html = v?.located ? provinceBlock(v.provinceCode) : '';
+  const old = document.getElementById('pf-block');
+  if (old) { old.outerHTML = html; return; }
+  const ctx = document.getElementById('ctx-trend');
+  if (ctx && html) ctx.insertAdjacentHTML('beforebegin', html);
+}
 function venueAt(v) { return v?.located && v.provinceCode && v.districtCode ? `${v.provinceCode}/D/${v.districtCode}` : ''; }
 function venueContextHTML(v) { const at = venueAt(v); return at ? contextHTML(at) : ''; }
 function refreshContext() {
@@ -442,7 +472,7 @@ function renderPanel() {
     const rank = ranked.findIndex(a => a.id === d.code) + 1;
     const profile = buildDistrictProfile({area, rows: state.baseRows, rank, of: ranked.length, ...statusRows({district: d.code, province: ''})});
     html = renderDistrict(profile, {asOf, shops: shopMeta()}) + openedSection(openedState(), `${d.province}/D/${d.code}`, {nameOf: openedName, lang: LANG})
-      + contextHTML(`${d.province}/D/${d.code}`);
+      + provinceBlock(d.province) + contextHTML(`${d.province}/D/${d.code}`);
     cardHtml = mapCardDistrict(profile); cardLabel = 'เขตที่เลือก';
   } else if (mode === 'venue') {
     const v = currentVenue();
@@ -451,7 +481,7 @@ function renderPanel() {
     const tenants = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
     const peers = state.tenantIndex ? comparePeers(state.tenantIndex, v, state.byId) : null;
     html = renderVenue(profile, {asOf, shops: shopMeta(), buildings: venueHostFeatures(), pinState: state.pinBuildings?.stateOf(v?.id), detailError: state.detailError, tenants, peers, site: state.sites.get(v?.id) || null, model: state.models?.entry(v?.id) || null, transit: state.stationMeta,
-      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v) + venueContextHTML(v);
+      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v) + (v?.located ? provinceBlock(v.provinceCode) : '') + venueContextHTML(v);
     ensurePlaces(v);
     cardHtml = mapCardVenue(profile, {tenants}); cardLabel = 'สถานที่ที่เลือก';
   } else if (mode === 'pending') {
@@ -483,7 +513,7 @@ function renderPanel() {
     const provinces = (state.provinceModel?.provinces || []).filter(p => p.count > 0).sort((a, b) => b.count - a.count);
     html = renderOverview({insight, model, focusMode: focusMode(), readCode: f.province || (focusMode() === 'none' ? '' : readCode), national: !f.province, subject: subjectWord(), asOf, provinces, shops: shopMeta(), transit: state.stationMeta,
       others: otherTypes(f, f.province || (focusMode() === 'none' ? '' : readCode))});
-    html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG}) + contextHTML(f.province || 'TH');
+    html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG}) + provinceBlock(f.province) + contextHTML(f.province || 'TH');
     cardHtml = mapCardAha(insight, {mode: focusMode(), subject: subjectWord()});
   }
   disposeLocaleChart();

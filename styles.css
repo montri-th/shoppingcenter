@@ -1157,3 +1157,28 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
 .alike-gaps .peer-role { font-size: 12px; }
 .alike-gaps .brand-pill { min-height: 44px; }
 
+
+/* (0.24.0 · VP-02) «จังหวัดนี้เทียบ 77 จังหวัด» — js/province-context.js; the same rules in Commercial District */
+.pf-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.pf-lead-label { flex-basis: 100%; font-size: 12px; line-height: 1.4; color: var(--text-metadata); }
+.pf-chip { display: inline-block; max-width: 100%; padding: 3px 9px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--surface-alt); color: var(--text-primary); font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.pf-group { border-top: 1px solid var(--border-default); }
+.pf-group > summary { min-height: 44px; padding: 12px 0; cursor: pointer; line-height: 20px; }
+.pf-group-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-right: 6px; }
+.pf-group > summary .hint { font-size: 12px; }
+.pf-list { list-style: none; margin: 0; padding: 0 0 12px; display: grid; gap: 10px; }
+.pf-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; min-width: 0; }
+.pf-label { font-size: 13px; line-height: 1.4; color: var(--text-secondary); min-width: 0; overflow-wrap: anywhere; }
+.pf-period { display: block; font-size: 12px; color: var(--text-metadata); }
+.pf-value { font-size: 13.5px; color: var(--text-primary); text-align: right; }
+.pf-num { white-space: nowrap; }
+.pf-rank { font-size: 12px; color: var(--text-metadata); }
+.pf-track { position: relative; width: 96px; height: 6px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border-default); align-self: center; justify-self: end; }
+.pf-track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--text-primary); }
+.pf-row.is-empty .pf-value { color: var(--text-metadata); }
+.pf-method { border-top: 1px solid var(--border-default); font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.pf-method > summary { min-height: 44px; padding: 12px 0; cursor: pointer; line-height: 20px; }
+.pf-method p, .pf-method ul { margin: 6px 0; }
+.pf-method ul { padding-left: 18px; }
+.pf-method li { margin: 4px 0; overflow-wrap: anywhere; }
+.pf-foot { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-metadata); }
