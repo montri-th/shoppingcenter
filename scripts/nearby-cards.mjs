@@ -10,7 +10,10 @@
  * `peerRules`: what the district holds fewer or more of than the districts most like it, from Administrative Area's market
  * packs (data/market, `citymeter-market/1`). `incomeRules`: where the province's average household income has gone since the
  * first survey round it holds. `floodRules`: the years satellites saw flooding over an area (both read from Administrative
- * Area's files; since Shopping Center 0.26.0, Commercial District 0.20.0 and Administrative Area 0.14.0).
+ * Area's files; since Shopping Center 0.26.0, Commercial District 0.20.0 and Administrative Area 0.15.0). Since Shopping Center
+ * 0.27.0, Commercial District 0.21.0 and Administrative Area 0.17.0: `tightRules`, household spending against income;
+ * `accessRules`, how much of the 3 km circle can drive to the place (CityMETER Road Accessibility); `livingRules`, how close
+ * together the people of an area live (CityMETER Resident, Administrative Area only).
  */
 export const NEARBY_SCHEMA = 'citymeter-nearby-proxies/1';
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -61,10 +64,10 @@ export function nearbyRules(doc, {label, words}) {
       when: {th: `ยอดนับตั้งแต่ ${num(R.high)} คันต่อวัน (ชั้นสูงสุดของ CityMETER Road) ${W.reach.road.th} · ไม่เกิน ${MAX_ROADS} สาย · ไม่ใช้ค่าประมาณ`, en: `a count of ${num(R.high)} vehicles a day or more (CityMETER Road’s top level) ${W.reach.road.en}; ${MAX_ROADS} roads at most; estimates are never used`},
       next: {th: 'รถที่ผ่านไม่ใช่ลูกค้า ตรวจฝั่งขาเข้าและขาออก จุดกลับรถ ทางเข้า และรถที่ใช้ทางหลักหรือทางยกระดับโดยไม่แวะ', en: 'Passing vehicles are not customers: check the inbound and outbound sides, the U-turns, the access, and the traffic that stays on a main or elevated carriageway'}},
     'junction-high': {id: 'junction-high', lens: 'opportunity', state: 'observed', args: ['list'],
-      th: `แยกที่ กทม. นับรถช่วง 07.00–19.00 น. ได้ตั้งแต่ ${num(R.high)} คัน ${W.reach.junction.th}: {0}`, en: `Junctions where Bangkok counted ${num(R.high)} vehicles or more from 07:00 to 19:00, ${W.reach.junction.en}: {0}`,
-      basis: {th: `สำนักการจราจรและขนส่ง กรุงเทพมหานคร สำรวจแยกละหนึ่งวัน ${dayTh(R.junctions.from)} ถึง ${dayTh(R.junctions.to)} ผ่าน CityMETER Road · รวมทุกทิศ ไม่นับจักรยานยนต์ · ${W.basis.th}`, en: `Traffic and Transportation Department, Bangkok, one survey day a junction, ${dayEn(R.junctions.from)} to ${dayEn(R.junctions.to)}, through CityMETER Road; every approach, motorcycles not counted; ${W.basis.en}`},
-      when: {th: `ยอด 12 ชั่วโมงตั้งแต่ ${num(R.high)} คัน ${W.reach.junction.th} · มีข้อมูลเพียง ${num(R.junctions.located)} แยก การไม่พบจึงไม่ได้แปลว่ารถน้อย`, en: `a 12-hour count of ${num(R.high)} or more ${W.reach.junction.en}; only ${num(R.junctions.located)} junctions were surveyed, so finding none does not mean light traffic`},
-      next: {th: 'เป็นยอดหนึ่งวันสำรวจของทั้งแยก ไม่ใช่ของถนนหน้าอาคาร ตรวจทิศที่ผ่านและช่วงเวลาที่รถหนาแน่น', en: 'One survey day of the whole junction, not of the road in front: check the direction and the hours'}},
+      th: `จุดที่ กทม. นับรถช่วง 07.00–19.00 น. ได้ตั้งแต่ ${num(R.high)} คัน ${W.reach.junction.th}: {0}`, en: `Places where Bangkok counted ${num(R.high)} vehicles or more from 07:00 to 19:00, ${W.reach.junction.en}: {0}`,
+      basis: {th: `สำนักการจราจรและขนส่ง กรุงเทพมหานคร สำรวจจุดละหนึ่งวัน ใช้ครั้งล่าสุดของแต่ละจุด ${dayTh(R.junctions.from)} ถึง ${dayTh(R.junctions.to)} ผ่าน CityMETER Road ${dayTh(R.junctions.built)} · รวมทุกทิศที่เข้าจุดนับ ไม่นับจักรยานยนต์ · ${W.basis.th}`, en: `Traffic and Transportation Department, Bangkok, one survey day a place, the latest of each, ${dayEn(R.junctions.from)} to ${dayEn(R.junctions.to)}, through CityMETER Road, ${dayEn(R.junctions.built)}; every approach added, motorcycles not counted; ${W.basis.en}`},
+      when: {th: `ยอด 12 ชั่วโมงตั้งแต่ ${num(R.high)} คัน ${W.reach.junction.th} · มี ${num(R.junctions.located)} จุดในกรุงเทพมหานครที่สำรวจตั้งแต่ปี 2566 การไม่พบจึงไม่ได้แปลว่ารถน้อย`, en: `a 12-hour count of ${num(R.high)} or more ${W.reach.junction.en}; ${num(R.junctions.located)} places in Bangkok were surveyed since 2023, so finding none does not mean little traffic`},
+      next: {th: 'เป็นยอดหนึ่งวันสำรวจของทั้งจุด ไม่ใช่ของถนนหน้าอาคาร ตรวจทิศที่ผ่านและช่วงเวลาที่รถหนาแน่น', en: 'One survey day of the whole place, not of the road in front: check the direction and the hours'}},
     'road-up': {id: 'road-up', lens: 'opportunity', state: 'derived', args: ['label', 'pct', 'int', 'int', 'label'], ...trafficText(true), basis: trafficBasis, when: trafficWhen(true),
       next: {th: 'ตรวจว่ารถเพิ่มเพราะพื้นที่โตหรือเพราะรถย้ายมาจากถนนอื่น', en: 'Check whether the area grew or traffic moved here from another road'}},
     'road-soon': {id: 'road-soon', lens: 'opportunity', state: 'observed', args: ['label', 'label', 'label'],
@@ -105,6 +108,8 @@ export function nearbyRules(doc, {label, words}) {
   // the face of a card says the road, its basis the section the count stands for
   const roadWords = i => { const x = doc.roads[i]; return x.a === 'doh' ? [`ทล.${Number(x.r)}`, `Highway ${Number(x.r)}`] : [`ทช. ${x.r}`, `rural road ${String(x.r).replace(/^\D+/, '')}`]; };
   const roadName = i => label(`rd:${doc.roads[i].r}`, ...roadWords(i));
+  // a survey's own name: “แยกปทุมวัน”, but “หน้าตลาด…”, “ปากซอย…” and “สะพาน…” stay as the city writes them
+  const pointName = n => { const t = dash(String(n).replace(/\s+/g, ' ')); return /^(ปาก|หน้า|ถนน|ซอย|จุด|วงเวียน|สะพาน|อนุสาวรีย์|แยก|สามแยก|ห้าแยก|อุโมงค์|ทาง)/.test(t) ? t : `แยก${t}`; };
   const sectionWords = i => { const x = doc.roads[i], [th, en] = roadWords(i); return x.a === 'doh' ? [`${th} ${dash(x.n)}`, `${en} section ${x.s}`] : [`${th} ทั้งสาย`, `${en}, the whole road`]; };
   const sectionsOf = is => { const w = is.map(sectionWords); return label(`rx:${is.map(i => `${doc.roads[i].r}/${doc.roads[i].s}`).join('+')}`, w.map(x => x[0]).join(' · '), w.map(x => x[1]).join(' · ')); };
   const withUnit = (key, th, en) => { label.unit(key, th, en); return key; };
@@ -120,7 +125,7 @@ export function nearbyRules(doc, {label, words}) {
     const high = (p.r || []).filter(([i]) => doc.roads[i].v >= R.high).slice(0, MAX_ROADS);
     if (high.length) out.push(['road-high', high.map(([i]) => [roadName(i), doc.roads[i].v]), sectionsOf(high.map(([i]) => i))]);
     const junctions = (p.j || []).filter(([i]) => doc.junctions[i].v >= R.high);
-    if (junctions.length) out.push(['junction-high', junctions.map(([i]) => { const j = doc.junctions[i]; return [withUnit(label(`jn:${j.n}`, `แยก${dash(j.n)}`, null), 'คัน', 'vehicles'), j.v]; })]);
+    if (junctions.length) out.push(['junction-high', junctions.map(([i]) => { const j = doc.junctions[i]; return [withUnit(label(`jn:${j.n}/${j.d.slice(0, 7)}`, `${pointName(j.n)} (${dayTh(j.d.slice(0, 7))})`, null), 'คัน', 'vehicles'), j.v]; })]);
     const moved = (p.r || []).map(([i]) => ({i, x: doc.roads[i]})).find(({x}) => x.a === 'doh' && x.b && x.v >= R.busy);
     if (moved) {
       const [from, to] = moved.x.b, ratio = to / from;
@@ -310,6 +315,118 @@ export function incomeRules(doc, {label}) {
     return [];
   };
   return {rules, cardsOf, source: {retrievedAt: doc.source.retrievedAt, sha256: doc.source.sha256}};
+}
+
+/**
+ * `income` and `spending` are Administrative Area's data/trend/household-income.json and household-spending.json: the same survey,
+ * the same rounds. A province whose households spend the largest share of what they earn (the first tenth of the provinces, latest
+ * round) has little left for what people can do without: an obstacle, never a sign of spending power.
+ */
+export function tightRules(income, spending) {
+  for (const [doc, id] of [[income, 'household-income'], [spending, 'household-spending']]) if (doc?.schema !== 'citymeter-trend/1' || doc.measure?.id !== id) throw new Error(`${id}: schema`);
+  const last = doc => code => doc.areas[code]?.at(-1), inc = last(income), out = last(spending), round = inc('TH')[0];
+  if (out('TH')[0] !== round) throw new Error('household spending: another round than income');
+  const share = code => 100 * out(code)[1] / inc(code)[1], codes = Object.keys(income.areas).filter(c => c !== 'TH'), nation = Math.round(share('TH')), read = income.source.retrievedAt.slice(0, 10);
+  const rankOf = code => 1 + codes.filter(c => share(c) > share(code)).length;
+  const rules = {
+    tight: {id: 'tight', lens: 'obstacle', state: 'derived', args: ['label', 'pct0', 'int', 'int', 'int'],
+      th: `ครัวเรือนใน{0}ใช้จ่าย {1} ของรายได้ ({2} จาก {3} บาทต่อเดือน) สูงเป็นอันดับ {4} จาก ${codes.length} จังหวัด`, en: `Households in {0} spend {1} of their income ({2} of {3} baht a month), rank {4} of the ${codes.length} provinces`,
+      basis: {th: `การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำนักงานสถิติแห่งชาติ ปี ${Number(round) + 543} (อ่าน ${dayTh(read)}) · รายจ่ายเฉลี่ยเทียบรายได้เฉลี่ยของครัวเรือน ค่าประมาณจากการสำรวจ · ขอบเขต: {0}`,
+        en: `Household Socio-Economic Survey, National Statistical Office, ${round} (read ${dayEn(read)}): average spending against average income, survey estimates; boundary: {0}`},
+      when: {th: `รายจ่ายเทียบรายได้อยู่ใน 10% แรกของ ${codes.length} จังหวัด (ทั้งประเทศ ${nation}%)`, en: `spending against income in the first tenth of the ${codes.length} provinces (${nation}% in the whole country)`},
+      next: {th: 'ครัวเรือนเหลือเงินน้อย สินค้าที่ไม่จำเป็นอาจอ่อนไหวต่อราคา ตรวจขนาดแพ็ก ราคาเริ่มต้น และเงื่อนไขผ่อนของคู่แข่ง · เป็นค่าเฉลี่ยของจังหวัด ไม่ใช่เงินออมหรือหนี้ของลูกค้าร้านใด', en: 'Households have little left, so what they can do without may be sensitive to price: check pack sizes, entry prices and the instalments competitors offer; an average of the province, not the savings or debts of a shop’s customers'}},
+  };
+  const cardsOf = (code, name) => (inc(code) && out(code) && rankOf(code) / codes.length <= 0.1 ? [['tight', name, Math.round(share(code)), out(code)[1], inc(code)[1], rankOf(code)]] : []);
+  return {rules, cardsOf, source: {retrievedAt: spending.source.retrievedAt, sha256: spending.source.sha256}};
+}
+
+/** Mid-rank percentile of `v` in a sorted list, one decimal. */
+const levelIn = (v, list) => round1((100 * (list.filter(x => x < v).length + list.filter(x => x === v).length / 2)) / list.length);
+const ONEWAY_POINTS = 10, MIN_GROUP = 20;
+/**
+ * How much of the 3 km circle round a place can drive to it in 3 km or less (CityMETER Road Accessibility, a model of distance
+ * on OpenStreetMap roads). A circle drawn on a map is wider than what cars reach: a perfect grid of streets gives about 64 %.
+ *   head      {release, asOf, attribution} of data/nearby-proxies.json#access
+ *   rows      [[id, [share, share if every street were two-way or null]], …] of the places compared
+ *   groupOf   id → the key of the group a place is compared in (its own kind); groups: key → {th, en} its noun, with a number
+ *   words     {point: true} for a place read at one point (a centre), false for the middle of an area's places with a road;
+ *             boundary {th, en} of the basis
+ * A share of 0 says the source has no way for cars to come (an island, a walking street): a sentence of the demo, never a card.
+ */
+export function accessRules(head, rows, {label, groupOf = () => '', groups, words}) {
+  if (!head?.release || !/OpenStreetMap/.test(head.attribution || '')) throw new Error('road accessibility: no release, or no attribution');
+  const by = new Map(), value = new Map(rows);
+  for (const [id, v] of rows) { if (!(v?.[0] > 0)) continue; const g = groupOf(id); if (!by.has(g)) by.set(g, {share: [], cut: []}); by.get(g).share.push(v[0]); if (v[1] != null) by.get(g).cut.push(v[1] - v[0]); }
+  const num = n => Number(n).toLocaleString('en-US'), {point} = words;
+  const basis = {
+    th: `CityMETER Road Accessibility รุ่น ${head.release} · ถนนจาก OpenStreetMap ณ ${dayTh(head.asOf)} (${head.attribution}, ODbL) · แบบจำลองระยะขับตามทิศเดินรถ ไม่ใช่เวลาเดินทาง ถนนที่ตัดเป็นตารางสมบูรณ์ได้ราว 64% · ${words.boundary.th}`,
+    en: `CityMETER Road Accessibility, release ${head.release}; roads of OpenStreetMap on ${dayEn(head.asOf)} (${head.attribution}, ODbL); a model of driving distance in the directions the source states, not of travel time; a perfect grid of streets gives about 64%; ${words.boundary.en}`};
+  const how = point
+    ? {th: '{1} ของจุดที่มีถนนที่ขับมาถึง{0}ได้โดยไม่เกิน 3 กม.', en: '{1} of the places with a road within 3 km can drive to {0} in 3 km or less'}
+    : {th: '{1} ของจุดที่มีถนนที่ขับมาถึงได้โดยไม่เกิน 3 กม.', en: 'a typical place in {0} can be driven to in 3 km or less from {1} of the places with a road within 3 km'};
+  const round = point ? 'ในวง 3 กม.' : 'ในวง 3 กม. รอบจุดทั่วไปใน{0}';
+  const when = {
+    th: top => `สัดส่วนอยู่ในหนึ่งในห้า${top ? 'บนสุด' : 'ล่างสุด'}ของ {2}`, en: top => `the share is in the ${top ? 'top' : 'bottom'} fifth of the {2}`};
+  const args = ['label', 'pct0', 'label'];
+  const rules = {
+    'drive-high': {id: 'drive-high', lens: 'opportunity', state: 'modelled', args,
+      th: `รถเข้าถึงได้จากรอบด้าน: ${round} มี ${how.th} · อยู่ในหนึ่งในห้าบนสุดของ {2}`, en: `Cars can come from all round: ${how.en} · in the top fifth of the {2}`, basis, when: {th: when.th(true), en: when.en(true)},
+      next: {th: 'ระยะขับสั้นไม่ได้แปลว่าถึงเร็ว ตรวจรถติด ที่จอดรถ และทางเข้าออกจริง', en: 'A short drive is not a quick one: check the traffic, the parking and the real ways in and out'}},
+    'drive-low': {id: 'drive-low', lens: 'obstacle', state: 'modelled', args,
+      th: `รถต้องอ้อมกว่าจะมาถึง: ${round} มีเพียง ${how.th} · อยู่ในหนึ่งในห้าล่างสุดของ {2}`, en: `Cars have to go round: ${point ? 'only ' : ''}${how.en} · in the bottom fifth of the {2}`, basis, when: {th: when.th(false), en: when.en(false)},
+      next: {th: 'วงกลมบนแผนที่กว้างกว่าพื้นที่ที่รถมาถึงได้จริง ตรวจสะพาน จุดกลับรถ ทางเข้าจากถนนรอง และทางลัดที่แผนที่ยังไม่มี ก่อนใช้รัศมีนับลูกค้า', en: 'The circle on the map is wider than what cars reach: check the bridges, the U-turns, the ways in from side streets and short cuts the map does not have, before counting customers by radius'}},
+    'one-way': {id: 'one-way', lens: 'obstacle', state: 'modelled', args: ['label', 'pct0', 'pct0', 'label'],
+      th: `ถนนเดินรถทางเดียวและเกาะกลางทำให้รถอ้อม: ${point ? 'ขับมาถึง{0}ได้' : 'จุดทั่วไปใน{0}มีรถขับมาถึงได้จาก'} {1} ของวง 3 กม. ถ้ารถสวนได้ทุกเส้นจะเป็น {2} · ผลอยู่ในหนึ่งในห้าบนสุดของ {3}`,
+      en: `One-way streets and medians send cars round: {1} of the 3 km circle can drive to ${point ? '{0}' : 'a typical place in {0}'}; with every street two-way it would be {2} · an effect in the top fifth of the {3}`, basis,
+      when: {th: `ส่วนที่หายไปอยู่ในหนึ่งในห้าบนสุดของ {3} และตั้งแต่ ${ONEWAY_POINTS} จุดร้อยละ`, en: `the share lost is in the top fifth of the {3} and ${ONEWAY_POINTS} points or more`},
+      next: {th: 'ตรวจจุดกลับรถที่ใกล้ที่สุดของแต่ละฝั่ง ลูกค้าขาเข้าและขาออกอยู่คนละฝั่งของถนน และป้ายบอกทางล่วงหน้า', en: 'Check the nearest U-turn on each side, which side the inbound and outbound customers drive on, and signs that tell them early'}},
+  };
+  const cohort = (g, n) => label(`dg:${g || 'all'}`, `${num(n)} ${groups(g).th}`, `${num(n)} ${groups(g).en}`);
+  const cardsAt = (id, name) => {
+    const v = value.get(id), g = groupOf(id), set = by.get(g), out = [];
+    if (!(v?.[0] > 0) || !set || set.share.length < MIN_GROUP) return out;
+    const p = levelIn(v[0], set.share), all = cohort(g, set.share.length);
+    if (p >= HIGH) out.push(['drive-high', name, v[0], all]);
+    if (p < LOW) out.push(['drive-low', name, v[0], all]);
+    if (v[1] != null && v[1] - v[0] >= ONEWAY_POINTS && levelIn(v[1] - v[0], set.cut) >= HIGH) out.push(['one-way', name, v[0], v[1], all]);
+    return out;
+  };
+  return {rules, cardsAt, source: {release: head.release, asOf: head.asOf}};
+}
+
+/**
+ * How close together the registered people of an area live: half of them on the least land that holds half (CityMETER Resident,
+ * data/areas.json and data/subdistricts.json: people counted by the register, their places inside a subdistrict modelled).
+ *   rows  [[at, {people, halfKm2}], …]; groupOf and groups as in `accessRules`.
+ */
+export function livingRules(head, rows, {label, groupOf, groups}) {
+  const dense = r => r.people / 2 / r.halfKm2, by = new Map(), value = new Map(rows.filter(([, r]) => r.people > 0 && r.halfKm2 > 0));
+  for (const [at, r] of value) { const g = groupOf(at); if (!by.has(g)) by.set(g, []); by.get(g).push(dense(r)); }
+  const num = n => Number(n).toLocaleString('en-US');
+  const basis = {
+    th: `CityMETER Resident รุ่น ${head.release} · คนในทะเบียนราษฎร กรมการปกครอง ${dayTh(head.asOf)} แบ่งลงอาคารที่น่าจะเป็นบ้าน (แบบจำลอง) · ขอบเขต: {0} · คนในทะเบียน ไม่ใช่คนที่อยู่จริงทุกคน`,
+    en: `CityMETER Resident, release ${head.release}; people of the civil register, Department of Provincial Administration, ${dayEn(head.asOf)}, shared over the buildings that should be homes (a model); boundary: {0}; registered people, not everyone living there`};
+  const args = ['label', 'int', 'label', 'label'];
+  const rules = {
+    'live-tight': {id: 'live-tight', lens: 'opportunity', state: 'modelled', args,
+      th: 'คนอยู่ใกล้กัน: ครึ่งหนึ่งของคนในทะเบียนของ{0} ({1} คน) อยู่บนพื้นที่ราว {2} ตร.กม. · หนาแน่นในหนึ่งในห้าบนสุดของ {3}', en: 'People live close together: half of the registered people of {0} ({1}) live on about {2} km² · density in the top fifth of the {3}', basis,
+      when: {th: 'คนต่อตารางกิโลเมตรบนพื้นที่เล็กที่สุดที่มีคนครึ่งหนึ่ง อยู่ในหนึ่งในห้าบนสุดของ {3}', en: 'people per square kilometre on the least land that holds half of them, in the top fifth of the {3}'},
+      next: {th: 'สาขาเดียวหรือรัศมีส่งสั้น ๆ อาจครอบคลุมคนจำนวนมาก ดูตำแหน่งที่คนรวมอยู่ใน CityMETER Resident', en: 'One branch or a short delivery radius may cover many people: see where they live in CityMETER Resident'}},
+    'live-spread': {id: 'live-spread', lens: 'obstacle', state: 'modelled', args,
+      th: 'คนอยู่กระจาย: ครึ่งหนึ่งของคนในทะเบียนของ{0} ({1} คน) อยู่บนพื้นที่ราว {2} ตร.กม. · หนาแน่นในหนึ่งในห้าล่างสุดของ {3}', en: 'People live spread out: half of the registered people of {0} ({1}) live on about {2} km² · density in the bottom fifth of the {3}', basis,
+      when: {th: 'คนต่อตารางกิโลเมตรบนพื้นที่เล็กที่สุดที่มีคนครึ่งหนึ่ง อยู่ในหนึ่งในห้าล่างสุดของ {3}', en: 'people per square kilometre on the least land that holds half of them, in the bottom fifth of the {3}'},
+      next: {th: 'สาขาเดียวเข้าถึงคนส่วนใหญ่ได้ยาก ดูจุดที่คนมารวมกันอยู่แล้ว เช่น ตลาด ที่ว่าการอำเภอ และถนนสายหลัก', en: 'One branch reaches few of them: look at where people already meet, such as markets, the district office and the main road'}},
+  };
+  const km2 = v => { const s = v >= 100 ? num(Math.round(v)) : round1(v).toFixed(1); return label(`km:${s}`, s, s); };
+  const cardsOf = (at, name) => {
+    const r = value.get(at), g = groupOf(at), set = by.get(g);
+    if (!r || set.length < MIN_GROUP) return [];
+    const p = levelIn(dense(r), set);
+    if (p < HIGH && p >= LOW) return [];
+    const k = 10 ** Math.max(0, Math.floor(Math.log10(r.people / 2)) - 2);
+    return [[p >= HIGH ? 'live-tight' : 'live-spread', name, Math.round(r.people / 2 / k) * k, km2(r.halfKm2), label(`lg:${g}`, `${num(set.length)} ${groups(g).th}`, `${num(set.length)} ${groups(g).en}`)]];
+  };
+  return {rules, cardsOf};
 }
 
 export const FLOOD_SCHEMA = 'citymeter-flood-history/1';

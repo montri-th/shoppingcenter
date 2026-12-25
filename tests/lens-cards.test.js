@@ -102,6 +102,9 @@ test('the fixed rule holds on every card', () => {
       if (k === 'flood-seen') assert.ok((b >= 5 || c[4] >= 25) && b <= 14, `${id}: ${k}`);
       if (k === 'inc-up') assert.ok(c[5] > c[3] && c[5] > 1.02 * c[4], `${id}: ${k}`);
       if (k === 'inc-down') assert.ok(c[5] < 0.98 * c[3] && c[5] < 0.98 * c[4], `${id}: ${k}`);
+      if (k === 'tight') assert.ok(c[2] === Math.round(100 * c[3] / c[4]) && c[5] >= 1 && c[5] <= 7, `${id}: ${k}`);
+      if (k === 'drive-high' || k === 'drive-low') assert.ok(c[2] > 0 && c[2] <= 100, `${id}: ${k}`);
+      if (k === 'one-way') assert.ok(c[3] - c[2] >= 10 && c[3] <= 100, `${id}: ${k}`);
       if (k.startsWith('hist-') || k.startsWith('dist-')) {
         assert.ok(b > 2, `${id}: ${k} within the flat band`);
         const [from, to] = k.startsWith('hist-') ? [c[4], c[5]] : [c[4], c[5]];
@@ -136,7 +139,7 @@ test('what the sibling demos say near a centre: named commits, real joins, and o
   for (const [k, s] of Object.entries(near.sources)) {
     assert.match(s.commit, /^[0-9a-f]{40}$/, k);
     assert.match(s.sha256, /^[0-9a-f]{64}$/, k);
-    assert.match(s.repo, /^montri-th\/(road|transit|landexpropriation|company)$/, k);
+    assert.match(s.repo, /^montri-th\/(road|transit|landexpropriation|company|roadaccessibility)$/, k);
   }
   const venues = Object.fromEntries(JSON.parse(read('data/venues.json')).rows.map(r => [r.id, r]));
   // a count names its road by record id: Future Park stands on Phahonyothin (Highway 1), Mega Bangna on Bang Na–Trat (34)
@@ -161,10 +164,15 @@ test('what the sibling demos say near a centre: named commits, real joins, and o
   assert.match(rules['price-high'].next.th, /ไม่ใช่รายได้ของคน/);
   assert.match(rules['flood-seen'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);
   assert.match(rules['peers-few'].when.th, /ทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน/);
+  // spending close to income is an obstacle, never spending power
+  assert.equal(rules.tight.lens, 'obstacle');
+  assert.match(rules.tight.next.th, /ไม่ใช่เงินออมหรือหนี้ของลูกค้าร้านใด/);
 });
 
-test('flooding and household income are Administrative Area’s own figures of the area that holds the center', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
-  const flood = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/context/flood.json'), 'utf8')), income = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/trend/household-income.json'), 'utf8')).areas;
+test('flooding, household income and spending are Administrative Area’s own figures of the area that holds the center', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
+  const flood = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/context/flood.json'), 'utf8')), income = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/trend/household-income.json'), 'utf8')).areas, spending = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/trend/household-spending.json'), 'utf8')).areas;
+  // spending against income of the latest round, the provinces that spend the largest share first
+  const share = c => spending[c].at(-1)[1] / income[c].at(-1)[1], tightest = Object.keys(income).filter(c => c !== 'TH').sort((a, b) => share(b) - share(a)).slice(0, 7);
   const admin = JSON.parse(read('data/admin-units.json')), rows = Object.fromEntries(JSON.parse(read('data/venues.json')).rows.map(r => [r.id, r]));
   const reads = at => { const v = flood.areas[at]; if (!v) return null; const n = v.filter(x => x != null && x >= 100).length, worst = Math.max(...v.map(x => x ?? -1)); return n >= 5 || worst >= 2500 ? [n, Math.round(worst / 100)] : null; };
   let wet = 0, own = 0;
@@ -175,13 +183,39 @@ test('flooding and household income are Administrative Area’s own figures of t
     if (card) { assert.deepEqual([card[2], card[4]], first, id); wet++; if (reads(areas[0])) own++; }
     const inc = list.find(c => c[0].startsWith('inc-'));
     if (inc) assert.deepEqual(inc.slice(3), ['2017', '2023', '2025'].map(y => income[row.provinceCode].find(p => p[0] === y)[1]), id);
+    const tight = list.find(c => c[0] === 'tight');
+    assert.equal(Boolean(tight), tightest.includes(row.provinceCode), `${id}: spending against income`);
+    if (tight) assert.deepEqual(tight.slice(3), [spending[row.provinceCode].at(-1)[1], income[row.provinceCode].at(-1)[1], 1 + tightest.indexOf(row.provinceCode)], id);
   }
   assert.ok(wet > 60 && own > 20, `${wet} centers, ${own} from the unit itself`);
   assert.match(lensCardText(doc, doc.places['SC-007290'].find(c => c[0] === 'flood-seen'), 'th'), /จังหวัดปทุมธานี 4 ปี จาก 14 ปี \(2554–2567\) · มากสุดปี 2554 ราว 31% ของพื้นที่/);
 });
 
+/** How much of the 3 km circle can drive to the place: CityMETER Road Accessibility's own reading, the same words in the three demos. */
+test('access by road: the top and the bottom fifth of the set, with the source and its terms on the card', () => {
+  const near = JSON.parse(read('data/nearby-proxies.json')), v = Object.entries(near.places).filter(([, p]) => p.a).map(([id, p]) => [id, p.a]);
+  assert.ok(v.length > 490, `${v.length} places read`);
+  assert.equal(near.access.license, 'ODbL-1.0');
+  for (const k of ['drive-high', 'drive-low', 'one-way']) {
+    assert.equal(rules[k].state, 'modelled');
+    assert.match(rules[k].basis.th, /OpenStreetMap contributors, ODbL/);
+    assert.match(rules[k].basis.th, /ไม่ใช่เวลาเดินทาง/);
+  }
+  assert.equal(rules['drive-low'].lens, 'obstacle');
+  const shares = v.map(([, a]) => a[0]).filter(x => x > 0).sort((a, b) => a - b);
+  const level = x => (100 * (shares.filter(y => y < x).length + shares.filter(y => y === x).length / 2)) / shares.length;
+  for (const [id, a] of v) {
+    const has = k => (doc.places[id] || []).some(c => c[0] === k);
+    // 0 says the source has no way for cars to come: a sentence of the demo, never a card
+    assert.equal(has('drive-high'), a[0] > 0 && Math.round(level(a[0]) * 10) / 10 >= 80, id);
+    assert.equal(has('drive-low'), a[0] > 0 && Math.round(level(a[0]) * 10) / 10 < 20, id);
+  }
+  // Future Park stands beside the main lines of Phahonyothin: few of the places round it reach it without a detour
+  assert.match(lensCardText(doc, doc.places['SC-007290'].find(c => c[0] === 'one-way'), 'th'), /^ถนนเดินรถทางเดียวและเกาะกลางทำให้รถอ้อม: ขับมาถึงศูนย์ได้ \d+% ของวง 3 กม\. ถ้ารถสวนได้ทุกเส้นจะเป็น \d+%/);
+});
+
 /** The three demos say one thing of one area: a center's card and the page of the unit that holds it (Administrative Area) read alike. */
-test('flooding and household income read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
+test('flooding, household income and spending read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
   const {areaCards} = await import(pathToFileURL(path.join(ADMIN, 'js/area-cards.js')).href);
   const theirs = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/lens-cards.json'), 'utf8')), units = JSON.parse(read('data/admin-units.json'));
   const pick = (list, id) => list.find(c => c[0] === id);
@@ -190,7 +224,7 @@ test('flooding and household income read the same here and on Administrative Are
     const unit = units.units[units.venues[id]]?.[0];
     if (!unit) continue;
     const there = areaCards(theirs, unit);
-    for (const k of ['flood-seen', 'inc-up', 'inc-down']) {
+    for (const k of ['flood-seen', 'inc-up', 'inc-down', 'tight']) {
       const a = pick(list, k), b = pick(there, k);
       assert.equal(Boolean(a), Boolean(b), `${id}: ${k}`);
       if (a) { assert.deepEqual(a.slice(2), b.slice(2), `${id}: ${k}`); read_++; }

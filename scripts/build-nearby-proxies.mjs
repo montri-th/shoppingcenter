@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * data/nearby-proxies.json — what four sibling demos say about the ground around each place, for the evidence cards
+ * data/nearby-proxies.json — what five sibling demos say about the ground around each place, for the evidence cards
  * (Shopping Center 0.25.0 and Commercial District 0.19.0 · plan VP-07; this file is the same bytes in both).
  *
- *   node scripts/build-nearby-proxies.mjs --family <folder holding road, transit, landexpropriation and company> \
+ *   node scripts/build-nearby-proxies.mjs --family <folder holding road, transit, landexpropriation, company and roadaccessibility> \
  *        [--admin ../administrativearea] [--built-on YYYY-MM-DD] [--check]
  *        [--places <file> --out <file>]   another page's places: {target, reach, places: [{id, polys | point, district}]}
  *                                          (Administrative Area's 7,954 units, by its own scripts/build-lens-cards.mjs)
@@ -12,7 +12,7 @@
  * Read from each sibling's own published files at a named commit, with the sibling's own code where it has a rule:
  *   road    — CityMETER Road: the agencies' counts by highway section (Department of Highways, 2025, motorcycles outside
  *             the total) and by rural road (Department of Rural Roads, fiscal 2027 table, motorcycles inside the total),
- *             and the Bangkok junction counts (07:00–19:00). Estimated traffic is never read. The change is the mean of 2024–2025
+ *             and Bangkok's own surveys at 881 places (07:00–19:00, one day a place; the latest since 2023). Estimated traffic is never read. The change is the mean of 2024–2025
  *             against the mean of 2018–2019 (before Covid) at the same counting point, from CityMETER Land Expropriation's
  *             highway series (its 2025 counts are Road's).
  *   rail    — CityMETER Transit: stations of lines being built, with the project's own progress and what its sources
@@ -22,6 +22,13 @@
  *   firms   — CityMETER Company: a district's registrations and dissolutions, latest 12 months against the 12 before, and
  *             its establishments in the VAT register per 1,000 registered people (Administrative Area's civil register) with
  *             the mid-rank level among all districts of the country.
+ *   access  — CityMETER Road Accessibility: how much of the 3 km circle round the place can drive to it in 3 km or less, on the
+ *             roads of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) and in the directions the source states; and what
+ *             it would be with every street two-way. A centre is read with the demo's own code (js/place.js there: its cell of
+ *             about 380 m, or the nearest road that can be entered); an outline takes the middle of its cells with a road, the
+ *             way the demo reads an area (nearest rank), and one too small to hold the centre of a cell the middle of the cells
+ *             under its own squares of about 143 m with a road, or, without a square of its own, the reading of the point in
+ *             its middle. A model of distance, never of travel time.
  * A centre is measured from its point, a neighbourhood from its outline; distances are straight lines in metres. A place
  * without a match has no entry of that kind: it says that none was found in these files, never that there is none.
  */
@@ -163,7 +170,10 @@ for (const p of places) {
   if (list.length) out[p.id].r = list.slice(0, MAX_ROADS + 1).map(y => [roadAt(y.x), Math.round(y.m)]);
 }
 const junctions = read('road', 'data/bma-intersections.json', 'junctions');
-const usedJunctions = [], counted = junctions.rows.filter(j => Number.isFinite(j.lat) && Number.isFinite(j.lon));
+// one pin a surveyed place, at its latest survey (js/junctions.js there); a survey before JUNCTIONS_FROM says little about today (2021 lies inside the Covid years)
+const JUNCTIONS_FROM = '2023', {isPin} = await sibling('road', 'js/junctions.js');
+const usedJunctions = [], counted = junctions.rows.filter(j => isPin(j) && j.date >= JUNCTIONS_FROM);
+const surveyed = counted.map(j => j.date).sort();
 for (const p of places) {
   const near = counted.map(j => ({j, m: nearBox(p, [j.lon, j.lat, j.lon, j.lat], REACH.junction) ? toPath(p, [[j.lon, j.lat]]) : Infinity})).filter(y => y.m <= REACH.junction).sort((a, b) => b.j.total - a.j.total);
   if (near.length) out[p.id].j = near.slice(0, 2).map(y => { y.j.i ??= usedJunctions.push({n: y.j.name, v: y.j.total, d: y.j.date}) - 1; return [y.j.i, Math.round(y.m)]; });
@@ -234,6 +244,57 @@ for (const p of places) {
 }
 for (const o of Object.values(zones)) delete o.box;
 
+/* ---------- streets: how much of the circle round the place can drive to it ---------- */
+const access = read('roadaccessibility', 'data/index.json', 'access');
+if (access.schema !== 'roadaccessibility-index/1' || access.license !== 'ODbL-1.0') throw new Error('road accessibility: another schema or other terms');
+{
+  const {readRac, openCells, openIndex, hexOf, splitOf} = await sibling('roadaccessibility', 'js/cells.js'), {readPlace, provincesOf, cellAt} = await sibling('roadaccessibility', 'js/place.js');
+  const h3 = (() => { const m = {exports: {}}; new Function('module', 'exports', fs.readFileSync(path.join(FAMILY, 'roadaccessibility/vendor/h3-js-4.5.0.umd.js'), 'utf8'))(m, m.exports); return m.exports; })();
+  /** A file of the release: its bytes are the ones the index lists. */
+  const release = rel => {
+    const b = fs.readFileSync(path.join(FAMILY, 'roadaccessibility/data', rel));
+    if (crypto.createHash('sha256').update(b).digest('hex') !== access.files[rel]?.sha256) throw new Error(`road accessibility: ${rel} is not the file of release ${access.release}`);
+    return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  };
+  const opened = new Map(), cellsOf = async code => { if (!opened.has(code)) opened.set(code, openCells(await readRac(release(`cells/${code}.bin.gz`)))); return opened.get(code); };
+  const index = openIndex(await readRac(release('occupancy.bin.gz')));
+  const filesAt = async point => { const files = []; for (const code of provincesOf(cellAt(h3, point), {h3, index}, 3)) files.push(await cellsOf(code)); return files; };
+  /** One point, by the demo's own reading: its cell, or the nearest road that can be entered. */
+  const readAt = async point => { const s = readPlace({cell: cellAt(h3, point), point}, {h3, index, files: await filesAt(point)}).read?.streets; return s?.reachState === 'measured' && s.reach3 != null ? [s.reach3, s.reach3 + (s.oneway3 ?? 0)] : null; };
+  if (places[0].point) {
+    for (const p of places) { const v = await readAt(p.point); if (v) out[p.id].a = v; }
+  } else {
+    // the outlines by squares of 0.1 degree, then every cell with a road to the outlines that hold its centre
+    const STEP = 10, squares = new Map(), found = new Map(places.map(p => [p, []]));
+    for (const p of places) for (let x = Math.floor(p.box[0] * STEP); x <= Math.floor(p.box[2] * STEP); x++) for (let y = Math.floor(p.box[1] * STEP); y <= Math.floor(p.box[3] * STEP); y++) { const k = `${x}/${y}`; if (!squares.has(k)) squares.set(k, []); squares.get(k).push(p); }
+    for (const code of Object.keys(access.provinces).sort()) {
+      const file = openCells(await readRac(release(`cells/${code}.bin.gz`)));
+      for (let i = 0; i < file.parents; i++) {
+        const [from, to] = file.rows9(i);
+        for (let row = from; row < to; row++) {
+          const v = file.l9.reach3[row];
+          if (v === 255) continue;
+          const [lat, lng] = h3.cellToLatLng(hexOf(file.id9(i, row))), at = [lng, lat], w = file.l9.oneway3[row];
+          for (const p of squares.get(`${Math.floor(lng * STEP)}/${Math.floor(lat * STEP)}`) || []) if (lng >= p.box[0] && lng <= p.box[2] && lat >= p.box[1] && lat <= p.box[3] && inPolys(at, p.polys)) found.get(p).push([v, v + (w === 255 ? 0 : w)]);
+        }
+      }
+    }
+    // an outline smaller than a cell: its squares of about 143 m with a road each speak for the cell they lie in
+    for (const [p, list] of found) {
+      if (list.length) continue;
+      const point = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2], files = await filesAt(point);
+      for (const c of new Set(p.polys.flatMap(poly => h3.polygonToCells(poly, 10, true)))) for (const file of files) {
+        if (file.find10(splitOf(c)) < 0) continue;
+        const row = file.find9(splitOf(h3.cellToParent(c, 9)));
+        if (row >= 0 && file.l9.reach3[row] !== 255) list.push([file.l9.reach3[row], file.l9.reach3[row] + (file.l9.oneway3[row] === 255 ? 0 : file.l9.oneway3[row])]);
+      }
+      if (!list.length) { const v = await readAt(point); if (v) list.push(v); }
+    }
+    const middle = xs => xs.sort((a, b) => a - b)[Math.ceil(xs.length / 2) - 1];
+    for (const [p, list] of found) if (list.length) out[p.id].a = [middle(list.map(x => x[0])), middle(list.map(x => x[1])), list.length];
+  }
+}
+
 /* ---------- firms registered and dissolved, by district ---------- */
 const firms = read('company', 'data/trend/companies-district-readings.json', 'firms');
 const vat = read('company', 'data/index.json', 'vat');
@@ -263,9 +324,10 @@ const doc = {
   target: GIVEN ? GIVEN.target : VENUES ? 'venue' : 'neighbourhood',
   measuredFrom: (GIVEN ? places[0].point : VENUES) ? 'point' : 'outline',
   reach: REACH,
-  road: {high: HIGH_ROAD, busy: BUSY_ROAD, doh: {year: LAST_YEARS[1], base: BASE_YEARS, last: LAST_YEARS, sections: changes.length, topFifth: Math.round(FIFTH.top * 1000) / 1000, bottomFifth: Math.round(FIFTH.bottom * 1000) / 1000}, drr: {fiscalYear: road.meta.series.drr.year - 543}, asOf: road.meta.asOf, junctions: {hours: '07:00–19:00', count: junctions.rows.length, located: counted.length, from: junctions.rows.map(j => j.date).sort()[0], to: junctions.rows.map(j => j.date).sort().at(-1)}},
+  road: {high: HIGH_ROAD, busy: BUSY_ROAD, doh: {year: LAST_YEARS[1], base: BASE_YEARS, last: LAST_YEARS, sections: changes.length, topFifth: Math.round(FIFTH.top * 1000) / 1000, bottomFifth: Math.round(FIFTH.bottom * 1000) / 1000}, drr: {fiscalYear: road.meta.series.drr.year - 543}, asOf: road.meta.asOf, junctions: {hours: '07:00–19:00', count: junctions.rows.length, located: counted.length, from: surveyed[0], to: surveyed.at(-1), built: junctions.meta.built}},
   rail: {asOf: transit.meta.asOf || '', stations: building.length},
   land: {asOf: lx.meta.asOf, inTerm: inTerm.length, undrawnInTerm, building: coming.length},
+  access: {release: access.release, asOf: new Date(Date.parse(access.asOf) + 7 * 3600e3).toISOString().slice(0, 10), attribution: access.source, license: access.license, radiusKm: 3, places: Object.values(out).filter(x => x.a).length},
   firms: {windows: firms.windows, flatPct: firms.flatPct, built: firms.built, vatOn: vat.meta.snapshot, districts: intensity.length, peopleMonth},
   sources,
   roads: usedRoads,
@@ -285,5 +347,5 @@ if (args.includes('--check')) {
 }
 fs.writeFileSync(OUT, text);
 const n = k => Object.values(out).filter(x => x[k]).length;
-console.log(`${path.relative(process.cwd(), OUT)}: ${places.length} ${doc.target}s · road ${n('r')} · junction ${n('j')} · rail being built ${n('t')} · zones ${n('z')} · new roads ${n('w')} · districts ${Object.keys(districts).length} · ${text.length} bytes`);
+console.log(`${path.relative(process.cwd(), OUT)}: ${places.length} ${doc.target}s · road ${n('r')} · junction ${n('j')} · rail being built ${n('t')} · zones ${n('z')} · new roads ${n('w')} · access ${n('a')} · districts ${Object.keys(districts).length} · ${text.length} bytes`);
 console.log(JSON.stringify({road: doc.road, rail: doc.rail, land: doc.land}));
