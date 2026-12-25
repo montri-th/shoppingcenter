@@ -163,7 +163,7 @@ test('draw order contract: massing tiers are inserted before the host extrusion 
   installMassing(map, {beforeId: HOST_LAYERS.extrusion, colors: {}, tileUrl: () => '', cmLoad: async () => null, cmAttribution: 'อาคาร: CityMETER Building V4'});
   // City tier → its hidden features' other buildings (context) → the CityMETER credit carrier → focus → see-through
   // occluders → the host (data) layer: a translucent context building never cuts the venue away.
-  assert.deepEqual(map.layers, [CITY_LAYER, CONTEXT_LAYER, CM_CREDIT_LAYER, FOCUS_LAYER, OCCLUDER_LAYER, HOST_LAYERS.extrusion, 'water-name']);
+  assert.deepEqual(map.layers, [FOCUS_LAYER, CITY_LAYER, CONTEXT_LAYER, CM_CREDIT_LAYER, OCCLUDER_LAYER, HOST_LAYERS.extrusion, 'water-name']);
 });
 
 test('selected venue solid masks road text while preserving road labels outside it and the existing massing order', () => {

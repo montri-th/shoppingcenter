@@ -27,6 +27,7 @@
 import {GEOJSON_MAXZOOM} from './map-layers.js';
 import {offsetRing, roundRing, signedArea, cleanRing} from './geometry.js';
 import {roundingRadiusM, encloseOffsetM} from './massing.js';
+import {LOOK} from './look.js';
 const SOURCE = 'venue-buildings';
 const EXTRUSION = 'venue-buildings-3d';
 const OUTLINE = 'venue-buildings-outline';
@@ -34,7 +35,7 @@ const OUTLINE = 'venue-buildings-outline';
 export const HOST_LAYERS = Object.freeze({extrusion: EXTRUSION, outline: OUTLINE, source: SOURCE});
 const active = new WeakMap();
 /** Smallest outward offset of a venue building (m): keeps it off the basemap's copy of the same building. */
-export const VENUE_DRAW_OFFSET_M = 0.8;
+export const VENUE_DRAW_OFFSET_M = LOOK.place.minOffsetM;
 const MODEL_MASS = 'owner_model_mass'; // js/venue-models.js MODEL_ROLE
 const RAD = Math.PI / 180;
 
@@ -61,7 +62,7 @@ function shapePolygon(poly, {radiusM, offsetM, segments}) {
  * Display geometry of a venue building: the focus tier's rounded model (js/massing.js#shapeTile) in lon/lat — offset
  * outward by `offsetM`, corners rounded with `radiusM` (each fillet kept outside the original when offsetM > 0).
  */
-export function shapeVenueGeometry(geometry, {radiusM = 0, offsetM = 0, segments = 3} = {}) {
+export function shapeVenueGeometry(geometry, {radiusM = 0, offsetM = 0, segments = LOOK.corner.segments} = {}) {
   if (!geometry || !(radiusM > 0 || offsetM > 0)) return geometry;
   const shape = {radiusM, offsetM, segments};
   if (geometry.type === 'Polygon' && geometry.coordinates?.[0]) return {type: 'Polygon', coordinates: shapePolygon(geometry.coordinates, shape)};
@@ -188,7 +189,7 @@ export function installVenueBuildings(map, geojson, options = {}) {
       'fill-extrusion-color': palette.fill,
       'fill-extrusion-height': ['get', 'display_height_m'],
       'fill-extrusion-base': ['get', 'display_base_m'],
-      'fill-extrusion-opacity': 0.92,
+      'fill-extrusion-opacity': LOOK.place.opacity,
       'fill-extrusion-vertical-gradient': true,
     },
   }, before);
