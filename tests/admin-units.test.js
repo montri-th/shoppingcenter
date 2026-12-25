@@ -58,7 +58,7 @@ test('the area block carries the link and the centre panel ends with its distric
   assert.match(src, /const name = u\.kind === 'S' \? `แขวง\$\{u\.name\}` : u\.name;/, 'a khwaeng reads with its word');
   assert.match(src, /extLink\(adminURL\(u\.at\), name, 'area-link', u\.nameEn, true\)/, 'a name without English stays Thai (lang="th") on an English page');
   const app = readFileSync(join(ROOT, 'js/app.js'), 'utf8');
-  assert.match(app, /\+ placesHTML\(v\) \+ venueContextHTML\(v\);/);
+  assert.match(app, /\+ placesHTML\(v\) \+ \(v\?\.located \? provinceBlock\(v\.provinceCode\) : ''\) \+ venueContextHTML\(v\);/);
   assert.match(app, /function venueAt\(v\) \{ return v\?\.located && v\.provinceCode && v\.districtCode/);
   assert.match(app, /fetchJSON\('data\/admin-units\.json'/);
 });

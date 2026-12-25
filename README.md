@@ -171,6 +171,17 @@ At the owner's request of 5 November 2026, on a phone: the first view must show 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
 
+## 0.24.0 - จังหวัดนี้เทียบ 77 จังหวัด (`20261225-r5`)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (ข้อมูลรายจังหวัดเป็นบริบทของพื้นที่ที่เล็กกว่า 3 > 2 > 1 · ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-02
+
+- **บล็อกใหม่ «จังหวัดนี้เทียบ 77 จังหวัด»:** ในแผงศูนย์ (ก่อน «พื้นที่นี้เปลี่ยนไปอย่างไร») แผงเขต/อำเภอ และภาพรวมของจังหวัด · 29 ตัวเลขในสี่กลุ่ม: ขนาดของตลาด (ยอดรวม) · สัญญาณกำลังซื้อ (ต่อหัว) · คนในจังหวัดเป็นใคร (สัดส่วนและอัตรา) · ทิศทางเทียบปีก่อน
+- **แต่ละตัวเลข:** ค่าพร้อมหน่วย ช่วงเวลา หน่วยงานของแหล่ง อันดับใน 77 จังหวัด และแถบระดับสีกลาง · สองกลุ่มแรกเปิดไว้ อีกสองกลุ่มพับ · บรรทัดนำบอกเฉพาะตัวเลขที่อยู่ใน 10% แรก
+- **ข้อมูล:** อ่านไฟล์ของ Administrative Area บนเว็บเดียวกัน (`../administrativearea/data/context/province-figures.json`) ไม่มีไฟล์ข้อมูลใหม่ใน repo นี้ · เว็บที่ไม่มี Administrative Area ไม่แสดงบล็อก
+- **คำที่ใช้:** สัญญาณกำลังซื้อเป็นตัวชี้วัดแทน ไม่ใช่รายได้ รายจ่าย หรือยอดขาย · ค่าว่างและนอกขอบเขตของแหล่งเขียนเป็นคำ ไม่ใช่ 0 · รถใหม่บอกบนบรรทัดว่านับตามจังหวัดที่จดทะเบียน
+- **โค้ด:** `js/province-context.js` ไฟล์เดียวกับ Commercial District ทุกไบต์
+- **วิธี:** DATA_METHOD §47
+
 ## 0.23.0 - ศูนย์อยู่ใน อปท. ไหน และอำเภอเปลี่ยนไปอย่างไร (`20261225-r4`)
 
 ตามคำขอของเจ้าของ 25 ธ.ค. 2569 09:27 (พื้นที่เล็กเป็นสมาชิกของพื้นที่ใหญ่ 1 > 2 > 3 และข้อมูลของพื้นที่ใหญ่เป็นบริบทของพื้นที่เล็ก 3 > 2 > 1) · แผน VP-04 และ VP-05
