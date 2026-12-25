@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LENS_CARDS_SCHEMA, validLensCards, lensCardsHTML, lensCardsOf, lensCardText, levelText} from '../js/lens-cards.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,7 +18,7 @@ const doc = JSON.parse(read('data/lens-cards.json'));
 const rules = Object.fromEntries(doc.rules.map(r => [r.id, r]));
 const THAI = /[\u0E00-\u0E7F]/;
 const ADMIN = path.resolve(ROOT, '../administrativearea');
-const sideBySide = fs.existsSync(path.join(ADMIN, 'data/context/province-figures.json'));
+const sideBySide = fs.existsSync(path.join(ADMIN, 'data/context/province-figures.json')) && fs.existsSync(path.join(ADMIN, 'data/lens-cards.json'));
 
 test('the file is a fresh build of the data it reads', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
   const out = execFileSync('node', ['scripts/build-lens-cards.mjs', '--admin', ADMIN, '--check'], {cwd: ROOT, encoding: 'utf8'});
@@ -99,7 +99,9 @@ test('the fixed rule holds on every card', () => {
       if (k === 'peers-many') assert.ok(c[2].length <= 3 && c[2].every(([, n, low, high]) => n > high && low <= high), `${id}: ${k}`);
       if (k.startsWith('ahead-')) { const [, , pct, now, mid, low, high] = c; assert.ok(pct > 2 && low <= mid && mid <= high && (/-up$/.test(k) ? low > now * 0.995 : high < now * 1.005), `${id}: ${k}`); }
       if (k === 'lao-high') assert.ok(c[3] >= 90, `${id}: ${k}`);
-      if (k === 'flood-years') assert.ok(b >= 5 && b <= 14, `${id}: ${k}`);
+      if (k === 'flood-seen') assert.ok((b >= 5 || c[4] >= 25) && b <= 14, `${id}: ${k}`);
+      if (k === 'inc-up') assert.ok(c[5] > c[3] && c[5] > 1.02 * c[4], `${id}: ${k}`);
+      if (k === 'inc-down') assert.ok(c[5] < 0.98 * c[3] && c[5] < 0.98 * c[4], `${id}: ${k}`);
       if (k.startsWith('hist-') || k.startsWith('dist-')) {
         assert.ok(b > 2, `${id}: ${k} within the flat band`);
         const [from, to] = k.startsWith('hist-') ? [c[4], c[5]] : [c[4], c[5]];
@@ -157,7 +159,44 @@ test('what the sibling demos say near a centre: named commits, real joins, and o
   assert.ok(!/ร้านอาหาร/.test(rules['peers-few'].when.th), 'a register without most provinces is never compared');
   for (const k of ['ahead-up', 'ahead-down', 'ahead-work-up', 'ahead-work-down']) assert.match(rules[k].basis.th, /8 ใน 10 ครั้งเมื่อทดสอบกับอดีต/);
   assert.match(rules['price-high'].next.th, /ไม่ใช่รายได้ของคน/);
-  assert.match(rules['flood-years'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);
+  assert.match(rules['flood-seen'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);
+  assert.match(rules['peers-few'].when.th, /ทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน/);
+});
+
+test('flooding and household income are Administrative Area’s own figures of the area that holds the center', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, () => {
+  const flood = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/context/flood.json'), 'utf8')), income = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/trend/household-income.json'), 'utf8')).areas;
+  const admin = JSON.parse(read('data/admin-units.json')), rows = Object.fromEntries(JSON.parse(read('data/venues.json')).rows.map(r => [r.id, r]));
+  const reads = at => { const v = flood.areas[at]; if (!v) return null; const n = v.filter(x => x != null && x >= 100).length, worst = Math.max(...v.map(x => x ?? -1)); return n >= 5 || worst >= 2500 ? [n, Math.round(worst / 100)] : null; };
+  let wet = 0, own = 0;
+  for (const [id, list] of Object.entries(doc.places)) {
+    const row = rows[id], areas = [admin.units[admin.venues[id]]?.[0], row.districtCode ? `${row.provinceCode}/D/${row.districtCode}` : null, row.provinceCode].filter(Boolean);
+    const first = areas.map(reads).find(Boolean), card = list.find(c => c[0] === 'flood-seen');
+    assert.equal(Boolean(card), Boolean(first), id);
+    if (card) { assert.deepEqual([card[2], card[4]], first, id); wet++; if (reads(areas[0])) own++; }
+    const inc = list.find(c => c[0].startsWith('inc-'));
+    if (inc) assert.deepEqual(inc.slice(3), ['2017', '2023', '2025'].map(y => income[row.provinceCode].find(p => p[0] === y)[1]), id);
+  }
+  assert.ok(wet > 60 && own > 20, `${wet} centers, ${own} from the unit itself`);
+  assert.match(lensCardText(doc, doc.places['SC-007290'].find(c => c[0] === 'flood-seen'), 'th'), /จังหวัดปทุมธานี 4 ปี จาก 14 ปี \(2554–2567\) · มากสุดปี 2554 ราว 31% ของพื้นที่/);
+});
+
+/** The three demos say one thing of one area: a center's card and the page of the unit that holds it (Administrative Area) read alike. */
+test('flooding and household income read the same here and on Administrative Area’s page of the unit', {skip: sideBySide ? false : 'Administrative Area is not checked out beside this repository'}, async () => {
+  const {areaCards} = await import(pathToFileURL(path.join(ADMIN, 'js/area-cards.js')).href);
+  const theirs = JSON.parse(fs.readFileSync(path.join(ADMIN, 'data/lens-cards.json'), 'utf8')), units = JSON.parse(read('data/admin-units.json'));
+  const pick = (list, id) => list.find(c => c[0] === id);
+  let read_ = 0;
+  for (const [id, list] of Object.entries(doc.places)) {
+    const unit = units.units[units.venues[id]]?.[0];
+    if (!unit) continue;
+    const there = areaCards(theirs, unit);
+    for (const k of ['flood-seen', 'inc-up', 'inc-down']) {
+      const a = pick(list, k), b = pick(there, k);
+      assert.equal(Boolean(a), Boolean(b), `${id}: ${k}`);
+      if (a) { assert.deepEqual(a.slice(2), b.slice(2), `${id}: ${k}`); read_++; }
+    }
+  }
+  assert.ok(read_ > 100, `${read_} cards compared`);
 });
 
 test('level words', () => {

@@ -171,6 +171,16 @@ At the owner's request of 5 November 2026, on a phone: the first view must show 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
 
+## 0.26.0 - น้ำท่วมและรายได้ครัวเรือนในโอกาส อุปสรรค ความเสี่ยง (`20261225-r9`)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (11:40 และ 13:55 ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-07
+
+- **น้ำท่วมที่ดาวเทียมพบ (GISTDA 2554–2567):** อ่านจากไฟล์เดียวกับ Administrative Area เป็นสัดส่วนของพื้นที่ ของ อปท. หรือแขวงที่ครอบจุดของศูนย์ ถ้าไม่เข้าเกณฑ์อ่านอำเภอ แล้วจังหวัด · 116 ศูนย์มีข้อนี้ (เดิมนับปีที่พบในตำบลโดยไม่ดูขนาด 63 ศูนย์)
+- **รายได้เฉลี่ยของครัวเรือนในจังหวัด:** 40 ศูนย์อยู่ในจังหวัดที่เพิ่มมาก 63 ศูนย์อยู่ในจังหวัดที่ต่ำกว่าทั้งปี 2560 และรอบก่อน
+- **แก้ข้อเทียบอำเภอที่คล้ายกัน:** ต้องน้อยหรือมากกว่าทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน ข้อที่เกิดเพราะอำเภอมีคนมากกว่ากลุ่มจึงหายไป (น้อยกว่า 70 → 48 · มากกว่า 112 → 69)
+- **จังหวัดนี้เทียบ 77 จังหวัด:** อ่านไฟล์ของ Administrative Area 0.15.0 จึงมี 55 ตัวเลขในหกกลุ่ม (เพิ่มความหนาแน่น น้ำท่วม และรายได้ครัวเรือนเทียบปี 2560)
+- รวม 506 ศูนย์ 4,164 ข้อ · วิธี: DATA_METHOD §48
+
 ## 0.25.0 - โอกาส อุปสรรค ความเสี่ยง (`20261225-r7`)
 
 ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (09:27 ชี้โอกาส อุปสรรค ความเสี่ยง · 11:40 และ 13:55 ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-07 และ VP-09
