@@ -95,6 +95,8 @@ test('the fixed rule holds on every card', () => {
       if (k === 'road-down' || k === 'biz-down') assert.ok(b > 2 && c[4] < c[3], `${id}: ${k}`);
       if (k === 'biz-dense') assert.ok(c[4] >= 80, `${id}: ${k}`);
       if (k === 'biz-thin') assert.ok(c[4] < 20, `${id}: ${k}`);
+      if (k === 'peers-few') assert.ok(c[2].length <= 3 && c[2].every(([, n, low, high]) => n < low && low <= high), `${id}: ${k}`);
+      if (k === 'peers-many') assert.ok(c[2].length <= 3 && c[2].every(([, n, low, high]) => n > high && low <= high), `${id}: ${k}`);
       if (k.startsWith('ahead-')) { const [, , pct, now, mid, low, high] = c; assert.ok(pct > 2 && low <= mid && mid <= high && (/-up$/.test(k) ? low > now * 0.995 : high < now * 1.005), `${id}: ${k}`); }
       if (k === 'lao-high') assert.ok(c[3] >= 90, `${id}: ${k}`);
       if (k === 'flood-years') assert.ok(b >= 5 && b <= 14, `${id}: ${k}`);
@@ -151,6 +153,8 @@ test('what the sibling demos say near a centre: named commits, real joins, and o
   assert.match(words, /ไม่ใช้ค่าประมาณ/);
   assert.match(rules.zone.basis.th, /ไม่ใช่แนวเขตตามกฎหมาย/);
   assert.equal(doc.states.projected.th, 'ประมาณการ');
+  assert.match(rules['peers-few'].next.th, /ทะเบียนยังไม่ครบ/);
+  assert.ok(!/ร้านอาหาร/.test(rules['peers-few'].when.th), 'a register without most provinces is never compared');
   for (const k of ['ahead-up', 'ahead-down', 'ahead-work-up', 'ahead-work-down']) assert.match(rules[k].basis.th, /8 ใน 10 ครั้งเมื่อทดสอบกับอดีต/);
   assert.match(rules['price-high'].next.th, /ไม่ใช่รายได้ของคน/);
   assert.match(rules['flood-years'].next.th, /ไม่ใช่ระดับความเสี่ยงของทางการ/);

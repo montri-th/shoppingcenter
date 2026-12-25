@@ -7,6 +7,8 @@
  * `words` are the demo's: `th`/`en` the place's noun, `reach` the distance phrases, `basis` how a distance is measured,
  * `inZone` the words for a drafted zone that holds the place, `districts` the cohort of its districts. `aheadRules`: the
  * district's registered people five Decembers ahead, from Administrative Area's published projection and its tested band.
+ * `peerRules`: what the district holds fewer or more of than the districts most like it, from Administrative Area's market
+ * packs (data/market, `citymeter-market/1`).
  */
 export const NEARBY_SCHEMA = 'citymeter-nearby-proxies/1';
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -198,4 +200,53 @@ export function aheadRules(docs, {label, sample}) {
     return out;
   };
   return {rules, cardsOf, projected: {th: 'ประมาณการ', en: 'projection'}, source: {assumptions: d0.assumption_set_id, retrievedAt: d0.source.retrievedAt.slice(0, 10)}};
+}
+
+export const MARKET_SCHEMA = 'citymeter-market/1';
+/** Kinds of shop and place whose register reaches the whole country and stands in a district for 90 % of its records or more. */
+const PEER_SETS = ['bank', 'grocery', 'pharmacy', 'opticalshops', 'shoppingcenter', 'hotel'];
+const PEER_MIN = 10, FEWER = 0.8, MORE = 1.25, MAX_SETS = 3;
+/**
+ * `market` = {index, packOf(code), areaOf}: the index, a province's area pack and the reader of Administrative Area
+ * (scripts/market/decode.mjs there). A count is filed when it stands well outside the middle half of the 20 districts most
+ * alike in people and setting: under 0.8 of the 25th percentile, or over 1.25 of the 75th.
+ */
+export function peerRules({index, packOf, areaOf}, {label}) {
+  if (index?.schema !== MARKET_SCHEMA) throw new Error('market packs: schema');
+  const sets = Object.fromEntries(Object.entries(index.datasets).map(([id, d]) => [d.id || id, d]));
+  for (const id of PEER_SETS) if (!sets[id]?.count?.compare?.includes('D') || !['A', 'B'].includes(sets[id].grade)) throw new Error(`market packs: ${id} cannot be compared by district`);
+  const kinds = {th: PEER_SETS.map(id => sets[id].th).join(' · '), en: PEER_SETS.map(id => sets[id].en.toLowerCase()).join(' · ')};
+  const basis = {
+    th: `ชุดอ่านตลาดของ CityMETER Administrative Area (${dayTh(index.builtOn)}) นับจากทะเบียนของแต่ละเดโม · ช่วงปกติ = ครึ่งกลางของ ${index.similar.keep} อำเภอที่คล้ายที่สุดด้านคน ความหนาแน่น ที่ทำงาน ที่พัก และระดับราคา เช่น {2} · ขอบเขตอำเภอหรือเขตที่ตั้ง`,
+    en: `CityMETER Administrative Area’s market packs (${dayEn(index.builtOn)}), counted from each demo’s register; the usual range is the middle half of the ${index.similar.keep} districts most alike in people, density, workplaces, lodging and prices, such as {2}; boundary: the district it stands in`};
+  const args = ['label', 'list', 'label'];
+  const when = more => ({
+    th: `จำนวน${more ? `มากกว่า ${MORE} เท่าของเปอร์เซ็นไทล์ที่ 75` : `น้อยกว่า ${FEWER} เท่าของเปอร์เซ็นไทล์ที่ 25`} ของอำเภอที่คล้ายกัน และค่ากลางของกลุ่มตั้งแต่ ${PEER_MIN} · ดู ${PEER_SETS.length} ชุดที่ทะเบียนครอบคลุมทั้งประเทศ (${kinds.th}) ไม่เกิน ${MAX_SETS} ชุด`,
+    en: `a count ${more ? `over ${MORE} times the 75th percentile` : `under ${FEWER} of the 25th percentile`} of the districts alike, where their median is ${PEER_MIN} or more; read from the ${PEER_SETS.length} registers that reach the whole country (${kinds.en}), ${MAX_SETS} at most`});
+  const rules = {
+    'peers-few': {id: 'peers-few', lens: 'opportunity', state: 'derived', args,
+      th: '{0}มีน้อยกว่าอำเภอที่คล้ายกัน: {1}', en: '{0} has fewer than the districts most like it: {1}', basis, when: when(false),
+      next: {th: 'มีน้อยอาจเพราะยังมีที่ว่าง เพราะความต้องการน้อย หรือทะเบียนยังไม่ครบ ตรวจร้านจริงในพื้นที่ก่อนสรุปว่าเป็นช่องว่าง', en: 'Fewer can mean room, little demand, or a register still being filled: check the real shops on site before calling it a gap'}},
+    'peers-many': {id: 'peers-many', lens: 'obstacle', state: 'derived', args,
+      th: '{0}มีมากกว่าอำเภอที่คล้ายกัน: {1}', en: '{0} has more than the districts most like it: {1}', basis, when: when(true),
+      next: {th: 'สำหรับธุรกิจหมวดเดียวกันคือคู่แข่งที่หนาแน่น สำหรับหมวดอื่นคือแรงดึงคนเข้าพื้นที่ ดูว่าร้านเหล่านี้กระจุกอยู่ที่ไหน', en: 'For the same kind of business this is dense competition, for another it pulls people in: see where these shops cluster'}},
+  };
+  /** `at` is the district's address in the packs, `PTE/D/1303`; `name` the label of the district in the caller's words. */
+  const cardsOf = (at, name) => {
+    const area = areaOf(index, packOf(at.split('/')[0]), at), out = [];
+    if (!area || area.sx || !area.sn) return out;
+    const read = PEER_SETS.map(id => ({id, n: area.c[id], x: area.x[id]})).filter(r => r.n != null && r.x && r.x[1] >= PEER_MIN);
+    const few = read.filter(r => r.n < FEWER * r.x[0]).sort((a, b) => a.n / a.x[0] - b.n / b.x[0]);
+    const many = read.filter(r => r.n > MORE * r.x[2]).sort((a, b) => b.n / b.x[2] - a.n / a.x[2]);
+    const like = label(`pa:${at}`, area.sn.map(n => n[0]).join(' '), area.sn.map(n => n[1]).join(', '));
+    const items = rows => rows.slice(0, MAX_SETS).map(r => {
+      const d = sets[r.id], key = label(`pk:${r.id}`, d.th, d.en);
+      label.unit(key, d.unitTh, d.unitEn);
+      return [key, r.n, Math.round(r.x[0]), Math.round(r.x[2])];
+    });
+    if (few.length) out.push(['peers-few', name, items(few), like]);
+    if (many.length) out.push(['peers-many', name, items(many), like]);
+    return out;
+  };
+  return {rules, cardsOf, source: {schema: index.schema, builtOn: index.builtOn}};
 }

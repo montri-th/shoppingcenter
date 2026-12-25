@@ -9,7 +9,8 @@
  * under a lens by a fixed rule and writes data/lens-cards.json, which is its own dictionary: `rules` carry each card's sentence in Thai
  * and English with numbered slots, the evidence state, the basis (dataset · source · date · boundary), the rule in
  * words and what to check next; `labels` the names the slots point at; `places` one list of [rule, …values] per place.
- * A slot is a whole number, a share, a level, a label or a `list` of [label, number] whose label carries the unit.
+ * A slot is a whole number, a share, a level, a label or a `list` of [label, number] whose label carries the unit; an item
+ * [label, number, low, high] also says the usual range.
  * This module only fills the slots. A card's face is the fact and its evidence state; the basis, the rule and the next
  * check open under it. A lens without a card says that none met the rule, never that there is none.
  */
@@ -58,9 +59,10 @@ function slot(doc, rule, type, v, lang) {
   if (type === 'pct') return `${esc(number(v, lang, 1))}%`;
   if (type === 'pct0') return `${esc(number(v, lang))}%`;
   if (type === 'list') {
-    return v.map(([key, n]) => {
+    return v.map(([key, n, low, high]) => {
       const l = doc.labels[key] || {}, unit = lang === 'en' ? l.unitEn ?? l.unit : l.unit;
-      return `${slot(doc, rule, 'label', key, lang)}${lang === 'en' ? ':' : ''} <b class="data-number">${esc(number(n, lang))}</b>${unit ? `\u00A0${esc(unit)}` : ''}`;
+      const range = high == null ? '' : ` (${lang === 'en' ? 'usual range' : 'ช่วงปกติ'} ${esc(number(low, lang))}–${esc(number(high, lang))})`;
+      return `${slot(doc, rule, 'label', key, lang)}${lang === 'en' ? ':' : ''} <b class="data-number">${esc(number(n, lang))}</b>${unit ? `\u00A0${esc(unit)}` : ''}${range}`;
     }).join(' · ');
   }
   return `<b class="data-number">${esc(number(v, lang))}</b>`;
