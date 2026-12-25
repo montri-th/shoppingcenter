@@ -333,5 +333,7 @@ export function floodRules(doc, {label}) {
     const y = Y[v.lastIndexOf(worst)];
     return [['flood-seen', name, n, label(`fy:${y}`, String(y + 543), String(y)), Math.round(worst / 100)]];
   };
-  return {rules, cardsOf, source: {builtOn: doc.builtOn, sha256: doc.source.sha256}};
+  /** Of a place: the smallest area around it that has the card speaks. `areas` = [[address, () => its label], …], nearest first. */
+  const cardsOfPlace = areas => { for (const [at, name] of areas) { const c = at ? cardsOf(at, '') : []; if (c.length) return [[c[0][0], name(), ...c[0].slice(2)]]; } return []; };
+  return {rules, cardsOf, cardsOfPlace, source: {builtOn: doc.builtOn, sha256: doc.source.sha256}};
 }
