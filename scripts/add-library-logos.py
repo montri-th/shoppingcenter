@@ -4,8 +4,7 @@
   python3 -I scripts/add-library-logos.py --master optical=<xlsx> [--master …] [--manifest pharmacy=<json>] --files <dir> \
       --exported-on YYYY-MM-DD [--svg-renders <dir of scripts/render-svg-logos.cjs output>]
 
-Owner 2026-11-24 07:53, VERBATIM: “ทำไมหลายร้านในศูนย์การค้าเราควรจะมี logo แล้ว แต่เวบเดโมไม่แสดงโลโก้ แก้ให้ครบทุก venue
-และตรวจใน dataset อื่นๆด้วยในเคสนี้หาวิธีแก้ที่แก้ได้ทุกที่เหมือนกัน”; 11:11 “เริ่มเลย” (bring in the research masters'
+At the owner's request of 2026-11-24 (bring in the research masters'
 logo libraries). After D64 the shops left without a logo were mostly brands no demo shipped a file for: Miscellaneous,
 Optical, Beauty Clinic and Hobby. Their research masters record a logo per brand with its SHA-256; the files sit in the
 masters' logo folders on Drive.
@@ -40,6 +39,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts' / 'logo-kit'))
 import citymeter_logos as kit  # noqa: E402
+sys.path.insert(0, str(ROOT / 'scripts'))
+from publication_filter import clean  # noqa: E402
 
 # The backing under a logo follows scripts/collect-research-logos.py (0.1.9) to the letter: the sheet's stated surface
 # decides unless the image shows the mark would nearly vanish on it; an SVG is read from its Chromium render.
@@ -55,7 +56,7 @@ TITLES = {
     'pharmacy': 'CityMETER Pharmacy Thailand — logo library web manifest 2026-11-09',
 }
 OK_STATUS = {'collected', 'ได้ไฟล์โลโก้'}
-# Owner 2026-11-24 16:48, VERBATIM: “Tsuruha, True Shop, OPPO, Vivo, iStudio, Nintendo, LEGO ใช้โลโก้ที่มีไปเลย ผมยกเว้นให้”.
+# At the owner's request of 2026-11-24.
 # These brands' recorded file is a shared chain banner or a shared wordmark; the owner allows it as their logo. Only these
 # ids, only those two roles; every other rule (status, bytes, shop lists) still applies.
 OWNER_ROLE_EXCEPTIONS = {
@@ -210,6 +211,9 @@ def main():
             if role_of(r) != 'brand_primary' and not excepted:
                 counts['heldRole'] += 1
                 continue
+            if sha in collect.builder.WITHHELD_LOGOS:
+                counts['withheldPicture'] += 1  # The picture shows contact data: the shop shows its name.
+                continue
             if excepted:
                 counts['ownerRoleException'] += 1
             if key in manifest:
@@ -258,7 +262,7 @@ def main():
         shared = sum(1 for k, v in manifest.items() if k.startswith(dataset + '|') and 'logo library file' in (v.get('origin') or '') and users[v['sha256']] > 1)
         if shared:
             rec['sharedFile'] = shared
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    manifest_path.write_text(json.dumps(clean(manifest, 'assets/tenant-logos-manifest.json'), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     body = {'meta': {'kit': f'{kit.KIT} {kit.VERSION}', 'exportedOn': a.exported_on,
                      'rule': 'a research master logo file is added only when its bytes equal the sheet logo_sha256 of a brand the shop lists name, '
                              'status collected, role brand_primary; an existing manifest entry is never replaced; backing as scripts/collect-research-logos.py',

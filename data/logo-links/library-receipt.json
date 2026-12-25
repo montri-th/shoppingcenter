@@ -3,7 +3,27 @@
   "kit": "citymeter-logos 1.1.0",
   "exportedOn": "2026-11-24",
   "rule": "a research master logo file is added only when its bytes equal the sheet logo_sha256 of a brand the shop lists name, status collected, role brand_primary; an existing manifest entry is never replaced; backing as scripts/collect-research-logos.py",
-  "manifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  "manifestSha256": "adb21ff4814cec5a059f1d15142e6b5ab6f8628b68f80fab9b91c7d328910ba5",
+  "builtFrom": {
+   "manifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  },
+  "withheldAfterwards": [
+   {
+    "entry": "research.TH.nail|NLB-5a4a4e4e158e",
+    "release": "0.22.0",
+    "why": "the picture shows contact data (scripts/withheld-logos.json); manifestSha256 names the manifest without it"
+   },
+   {
+    "entry": "research.TH.salon_barber|SALON-TH-C018",
+    "release": "0.22.0",
+    "why": "the picture shows contact data (scripts/withheld-logos.json); manifestSha256 names the manifest without it"
+   },
+   {
+    "entry": "research.TH.salon_barber|SALON-TH-C040",
+    "release": "0.22.0",
+    "why": "the picture shows contact data (scripts/withheld-logos.json); manifestSha256 names the manifest without it"
+   }
+  ]
  },
  "masters": {
   "research.TH.optical": {

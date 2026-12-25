@@ -91,7 +91,7 @@ export function tierReading(row) {
 /**
  * The 77 provinces as CityMETER production names them: `code` is production `abbrEn`
  * (the path segment of /v3/citymeter/{code}), `dopa` the numeric code. Source:
- * https://landometer.com/api/v2/citymeter-v3/base/info/lv0 (read 2026-10-25).
+ * the CityMETER production boundary record (read 2026-10-25).
  */
 export const PROVINCES = Object.freeze([
   {code: 'BKK', dopa: '10', th: 'กรุงเทพมหานคร', en: 'Bangkok'},

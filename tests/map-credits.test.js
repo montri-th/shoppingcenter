@@ -1,4 +1,4 @@
-// The map credit sits beside the map, never on it (owner 2026-11-07 14:02: “ตัดออกให้หมด เอาไปซ่อนไว้ที่อื่น ให้เห็นแผนที่ใหญ่ๆ”):
+// The map credit sits beside the map, never on it (at the owner's request of 2026-11-07):
 // MapLibre's control is not drawn; a short credit line sits under the map in the bottom bar; the help dialog lists the
 // live credits, copied as text and http(s) links only.
 import test from 'node:test';

@@ -4,8 +4,8 @@
 A pure subset of this repository's pictogram font (assets/icons/material-pictogram-300.woff2, itself a static instance
 of Material Symbols Rounded at the LDS axes FILL 0 / wght 300 / GRAD 0 / opsz 24; Apache 2.0): no outline is redrawn,
 re-instanced or taken from another source. The three glyphs are UI roles the owner approved for this demo on
-2026-10-25 (back, expand, help); every demo carries them for its phone controls since the owner's instruction of
-2026-11-12 00:36 (VERBATIM: “on mobile เราย่อ ข้อความยาวๆให้สั้น หรือ แทนที่ ด้วย icon / symbol แทนได้มั้ยครับ เช็ค LDS นะ”).
+2026-10-25 (back, expand, help); every demo carries them for its phone controls at the owner's request of
+2026-11-12 (a symbol may stand for a long text on a phone, as LDS allows).
 LDS 0.9.7 ICON-01: icon-only where the symbol is conventional and the control has an accessible name; an ambiguous
 action keeps its words. Requires fonttools + brotli.
 

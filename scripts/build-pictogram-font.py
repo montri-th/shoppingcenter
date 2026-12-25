@@ -71,7 +71,7 @@ GLYPHS = {
     'ai': ('auto_awesome', 0xE65F),
     'maps': ('location_on', 0xF1DB),
     'streetview': ('streetview', 0xE56E),
-    # รอบศูนย์นี้ 0.6.0 (owner 2026-11-18 18:57: “ถ้าเน้นภาพ, charts, icon, symbol ก่อนแล้วค่อยอธิบายทีหลังได้มั้ยครับ”):
+    # รอบศูนย์นี้ 0.6.0 (at the owner's request of 2026-11-18):
     # the four groups, spending power from prices, the fit states of a format, and the families of the named places —
     # each beside its text label; the fit marks also carry their words for screen readers
     'residents': ('home', 0xE9B2),

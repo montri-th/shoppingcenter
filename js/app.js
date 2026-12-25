@@ -73,7 +73,7 @@ import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre
 import {pageTitle} from './shell/title.js';
 import {loadDetail, cachedDetail, shardOf} from './details.js';
 import {placesSection, validPlacesMeta, validPlaceEntry, PLACES_SCHEMA} from './place-history.js';
-import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, tenantRole} from './tenants.js';
+import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, shopListSummary} from './tenants.js';
 import {loadProfileMeta, cachedProfileMeta, loadProfile, cachedProfile, profileMeta, profileFacts, whoExtras, alikeBlockHTML, alikeIds} from './venue-profile.js';
 import {formatDensity, rampLegendHTML} from './scales.js';
 import {cueSVG} from './cues.js';
@@ -698,13 +698,11 @@ function refreshLocaleGlance() {
   if (inHead && inHead.dataset.venue === v.id) { const html = renderLocaleGlance(v, args, {where: 'head'}); if (html) inHead.outerHTML = html; }
 }
 
-/** The shops of the list the panel shows, by role, for the formats block ({roles, total}); null until the list loads. */
+/** The shops of the list the panel shows, for the formats block (tenants.js#shopListSummary); null until the list loads. */
 function shopRolesOf(v) {
   const t = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
   if (!t?.roster) return null;
-  const roles = {};
-  for (const item of t.roster.items || []) { const r = tenantRole(item); roles[r] = (roles[r] || 0) + 1; }
-  return {roles, total: (t.roster.items || []).length};
+  return shopListSummary(t.roster.items);
 }
 
 /** Replace only the visitors zone (the rest of the section stays as it is). */
@@ -720,8 +718,7 @@ function refreshLocaleVisitors({focus = ''} = {}) {
 }
 
 /**
- * The places people come to work and study (data/work-study-map, 0.9.5; owner 2026-11-20 20:33 and the answers “แยกเป็น
- * แผนที่ที่สอง”, “นับแห่ง + บอกจำนวนคนประกอบ”): optional, after the visitors, drawn the same way.
+ * The places people come to work and study (data/work-study-map, 0.9.5; at the owner's request of 2026-11-20 as a map of its own, places counted with the people beside them): optional, after the visitors, drawn the same way.
  */
 function ensureLocaleWork(id, {focus = ''} = {}) {
   const L = state.locale;
@@ -1086,8 +1083,7 @@ function ringGrounds(ring, fallback = 0) {
 }
 
 /**
- * Venue camera (owner instruction 2026-10-25 18:49: “tap a pin or a building → the 3D building
- * in two-point perspective, zoom to fit the viewport, always”). The eye camera turns corner-on to
+ * Venue camera (at the owner's request of 2026-10-25). The eye camera turns corner-on to
  * the building and fills the free part of the map with every footprint and roof vertex. Until the
  * pin's building is known the pin is framed the same way; the camera turns to the building when it
  * arrives (at most twice, never after the user has moved the map). 3D off: the same box, flat.
@@ -1536,8 +1532,7 @@ function fitMap({instant = false} = {}) {
     const b = new LB();
     for (const x of focus) featureBounds(x.feature, LB).toArray().forEach(p => b.extend(p));
     const points = vertices(focus.map(x => x.feature));
-    // The highlighted districts fill the free map box, centred in it (0.9.4, owner 2026-11-20 19:47: “เปิดมาหน้าแรก
-    // ก็ควรจะ zoom to fit ส่วนพื้นที่ที่ highlight กับ viewport”). Until 0.9.3 a pitched fit zoomed round a fixed point
+    // The highlighted districts fill the free map box, centred in it (0.9.4, at the owner's request of 2026-11-20). Until 0.9.3 a pitched fit zoomed round a fixed point
     // and then in to the massing zoom, which left the districts low on a wide screen and cut them on a laptop.
     // Districts spread wider than 0.3° (a province) are framed flat, as fitBounds does. The zoom stays below the
     // quiet-label zoom (13.2, district labels), so on a wide screen the first view still names only these districts.

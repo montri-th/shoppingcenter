@@ -44,7 +44,7 @@ test('overview: Aha numbers, metrics and provenance come from the rows', () => {
   assert.ok(!/caveat|ข้อจำกัด|ไม่ใช่|ไม่นับในจำนวน/.test(html), 'no caveat on the first view');
   const ratio = densityRatio(insight);
   assert.ok(Math.abs(ratio - (insight.count / insight.areaKm2) / (insight.total / insight.provinceAreaKm2)) < 1e-9, 'share ÷ area share = density ratio');
-  // D33: the area share stays; the density ratio left the first view (fewer numbers, owner 2026-11-07 “รกมาก”).
+  // D33: the area share stays; the density ratio left the first view (fewer numbers, at the owner's request of 2026-11-07).
   assert.ok(html.includes(`>${insight.areaShare.toLocaleString('th-TH', {maximumFractionDigits: 1})}%<`));
   assert.ok(!html.includes('แน่นกว่าค่าเฉลี่ยของ'));
   assert.ok(!html.includes('aha-rail'), 'no rail line without stations');
@@ -332,7 +332,7 @@ test('D22: shop figures from the shop list everywhere; missing is not zero; “�
   const fitness = filterVenues(rows, {role: 'fitness'});
   assert.ok(fitness.length > 0 && fitness.every(r => shopIndex.venues.get(r.id)?.roles.has('fitness')));
   assert.equal(fitness.length, roles.find(r => r.role === 'fitness').venues - rows.filter(r => r.countable && r.status !== 'supply' && shopIndex.venues.get(r.id)?.roles.has('fitness')).length);
-  for (const role of ['beauty', 'clinic', 'family', 'car']) assert.ok(roles.some(r => r.role === role), `${role}: the reviewed datasets have their own role`);
+  for (const role of ['beauty', 'clinic', 'family', 'car', 'hobby', 'gold', 'bank', 'entertainment']) assert.ok(roles.some(r => r.role === role), `${role}: the research datasets have their own role`);
   // Centre facilities: the five pet areas with an official host page (or the owner's report), dated.
   const pets = filterVenues(rows, {role: 'pet-area'});
   assert.equal(pets.length, 5);

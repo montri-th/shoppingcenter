@@ -1,6 +1,6 @@
 /**
- * Map credits sit beside the map, never on it (owner 2026-11-07 14:02, with a phone screenshot of the open credit box:
- * “โดน ป้าย ที่มาข้อมูล บังมากเกินไป แย่มาก ตัดออกให้หมด เอาไปซ่อนไว้ที่อื่น ให้เห็นแผนที่ใหญ่ๆ”). It replaces the five-second fold
+ * Map credits sit beside the map, never on it (at the owner's request of 2026-11-07, with a phone
+ * screenshot of the open credit box: it covered too much of the map). It replaces the five-second fold
  * of 0.1.19 (owner 11:15).
  *
  * - On the map: nothing. MapLibre's attribution control still collects the credit of every source in use (OpenFreeMap ·

@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Write data/venue-models.json and data/venue-models/<venue_id>.json from LOD1 masses in model metres.
 
-Owner 2026-11-06 09:19: “ผม upload .skp สำหรับ PARC Bangna และ Live Ramintra พี่ช่วยนำไปใช้งานร่วมกันใน website และ
-simplify ให้เหมาะสมที่ user จะใช้งานร่วมกับอาคารอื่นๆในเวบได้ลื่นไหล optimize ให้ดี”; 09:22 “จะชึ้นใหม่ให้พอได้รูปร่าง
-3d building mass ก็ได้นะครับ ให้โหลดเร็วๆไม่หนัก”.
+At the owner's request of 2026-11-06.
 
 usage: python3 scripts/build-venue-models.py <masses dir> [--spec scripts/venue-model-placements.json] [--out data]
 

@@ -1,8 +1,7 @@
 /**
  * Breadcrumb — ประเทศไทย › จังหวัด › เขต/อำเภอ › สถานที่ — the CityMETER production hierarchy, through the shared shell
  * (js/shell/breadcrumb.js, citymeter-shell 0.4.3). Production (landometer.com/v3/citymeter) drills country → province →
- * district with the ids served by /api/v2/citymeter-v3/base/info/lv0 (province `abbrEn`, e.g. BKK) and
- * /info/lv1/{provinceId} (district `code`, e.g. 1007); every administrative crumb carries its production deep link with
+ * district with the codes production serves (province `abbrEn`, e.g. BKK; district `code`, e.g. 1007); every administrative crumb carries its production deep link with
  * `?d=shoppingCenter`, and the address names the same path (`at=BKK/D/1007`).
  * The district crumb comes from the venue's precomputed point-in-polygon membership (never from the address text); a
  * venue without a selected point shows its address province only. The venue (or the pending record, or the station)

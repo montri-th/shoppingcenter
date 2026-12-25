@@ -32,7 +32,7 @@ Serving derivative of canonical release `venue-locale-shopping-20261214-v0.2.6-r
 - สถานีราง / Transit — CityMETER Transit; date 2026-10-31
 - มหาวิทยาลัย / University — CityMETER University; date 2026-11-10
 
-## Area values (CityMETER production, api/v2/citymeter-v3, read 18 Nov 2026; the Bangkok Master locale of the centre placed 14 Dec 2026 read that day)
+## Area values (CityMETER production, read 18 Nov 2026; the Bangkok Master locale of the centre placed 14 Dec 2026 read that day)
 
 - ค่าเช่าอะพาร์ตเมนต์ / Apartment Rent — publisher per registry: ยังไม่ยืนยันแหล่งต้นทางสาธารณะ; period: ยังไม่ยืนยัน; review: publisher_unresolved
 - อาคาร: ขอบเขต พื้นที่อาคารรวม และความสูง / Buildings: Footprint, GFA & Height — publisher per registry: Google Research — Open Buildings; period: V3 2023-05; V4 2024-12; review: upstream_attribution_checked_exact_ingestion_not_fully_verified

@@ -4,19 +4,15 @@
  * alike, and the 15 datasets the section did not count before (data/profile, written only by scripts/build-profile.py;
  * DATA_METHOD.md §35). Pure: HTML strings and plain objects, no DOM, no map.
  *
- * Owner 2026-11-29 09:40, VERBATIM: “จาก https://citymeter.pages.dev/commercialdistrict/ และ https://github.com/montri-th/
- * commercialdistrict ที่มีการปรับปรุงเรื่องการนำเสนอ locale insight ด้วย visualization รวมทั้งการสั่ง ChatGPT ไปปรับปรุงข้อมูลใน
- * datasets ทั้ง 41 ชุด ทั้งชุดข้อมูลที่สร้าง web demo แล้ว และที่มีแต่ google sheet research master ก็นำมาใช้เป็นฐานใน logic ของ
- * dataviz ทั้งหมด / ช่วยนำแนวทางมาปรับใช้กับ https://citymeter.pages.dev/shoppingcenter/ จน publish ใหม่ / ให้สามารถสร้าง value แก่
- * user ได้ตาม product statement เอาชนะคู่แข่งหรือทางเลือกปัจจุบันของ user ในการแก้ปัญหาเดียวกันนี้ได้ดีกว่ามากๆอย่างขาดลอย”
+ * At the owner's request of 2026-11-29
  *
  * The method is Commercial District 0.9.1's (montri-th/commercialdistrict js/personas.js, DATA_METHOD.md §20 and §22 there)
  * read around the center's point at the radius the reader picks (1 · 3 · 5 km), under the crossing rule every other figure
  * of the section reads. Rules: a profile is an Inference (its rule holds on what is counted within the radius) and its week
  * a Hypothesis (no hour is measured); never people counts, customers, footfall or sales. The price level is an Inference
  * from recorded prices and shares, each reading ranked among the reference centers that have it; never a price, an income
- * or a spend. The three groups are never added. A pictogram always stands beside its words (owner 2026-11-29 00:41 on
- * Commercial District: “ส่วนลายมือย่านที่เป็น icon เยอะๆ คือผมดูไม่รู้เรื่องเลย … อย่าหวังว่า first-time user จะไม่งง”).
+ * or a spend. The three groups are never added. A pictogram always stands beside its words (at the owner's request of
+ * 2026-11-29 on Commercial District: a row of symbols alone tells a first-time reader nothing).
  */
 import {shardOf} from './details.js';
 import {provinceByCode, BANGKOK} from './model.js';
@@ -488,14 +484,14 @@ function gapsHTML(g, state) {
     : state === 'loading' ? `<p class="hint" role="status">${say('กำลังโหลดรายชื่อร้าน…', 'Loading the shop lists…')}</p>` : '';
   if (g.peers < 2) return `<p class="hint">${say(`ศูนย์ที่คล้ายกันมีรายชื่อร้านให้เทียบ ${num(g.peers)} แห่ง ต้องมีอย่างน้อย 2 แห่งจึงเทียบร้าน`, `${num(g.peers)} of the alike centers ${g.peers === 1 ? 'has' : 'have'} a shop list; at least 2 are needed to compare shops`)}</p>`;
   const of = `${num(g.peers)}`;
-  const roles = g.missingRoles.length ? `<p class="peer-label">${say(g.listed ? 'หมวดที่ศูนย์เหล่านี้มี แต่ยังไม่อยู่ในรายชื่อของที่นี่' : 'หมวดที่ศูนย์เหล่านี้มี', g.listed ? 'Categories these centers list and this list does not' : 'Categories these centers list')}</p>
+  const roles = g.missingRoles.length ? `<p class="peer-label">${say(g.listed ? 'หมวดที่ศูนย์เหล่านี้มี แต่ยังไม่อยู่ในรายชื่อของที่นี่' : 'หมวดที่ศูนย์เหล่านี้มี', g.listed ? 'Categories these centers list, not found in this list yet' : 'Categories these centers list')}</p>
     <p class="peer-roles">${g.missingRoles.slice(0, 10).map(m => { const [th, en] = roleWords(m.role); return `<span class="peer-role">${say(th, en)} ${say(`${num(m.peers)} จาก ${of} แห่ง`, `${num(m.peers)} of ${of}`)}</span>`; }).join('')}</p>` : '';
   const brands = g.missingBrands.length ? `<p class="peer-label">${say(g.listed ? `แบรนด์ที่อยู่ในรายชื่อของศูนย์เหล่านี้ตั้งแต่ ${num(g.need)} แห่ง แต่ยังไม่อยู่ในรายชื่อของที่นี่` : `แบรนด์ที่อยู่ในรายชื่อของศูนย์เหล่านี้ตั้งแต่ ${num(g.need)} แห่ง`,
-    g.listed ? `Brands in the lists of ${num(g.need)} or more of these centers and not in this list` : `Brands in the lists of ${num(g.need)} or more of these centers`)} <span class="hint">${say(`${num(g.missingBrands.length)} แบรนด์`, `${num(g.missingBrands.length)} brands`)}</span></p>
+    g.listed ? `Brands in the lists of ${num(g.need)} or more of these centers, not found in this list yet` : `Brands in the lists of ${num(g.need)} or more of these centers`)} <span class="hint">${say(`${num(g.missingBrands.length)} แบรนด์`, `${num(g.missingBrands.length)} brands`)}</span></p>
     <p class="brand-pills">${g.missingBrands.slice(0, 16).map(m => brandButton(m.brand)).join('')}${g.missingBrands.length > 16 ? `<span class="hint">+${num(g.missingBrands.length - 16)}</span>` : ''}</p>` : '';
-  const only = g.listed && g.onlyHere.length ? `<p class="peer-label">${say('มีที่นี่ และยังไม่อยู่ในรายชื่อของศูนย์เหล่านี้', 'Here, and not in these centers’ lists')} <span class="hint">${say(`${num(g.onlyHere.length)} แบรนด์`, `${num(g.onlyHere.length)} brands`)}</span></p>
+  const only = g.listed && g.onlyHere.length ? `<p class="peer-label">${say('มีที่นี่ และยังไม่อยู่ในรายชื่อของศูนย์เหล่านี้', 'Here, not found in these centers’ lists yet')} <span class="hint">${say(`${num(g.onlyHere.length)} แบรนด์`, `${num(g.onlyHere.length)} brands`)}</span></p>
     <p class="brand-pills">${g.onlyHere.slice(0, 12).map(brandButton).join('')}${g.onlyHere.length > 12 ? `<span class="hint">+${num(g.onlyHere.length - 12)}</span>` : ''}</p>` : '';
-  const none = !roles && !brands && !only ? `<p class="hint">${say('รายชื่อร้านของศูนย์เหล่านี้ไม่มีหมวดหรือแบรนด์ที่ที่นี่ยังไม่มี', 'These centers’ lists have no category or brand this list lacks')}</p>` : '';
+  const none = !roles && !brands && !only ? `<p class="hint">${say(`หมวดและแบรนด์ที่ศูนย์เหล่านี้มีตรงกันตั้งแต่ ${num(g.need)} แห่ง พบในรายชื่อของที่นี่แล้ว`, `The categories and brands that ${num(g.need)} or more of these centers list are in this list too`)}</p>` : '';
   const head = `<p class="locale-mini">${icon('store')}${say(`เทียบรายชื่อร้าน: ที่นี่ ${g.listed ? `${num(g.hereItems)} ร้าน` : 'ยังไม่มีรายชื่อร้าน'} · ศูนย์ที่คล้ายกันที่มีรายชื่อ ${of} แห่ง`, `Shop lists: here ${g.listed ? `${num(g.hereItems)} shops` : 'no list yet'} · ${of} of the alike centers have a list`)}</p>`;
   return `<div class="alike-gaps">${head}${roles}${brands}${only}${none}<p class="hint">${say('รายชื่อร้านคือรายการที่ศูนย์เผยแพร่ ณ วันที่ตรวจ ไม่ใช่การสำรวจครบทุกร้าน · แบรนด์ที่ยังไม่อยู่ในรายชื่ออาจมีอยู่จริงแต่รายชื่อยังไม่ครอบคลุม', 'A shop list is what a center published on the check date, not a census of every shop · a brand not in a list may still be there')}</p></div>`;
 }

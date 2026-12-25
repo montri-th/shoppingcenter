@@ -3,8 +3,7 @@
 
   python3 -I scripts/attach-family-venue-logos.py --family <dir holding the demo checkouts> --checked-on YYYY-MM-DD
 
-Owner 2026-11-24 07:53, VERBATIM: “ทำไมหลายร้านในศูนย์การค้าเราควรจะมี logo แล้ว แต่เวบเดโมไม่แสดงโลโก้ แก้ให้ครบทุก venue
-และตรวจใน dataset อื่นๆด้วยในเคสนี้หาวิธีแก้ที่แก้ได้ทุกที่เหมือนกัน”. D64 fixed the shops; the venues themselves had the same
+At the owner's request of 2026-11-24. D64 fixed the shops; the venues themselves had the same
 gap: CityMETER · Camera Shops ships the logos of Seacon Square, Future Park, Central Sriracha and some 30 Robinson Lifestyle
 and Lotus's branches under the venue ids this demo gives them (a centre's externalId), and this demo showed none of them.
 

@@ -1,17 +1,17 @@
 {
  "meta": {
   "schemaVersion": "1",
-  "exportedOn": "2026-11-04",
+  "exportedOn": "2026-12-25",
   "kinds": {
    "pet-area": "พื้นที่สำหรับสัตว์เลี้ยง"
   },
   "datasets": {
    "research.TH.pet": {
     "source": "CityMETER Pet Thailand — Research Master 2026-11-04 · 02_STORES (internal research master; exported CSV)",
-    "sha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   },
-  "gate": "the dataset names the facility as the centre's own (store_format), links it to one registry venue (source_explicit_named_host) and gives a public source; basis official_host = the centre's own page, owner_reported = the owner's report (shown as such)",
+  "gate": "the dataset names the facility as the centre's own (store_format), confirms one registry venue for it and gives a public source; basis official_host = the centre's own page, owner_reported = the owner's report (shown as such)",
   "counts": {
    "published": 5
   },
@@ -27,7 +27,7 @@
     "basis": "owner_reported",
     "dataset": "research.TH.pet",
     "sourceRowKey": "OUT-9f974f78d3903b34",
-    "sourceSha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sourceSha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   ],
   "SC-001664": [
@@ -39,7 +39,7 @@
     "basis": "official_host",
     "dataset": "research.TH.pet",
     "sourceRowKey": "OUT-9e17fe9c2b6f3701",
-    "sourceSha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sourceSha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   ],
   "SC-006353": [
@@ -51,7 +51,7 @@
     "basis": "official_host",
     "dataset": "research.TH.pet",
     "sourceRowKey": "OUT-27717627b587dd6d",
-    "sourceSha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sourceSha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   ],
   "SC-007290": [
@@ -63,7 +63,7 @@
     "basis": "official_host",
     "dataset": "research.TH.pet",
     "sourceRowKey": "OUT-9782c3a93b9bb101",
-    "sourceSha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sourceSha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   ],
   "SC-012204": [
@@ -75,7 +75,7 @@
     "basis": "official_host",
     "dataset": "research.TH.pet",
     "sourceRowKey": "OUT-ed611d3d4e586d4c",
-    "sourceSha256": "5c031265222b4989290ee406accb030a1cf7478a1c2ae5d009944dab4bf187f4"
+    "sourceSha256": "cce719ca8b86efd2fe0c36e0d9cd8f6fbffa2ca1ad44ff04b7ce6e5607325092"
    }
   ]
  }

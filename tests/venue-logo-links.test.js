@@ -1,5 +1,5 @@
 /**
- * D65 (owner 2026-11-24 07:53, VERBATIM: “… แก้ให้ครบทุก venue และตรวจใน dataset อื่นๆด้วยในเคสนี้หาวิธีแก้ที่แก้ได้ทุกที่เหมือนกัน”):
+ * D65 (at the owner's request of 2026-11-24):
  * centre logos another CityMETER demo verified for the same venue id (data/venue-logo-links.json,
  * scripts/attach-family-venue-logos.py, kit VenuePool). data/venue-logos.json stays the research registry.
  */

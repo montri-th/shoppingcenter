@@ -108,7 +108,7 @@ export function rosterTexts(roster) {
 
 /** The texts of a venue's detail record: names (address, operator) and opening hours. Pure. */
 export function detailTexts(d, {hours = []} = {}) {
-  return {names: d ? [d.address, d.operator, d.operatorRaw, d.operatorLabel] : [], text: d ? [d.hours, ...hours, d.phone] : []};
+  return {names: d ? [d.address, d.operator, d.operatorRaw, d.operatorLabel] : [], text: d ? [d.hours, ...hours] : []};
 }
 
 /** Names no source gives in English (pending records, shops, brands, addresses): they stay Thai as written. */

@@ -8,22 +8,19 @@ places people come to work and study (0.9.5).
   python3 -I scripts/build-visitors-map.py --points <locale build>/w1/points --map workstudy \
       --office-data <montri-th/office checkout>/data/offices.json --office-commit <its commit>
 
-Owner 2026-11-20 (VERBATIM): 19:35 “และขอ heatmap แบบนี้สำหรับ visitor ด้วย”; asked which data to draw it from (no
-count of visitors per 250 m cell exists), the answer: “infer/imply จากจุดกิจกรรมต่างๆได้มั้ย เช่น POI จาก datasets ต่างๆที่
-เชื่อมโยงกับ registry sheet สามารถในหน่วยอะไรก็ได้ที่สามารถบอกเชิงปริมาณได้”.
+At the owner's request of 2026-11-20: a map for visitors like the one for residents. No count of visitors per 250 m cell
+exists, so it is inferred from the places of activity of the datasets in the registry, in any unit that can be counted.
 
 What is counted: the located records of the datasets the locale release groups as "visit" (stays) and "retail" (retail
 and services around) — data/locale/meta.json ringGroups — one record = one place, whatever the dataset: a place is the
 unit they all share (rooms, beds or seats are not added up across datasets). It is where visitors are likely to go
 (an inference), not a count of people or of visits. The center itself is not counted, as in the rings of the release.
 
---map workstudy (owner 2026-11-20 20:33 “นอกจากสถานที่พัก ก็ยังมีสถานศึกษา ที่ทำงาน โรงงาน ร้านค้า ร้านอาหาร กิจกรรมต่างๆที่คน
-ต้องเดินทางออกจากบ้านมาใช้บริการด้วย จากจุดที่เรามีมากพอสมควร น่าจะใช้ infer/imply ได้ดีพอสมควรมั้ย”; answers “แยกเป็นแผนที่
-ที่สอง”, “นับแห่ง + บอกจำนวนคนประกอบ”): the groups "work" and "live" — offices, government offices, factories, industrial
+--map workstudy (at the owner's request of 2026-11-20: a map of its own, places counted with the people beside them): the groups "work" and "live" — offices, government offices, factories, industrial
 estates, universities, health facilities and schools — without the rail stations (a place people pass through; the map
 draws them, they are not counted). The people the sources record (students, workers, staff) and beds stay in the rings of
 the release (data/locale facts `m`); this file counts places only.
-Office workers (modelled; 0.9.6, owner 2026-11-20 23:27: “นำผลลัพท์ใหม่ไปปรับทั้ง shopping center และ office demo web”, after
+Office workers (modelled; 0.9.6, at the owner's request of 2026-11-20, after
 the leasable-area check of CityMETER · Office): per center and radius, the area of the office records within it × an
 occupancy rate ÷ 10–12 m² per person, as a range (w). The area is the leasable area the Office demo publishes, else the
 record's source area unless its status is a source conflict; the occupancy is the building's own when its owner reports

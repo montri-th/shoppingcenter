@@ -1,5 +1,5 @@
 /**
- * D66 (owner 2026-11-24 07:53 and 11:11 “เริ่มเลย”): brand logos from the research masters' logo libraries, added to the
+ * D66 (at the owner's request of 2026-11-24): brand logos from the research masters' logo libraries, added to the
  * logo manifest only when their bytes equal the sheet's logo_sha256 (scripts/add-library-logos.py). The receipt binds the
  * manifest it left; every library entry is a file of this repository with the recorded SHA-256.
  */

@@ -65,7 +65,7 @@ const poly = ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, fal
 const line = ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false];
 const cls = (...values) => ['match', ['get', 'class'], values, true, false];
 // Label names (0.9.4): Thai pages read the tiles' Thai name; English pages read the English name the tiles carry, else
-// their Latin spelling, else the local name (owner 2026-11-20 19:35: “mode ภาษาอังกฤษใช้ไม่ได้” — the basemap stayed Thai).
+// their Latin spelling, else the local name (at the owner's request of 2026-11-20 — the basemap stayed Thai).
 const NAME_TH = ['coalesce', ['get', 'name:th'], ['get', 'name']];
 const NAME_EN = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name_int'], ['get', 'name:latin'], ['get', 'name']];
 export const labelName = (lang = LANG) => (lang === 'en' ? NAME_EN : NAME_TH);

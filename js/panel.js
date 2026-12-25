@@ -21,7 +21,7 @@ import {GROUPS, groupById, groupLabel, STATUSES, tierReading, contextState, prov
 import {venueLogoMarkup, getVenueLogo} from './venue-logos.js';
 import {formatDensity} from './scales.js';
 import {cueSVG} from './cues.js';
-import {nameBasis, typeEvidence, operationReading, statusTone, coordinateReading, hoursScope, legacyBasis, storeDataset, hierarchyReading} from './evidence.js';
+import {nameBasis, typeEvidence, operationReading, statusTone, coordinateReading, evidenceSource, hoursScope, legacyBasis, storeDataset, hierarchyReading} from './evidence.js';
 import {buildingHeightLabel} from './buildings.js';
 import {rankTenants, tenantRole, tenantMix, TENANT_ROLE_LABELS, TENANT_PAGE_SIZE, AMENITY_LABELS} from './tenants.js';
 import {LANG} from './shell/i18n.js';
@@ -335,21 +335,25 @@ export function hoursShort(text) {
   return /\d/.test(short) ? short : full;
 }
 
-/** tel: link for the first phone number in a field (visible text unchanged). */
-function phoneLink(phone) {
-  const text = String(phone || '').trim();
-  const first = text.split(/[,;/]| หรือ /)[0].replace(/[^\d+]/g, '');
-  return first.replace(/\D/g, '').length >= 6 ? `<a class="chip-link" href="tel:${esc(first)}">${icon('contact')}${esc(text)}</a>` : (text ? `<span class="chip-link is-text">${icon('contact')}${esc(text)}</span>` : '');
+/** The name of a site whose link is not shown, and why. */
+const heldSite = site => `<span class="source-held" title="ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ"><span class="source-site" translate="no">${esc(site)}</span> <small>ไม่แสดงลิงก์</small></span>`;
+/** Sources without a link, under the reading they support: a CityMETER record in words, or a site by its name; each once. */
+function namedSources(found) {
+  const named = new Set(found.filter(s => !s.url && (s.words || s.site)).map(s => (s.words ? esc(s.words) : heldSite(s.site))));
+  return named.size ? `<span class="ev-source">${[...named].join(' · ')}</span>` : '';
 }
 
 function evidenceRows(row, d, {buildingNote = '', addressNote = '', tenants = null, site = null, transit = null, children = [], parent = null} = {}) {
   const ev = d?.ev || {};
   const rowsHtml = [];
-  const item = (label, text, url, date, extra = '') => rowsHtml.push(`<li><span class="ev-label">${esc(label)}</span><span class="ev-text">${esc(text || 'ตามแหล่งที่บันทึก')}${date ? ` · ${esc(thaiDate(date))}` : ''}${extra}</span>${url ? link(url, 'แหล่ง') : '<span class="hint">ไม่มีลิงก์สาธารณะ</span>'}</li>`);
+  const item = (label, text, source, date, extra = '') => {
+    const found = evidenceSource(source);
+    rowsHtml.push(`<li><span class="ev-label">${esc(label)}</span><span class="ev-text">${esc(text || 'ตามแหล่งที่บันทึก')}${date ? ` · ${esc(thaiDate(date))}` : ''}${extra}${namedSources([found])}</span>${found.url ? link(found.url, 'แหล่ง') : found.words || found.site ? '' : '<span class="hint">ไม่มีลิงก์สาธารณะ</span>'}</li>`);
+  };
   const note = (label, text) => rowsHtml.push(`<li><span class="ev-label">${esc(label)}</span><span class="ev-text">${text}</span></li>`);
-  item('ชื่อไทย', nameBasis(ev.nameTh?.basis), ev.nameTh?.url);
-  if (d?.nameEn && d.nameEn !== d.nameTh) item('ชื่ออังกฤษ', nameBasis(ev.nameEn?.basis), ev.nameEn?.url);
-  item('ประเภท', typeEvidence(ev.type?.status), ev.type?.url, ev.type?.checkedOn);
+  item('ชื่อไทย', nameBasis(ev.nameTh?.basis), ev.nameTh);
+  if (d?.nameEn && d.nameEn !== d.nameTh) item('ชื่ออังกฤษ', nameBasis(ev.nameEn?.basis), ev.nameEn);
+  item('ประเภท', typeEvidence(ev.type?.status), ev.type, ev.type?.checkedOn);
   if (row.groupBasis === 'owner') note('กลุ่มบนหน้าจอ', `เจ้าของข้อมูลระบุว่าเป็นศูนย์การค้า · ${esc(thaiDate('2026-10-25'))}`);
   // D36: a retail component with a name of its own reads as the place it is (the registry keeps its component type).
   if (row.groupBasis === 'retail-identity') note('กลุ่มบนหน้าจอ', 'ทะเบียนจัดเป็นพื้นที่ค้าปลีกในอาคารหรือโครงการ · บนแผนที่แสดงตามลักษณะสถานที่ซึ่งมีชื่อของตัวเอง');
@@ -359,28 +363,31 @@ function evidenceRows(row, d, {buildingNote = '', addressNote = '', tenants = nu
     const names = children.filter(c => !c.countable && c.group === row.group).map(c => esc(c.name)).join(' · ');
     note('กลุ่มบนหน้าจอ', `ทะเบียนจัดประเภทของที่นี่ไว้ในกลุ่มอื่น ๆ · แสดงกับ${esc(label)} เพราะพื้นที่ย่อย${names ? ` (${names})` : ''} เป็น${esc(label)} และทั้งโครงการนับเป็นสถานที่เดียว`);
   }
-  item('ผ่านนิยาม', tierReading(row), ev.qualification?.url);
+  item('ผ่านนิยาม', tierReading(row), ev.qualification);
   if (row.countBasis === 'component-without-qualified-parent') note('การนับ', 'นับเป็นสถานที่ของตัวเอง · โครงการแม่ไม่อยู่ในชุดที่ผ่านนิยาม');
   if ((row.children || []).length) note('การนับ', 'นับครั้งเดียว ไม่บวกพื้นที่ย่อย');
   if (!row.countable && parent?.countable && row.countHold === 'component') note('การนับ', `เป็นพื้นที่ย่อยของ${esc(parent.name)} นับรวมกับที่นั่นครั้งเดียว และร้านของที่นี่แสดงในรายชื่อร้านของ${esc(parent.name)}ด้วย`);
-  item('สถานะ', operationReading(row.operationGroup), ev.operation?.url);
+  item('สถานะ', operationReading(row.operationGroup), ev.operation);
   if (d?.hours && (hoursScope(d.hoursScope) || hoursShort(d.hours) !== String(d.hours).trim())) note('เวลาเปิด', [hoursShort(d.hours) !== String(d.hours).trim() ? esc(d.hours) : '', esc(hoursScope(d.hoursScope))].filter(Boolean).join(' · '));
   if (d?.yearOpened || d?.openedDate) note('เปิดเมื่อ', d.openedDate ? 'วันที่แหล่งรายงาน' : 'ปีที่แหล่งรายงาน');
   const legacy = d?.size?.legacy;
   if (legacy && (legacy.gla || legacy.gfa)) note('ขนาด', `ค่าประมาณจากทะเบียนเดิม ไม่ใช่ GLA ทางการ · วิธี: ${esc(legacyBasis(legacy.basis))}${legacy.basis ? ` <code>${esc(legacy.basis)}</code>` : ''}`);
-  if (hasPoint(row)) item('พิกัด', coordinateReading(d?.coordinateRole, d?.coordinateStatus), ev.coordinate?.url, '', ` · <span class="data-number">${row.lat.toFixed(6)}, ${row.lon.toFixed(6)}</span>${addressNote}`);
+  if (hasPoint(row)) item('พิกัด', coordinateReading(d?.coordinateRole, d?.coordinateStatus), ev.coordinate, '', ` · <span class="data-number">${row.lat.toFixed(6)}, ${row.lon.toFixed(6)}</span>${addressNote}`);
   else item('พิกัด', 'ยังไม่มีพิกัด', '');
   if (buildingNote) note('อาคาร', buildingNote);
   if (site) note('ไซต์', `${esc(site.source)}${site.url ? ` · ${link(site.url, siteLinkLabel(site.url))}` : ''}${site.checkedOn ? ` · ตรวจ ${esc(thaiDate(site.checkedOn))}` : ''}`);
   if (row.rail && transit) note('รถไฟฟ้า', `สถานีที่เปิดให้บริการที่ใกล้ที่สุด วัดเป็นเส้นตรงระหว่างจุดอ้างอิง ไม่ใช่ระยะเดิน · ${esc(row.rail.station.lines || '')} · CityMETER · Transit ${esc(transit.release || '')}${transit.asOf ? ` ข้อมูล ${esc(thaiDate(transit.asOf))}` : ''} · ${link(transit.source, 'แหล่ง')}`);
-  item('ตัวตน', 'แหล่งยืนยันตัวตนสถานที่', ev.identity?.url);
+  item('ตัวตน', 'แหล่งยืนยันตัวตนสถานที่', ev.identity);
   for (const a of row._amenities || []) item('สิ่งอำนวยความสะดวก', `${AMENITY_LABELS[a.kind] || a.kind} · ${a.basis === 'owner_reported' ? 'เจ้าของข้อมูลแจ้ง' : 'หน้าเว็บของศูนย์'}`, a.sourceUrl, a.checkedOn);
   if (tenants?.roster) {
-    note('รายชื่อร้าน', `รายการที่เชื่อมสถานที่แล้วจากชุดข้อมูลในทะเบียน · ตรวจทะเบียน ${esc(thaiDate(tenants.roster.meta?.asOf || ''))} · รายชื่ออาจยังไม่ครบทั้งศูนย์และไม่ได้ยืนยันว่าทุกร้านเปิดอยู่วันนี้ ลิงก์ข้างชื่อร้านเปิดหลักฐานต้นทางตามวันที่ของแต่ละรายการ`);
+    note('รายชื่อร้าน', `รายการที่เชื่อมสถานที่แล้วจากชุดข้อมูลในทะเบียน · ตรวจทะเบียน ${esc(thaiDate(tenants.roster.meta?.asOf || ''))}${tenants.roster.meta?.sheetsReadOn ? ` · ${num(tenants.roster.meta.sheetDatasets)} ชุดข้อมูลอ่านใหม่เมื่อ ${esc(thaiDate(tenants.roster.meta.sheetsReadOn))}` : ''} · รายชื่ออาจยังไม่ครบทั้งศูนย์และไม่ได้ยืนยันว่าทุกร้านเปิดอยู่วันนี้ ลิงก์ข้างชื่อร้านเปิดหลักฐานต้นทางตามวันที่ของแต่ละรายการ`);
     const parts = listedSubAreas(tenants.roster);
     if (parts.length) note('ร้านในพื้นที่ย่อย', `รวมร้านที่ลงไว้กับพื้นที่ย่อย ${parts.map(part => `${esc(part.name)} ${num(part.items)} ร้าน`).join(' · ')} · แต่ละร้านมีชื่อพื้นที่ย่อยกำกับ และนับครั้งเดียว`);
     const listed = tenants.roster.directory;
-    if (listed?.items > 0) note('ไดเรกทอรีของศูนย์', `${num(listed.items)} รายการตามไดเรกทอรีทางการของศูนย์ · ตรวจ ${esc(thaiDate(listed.meta?.checkedTo || listed.meta?.asOf || ''))} · ชื่อ ชั้น ยูนิต และหมวดตามที่ศูนย์ลง ยังไม่อยู่ในการค้นและการเทียบตามแบรนด์จนกว่าจะเชื่อมกับชุดข้อมูลแบรนด์ · ไม่รวมเคาน์เตอร์แบรนด์ในห้างสรรพสินค้า จุดบริการของศูนย์ กิจกรรม และร้านที่ยังไม่เปิด · ชื่อเดียวกันบนชั้นเดียวกับร้านที่ลงไว้แล้วไม่แสดงซ้ำ แต่ชื่อที่ศูนย์เขียนต่างภาษากับชุดข้อมูลแบรนด์อาจปรากฏสองครั้งจนกว่าจะเชื่อมแบรนด์`);
+    // A shop both lists hold shows once, as the brand dataset's; its floor is the center's own where the dataset names none.
+    const floorsListed = (tenants.roster.items || []).filter(item => item.floorSource).length;
+    if (listed?.items > 0) note('ไดเรกทอรีของศูนย์', `${num(listed.items)} รายการตามไดเรกทอรีทางการของศูนย์ · ตรวจ ${esc(thaiDate(listed.meta?.checkedTo || listed.meta?.asOf || ''))}${floorsListed ? ` · ให้ชั้นของอีก ${num(floorsListed)} ร้านในชุดข้อมูลแบรนด์` : ''} · ชื่อ ชั้น ยูนิต และหมวดตามที่ศูนย์ลง ยังไม่อยู่ในการค้นและการเทียบตามแบรนด์จนกว่าจะเชื่อมกับชุดข้อมูลแบรนด์ · ไม่รวมเคาน์เตอร์แบรนด์ในห้างสรรพสินค้า จุดบริการของศูนย์ กิจกรรม และร้านที่ยังไม่เปิด · ชื่อเดียวกันบนชั้นเดียวกับร้านที่ลงไว้แล้วไม่แสดงซ้ำ แต่ชื่อที่ศูนย์เขียนต่างภาษากับชุดข้อมูลแบรนด์อาจปรากฏสองครั้งจนกว่าจะเชื่อมแบรนด์`);
+    else if (floorsListed) note('ไดเรกทอรีของศูนย์', `ร้านที่ไดเรกทอรีทางการของศูนย์ลงไว้อยู่ในชุดข้อมูลแบรนด์แล้วทุกร้าน · ตรวจ ${esc(thaiDate(listed?.meta?.checkedTo || listed?.meta?.asOf || ''))} · ให้ชั้นของ ${num(floorsListed)} ร้านในชุดข้อมูลแบรนด์`);
     const ownerFacts = (tenants.roster.items || []).flatMap(item => [item, ...(item.corroboratingMembershipEvidence || [])])
       .filter(item => item.sourceRole === 'owner_confirmed_tenant_state');
     if (ownerFacts.length) note('คำยืนยันเจ้าของข้อมูล', ownerFacts.map(item => `${esc(item.displayName || item.name)} · ${esc(thaiDate(item.ownerAssertionDate))} · ${item.status === 'owner_reported_open' ? 'เปิดอยู่ตามคำยืนยันเจ้าของข้อมูล' : 'ยืนยันชื่อหรือสถานที่ โดยสถานะเปิดปัจจุบันยังไม่ยืนยัน'}`).join('<br>') + ' · เป็นคำยืนยันเจ้าของข้อมูล แยกจากการตรวจเว็บไซต์หรือสำรวจหน้างาน');
@@ -399,7 +406,10 @@ function evidenceRows(row, d, {buildingNote = '', addressNote = '', tenants = nu
   // D65: a venue logo another CityMETER demo verified for the same venue id.
   const venueLogo = getVenueLogo(row.id, row.name);
   if (venueLogo?.fromName) note('โลโก้ศูนย์', `โลโก้นี้มาจากชุด ${esc(venueLogo.fromName)} ของ CityMETER ซึ่งใช้รหัสสถานที่เดียวกัน (${esc(row.id)}) · ไฟล์ตรวจ SHA-256 ตรงกับชุดที่เผยแพร่ · ใช้ระบุชื่อบนจอ ไม่เปลี่ยนการนับ และการรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า`);
-  if (ev.research?.urls?.length) rowsHtml.push(`<li><span class="ev-label">ค้นเพิ่ม</span><span class="ev-text">แหล่งทางการที่ใช้เติมข้อมูล${ev.research.checkedOn ? ` · ${esc(thaiDate(ev.research.checkedOn))}` : ''}</span><span class="ev-links">${ev.research.urls.slice(0, 4).map((u, i) => link(u, `${i + 1}`)).join(' ')}</span></li>`);
+  if (ev.research?.urls?.length || ev.research?.urlsWithheld?.length) {
+    const found = [...(ev.research.urls || []).slice(0, 4).map(ref => evidenceSource(ref)), ...(ev.research.urlsWithheld || []).map(({site}) => ({site}))];
+    rowsHtml.push(`<li><span class="ev-label">ค้นเพิ่ม</span><span class="ev-text">แหล่งทางการที่ใช้เติมข้อมูล${ev.research.checkedOn ? ` · ${esc(thaiDate(ev.research.checkedOn))}` : ''}${namedSources(found)}</span><span class="ev-links">${found.filter(s => s.url).map((s, i) => link(s.url, `${i + 1}`)).join(' ')}</span></li>`);
+  }
   return rowsHtml.join('');
 }
 
@@ -442,7 +452,7 @@ export function renderTenantList(row, selection) {
       const status = /closure_conflict/.test(item.status || '') ? 'สถานะขัดกัน' : /status_recheck_required/.test(item.status || '') ? 'สถานะรอตรวจ' : ['closed_source_evidence', 'permanently_closed'].includes(item.status) ? 'ปิดตามหลักฐาน' : '';
       const source = safeURL(item.sourceUrl);
       const checked = item.checkedOn ? ` · ตรวจ ${thaiDate(item.checkedOn)}` : '';
-      return `<li class="tenant-row" data-tenant-index="${index}" data-tenant-id="${esc(item.id)}" tabindex="-1">${logoMarkup(item)}<span class="tenant-name"><strong>${esc(name)}</strong><small>${sub.map(esc).join(' · ')}${status ? ` · ${esc(status)}` : ''}</small></span>${source ? `<a class="source-link tenant-source" href="${esc(source)}" target="_blank" rel="noopener" title="${esc(name + checked)}" aria-label="${esc('หลักฐาน ' + name + checked)}">แหล่ง</a>` : ''}</li>`;
+      return `<li class="tenant-row" data-tenant-index="${index}" data-tenant-id="${esc(item.id)}" tabindex="-1">${logoMarkup(item)}<span class="tenant-name"><strong>${esc(name)}</strong><small>${sub.map(esc).join(' · ')}${status ? ` · ${esc(status)}` : ''}</small></span>${source ? `<a class="source-link tenant-source" href="${esc(source)}" target="_blank" rel="noopener" title="${esc(name + checked)}" aria-label="${esc('หลักฐาน ' + name + checked)}">แหล่ง</a>` : item.sourceSite ? `<span class="tenant-source">${heldSite(item.sourceSite)}</span>` : ''}</li>`;
     }).join('')}</ol>
     <div class="tenant-pagination"><span class="hint">แสดง ${num(shown.length)} จาก ${num(items.length)} ร้าน</span>${shown.length < items.length ? `<button type="button" class="btn" data-action="more-tenants" data-id="${esc(row.id)}" aria-label="ดูเพิ่มอีก ${num(Math.min(TENANT_PAGE_SIZE, items.length - shown.length))} ร้านใน ${esc(row.name)}">ดูเพิ่ม ${num(Math.min(TENANT_PAGE_SIZE, items.length - shown.length))} ร้าน</button>` : ''}</div>`;
 }
@@ -654,7 +664,7 @@ export function renderVenue(p, {asOf = '', shops = null, buildings = [], pinStat
   if (size?.glaReported) { tiles.push(metricTile(size.glaReported, 'ตร.ม. พื้นที่เช่า', 'gla')); shown.push('gla'); }
   if (size?.floorsReported && tiles.length < 3) { tiles.push(metricTile(size.floorsReported, 'ชั้น', 'building')); shown.push('floors'); }
   if (opened && tiles.length < 3) tiles.push(metricTile(opened, 'เปิด', 'opened'));
-  const links = [d ? link(d.website, 'เว็บไซต์', 'chip-link') : '', d ? link(d.directory, 'รายชื่อร้าน', 'chip-link') : '', d?.phone ? phoneLink(d.phone) : ''].filter(Boolean);
+  const links = [d ? link(d.website, 'เว็บไซต์', 'chip-link') : '', d?.websiteSite ? `<span class="chip-link is-text">${heldSite(d.websiteSite)}</span>` : '', d ? link(d.directory, 'รายชื่อร้าน', 'chip-link') : ''].filter(Boolean);
   const luxury = d?.luxuryPlace ? link(`${LUXURY_SITE}?place=${encodeURIComponent(d.luxuryPlace)}`, 'ดูแบรนด์หรูที่นี่ใน Luxury Brands', 'source-link strong-link') : '';
   const fitness = (tenants?.roster?.items || []).some(item => item.dataset === 'research.TH.fitness')
     ? link(`${FITNESS_SITE}?venue=${encodeURIComponent(r.id)}`, 'ดูฟิตเนสที่นี่ใน CityMETER Fitness', 'source-link strong-link') : '';
@@ -697,7 +707,7 @@ export function renderVenue(p, {asOf = '', shops = null, buildings = [], pinStat
     ${locale}
     ${children}
     <section class="panel-section evidence"><details${d ? '' : ' hidden'}><summary>${icon('evidence')}หลักฐานรายช่อง${d?.checkedOn ? ` <span class="hint">· ตรวจ ${esc(thaiDate(d.checkedOn))}</span>` : ''}</summary><ul class="evidence-list">${d ? evidenceRows(r, d, {buildingNote: [building.text === 'ยังไม่พบอาคารที่ตำแหน่งหมุด' ? esc(building.text) : '', building.note].filter(Boolean).join(' · '), addressNote, tenants, site, transit, children: p.children, parent: p.parent}) : ''}</ul>
-      <p class="hint ids">รหัส <code>${esc(r.id)}</code>${r.scId && r.scId !== r.id ? ` · Shopping Center <code>${esc(r.scId)}</code>` : ''}${d?.citymeterId ? ` · CityMETER <code>${esc(d.citymeterId)}</code>` : ''}${d?.ev?.identity?.production ? ` · ${link(d.ev.identity.production, 'บันทึกใน CityMETER')}` : ''}</p></details></section>
+      <p class="hint ids">รหัส <code>${esc(r.id)}</code>${r.scId && r.scId !== r.id ? ` · Shopping Center <code>${esc(r.scId)}</code>` : ''}${evidenceSource(d?.ev?.identity, 'production').words ? ` · <span>${esc(evidenceSource(d.ev.identity, 'production').words)}</span>` : ''}</p></details></section>
     ${dataLine(asOf, shops)}`;
 }
 

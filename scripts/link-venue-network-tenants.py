@@ -21,8 +21,12 @@ import importlib.util
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = 'official-venue-network-2026-11-07:'
@@ -1025,7 +1029,7 @@ def main():
         raise ValueError('private URL, file identifier key or local path reached public output')
     assert core_path.read_bytes() == core_before
     for n, shard in enumerate(out):
-        (folder / f'{n:02}.json').write_text(json.dumps(shard, ensure_ascii=False, separators=(',', ':')) + '\n')
+        (folder / f'{n:02}.json').write_text(json.dumps(clean(shard, f'data/tenants/{n:02}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
     (folder / 'build-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(receipt, ensure_ascii=False))
 

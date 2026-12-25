@@ -2,111 +2,224 @@
  "meta": {
   "schemaVersion": "1",
   "kit": "citymeter-logos 1.1.0",
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-25",
   "shards": 32,
   "rule": "D64: own id → same id in another dataset → a name the research sheets confirmed → one fixed rewrite; two different files give none; a shop that has a logo keeps it"
  },
  "inputs": {
-  "rosterSha256": "a420ed65281cc1f8502b1ec3531b8699b949a570400365b38ce2767e677fc36d",
-  "directorySha256": "b6b3c3ccb6b205fb14c3856cd7389026e8a21b0b7f552ac79928acd12b284c6c",
-  "logoManifestSha256": "6aa3ebad43f762c92c4bf68238a08973069b879c6a0de85e3691d6f54adf4475"
+  "rosterSha256": "4649e31b9778daec1a0cc5e30a65f5dc94397a166b4dd3bb3742884f188d7817",
+  "directorySha256": "ddeea54873fa0c4b44666058248ed919bde50e74789e0653e88924be9cf785b6",
+  "logoManifestSha256": "adb21ff4814cec5a059f1d15142e6b5ab6f8628b68f80fab9b91c7d328910ba5"
  },
  "pool": {
   "kit": "citymeter-logos 1.1.0",
-  "files": 1502,
-  "entities": 1593,
-  "names": 1617,
+  "files": 1499,
+  "entities": 1590,
+  "names": 1616,
   "sources": {
    "restaurant": {
-    "commit": "8ed9b4b5cb1854ce943130c6232489cab393a22e",
+    "commit": "e47224fd43fbf21b0744e211f53efa0bf848ee61",
     "files": 563,
     "entities": 619,
     "issues": 0
    },
    "fitness": {
-    "commit": "281ef22499a93e2cca9a916b2bf9ee4ed4614fee",
+    "commit": "7e54088a3c6a4e1b30c831b6eecf9aee1b803d2f",
     "files": 126,
     "entities": 126,
     "issues": 0
    },
    "hotel": {
-    "commit": "77343704a8861f453a5e1cd9b5eae81d16f4d734",
+    "commit": "14cdaea25fdeb25cdf974acd3e2440c5c7106d3e",
     "files": 107,
     "entities": 107,
     "issues": 0
    },
    "camera": {
-    "commit": "f38d405386415795144b3214b97be1a0e1432ca3",
+    "commit": "85f9949a228badd91f4eb550301aa0f271808cf8",
     "files": 43,
     "entities": 43,
     "issues": 0
    },
    "luxurybrands": {
-    "commit": "22052c8623c3786fef3f63af25bd8d915b8a0a69",
+    "commit": "c8b58b12a3c1bb060ab91726014fc8f2640f1783",
     "files": 168,
     "entities": 168,
     "issues": 0
    },
    "grocery": {
-    "commit": "549be8969a89335ef8b769ef28aa124099fd5fdb",
+    "commit": "6b4a5acd517e41c0abe1d75295fc691d82ba9bc6",
     "files": 18,
     "entities": 18,
     "issues": 0
    },
    "university": {
-    "commit": "d429c52bc2e93dc37d8d9d0063866ab0476f12ad",
+    "commit": "5269b2e9473885cfba85d5d2176b6b6a96802657",
     "files": 15,
     "entities": 15,
     "issues": 0
    },
    "shoppingcenter": {
-    "commit": "ae9ec2e8dc53548ed4fb1e69da16b96c7ccee6f7",
-    "files": 462,
-    "entities": 497,
+    "commit": "a8e3b0f18edb09cc36b305d3d10efde7351497d6",
+    "files": 459,
+    "entities": 494,
     "issues": 0
    }
   },
   "issues": []
  },
- "items": 26515,
- "withLogoBefore": 5627,
- "added": 5081,
- "withLogoAfter": 10708,
+ "researchDemos": {
+  "kit": "citymeter-logos 1.1.0",
+  "files": 1738,
+  "entities": 1748,
+  "names": 1733,
+  "sources": {
+   "sportstores": {
+    "commit": "362c8de010b8596d47ef99128de7589db872553f",
+    "files": 126,
+    "entities": 126,
+    "issues": 0
+   },
+   "apparel": {
+    "commit": "19cdc3066e797acffaed67db20c104c2fcacd798",
+    "files": 120,
+    "entities": 122,
+    "issues": 0
+   },
+   "furniture": {
+    "commit": "90798ca70ccffc6e2e5b3723cf17acb9886c8a2e",
+    "files": 87,
+    "entities": 87,
+    "issues": 0
+   },
+   "pet": {
+    "commit": "c15dce465b1e69fd9480eb2d5f833e47a34bbffa",
+    "files": 144,
+    "entities": 144,
+    "issues": 0
+   },
+   "massagespa": {
+    "commit": "f971da95fd02e2df6e078bf7bb0ea003294e571f",
+    "files": 145,
+    "entities": 145,
+    "issues": 0
+   },
+   "salonbarber": {
+    "commit": "91971827144bc6a2b456488d14b74eda4d2f8e06",
+    "files": 262,
+    "entities": 263,
+    "issues": 0
+   },
+   "nail": {
+    "commit": "70dda74b03f818cf424e28e9ca62bc2a03acae33",
+    "files": 51,
+    "entities": 55,
+    "issues": 0
+   },
+   "beautystores": {
+    "commit": "c766a2880540418fcdc13975c73eea3a24d69840",
+    "files": 136,
+    "entities": 136,
+    "issues": 0
+   },
+   "beautyclinic": {
+    "commit": "69507ea372b50e62721e42b26b8b27d14de6b0a3",
+    "files": 151,
+    "entities": 151,
+    "issues": 0
+   },
+   "playground": {
+    "commit": "0ef131e25fe981d701bc33f602e2f592dbd14171",
+    "files": 171,
+    "entities": 171,
+    "issues": 0
+   },
+   "carservice": {
+    "commit": "edeb3933fb37bb5c1537390ab289e233dd316d92",
+    "files": 99,
+    "entities": 99,
+    "issues": 0
+   },
+   "cinematheatre": {
+    "commit": "10056f8d3f43301b2e1eaf615ff18ba5207f2466",
+    "files": 38,
+    "entities": 39,
+    "issues": 0
+   },
+   "hobbystores": {
+    "commit": "d39d12cfb94eaa0567c80e6f626f500bf5782e10",
+    "files": 79,
+    "entities": 81,
+    "issues": 0
+   },
+   "goldshops": {
+    "commit": "bc712572f8f2320b332c62ac588c5602e3fb027b",
+    "files": 40,
+    "entities": 40,
+    "issues": 0
+   },
+   "bank": {
+    "commit": "729aa7cff5adc0ea05fde8f15e3ef15a14366c47",
+    "files": 97,
+    "entities": 97,
+    "issues": 0
+   }
+  },
+  "issues": [],
+  "fileLimit": 140,
+  "filesUsed": 140,
+  "entriesServed": 916,
+  "filesLeftOut": 95,
+  "use": "the brand's own mark as the demo of its dataset ships it (scaled to at most 160 px there), for a shop the family pool leaves without one"
+ },
+ "items": 28715,
+ "withLogoBefore": 7905,
+ "added": 5456,
+ "withLogoAfter": 13361,
  "byBasis": {
-  "own": 3167,
-  "same-id": 2,
-  "label": 1656,
+  "own": 3518,
+  "same-id": 9,
+  "label": 1685,
   "bilingual": 62,
-  "legal": 3,
-  "descriptor": 163,
-  "bank": 28
+  "legal": 1,
+  "descriptor": 164,
+  "bank": 17
  },
  "notAttached": {
   "suppressed": 8,
-  "ambiguous": 1,
-  "none": 15798
+  "ambiguous": 9,
+  "none": 15242,
+  "fileBudget": 95
  },
  "byDataset": {
   "research.MLA.PARC": {
    "already": 15,
+   "fileBudget": 4,
    "label": 17,
-   "none": 60
+   "none": 56
   },
   "research.TH.apparel": {
-   "already": 691,
-   "none": 77,
+   "already": 929,
+   "fileBudget": 2,
+   "none": 21,
+   "own": 110,
    "same-id": 2
   },
   "research.TH.bank": {
-   "already": 250,
-   "none": 6
+   "already": 760,
+   "own": 108
   },
   "research.TH.beauty": {
-   "already": 1105,
-   "none": 34
+   "already": 1406,
+   "fileBudget": 3,
+   "label": 14,
+   "none": 7,
+   "own": 49,
+   "same-id": 7
   },
   "research.TH.beauty_clinic": {
-   "own": 443
+   "already": 541,
+   "own": 30
   },
   "research.TH.camera": {
    "already": 183,
@@ -114,19 +227,27 @@
    "own": 5
   },
   "research.TH.car_service": {
-   "already": 106,
-   "none": 41
+   "already": 156,
+   "none": 41,
+   "own": 2
+  },
+  "research.TH.cinema_theatre": {
+   "none": 91,
+   "own": 116
   },
   "research.TH.fitness": {
    "already": 140
   },
   "research.TH.furniture": {
-   "already": 109,
-   "none": 24
+   "already": 241,
+   "label": 1,
+   "none": 5,
+   "own": 80
   },
   "research.TH.gold": {
-   "already": 303,
-   "none": 19
+   "already": 494,
+   "none": 19,
+   "own": 2
   },
   "research.TH.grocery": {
    "already": 61,
@@ -134,7 +255,10 @@
    "own": 21
   },
   "research.TH.hobby": {
-   "own": 19
+   "already": 409,
+   "label": 34,
+   "none": 8,
+   "own": 231
   },
   "research.TH.hospital": {
    "none": 1
@@ -145,31 +269,39 @@
    "suppressed": 8
   },
   "research.TH.massage_spa": {
-   "already": 18,
-   "none": 7
+   "already": 26,
+   "fileBudget": 5,
+   "none": 1,
+   "own": 17
   },
   "research.TH.miscellaneous": {
    "none": 25,
    "own": 884
   },
   "research.TH.nail": {
-   "already": 19,
-   "none": 11
+   "already": 24,
+   "fileBudget": 3,
+   "none": 8,
+   "own": 3
   },
   "research.TH.optical": {
-   "none": 46,
+   "label": 1,
+   "none": 45,
    "own": 390
   },
   "research.TH.pet": {
-   "already": 45,
-   "none": 16
+   "already": 51,
+   "fileBudget": 2,
+   "none": 13,
+   "own": 21
   },
   "research.TH.pharmacy": {
    "own": 98
   },
   "research.TH.playground": {
-   "already": 94,
-   "none": 33
+   "already": 152,
+   "fileBudget": 12,
+   "none": 65
   },
   "research.TH.restaurants": {
    "already": 572,
@@ -179,30 +311,55 @@
    "own": 1285
   },
   "research.TH.salon_barber": {
-   "already": 64,
-   "none": 34
+   "already": 83,
+   "fileBudget": 13,
+   "none": 17,
+   "own": 30
   },
   "research.TH.school": {
    "none": 1
   },
   "research.TH.shopping_directory": {
-   "already": 1253,
-   "ambiguous": 1,
-   "bank": 28,
+   "already": 1003,
+   "ambiguous": 9,
+   "bank": 17,
    "bilingual": 62,
-   "descriptor": 159,
-   "label": 1625,
-   "legal": 3,
-   "none": 14966
+   "descriptor": 160,
+   "fileBudget": 13,
+   "label": 1604,
+   "legal": 1,
+   "none": 14466
   },
   "research.TH.sport": {
-   "already": 310,
-   "none": 73
+   "already": 370,
+   "fileBudget": 38,
+   "none": 28,
+   "own": 14
   }
  },
- "files": 503,
- "filesCopied": 0,
+ "files": 603,
+ "picturesWithheld": 8,
  "ambiguousNames": [
+  [
+   "LULULEMON",
+   3
+  ],
+  [
+   "LE COQ SPORTIF",
+   2
+  ],
+  [
+   "Le coq sportif",
+   1
+  ],
+  [
+   "Lululemon",
+   1
+  ],
+  [
+   "lululemon",
+   1
+  ],
   [
    "iCare",
    1
@@ -235,19 +392,11 @@
     1
    ],
    [
-    "BARBERISTA CLUB",
-    1
-   ],
-   [
     "FOUND Academy",
     1
    ],
    [
     "Sight & Sense Optical",
-    1
-   ],
-   [
-    "Pet All",
     1
    ],
    [
@@ -264,14 +413,6 @@
    ],
    [
     "Shabu Shizen",
-    1
-   ],
-   [
-    "Mamma Mia! Hair Club",
-    1
-   ],
-   [
-    "Alicia Nail & Lash",
     1
    ],
    [
@@ -309,13 +450,25 @@
    [
     "กับข้าวกับปลา",
     1
+   ],
+   [
+    "Baron Bar",
+    1
+   ],
+   [
+    "Chibi Soft Serve",
+    1
+   ],
+   [
+    "MSDC",
+    1
+   ],
+   [
+    "MI service shop",
+    1
    ]
   ],
   "research.TH.apparel": [
-   [
-    "URTHE",
-    16
-   ],
    [
     "Export Shop",
     7
@@ -325,43 +478,7 @@
     6
    ],
    [
-    "MATTER MAKERS",
-    5
-   ],
-   [
-    "Dapper",
-    4
-   ],
-   [
-    "Suitcube",
-    3
-   ],
-   [
-    "MITR",
-    3
-   ],
-   [
-    "2nd STREET",
-    3
-   ],
-   [
-    "Hush Puppies",
-    3
-   ],
-   [
-    "2ND STREET",
-    2
-   ],
-   [
-    "SUITCUBE",
-    2
-   ],
-   [
     "Espada",
-    2
-   ],
-   [
-    "BERSHKA",
     2
    ],
    [
@@ -369,23 +486,7 @@
     2
    ],
    [
-    "Guy Laroche",
-    2
-   ],
-   [
-    "GUY LAROCHE",
-    2
-   ],
-   [
     "ESP",
-    1
-   ],
-   [
-    "BROOKS BROTHERS",
-    1
-   ],
-   [
-    "GQ",
     1
    ],
    [
@@ -393,79 +494,21 @@
     1
    ],
    [
-    "Urthe",
-    1
-   ],
-   [
-    "John Henry",
-    1
-   ],
-   [
-    "UR THE",
-    1
-   ],
-   [
     "พรอนโต้ แอนด์ โค",
     1
    ],
    [
-    "ยูอาร์เดอะ",
+    "เอ็กซ์ปอร์ต ช็อป",
     1
-   ]
-  ],
-  "research.TH.bank": [
-   [
-    "กรุงศรี",
-    4
-   ],
-   [
-    "ธนาคารกรุงศรีอยุธยา จำกัด (มหาชน)",
-    2
    ]
   ],
   "research.TH.beauty": [
    [
-    "THE FACE SHOP",
-    15
-   ],
-   [
-    "BEAUTY BUFFET",
+    "Hermès Beauty",
     6
    ],
    [
-    "The Face Shop",
-    3
-   ],
-   [
-    "Beauty Buffet",
-    3
-   ],
-   [
-    "MERREZ'CA",
-    1
-   ],
-   [
-    "JM Cosmetics",
-    1
-   ],
-   [
-    "บิวตี้ บุฟเฟ่ต์",
-    1
-   ],
-   [
-    "เจเอ็ม คอสเมติคส์",
-    1
-   ],
-   [
-    "ELEMIS",
-    1
-   ],
-   [
-    "BOBBI BROWN",
-    1
-   ],
-   [
-    "THE COSMETICS COMPANY STORE",
+    "PKL Beauty Shop",
     1
    ]
   ],
@@ -481,25 +524,79 @@
     41
    ]
   ],
+  "research.TH.cinema_theatre": [
+   [
+    "SF Cinema",
+    54
+   ],
+   [
+    "Major Cinema",
+    13
+   ],
+   [
+    "SFX Cinema",
+    10
+   ],
+   [
+    "Promenade Cineplex",
+    1
+   ],
+   [
+    "Diana Cineplex",
+    1
+   ],
+   [
+    "Chanthaburi Cineplex",
+    1
+   ],
+   [
+    "Bangkapi Cineplex",
+    1
+   ],
+   [
+    "เมืองไทยรัชดาลัย เธียเตอร์ / Muangthai Rachadalai Theatre",
+    1
+   ],
+   [
+    "Seacon Cineplex",
+    1
+   ],
+   [
+    "TRUE ICON HALL / ICONSIAM HALL",
+    1
+   ],
+   [
+    "Emprivé Cineclub",
+    1
+   ],
+   [
+    "Bluport Cineplex",
+    1
+   ],
+   [
+    "SF World Cinema",
+    1
+   ],
+   [
+    "The Portal Ballroom — The Portal Lifestyle Complex",
+    1
+   ],
+   [
+    "Eastville Cineplex",
+    1
+   ],
+   [
+    "Westville Cineplex",
+    1
+   ],
+   [
+    "Ayutthaya City Park Cineplex",
+    1
+   ]
+  ],
   "research.TH.furniture": [
    [
-    "BEWELL",
-    4
-   ],
-   [
-    "PAPAYA",
-    3
-   ],
-   [
     "SB Furniture",
-    2
-   ],
-   [
-    "HomePro",
-    2
-   ],
-   [
-    "Seagull",
     2
    ],
    [
@@ -507,43 +604,11 @@
     1
    ],
    [
-    "HOMEPRO",
-    1
-   ],
-   [
-    "SMEG",
-    1
-   ],
-   [
-    "Bewell",
-    1
-   ],
-   [
-    "MLK Connect",
-    1
-   ],
-   [
-    "Officemate",
-    1
-   ],
-   [
-    "SEAGULL",
-    1
-   ],
-   [
     "HOMEBEST",
     1
    ],
    [
-    "ซีกัล",
-    1
-   ],
-   [
-    "เอส.วี.เค.เซฟ แอนด์ เฟอร์นิเจอร์",
-    1
-   ],
-   [
-    "MLK CONNECT",
+    "Goodtile by Boonthavorn",
     1
    ]
   ],
@@ -631,6 +696,16 @@
     1
    ]
   ],
+  "research.TH.hobby": [
+   [
+    "Sanrio Gift Gate",
+    6
+   ],
+   [
+    "ANOTHER MINI STORY",
+    2
+   ]
+  ],
   "research.TH.hospital": [
    [
     "About Tooth Dental Clinic",
@@ -639,23 +714,7 @@
   ],
   "research.TH.massage_spa": [
    [
-    "SCape by HARNN",
-    3
-   ],
-   [
-    "Relax Place Health & Massage",
-    1
-   ],
-   [
-    "BHU MHAI",
-    1
-   ],
-   [
-    "Yunomori Onsen & Spa",
-    1
-   ],
-   [
-    "ERB SPA",
+    "Pravinia Privé",
     1
    ]
   ],
@@ -711,15 +770,11 @@
     3
    ],
    [
-    "Nail it! Tokyo",
-    2
-   ],
-   [
-    "Lady Daisy",
+    "The story nails",
     1
    ],
    [
-    "The story nails",
+    "Gold nail & spa",
     1
    ],
    [
@@ -732,10 +787,6 @@
    ],
    [
     "The Klinique Nail Palettes",
-    1
-   ],
-   [
-    "Kaia Nail Spa",
     1
    ]
   ],
@@ -774,10 +825,6 @@
    ],
    [
     "EYE BRIGHT",
-    1
-   ],
-   [
-    "Goodr",
     1
    ],
    [
@@ -839,6 +886,10 @@
    [
     "People Vision",
     1
+   ],
+   [
+    "ฟอร์อาย",
+    1
    ]
   ],
   "research.TH.pet": [
@@ -849,47 +900,51 @@
    [
     "Nelly Pet Grooming & Spa / Nelly Pet Wellness",
     1
-   ],
-   [
-    "CLUB PAWRENTS BY ARAK",
-    1
-   ],
-   [
-    "PETA PET SHOP",
-    1
-   ],
-   [
-    "Peta Pet Shop",
-    1
    ]
   ],
   "research.TH.playground": [
    [
-    "FUN CITY",
-    12
+    "Let's Play",
+    14
    ],
    [
     "Fun City",
-    10
+    11
+   ],
+   [
+    "FUN CITY",
+    11
+   ],
+   [
+    "Mini World",
+    5
    ],
    [
     "Active Z",
+    5
+   ],
+   [
+    "Hero City",
+    4
+   ],
+   [
+    "Play Tory / Playtory",
     3
    ],
    [
-    "Space & Time Cube+",
-    1
+    "EX10 / EX10 MUSICPOD",
+    3
    ],
    [
     "G-Station",
+    2
+   ],
+   [
+    "Tiny Kidzooona",
     1
    ],
    [
-    "LITTLE GAIA",
-    1
-   ],
-   [
-    "Let's Play",
+    "Wonder Planet",
     1
    ],
    [
@@ -905,7 +960,11 @@
     1
    ],
    [
-    "SF STRIKE BOWL",
+    "Big Funny",
+    1
+   ],
+   [
+    "Echo Xperience",
     1
    ]
   ],
@@ -1013,31 +1072,19 @@
   ],
   "research.TH.salon_barber": [
    [
-    "HAIR D'CRAFT",
-    3
-   ],
-   [
     "Future Cut",
     2
    ],
    [
-    "MIND HAIR",
-    2
-   ],
-   [
-    "PEN THE STYLE SALON",
-    2
-   ],
-   [
-    "THE ESQUIRE BARBER CLUB",
-    2
-   ],
-   [
-    "FUTURE CUT",
+    "Good Old Days Barbershop",
     1
    ],
    [
-    "ToB1 Hair Station",
+    "Rainbow Organic Salon",
+    1
+   ],
+   [
+    "FUTURE CUT",
     1
    ],
    [
@@ -1053,7 +1100,7 @@
     1
    ],
    [
-    "Hair d'craft",
+    "MIND HAIR",
     1
    ],
    [
@@ -1061,23 +1108,7 @@
     1
    ],
    [
-    "The Lounge Hair Salon",
-    1
-   ],
-   [
-    "MASTERPIECE HAIR COLOR",
-    1
-   ],
-   [
-    "EASY CUT",
-    1
-   ],
-   [
-    "Kudos by Tarakorn",
-    1
-   ],
-   [
-    "sara sara",
+    "Som Beauty Studio",
     1
    ],
    [
@@ -1085,19 +1116,15 @@
     1
    ],
    [
-    "JAKRAWAL SALON",
+    "Mind Hair",
     1
    ],
    [
-    "จักรวาล ซาลอน",
+    "Hair World Champion",
     1
    ],
    [
-    "ดิ เอสไควร์ บาร์เบอร์ คลับ",
-    1
-   ],
-   [
-    "ฟอร์ คิดส์ ซาลอน",
+    "Hair Etc",
     1
    ],
    [
@@ -1106,10 +1133,6 @@
    ],
    [
     "เวอแรนดา",
-    1
-   ],
-   [
-    "แฮร์เวิลด์แชมเปี้ยน",
     1
    ]
   ],
@@ -1131,14 +1154,6 @@
    [
     "COWAY",
     43
-   ],
-   [
-    "ธนาคารกรุงศรีอยุธยา",
-    42
-   ],
-   [
-    "KRUNG THAI BANK",
-    39
    ],
    [
     "ฮะจิบัง ราเมน",
@@ -1177,10 +1192,6 @@
     26
    ],
    [
-    "GQ",
-    23
-   ],
-   [
     "SEECHA",
     23
    ],
@@ -1201,10 +1212,6 @@
     22
    ],
    [
-    "ธนาคารทหารไทยธนชาต",
-    21
-   ],
-   [
     "PRADAP",
     21
    ],
@@ -1213,113 +1220,53 @@
     21
    ],
    [
-    "MR.D.I.Y.",
-    21
-   ],
-   [
     "BANGKOK GOLDS",
     20
+   ],
+   [
+    "DYSON",
+    20
+   ],
+   [
+    "MAKOTO",
+    20
+   ],
+   [
+    "TAYWIN ORIGINAL STYLE",
+    20
+   ],
+   [
+    "UOB XPRESS",
+    20
+   ],
+   [
+    "HAVAIANAS",
+    19
    ]
   ],
   "research.TH.sport": [
    [
     "Ari Football",
-    16
-   ],
-   [
-    "Golf Challenge",
-    5
+    18
    ],
    [
     "Reebok",
     4
    ],
    [
-    "Coollabo",
-    3
+    "Ari Running",
+    2
    ],
    [
     "ARI FOOTBALL",
     2
    ],
    [
-    "ANEW Golf",
+    "Speedo",
     1
    ],
    [
-    "ANUNG & NIM",
-    1
-   ],
-   [
-    "AOR Golf",
-    1
-   ],
-   [
-    "Callaway",
-    1
-   ],
-   [
-    "Classic Golf",
-    1
-   ],
-   [
-    "Cobra Puma",
-    1
-   ],
-   [
-    "DEVA",
-    1
-   ],
-   [
-    "FLOG",
-    1
-   ],
-   [
-    "Golf Premium",
-    1
-   ],
-   [
-    "Golf Revoution",
-    1
-   ],
-   [
-    "Honma",
-    1
-   ],
-   [
-    "Huge",
-    1
-   ],
-   [
-    "Kasco",
-    1
-   ],
-   [
-    "KT Sport",
-    1
-   ],
-   [
-    "LMV",
-    1
-   ],
-   [
-    "Louis Castel",
-    1
-   ],
-   [
-    "Love Green",
-    1
-   ],
-   [
-    "MR Golf",
-    1
-   ],
-   [
-    "Only Golf Lifestyle",
-    1
-   ],
-   [
-    "PERFORMANCE GEAR",
+    "REEBOK",
     1
    ]
   ]

@@ -1,5 +1,5 @@
 // Site drafts from OpenStreetMap outlines, for the site research helper (scripts/site-candidates.mjs `draft`).
-// Owner 2026-11-05 20:38: “ลองตามที่พี่แนะนำได้เลย เริ่มที่ ราว 130 ศูนย์ที่ร่างได้เลย ตรวจแห่งละ 3–5 นาที ก่อน” — Claude drafts each
+// At the owner's request of 2026-11-05 — Claude drafts each
 // site from the OpenStreetMap area that holds the venue's pin (landuse=retail, a shop=mall area that is not a building,
 // or amenity=marketplace) and the CityMETER buildings the map draws; the research team reviews every draft before a
 // row of the site tab becomes `checked`. An outline is someone's map of the shopping area, not a title deed, the deed
@@ -124,8 +124,7 @@ export function otherPinsIn(row, polys, venues) {
 }
 
 /**
- * Other venues an outline may hold (D42, owner 2026-11-08 08:22: “เลือก Emporium แล้วมันขึ้น 2 อาคาร รวม EmQuatier ด้วย
- * ต้องแยกกัน”): another venue (js/site-guard.js isOtherVenue: counted, or a component of another family) whose point
+ * Other venues an outline may hold (D42, at the owner's request of 2026-11-08): another venue (js/site-guard.js isOtherVenue: counted, or a component of another family) whose point
  * stands in the outline (`pin_inside`) or within `nearM` of it (`pin_near`: a pin outside its own building, as
  * EmQuartier's, 19 m from it), and another venue's validated host footprint (`hosts`: data/venue-buildings.geojson
  * features) with FOOTPRINT_SHARE of its samples in the outline (`host_footprint`). Emporium's outline (The Em District)

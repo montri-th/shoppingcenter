@@ -291,8 +291,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "beauty_canonical_pos",
     "total": 1979
    },
@@ -329,8 +329,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "nitipon_area_matched_branches",
     "total": 59
    },
@@ -393,8 +393,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "listed_camera_outlets",
     "total": 252
    },
@@ -534,8 +534,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "car_service_listed_outlets_all_brands",
     "total": null
    },
@@ -642,8 +642,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "major_sf_source_listed_sites",
     "total": 235
    },
@@ -742,8 +742,8 @@
     "คนงานตามทะเบียน กรอ. ไม่ใช่การจ้างงานปัจจุบัน",
     "workers the DIW register reports, not current employment"
    ],
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "factory_registration_ids",
     "total": 74047
    },
@@ -826,8 +826,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "fitness_source_listed",
     "total": 358
    },
@@ -924,8 +924,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "gold_locator_source_branches",
     "total": 864
    },
@@ -1012,8 +1012,8 @@
     "เฉพาะประเภทที่บันทึกบุคลากรรายแห่ง",
     "only types that record staff per office"
    ],
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "civil_admin_directory_points",
     "total": 8704
    },
@@ -1074,8 +1074,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "located_grocery_source_records",
     "total": 24979
    },
@@ -1202,8 +1202,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "hobby_listed_outlets_all_brands",
     "total": null
    },
@@ -1287,8 +1287,8 @@
     "เตียงที่ทะเบียน HCODE รายงาน ไม่ใช่เตียงว่าง",
     "beds the HCODE register reports, not available beds"
    ],
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "listed_hospital_records",
     "total": 1606
    },
@@ -1367,8 +1367,8 @@
     "ห้องที่แหล่งบันทึก ไม่ใช่ห้องว่างต่อคืน",
     "rooms the source records, not rooms available per night"
    ],
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "accommodation_source_records",
     "total": 30729
    },
@@ -1421,8 +1421,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "ieat_directory_records",
     "total": 84
    },
@@ -1498,8 +1498,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "primary_luxury_pos",
     "total": 342
    },
@@ -1561,8 +1561,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "nail_listed_outlets_all_brands",
     "total": null
    },
@@ -1625,8 +1625,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "confirmed_offices",
     "total": 293
    },
@@ -1738,8 +1738,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "optical_retailer_listings",
     "total": 2644
    },
@@ -1818,8 +1818,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "pet_listed_outlets_all_brands",
     "total": null
    },
@@ -1882,8 +1882,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "pharmacy_licensed_premises",
     "total": 18136
    },
@@ -1922,8 +1922,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "joyliday_area_matched_branches",
     "total": 28
    },
@@ -2009,8 +2009,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "listed_primary_outlets",
     "total": 20942
    },
@@ -2051,8 +2051,8 @@
    },
    "subgroups": [],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "neversaycutz_listed_branches",
     "total": 33
    },
@@ -2136,8 +2136,8 @@
     "นักเรียนที่บันทึกปี 2569 ไม่ใช่ที่นั่งที่รับได้",
     "students recorded for 2026, not seats"
    ],
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "listed_education_records",
     "total": 35251
    },
@@ -2215,8 +2215,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "retail_venues",
     "total": 488
    },
@@ -2262,8 +2262,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "operating_station_line_records",
     "total": 195
    },
@@ -2341,8 +2341,8 @@
     ]
    ],
    "measure": null,
-   "yolk": {
-    "release": "yolk-20261116-v5",
+   "crossCheck": {
+    "release": "2026-11-16 v5",
     "metric": "explicit_campus_references",
     "total": 22
    },

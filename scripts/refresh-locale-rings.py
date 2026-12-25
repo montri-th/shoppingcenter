@@ -5,8 +5,7 @@
         --points <private folder of scripts/build-points.py> --provinces <montri-th/commercialdistrict data/provinces.geojson> \
         --exported-on YYYY-MM-DD [--built-on YYYY-MM-DD]
 
-Owner 2026-11-29 11:13, VERBATIM: “3. update เลยใช้ทุก dataset ทั้ง demo web และ google sheet จะใช้ข้อมูลจาก CityMETER บน
-production ด้วยก็ยังได้” — the seven registers the base release counted (beauty, optical, gold, car services, hobby,
+At the owner's request of 2026-11-29 — the seven registers the base release counted (beauty, optical, gold, car services, hobby,
 pet, nail) and every demo file are read again; this answers the 0.14.0 limit “ทะเบียนเดิม 7 ชุดยังเป็นค่าของรุ่นฐาน”.
 
 data/locale is the serving derivative of the canonical release (venue-locale-shopping-20261214-v0.2.6-rc1 since 0.16.0). This script

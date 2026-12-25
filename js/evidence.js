@@ -67,6 +67,30 @@ export function coordinateReading(role, status) {
   return `${text}${notEntrance}${verify}`;
 }
 
+/** What a CityMETER record is called on the page: the data names the source in words, never by the address of a service. */
+export const CITYMETER_SOURCES = Object.freeze({
+  'CityMETER shopping centre record': 'ระเบียนศูนย์การค้าของ CityMETER',
+  'CityMETER production building layer': 'ชั้นอาคารของ CityMETER',
+  'CityMETER production boundary record': 'ระเบียนเขตของ CityMETER',
+  'CityMETER grocery record': 'ระเบียนร้านของ CityMETER',
+  'CityMETER restaurant record': 'ระเบียนร้านของ CityMETER',
+  'CityMETER production record': 'ระเบียนของ CityMETER',
+});
+
+/**
+ * Where a field's evidence is: a public link; a CityMETER record in words; or, when the page's own address carries a
+ * telephone number, an e-mail address, a LINE account or a personal account, the site's name without its link
+ * (scripts/contact_rule.py, scripts/publication_filter.py). `ref` is the field's evidence, or one entry of a list.
+ */
+export function evidenceSource(ref, field = 'url') {
+  const value = typeof ref === 'string' ? ref : ref?.[field];
+  if (/^https?:\/\//.test(value || '')) return {url: value};
+  if (value) return {words: CITYMETER_SOURCES[value] || value};
+  const pair = field.replace(/^source(?:Url|URL|Page)$/, 'source');
+  const site = ref && typeof ref === 'object' ? ref[`${pair}Site`] : '';
+  return site ? {site} : {};
+}
+
 export function hoursScope(scope) {
   if (!scope) return '';
   if (has(scope, 'whole_mall', 'whole_shopping', 'whole_named', 'whole_project')) return 'เวลาของทั้งศูนย์';
@@ -115,7 +139,8 @@ export const STORE_DATASETS = Object.freeze({
   'research.TH.playground': 'เครื่องเล่นและครอบครัว',
   'research.TH.car_service': 'บริการรถยนต์',
   'research.TH.miscellaneous': 'ร้านค้าและบริการอื่น',
-  'research.TH.hobby': 'งานอดิเรกและของสะสม',
+  'research.TH.hobby': 'ของขวัญ หนังสือ และงานอดิเรก',
+  'research.TH.cinema_theatre': 'โรงภาพยนตร์และโรงละคร',
   'research.TH.hospital': 'บริการสุขภาพและทันตกรรม',
   'research.TH.school': 'การเรียนรู้และคลาสเรียน',
   // D38: entries of the centre's own official directory that no brand dataset lists yet (scripts/build-directory-listings.py).

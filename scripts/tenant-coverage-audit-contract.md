@@ -179,3 +179,22 @@ hash scope, check date, canonical IDs and retained retail-component identity.
 It does not access native authentication. `asOf` remains the actual inventory
 audit date. Later tests bind the reviewed read model; they do not refresh every
 native source or conduct a fresh nationwide/field census.
+
+## Roster refresh without the private snapshot (release 0.22.0)
+
+`scripts/refresh-coverage-receipt.py --previous-roster <folder> --reason "…" --decision "…"` lets the receipt name a roster
+that was refreshed from the research sheets (`scripts/link-research-tenants.py`) while no new private snapshot exists. It is
+not an audit. The coverage counts stay those of the last audit (`asOf`) and describe the roster of that day;
+`rosterRefresh.statement` says so. The step proves from the public files, or stops: every published shop is kept, moved or
+removed with the reason the build report names; every reviewed membership still occurs exactly once with its hash, date and
+link; every new shop comes from the refresh step. `scripts/publication_filter.py` never writes `publicRosterSha256`.
+
+The next audit reads the refreshed roster and needs a reading copy of three tabs of the research master:
+
+1. `12_SOURCE_COVERAGE` (with `01_VENUES` for name and parent) — venue_id, name, parent_venue_id, whether a website and an
+   official directory are recorded, source availability, coverage stage (the `venues` input above).
+2. `18_OFFICIAL_TENANTS` — observation_id, venue_id, matched_outlet_ids, outlet_match_status, relationship_status,
+   industry_routing_status, public_projection_status, hold_reason, count_role (the `directory` input above).
+3. the native accepted/candidate source-link ledger, columns D, F, G and H — source record key (dataset:tab:stable id),
+   accepted venue ids, candidate venue ids, link status (the `nativeLinks` input above). This repository does not record the
+   name of that tab.

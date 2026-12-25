@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shops as each centre's own official directory lists them (D38, owner 7 Nov 2026 23:49: “รับครับ”).
+"""Shops as each centre's own official directory lists them (D38, at the owner's request of 7 Nov 2026).
 
   python3 -I scripts/build-directory-listings.py --directory <18_OFFICIAL_TENANTS.csv> --exported-on YYYY-MM-DD \
       [--receipt <private per-row receipt.csv>]
@@ -21,7 +21,9 @@ venue's components (relationship_status parent_component_scope_held) is shown at
 the whole complex as one venue with no registered components (Central Phuket: Festival and Floresta).
 A directory entry that the brand roster already shows at the venue is not shown twice: matched by the directory
 observation id or the linked outlet id first, then by the same name on the same floor (a brand on more floors than
-the roster lists adds the other floors — owner D23, 4 Nov 2026 21:24). A row whose host is a retail component of a
+the roster lists adds the other floors — owner D23, 4 Nov 2026 21:24). Where that roster item names no floor, the shard
+keeps the entry's floor and unit for it (`floors`, by roster item id, with the directory's link and check date), and the
+page shows them at the item. A row whose host is a retail component of a
 counted parent (One Bangkok's Parade, The Storeys) is shown at the parent and keeps registeredChildVenueId; the
 zone is named on the row only when it has a point of its own (D43, owner 8 Nov 2026: one name, One Bangkok).
 A brand match that the sheet confirmed (brand_match_status registry_brand_membership_linked, one matched brand) adds
@@ -44,10 +46,14 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402  (the last step: no contact data, no service address)
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARDS = 32
@@ -108,6 +114,8 @@ ROLE_RULES = (
     ('convenience', r'convenience|mini ?mart|ร้านสะดวกซื้อ'),
     ('pet', r'\bpets?\b|สัตว์เลี้ยง'),
     ('car', r'automotive|car care|car service|ยานยนต์'),
+    # last, so that it only takes what would read “shop” (toys stay with the family role above, as published)
+    ('hobby', r'\bbooks?\b|stationer|hobb|\bgifts?\b|souvenir|หนังสือ|เครื่องเขียน|ของขวัญ|งานอดิเรก|ของสะสม'),
 )
 ROLES = [(role, re.compile(rx, re.I)) for role, rx in ROLE_RULES]
 # Where the centre gives no usable category ('shop'), or files a shop under its broad 'Entertainment' heading, the role of
@@ -119,7 +127,8 @@ DATASET_ROLE = {
     'research.TH.beauty': 'beauty', 'research.TH.beauty_clinic': 'clinic', 'research.TH.playground': 'family',
     'research.TH.car_service': 'car', 'research.TH.restaurants': 'dining', 'research.TH.bank': 'bank', 'research.TH.gold': 'gold',
     'research.TH.optical': 'optical', 'research.TH.pharmacy': 'pharmacy', 'research.TH.camera': 'camera',
-    'research.TH.grocery': 'grocery', 'research.TH.luxury': 'destination',
+    'research.TH.grocery': 'grocery', 'research.TH.luxury': 'destination', 'research.TH.hobby': 'hobby',
+    'research.TH.cinema_theatre': 'entertainment',
 }
 UUIDISH = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-|^[0-9a-f]{20,}$', re.I)
 
@@ -165,7 +174,8 @@ def roster_floor(text):
     return ''
 
 
-GENERIC = re.compile(r'\b(the|restaurants?|coffee|caf[eé]|shop|store|official|thailand|by)\b', re.I)
+GENERIC = re.compile(r'\b(the|restaurants?|coffee|caf[eé]|shop|store|official|thailand|by)\b|'
+                     r'บริษัท|จ(?:\u0e33|\u0e4d\u0e32)กัด|\(มหาชน\)|\b(?:public )?company limited\b|\bco\.?,? ?ltd\b\.?|\blimited\b|\b(?:pcl|plc)\b', re.I)
 
 
 def loose(value):
@@ -286,6 +296,13 @@ def floor_text(floor, unit):
     return ' · '.join(p for p in parts if p)
 
 
+def entry_floor(rows):
+    """One floor however each publisher spells it ('G Floor', 'GF'), else every floor once (a department store)."""
+    if len({floor_key(floor_code(r['floor_raw'])) for r in rows}) == 1:
+        return floor_text(rows[0]['floor_raw'], rows[0]['unit_raw'])
+    return floors_text(r['floor_raw'] for r in rows)
+
+
 RECEIPT_OUTCOME = {'shown': 'shown_as_directory_item', 'represented': 'already_shown_by_brand_roster',
                    'counter': 'shown_as_department_store_brand', 'held': 'held'}
 RECEIPT_HELD = {
@@ -381,6 +398,106 @@ def roster_keys(item):
     return {k for k in keys if k}
 
 
+BANK_WORD = re.compile(r'\bbank\b|ธนาคาร', re.I)
+
+
+def bank_key(name):
+    """A bank's name without the word for bank (“ธนาคารไทยพาณิชย์”, “CIMB THAI BANK”); read only against the Bank dataset."""
+    return '$' + loose(BANK_WORD.sub(' ', str(name or '')))
+
+
+def site_name(url):
+    """The name in a web address: www.majorcineplex.com → majorcineplex, mapservice.kasikornbank.com → kasikornbank."""
+    parts = [p for p in (urlparse(str(url or '')).hostname or '').split('.') if p not in ('co', 'or', 'ac', 'go', 'in')]
+    return parts[-2] if len(parts) > 1 else ''
+
+
+# Datasets whose listings come from the operator's own site, so the site's name is a name of the shop: a cinema under its own
+# banner (Westgate Cineplex, Esplanade Cineplex) is the MAJOR CINEPLEX of the centre's directory.
+OPERATOR_SITES = frozenset({'research.TH.cinema_theatre', 'research.TH.bank'})
+REGISTER_NAMES = ('brand_name', 'institution_name_en', 'legacy_name', 'alias_names')
+# A bank's own short name that neither its register row nor its site's name gives.
+SHORT_NAMES = {'research.TH.bank:BANK-0004': ('KBank',)}
+
+
+def register_names(folder, datasets):
+    """({brand id: names}, {file: sha256}) of the research masters' brand registers (<folder>/<name>/01_BRANDS.csv): the names a
+    sheet itself gives one brand — in Thai, in English, earlier ones. Read to match, never published."""
+    names, receipts = collections.defaultdict(set), {}
+    for dataset in sorted(datasets):
+        path = Path(folder) / dataset.rsplit('.', 1)[-1] / '01_BRANDS.csv'
+        if not path.is_file():
+            continue
+        raw = path.read_bytes()
+        receipts[f'{path.parent.name}/{path.name}'] = hashlib.sha256(raw).hexdigest()
+        for row in csv.DictReader(raw.decode('utf-8-sig').splitlines()):
+            for field in REGISTER_NAMES:
+                names[f"{dataset}:{(row.get('brand_id') or '').strip()}"].update(x.strip() for x in re.split(r'[;|]', row.get(field) or '') if x.strip())
+            if dataset in OPERATOR_SITES and site_name(row.get('website_url')):
+                names[f"{dataset}:{(row.get('brand_id') or '').strip()}"].add(site_name(row['website_url']))
+    for brand, short in SHORT_NAMES.items():
+        names[brand].update(short)
+    return names, receipts
+
+
+class RosterNames:
+    """The roster items of one venue as its directory entries meet them. Each item answers at most one entry: by
+    identity first, then by the same name on the same floor, else by the same name where one of the two gives no floor.
+    Names: the exact key, then the loose key; a brand written “A / B” (นายอินทร์ / Naiin) answers to each side too, a
+    bank with and without the word bank, and a brand to the names the research sheets give its id (`aliases`: brand id →
+    names — those linked to it at any centre, e.g. SCB, and those of its register, register_names). A display rule
+    against listing one shop twice, never an identity merge."""
+
+    def __init__(self, items, aliases=None):
+        self.items, self.keys, self.used = items, [roster_keys(i) for i in items], set()
+        self.slots = collections.defaultdict(list)
+        for idx, i in enumerate(items):
+            floor = roster_floor(i.get('unitFloor') or i.get('branch') or '')
+            texts = [i.get('brand'), i.get('displayName'), (i.get('name') or '').split(' · ')[0]]
+            texts += [side for t in texts for side in re.split(r'\s+/\s+', t or '') if ' / ' in (t or '')]
+            texts += (aliases or {}).get(f"{i.get('dataset')}:{i.get('brandId')}", ())
+            if i.get('dataset') in OPERATOR_SITES:
+                texts.append(site_name(i.get('sourceUrl')))
+            names = {norm(t) for t in texts} | {'~' + loose(t) for t in texts if loose(t)}
+            if i.get('dataset') == 'research.TH.bank':
+                names |= {bank_key(t) for t in texts if t} - {'$'}
+            if i.get('brandId') and i.get('dataset'):
+                names.add(f"B:{i['dataset']}:{i['brandId']}")
+            for name in names:
+                if name and name != '~':
+                    self.slots[name].append((floor, idx))
+
+    def identity(self, wanted):
+        """The items that name one of these observation or outlet ids."""
+        return [idx for idx, keys in enumerate(self.keys) if keys & wanted]
+
+    def take(self, label, floor, brands=()):
+        """The first free item with this name — or a brand the sheet links or proposes — on this floor, or with none to tell."""
+        plain = re.sub(r'\s*\([^()]*\)\s*$', '', label)        # “Bangkok Bank (BBL)” is also “Bangkok Bank”
+        for key in (norm(label), '~' + loose(label) if loose(label) else '', bank_key(label), *(
+                (norm(plain), bank_key(plain)) if plain and plain != label else ()), *(f'B:{b}' for b in sorted(brands))):
+            free = [(f, idx) for f, idx in self.slots.get(key, []) if idx not in self.used] if key != '$' else []
+            for want in (floor, '') if floor else ('', None):       # None: the centre gives no floor, so any floor answers
+                for f, idx in free:
+                    if want is None or f == want:
+                        self.used.add(idx)
+                        return idx
+        return None
+
+
+def linked_brand(rows):
+    """The one brand id the sheet confirmed for an entry ('' for candidates, for none, and where its rows disagree)."""
+    linked = {r['matched_brand_ids'].strip() for r in rows
+              if r['brand_match_status'] == LINKED_BRAND and r['matched_brand_ids'].strip() and '|' not in r['matched_brand_ids']}
+    return linked.pop() if len(linked) == 1 else ''
+
+
+def keep_floor(floors, item, text, url, checked):
+    """The floor and unit of an entry the roster already shows, for a roster item that names none (first entry wins)."""
+    if text and item.get('id') and not str(item.get('unitFloor') or '').strip() and item['id'] not in floors:
+        floors[item['id']] = {'unitFloor': text, 'sourceUrl': url, 'checkedOn': checked}
+
+
 def read_observation_logos(path):
     if not path:
         return {}, None
@@ -440,7 +557,7 @@ def refresh_venue(data_dir, host, shards, counts, report, disposition, logo_mani
     published_shard['venues'][host] = after
     published_counts['venues'][host] = counts[host]
     for target, value in ((path, published_shard), (counts_path, published_counts)):
-        content = json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
+        content = json.dumps(clean(value, f'data/directory/{target.name}'), ensure_ascii=False, separators=(',', ':')) + '\n'
         if target.read_text() != content:
             target.write_text(content)
     report_path.write_text(json.dumps(published_report, ensure_ascii=False, indent=2) + '\n')
@@ -456,6 +573,7 @@ def main():
     ap.add_argument('--observation-logos', default=default_observation_logos if default_observation_logos.is_file() else None,
                     help='verified logo records keyed by exact directory observation id')
     ap.add_argument('--refresh-venue', help='refresh links and logos for one existing venue from its bounded export')
+    ap.add_argument('--brands', help='folder of the research masters\' exports (<name>/01_BRANDS.csv): the other names of a brand')
     ap.add_argument('--receipt', help='private CSV: one line per directory row with its disposition')
     ap.add_argument('--release', default='', help='the page release this receipt belongs to (receipt only)')
     a = ap.parse_args()
@@ -500,7 +618,7 @@ def main():
         label = r['tenant_label'].strip()
         reason = ''
         if r['outlet_match_status'] == COUNTER:
-            # D40 (owner 8 Nov 2026 01:18, “separate category”): a brand counter inside the department store is listed
+            # D40 (at the owner's request of 8 Nov 2026): a brand counter inside the department store is listed
             # as the store's brand, never as a shop of the centre.
             brand, store = counter_parts(label, r['category_raw'])
             if not brand:
@@ -546,43 +664,25 @@ def main():
     for key, g in groups.items():
         by_host[g['host']].append((key, g))
     counters = department_store_brands(counter_groups, disposition)
+    aliases, brand_files = register_names(a.brands, DATASET_ROLE) if a.brands else (collections.defaultdict(set), {})
+    for g in groups.values():
+        if linked_brand(g['rows']):
+            aliases[linked_brand(g['rows'])].add(g['rows'][0]['tenant_label'].strip())
 
     shards = [dict() for _ in range(SHARDS)]
     counts, coverage = {}, []
+    linked_names = collections.defaultdict(set)         # brand id → the names of its entries that the roster shows
     totals = collections.Counter()
     for host, entries in by_host.items():
         items = roster.get(host, [])
-        item_keys = [roster_keys(i) for i in items]
-        # Each roster item answers at most one directory entry: by identity first, then by the same name on the same
-        # floor, else by the same name where the roster gives no floor. Names: exact key, then the loose key.
-        slots = collections.defaultdict(list)
-        for idx, i in enumerate(items):
-            floor = roster_floor(i.get('unitFloor') or i.get('branch') or '')
-            texts = (i.get('brand'), i.get('displayName'), (i.get('name') or '').split(' · ')[0])
-            names = {norm(t) for t in texts} | {'~' + loose(t) for t in texts if loose(t)}
-            if i.get('brandId') and i.get('dataset'):
-                names.add(f"B:{i['dataset']}:{i['brandId']}")
-            for name in names:
-                if name and name != '~':
-                    slots[name].append((floor, idx))
-        used = set()
+        names = RosterNames(items, aliases)
 
         def identity_of(g):
             wanted = {r['observation_id'].strip() for r in g['rows']}
             wanted |= {x.strip().split(':', 1)[-1] for r in g['rows'] for x in (r['matched_outlet_ids'] or '').split('|') if x.strip()}
-            return [idx for idx, k in enumerate(item_keys) if k & wanted]
+            return names.identity(wanted)
 
-        def take(label, floor, brands=()):
-            for key in (norm(label), '~' + loose(label) if loose(label) else '', *(f'B:{b}' for b in sorted(brands))):
-                free = [(f, idx) for f, idx in slots.get(key, []) if idx not in used]
-                for want in (floor, ''):
-                    for f, idx in free:
-                        if f == want:
-                            used.add(idx)
-                            return idx
-            return None
-
-        added, represented = [], 0
+        added, represented, floors = [], 0, {}
         matched = {key: identity_of(g) for key, g in entries}
         ordered = sorted(entries, key=lambda e: not matched[e[0]])
         for key, g in ordered:
@@ -591,38 +691,34 @@ def main():
             label_text = g['rows'][0]['tenant_label'].strip()
             shown_by = None
             if matched[key]:
-                used.update(matched[key])
+                names.used.update(matched[key])
                 verdict, shown_by = 'shown_by_roster_identity', matched[key][0]
             else:
-                # the same name — or a brand the sheet links or proposes for this row — on the same floor (or the
-                # roster gives none): a display rule against listing one shop twice, never an identity merge
-                shown_by = take(label_text, floor, {x.strip() for r in g['rows'] for x in (r['matched_brand_ids'] or '').split('|') if x.strip()})
+                shown_by = names.take(label_text, floor, {x.strip() for r in g['rows'] for x in (r['matched_brand_ids'] or '').split('|') if x.strip()})
                 verdict = 'shown_as_directory_item' if shown_by is None else 'shown_by_roster_name_floor'
-            if verdict != 'shown_as_directory_item':
-                represented += 1
-                for oid in ids:
-                    disposition[oid] = ('represented', verdict, items[shown_by].get('id', ''))
-                continue
             first = g['rows'][0]
             label = label_text
-            categories = collections.Counter(r['category_raw'].strip() for r in g['rows'] if r['category_raw'].strip())
-            category = categories.most_common(1)[0][0] if categories else ''
             checked = max((iso_date(r['checked_on']) for r in g['rows']), default='')
             url = next((public_url(r['detail_url']) or public_url(r['source_url']) for r in g['rows']
                         if public_url(r['detail_url']) or public_url(r['source_url'])), '')
-            linked = [r['matched_brand_ids'].strip() for r in g['rows']
-                      if r['brand_match_status'] == LINKED_BRAND and r['matched_brand_ids'].strip() and '|' not in r['matched_brand_ids']]
-            brand_id = linked[0] if linked and len(set(linked)) == 1 else ''
+            if verdict != 'shown_as_directory_item':
+                represented += 1
+                keep_floor(floors, items[shown_by], entry_floor(g['rows']), url, checked)
+                if linked_brand(g['rows']):
+                    linked_names[linked_brand(g['rows'])].add(label)
+                for oid in ids:
+                    disposition[oid] = ('represented', verdict, items[shown_by].get('id', ''))
+                continue
+            categories = collections.Counter(r['category_raw'].strip() for r in g['rows'] if r['category_raw'].strip())
+            category = categories.most_common(1)[0][0] if categories else ''
+            brand_id = linked_brand(g['rows'])
             item = {
                 'id': f'{DATASET}:18_OFFICIAL_TENANTS:{ids[0]}',
                 'name': label,
                 'brand': label,
                 'category': category,
                 'directoryRole': entry_role(category, label, g['rows']),
-                # one floor however each publisher spells it ('G Floor', 'GF'), else every floor once (a department store)
-                'unitFloor': (floor_text(first['floor_raw'], first['unit_raw'])
-                              if len({floor_key(floor_code(r['floor_raw'])) for r in g['rows']}) == 1
-                              else floors_text(r['floor_raw'] for r in g['rows'])),
+                'unitFloor': entry_floor(g['rows']),
                 'dataset': DATASET,
                 'sourceRole': SOURCE_ROLE,
                 'sourceUrl': url,
@@ -633,8 +729,7 @@ def main():
             }
             if g['child']:
                 item['registeredChildVenueId'] = g['child']
-                # D43 (owner 8 Nov 2026 09:17, One Bangkok: “ในที่สุดน่าจะเหลือชื่อเดียวคือ One Bangkok … ควรเอา directory มา
-                # รวมกันเป็นจุดเดียว”): a zone without a point of its own is not named on the shop row; the shop reads as
+                # D43 (at the owner's request of 8 Nov 2026: One Bangkok reads as one place, with one directory): a zone without a point of its own is not named on the shop row; the shop reads as
                 # the place's own. A zone the map shows (a point of its own) keeps its name.
                 if venues[g['child']].get('lat') is not None:
                     item['displayQualifier'] = f"ใน {venues[g['child']]['name']}"
@@ -657,6 +752,9 @@ def main():
             shards[shard_of(host)][host] = {'items': added, 'entries': len(added)}
             roles = collections.Counter(i['directoryRole'] for i in added)
             counts[host] = {'items': len(added), 'roles': dict(sorted(roles.items()))}
+        if floors:
+            shards[shard_of(host)].setdefault(host, {'items': [], 'entries': 0})['floors'] = dict(sorted(floors.items()))
+            totals['floors'] += len(floors)
         totals['groups'] += len(entries)
         totals['represented'] += represented
         totals['added'] += len(added)
@@ -674,7 +772,7 @@ def main():
     checked = sorted(i['checkedOn'] for v in shards for e in v.values() for i in e['items'] if i['checkedOn'])
     meta = {'schemaVersion': '1', 'asOf': a.exported_on, 'dataset': DATASET, 'shards': SHARDS, 'rule': 'D38 · D40',
             'items': totals['added'], 'venues': sum(1 for c in counts.values() if c['items']),
-            'counterBrands': totals['counterBrands'], 'counterVenues': len(counters),
+            'counterBrands': totals['counterBrands'], 'counterVenues': len(counters), 'rosterFloors': totals['floors'],
             'checkedFrom': checked[0] if checked else '', 'checkedTo': checked[-1] if checked else '',
             'source': 'official centre directories collected in the Research Master (18_OFFICIAL_TENANTS)',
             'scope': 'directory entries not already shown by the brand roster; listed names, not field-verified shops',
@@ -698,6 +796,8 @@ def main():
         'venues': sum(1 for c in counts.values() if c['items']),
         'counterVenues': len(counters),
         'coverage': sorted(coverage, key=lambda c: (-c['directoryEntries'], c['venueId'])),
+        'linkedNames': {k: sorted(v) for k, v in sorted(linked_names.items())},
+        **({'brandRegisters': brand_files} if brand_files else {}),
         'unit': 'one entry = one listed name on one floor and unit of one centre; repeats of the same name, floor and unit are one entry',
         'limits': [
             'Names as the centre lists them on the check date; not field-verified operation, a legal tenant or a sales figure.',
@@ -711,7 +811,7 @@ def main():
     else:
         for n, venues_in in enumerate(shards):
             body = {'meta': meta, 'venues': dict(sorted(venues_in.items()))}
-            (data_dir / f'{n:02d}.json').write_text(json.dumps(body, ensure_ascii=False, separators=(',', ':')) + '\n')
+            (data_dir / f'{n:02d}.json').write_text(json.dumps(clean(body, f'data/directory/{n:02d}.json'), ensure_ascii=False, separators=(',', ':')) + '\n')
         (data_dir / 'counts.json').write_text(json.dumps({'meta': meta, 'venues': dict(sorted(counts.items()))},
                                                          ensure_ascii=False, separators=(',', ':')) + '\n')
         if observation_logo_sha:

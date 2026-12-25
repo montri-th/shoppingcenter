@@ -5,9 +5,8 @@
  *     parts from the qualified host-geometry handoff (2026-10-23), joined to venues by the
  *     registry's own link table (13_BUILDING_LINKS). A parent footprint that has qualified parts
  *     renders as an outline, not an extra solid; unknown or disputed height keeps height_m null
- *     and uses a 3 m display fallback. Source semantics: CityMETER production
- *     CmDatasetBuilding3dPlugin (baseM/topM; 3 m display fallback),
- *     https://landometer.com/api/v2/citymeter-v3/building.
+ *     and uses a 3 m display fallback. Source semantics: the CityMETER production building
+ *     layer (baseM/topM; 3 m display fallback).
  *  2. Pin buildings (pin-buildings.js, owner instruction 2026-10-25): for a counted venue
  *     without host geometry, the basemap building its pin stands in. Drawn the same blue; the
  *     panel names which kind it is. A venue's research site (data/venue-sites.json) adds its
@@ -17,7 +16,7 @@
  *  3. Model masses (venue-models.js, owner 2026-11-06): LOD1 boxes from a venue's own design file. They replace the
  *     venue's host, pin and site buildings — one drawing per venue, the design file's — and the panel says so.
  *
- * Display shape (owner 7 Nov 2026 08:25: “ปรับให้ style มุมมนเหมือนกันหมดนะ”): every venue building is drawn in the focus
+ * Display shape (at the owner's request of 7 Nov 2026): every venue building is drawn in the focus
  * tier's rounded model (js/massing.js) — corners rounded with the same radius and the footprint offset outward by the
  * same amount (at least VENUE_DRAW_OFFSET_M) so the rounded shape still encloses the original. Model masses from a
  * design file keep their size: corners rounded only. Display only; the features keep their exact rings for every test.
