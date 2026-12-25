@@ -8,7 +8,9 @@
  * `inZone` the words for a drafted zone that holds the place, `districts` the cohort of its districts. `aheadRules`: the
  * district's registered people five Decembers ahead, from Administrative Area's published projection and its tested band.
  * `peerRules`: what the district holds fewer or more of than the districts most like it, from Administrative Area's market
- * packs (data/market, `citymeter-market/1`).
+ * packs (data/market, `citymeter-market/1`). `incomeRules`: where the province's average household income has gone since the
+ * first survey round it holds. `floodRules`: the years satellites saw flooding over an area (both read from Administrative
+ * Area's files; since Shopping Center 0.26.0, Commercial District 0.20.0 and Administrative Area 0.14.0).
  */
 export const NEARBY_SCHEMA = 'citymeter-nearby-proxies/1';
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -203,50 +205,135 @@ export function aheadRules(docs, {label, sample}) {
 }
 
 export const MARKET_SCHEMA = 'citymeter-market/1';
-/** Kinds of shop and place whose register reaches the whole country and stands in a district for 90 % of its records or more. */
-const PEER_SETS = ['bank', 'grocery', 'pharmacy', 'opticalshops', 'shoppingcenter', 'hotel'];
-const PEER_MIN = 10, FEWER = 0.8, MORE = 1.25, MAX_SETS = 3;
+/**
+ * What an area is compared on: registers that reach the whole country (grade A or B in the packs) and stand in an area of the
+ * level for 90 % of their records or more. A province can be compared on more of them than a district.
+ */
+const PEER_SETS = {
+  D: ['bank', 'grocery', 'pharmacy', 'opticalshops', 'shoppingcenter', 'hotel'],
+  P: ['bank', 'grocery', 'pharmacy', 'opticalshops', 'shoppingcenter', 'hotel', 'beautystores', 'apparel', 'carservice', 'furniture', 'goldshops', 'hobbystores', 'cinematheatre'],
+};
+const PEER_MIN = 10, FEWER = 0.8, MORE = 1.25, MAX_SETS = {D: 3, P: 4};
+const PEER_WORDS = {
+  D: {th: 'อำเภอ', en: 'districts', ids: ['peers-few', 'peers-many'], boundary: {th: 'ขอบเขตอำเภอหรือเขตที่ตั้ง', en: 'boundary: the district it stands in'}},
+  P: {th: 'จังหวัด', en: 'provinces', ids: ['p-few', 'p-many'], boundary: {th: 'ขอบเขต: ทั้งจังหวัด', en: 'boundary: the whole province'}},
+};
+const quartile = (values, q) => { const s = [...values].sort((a, b) => a - b), k = (s.length - 1) * q, i = Math.floor(k); return s[i] + ((s[i + 1] ?? s[i]) - s[i]) * (k - i); };
 /**
  * `market` = {index, packOf(code), areaOf}: the index, a province's area pack and the reader of Administrative Area
- * (scripts/market/decode.mjs there). A count is filed when it stands well outside the middle half of the 20 districts most
- * alike in people and setting: under 0.8 of the 25th percentile, or over 1.25 of the 75th.
+ * (scripts/market/decode.mjs there); `level` is `D` (a district, the default) or `P` (a province). A count is filed when it
+ * stands well outside the middle half of the 20 areas most alike in people and setting — under 0.8 of the 25th percentile,
+ * or over 1.25 of the 75th — both as a number and per registered person (since Shopping Center 0.26.0: an area with twice
+ * the people of its likes holds more of everything, which says nothing about its shops).
  */
-export function peerRules({index, packOf, areaOf}, {label}) {
+export function peerRules({index, packOf, areaOf}, {label, level = 'D'}) {
   if (index?.schema !== MARKET_SCHEMA) throw new Error('market packs: schema');
+  const W = PEER_WORDS[level], SETS = PEER_SETS[level], [fewId, manyId] = W.ids;
   const sets = Object.fromEntries(Object.entries(index.datasets).map(([id, d]) => [d.id || id, d]));
-  for (const id of PEER_SETS) if (!sets[id]?.count?.compare?.includes('D') || !['A', 'B'].includes(sets[id].grade)) throw new Error(`market packs: ${id} cannot be compared by district`);
-  const kinds = {th: PEER_SETS.map(id => sets[id].th).join(' · '), en: PEER_SETS.map(id => sets[id].en.toLowerCase()).join(' · ')};
+  for (const id of SETS) if (!sets[id]?.count?.compare?.includes(level) || !['A', 'B'].includes(sets[id].grade)) throw new Error(`market packs: ${id} cannot be compared by ${W.en}`);
+  const kinds = {th: SETS.map(id => sets[id].th).join(' · '), en: SETS.map(id => sets[id].en.toLowerCase()).join(' · ')};
   const basis = {
-    th: `ชุดอ่านตลาดของ CityMETER Administrative Area (${dayTh(index.builtOn)}) นับจากทะเบียนของแต่ละเดโม · ช่วงปกติ = ครึ่งกลางของ ${index.similar.keep} อำเภอที่คล้ายที่สุดด้านคน ความหนาแน่น ที่ทำงาน ที่พัก และระดับราคา เช่น {2} · ขอบเขตอำเภอหรือเขตที่ตั้ง`,
-    en: `CityMETER Administrative Area’s market packs (${dayEn(index.builtOn)}), counted from each demo’s register; the usual range is the middle half of the ${index.similar.keep} districts most alike in people, density, workplaces, lodging and prices, such as {2}; boundary: the district it stands in`};
+    th: `ชุดอ่านตลาดของ CityMETER Administrative Area (${dayTh(index.builtOn)}) นับจากทะเบียนของแต่ละเดโม · ช่วงปกติ = ครึ่งกลางของ ${index.similar.keep} ${W.th}ที่คล้ายที่สุดด้านคน ความหนาแน่น ที่ทำงาน ที่พัก และระดับราคา เช่น {2} · ${W.boundary.th}`,
+    en: `CityMETER Administrative Area’s market packs (${dayEn(index.builtOn)}), counted from each demo’s register; the usual range is the middle half of the ${index.similar.keep} ${W.en} most alike in people, density, workplaces, lodging and prices, such as {2}; ${W.boundary.en}`};
   const args = ['label', 'list', 'label'];
   const when = more => ({
-    th: `จำนวน${more ? `มากกว่า ${MORE} เท่าของเปอร์เซ็นไทล์ที่ 75` : `น้อยกว่า ${FEWER} เท่าของเปอร์เซ็นไทล์ที่ 25`} ของอำเภอที่คล้ายกัน และค่ากลางของกลุ่มตั้งแต่ ${PEER_MIN} · ดู ${PEER_SETS.length} ชุดที่ทะเบียนครอบคลุมทั้งประเทศ (${kinds.th}) ไม่เกิน ${MAX_SETS} ชุด`,
-    en: `a count ${more ? `over ${MORE} times the 75th percentile` : `under ${FEWER} of the 25th percentile`} of the districts alike, where their median is ${PEER_MIN} or more; read from the ${PEER_SETS.length} registers that reach the whole country (${kinds.en}), ${MAX_SETS} at most`});
+    th: `จำนวน${more ? `มากกว่า ${MORE} เท่าของเปอร์เซ็นไทล์ที่ 75` : `น้อยกว่า ${FEWER} เท่าของเปอร์เซ็นไทล์ที่ 25`} ของ${W.th}ที่คล้ายกัน ทั้งเมื่อนับเป็นจำนวนและเมื่อหารด้วยคนในทะเบียน และค่ากลางของกลุ่มตั้งแต่ ${PEER_MIN} · ดู ${SETS.length} ชุดที่ทะเบียนครอบคลุมทั้งประเทศ (${kinds.th}) ไม่เกิน ${MAX_SETS[level]} ชุด`,
+    en: `a count ${more ? `over ${MORE} times the 75th percentile` : `under ${FEWER} of the 25th percentile`} of the ${W.en} alike, both as a number and per registered person, where their median is ${PEER_MIN} or more; read from the ${SETS.length} registers that reach the whole country (${kinds.en}), ${MAX_SETS[level]} at most`});
   const rules = {
-    'peers-few': {id: 'peers-few', lens: 'opportunity', state: 'derived', args,
-      th: '{0}มีน้อยกว่าอำเภอที่คล้ายกัน: {1}', en: '{0} has fewer than the districts most like it: {1}', basis, when: when(false),
+    [fewId]: {id: fewId, lens: 'opportunity', state: 'derived', args,
+      th: `{0}มีน้อยกว่า${W.th}ที่คล้ายกัน: {1}`, en: `{0} has fewer than the ${W.en} most like it: {1}`, basis, when: when(false),
       next: {th: 'มีน้อยอาจเพราะยังมีที่ว่าง เพราะความต้องการน้อย หรือทะเบียนยังไม่ครบ ตรวจร้านจริงในพื้นที่ก่อนสรุปว่าเป็นช่องว่าง', en: 'Fewer can mean room, little demand, or a register still being filled: check the real shops on site before calling it a gap'}},
-    'peers-many': {id: 'peers-many', lens: 'obstacle', state: 'derived', args,
-      th: '{0}มีมากกว่าอำเภอที่คล้ายกัน: {1}', en: '{0} has more than the districts most like it: {1}', basis, when: when(true),
+    [manyId]: {id: manyId, lens: 'obstacle', state: 'derived', args,
+      th: `{0}มีมากกว่า${W.th}ที่คล้ายกัน: {1}`, en: `{0} has more than the ${W.en} most like it: {1}`, basis, when: when(true),
       next: {th: 'สำหรับธุรกิจหมวดเดียวกันคือคู่แข่งที่หนาแน่น สำหรับหมวดอื่นคือแรงดึงคนเข้าพื้นที่ ดูว่าร้านเหล่านี้กระจุกอยู่ที่ไหน', en: 'For the same kind of business this is dense competition, for another it pulls people in: see where these shops cluster'}},
   };
-  /** `at` is the district's address in the packs, `PTE/D/1303`; `name` the label of the district in the caller's words. */
+  /** `at` is the area's address in the packs, `PTE/D/1303` or `PTE`; `name` its label in the caller's words. */
   const cardsOf = (at, name) => {
     const area = areaOf(index, packOf(at.split('/')[0]), at), out = [];
-    if (!area || area.sx || !area.sn) return out;
-    const read = PEER_SETS.map(id => ({id, n: area.c[id], x: area.x[id]})).filter(r => r.n != null && r.x && r.x[1] >= PEER_MIN);
-    const few = read.filter(r => r.n < FEWER * r.x[0]).sort((a, b) => a.n / a.x[0] - b.n / b.x[0]);
-    const many = read.filter(r => r.n > MORE * r.x[2]).sort((a, b) => b.n / b.x[2] - a.n / a.x[2]);
+    if (!area || area.sx || !area.sn || !(area.p?.[0] > 0)) return out;
+    const alike = area.s.map(x => areaOf(index, packOf(x.split('/')[0]), x)).filter(x => x?.p?.[0] > 0);
+    if (alike.length < index.similar.keep) throw new Error(`${at}: ${alike.length} areas alike`);
+    const read = SETS.map(id => ({id, n: area.c[id], x: area.x[id]})).filter(r => r.n != null && r.x && r.x[1] >= PEER_MIN).map(r => {
+      const per = alike.filter(x => x.c[r.id] != null).map(x => x.c[r.id] / x.p[0]), own = r.n / area.p[0];
+      return {...r, few: r.n < FEWER * r.x[0] && own < FEWER * quartile(per, 0.25), many: r.n > MORE * r.x[2] && own > MORE * quartile(per, 0.75)};
+    });
+    const few = read.filter(r => r.few).sort((a, b) => a.n / a.x[0] - b.n / b.x[0]);
+    const many = read.filter(r => r.many).sort((a, b) => b.n / b.x[2] - a.n / a.x[2]);
     const like = label(`pa:${at}`, area.sn.map(n => n[0]).join(' '), area.sn.map(n => n[1]).join(', '));
-    const items = rows => rows.slice(0, MAX_SETS).map(r => {
+    const items = rows => rows.slice(0, MAX_SETS[level]).map(r => {
       const d = sets[r.id], key = label(`pk:${r.id}`, d.th, d.en);
       label.unit(key, d.unitTh, d.unitEn);
       return [key, r.n, Math.round(r.x[0]), Math.round(r.x[2])];
     });
-    if (few.length) out.push(['peers-few', name, items(few), like]);
-    if (many.length) out.push(['peers-many', name, items(many), like]);
+    if (few.length) out.push([fewId, name, items(few), like]);
+    if (many.length) out.push([manyId, name, items(many), like]);
     return out;
   };
   return {rules, cardsOf, source: {schema: index.schema, builtOn: index.builtOn}};
+}
+
+/**
+ * `doc` is Administrative Area's data/trend/household-income.json: the National Statistical Office's survey, every second year,
+ * in the baht of each year. A single round swings where the sample is small, so a card needs the latest round on one side of
+ * both the first round and the one before: below both by more than 2 %, or above the one before by more than 2 % with a rise
+ * since the first in the top fifth of the provinces (prices rose too, so a small rise says nothing).
+ */
+export function incomeRules(doc, {label}) {
+  if (doc?.schema !== 'citymeter-trend/1' || doc.measure?.id !== 'household-income') throw new Error('household income: schema');
+  const rounds = doc.areas.TH.map(p => p[0]), first = rounds[0], prior = rounds.at(-2), last = rounds.at(-1);
+  const at = code => { const m = new Map((doc.areas[code] || []).map(p => [p[0], p[1]])); return [first, prior, last].map(y => m.get(y)); };
+  const rise = v => v[2] / v[0] - 1;
+  const all = Object.keys(doc.areas).filter(c => c !== 'TH').map(at).filter(v => v.every(x => x > 0)).map(rise).sort((a, b) => a - b);
+  const top = all[Math.floor(0.8 * all.length)], country = rise(at('TH'));
+  const [fT, pT, lT] = [first, prior, last].map(y => Number(y) + 543);
+  const basis = {
+    th: `การสำรวจภาวะเศรษฐกิจและสังคมของครัวเรือน สำนักงานสถิติแห่งชาติ ปี ${fT}–${lT} สำรวจรายได้ทุกสองปี ผ่าน CityMETER Administrative Area (อ่าน ${dayTh(doc.source.retrievedAt.slice(0, 10))}) · ค่าประมาณจากการสำรวจ ราคาของปีที่สำรวจ ไม่ปรับเงินเฟ้อ · ขอบเขต: ทั้งจังหวัด`,
+    en: `Household Socio-Economic Survey, National Statistical Office, ${first}–${last}, income every second year, through CityMETER Administrative Area (read ${dayEn(doc.source.retrievedAt.slice(0, 10))}); survey estimates in the baht of each year, not adjusted for prices; boundary: the whole province`};
+  const args = ['label', 'pct', 'int', 'int', 'int'];
+  const text = up => ({
+    th: `รายได้เฉลี่ยของครัวเรือนใน{0}${up ? 'เพิ่มขึ้น' : 'ลดลง'} {1} จากปี ${fT} และ${up ? 'สูงกว่า' : 'ต่ำกว่า'}รอบก่อน (${fT}: {2} · ${pT}: {3} · ${lT}: {4} บาทต่อเดือน)`,
+    en: `Average household income in {0}: ${up ? 'up' : 'down'} {1} since ${first} and ${up ? 'above' : 'below'} the round before (${first}: {2} · ${prior}: {3} · ${last}: {4} baht a month)`});
+  const rules = {
+    'inc-up': {id: 'inc-up', lens: 'opportunity', state: 'derived', args, ...text(true), basis,
+      when: {th: `เพิ่มจากปี ${fT} อยู่ในหนึ่งในห้าบนสุดของ ${all.length} จังหวัด (ตั้งแต่ ${(100 * top).toFixed(1)}% ทั้งประเทศ ${(100 * country).toFixed(1)}%) และรอบล่าสุดสูงกว่ารอบก่อนเกิน 2%`, en: `the rise since ${first} is in the top fifth of the ${all.length} provinces (${(100 * top).toFixed(1)}% or more; the country ${(100 * country).toFixed(1)}%), and the latest round is above the one before by more than 2%`},
+      next: {th: 'เป็นค่าเฉลี่ยของทุกครัวเรือนและไม่ปรับเงินเฟ้อ จังหวัดที่มีตัวอย่างน้อยแกว่งได้ระหว่างรอบ อ่านคู่กับไฟฟ้าบ้านต่อคนและผู้มีงานทำ', en: 'An average of every household, not adjusted for prices, and a small sample swings between rounds: read it with home electricity per person and employment'}},
+    'inc-down': {id: 'inc-down', lens: 'risk', state: 'derived', args, ...text(false), basis,
+      when: {th: `รอบล่าสุดต่ำกว่าทั้งปี ${fT} และรอบก่อนเกิน 2%`, en: `the latest round is below both ${first} and the round before by more than 2%`},
+      next: {th: 'จังหวัดที่มีตัวอย่างน้อยแกว่งได้ระหว่างรอบ อ่านคู่กับไฟฟ้าบ้านต่อคน ผู้มีงานทำ และราคาที่ลูกค้าเป้าหมายจ่ายจริง ก่อนสรุปว่ากำลังซื้อลดลง', en: 'A small sample swings between rounds: read it with home electricity per person, employment and what the target customers really pay before concluding that spending power fell'}},
+  };
+  const cardsOf = (code, name) => {
+    const v = at(code);
+    if (!v.every(x => x > 0)) return [];
+    const r = rise(v), against = v[2] / v[1] - 1;
+    if (r >= top && against > 0.02) return [['inc-up', name, round1(100 * r), ...v]];
+    if (r < -0.02 && against < -0.02) return [['inc-down', name, round1(-100 * r), ...v]];
+    return [];
+  };
+  return {rules, cardsOf, source: {retrievedAt: doc.source.retrievedAt, sha256: doc.source.sha256}};
+}
+
+export const FLOOD_SCHEMA = 'citymeter-flood-history/1';
+const FLOOD_SEEN = 100, FLOOD_YEARS = 5, FLOOD_WORST = 2500;   // hundredths of a percent: 1 % of the area counts as a year, 25 % in one year is enough
+/** `doc` is Administrative Area's data/context/flood.json; `at` an address in it: `PTE`, `PTE/D/1303`, `PTE/M/03130301`, `BKK/S/100703`. */
+export function floodRules(doc, {label}) {
+  if (doc?.schema !== FLOOD_SCHEMA || doc.years?.length !== 14 || doc.measure?.per !== 10000) throw new Error('flood history: schema');
+  const Y = doc.years, of = Y.length, a = Y[0], b = Y.at(-1);
+  const rules = {
+    'flood-seen': {id: 'flood-seen', lens: 'risk', state: 'observed', args: ['label', 'int', 'label', 'pct0'],
+      th: `ดาวเทียมพบน้ำท่วมตั้งแต่ 1% ของ{0} {1} ปี จาก ${of} ปี (${a + 543}–${b + 543}) · มากสุดปี {2} ราว {3} ของพื้นที่`, en: `Satellites saw flooding over 1% or more of {0} in {1} of ${of} years (${a}–${b}) · the most in {2}, about {3} of its area`,
+      basis: {th: `${doc.source.th} (อ่าน ${dayTh(doc.source.retrievedAt.slice(0, 10))}) · รวมทุกครั้งในปีเดียวกัน · ขอบเขต: {0}`, en: `${doc.source.en} (read ${dayEn(doc.source.retrievedAt.slice(0, 10))}); every flood of a year together; boundary: {0}`},
+      when: {th: `พบตั้งแต่ 1% ของพื้นที่อย่างน้อย ${FLOOD_YEARS} ปีจาก ${of} ปี หรือปีที่มากสุดพบตั้งแต่ ${FLOOD_WORST / 100}% ของพื้นที่`, en: `1% of the area or more in at least ${FLOOD_YEARS} of ${of} years, or ${FLOOD_WORST / 100}% or more in the worst year`},
+      next: {th: 'พบที่ใดที่หนึ่งของพื้นที่ ไม่ได้แปลว่าท่วมที่จุดที่สนใจ และดาวเทียมเห็นน้ำในเมืองได้น้อย การไม่พบจึงไม่ได้แปลว่าไม่เคยท่วม ตรวจระดับพื้น ทางเข้า และประวัติของที่ตั้ง · ไม่ใช่ระดับความเสี่ยงของทางการ', en: 'Found somewhere in the area, not at a given spot, and satellites see little water between buildings, so finding none does not mean it never flooded: check the floor level, the access and the site’s own history; not an official risk rating'}},
+  };
+  const cardsOf = (at, name) => {
+    const v = doc.areas[at];
+    if (!v) return [];
+    const n = v.filter(x => x != null && x >= FLOOD_SEEN).length, worst = Math.max(...v.map(x => x ?? -1));
+    if (n < FLOOD_YEARS && worst < FLOOD_WORST) return [];
+    const y = Y[v.lastIndexOf(worst)];
+    return [['flood-seen', name, n, label(`fy:${y}`, String(y + 543), String(y)), Math.round(worst / 100)]];
+  };
+  /** Of a place: the smallest area around it that has the card speaks. `areas` = [[address, () => its label], …], nearest first. */
+  const cardsOfPlace = areas => { for (const [at, name] of areas) { const c = at ? cardsOf(at, '') : []; if (c.length) return [[c[0][0], name(), ...c[0].slice(2)]]; } return []; };
+  return {rules, cardsOf, cardsOfPlace, source: {builtOn: doc.builtOn, sha256: doc.source.sha256}};
 }
