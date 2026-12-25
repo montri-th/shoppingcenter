@@ -68,7 +68,7 @@ function rowHTML(m, v, lang) {
   }
   const level = Math.max(0, Math.min(100, Number(v[1]) || 0));
   return `<li class="pf-row">${label}<span class="pf-value"><span class="pf-num"><b class="data-number">${esc(figureText(m, v[0], lang))}</b>${esc(unitText(m, lang))}</span></span>`
-    + `<span class="pf-rank">${esc(rankText(v, lang))}</span><span class="pf-track" role="img" aria-label="${esc(en ? `level ${Math.round(level)} of 100` : `ระดับ ${Math.round(level)} จาก 100`)}"><i style="left:clamp(5px, ${level.toFixed(1)}%, calc(100% - 5px))"></i></span></li>`;
+    + (v[2] === undefined ? '' : `<span class="pf-rank">${esc(rankText(v, lang))}</span><span class="pf-track" role="img" aria-label="${esc(en ? `level ${Math.round(level)} of 100` : `ระดับ ${Math.round(level)} จาก 100`)}"><i style="left:clamp(5px, ${level.toFixed(1)}%, calc(100% - 5px))"></i></span>`) + '</li>';
 }
 
 /** The lead figures in the first tenth of the provinces with a value, best rank first (at most four). */

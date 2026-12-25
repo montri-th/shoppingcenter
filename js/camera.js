@@ -30,6 +30,7 @@
  * bottom card or sheet, clear of the zoom control). Padding stays zero so the principal point
  * is the canvas centre and the horizon stays outside the frame (75° + 24°/2 < 90°).
  */
+import {roomier} from './shell/camera.js';
 export const DEFAULT_FOV = 36.87;
 
 export const CAMERA = Object.freeze({
@@ -138,6 +139,7 @@ export function cornersInside(map, corners, padding, avoid = []) {
  */
 export function fitPitched(map, bounds, {preset = 'city', padding = {top: 24, bottom: 24, left: 24, right: 24}, maxZoom = 16, animate = true, duration = 650, minZoom = 10, points = null, shift = null, apply = true, avoid = []} = {}) {
   const p = CAMERA[preset] || CAMERA.plan;
+  if (!p.pitch) padding = roomier(map, bounds, padding);
   const start = {center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding()};
   setFov(map, p.fov);
   // A pitched camera sees much more ground above the centre than below it, so the

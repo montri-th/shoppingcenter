@@ -4,7 +4,7 @@
  * Every actionable element carries data-action (and data-id) and the app binds one delegated
  * click handler. Actions: select-district · select-venue · select-pending · select-province ·
  * back · explore-top · all-districts · country · open-charts · open-table · open-panel ·
- * clear-filter · set-group · set-status · toggle-pending · select-brand · select-station · tenant-role (data-role) ·
+ * select-sub · clear-filter · set-group · set-status · toggle-pending · select-brand · select-station · tenant-role (data-role) ·
  * more-tenants · more-brand-venues · retry-tenants · retry-index. The back button of a detail view lives
  * in the panel's top row (index.html #panel-back), next to the breadcrumb.
  *
@@ -117,8 +117,8 @@ function statusLists(planned, closed) {
 }
 
 /** Data line: dataset · source · date · boundary — carried by every panel that shows numbers. */
-export function dataLine(asOf, shops = null, transit = null) {
-  return `<p class="hint panel-foot">${PRODUCT_TITLE} · CityMETER research · ตรวจถึง ${esc(thaiDate(asOf))}${shops ? ` · ${shopSource(shops)}` : ''}${transit ? ` · ${transitSource(transit)}` : ''} · ขอบเขตเขต/อำเภอ กรมแผนที่ทหาร (RTSD) ชุดเดียวกับ CityMETER · <a href="DATA_METHOD.md" target="_blank" rel="noopener">ที่มาและวิธี</a></p>`;
+export function dataLine(asOf, shops = null, transit = null, boundary = 'ขอบเขตเขต/อำเภอ กรมแผนที่ทหาร (RTSD) ชุดเดียวกับ CityMETER') {
+  return `<p class="hint panel-foot">${PRODUCT_TITLE} · CityMETER research · ตรวจถึง ${esc(thaiDate(asOf))}${shops ? ` · ${shopSource(shops)}` : ''}${transit ? ` · ${transitSource(transit)}` : ''} · ${esc(boundary)} · <a href="DATA_METHOD.md" target="_blank" rel="noopener">ที่มาและวิธี</a></p>`;
 }
 
 /** Where the rail figures come from (D33): CityMETER · Transit, operating stations, the release date (data/stations.json meta). */
@@ -279,20 +279,21 @@ export function renderSearch(results, {pending = null, districts = null, asOf = 
 
 /* ---------- District ---------- */
 
-export function renderDistrict(p, {asOf = '', shops = null} = {}) {
+/** An open district; with `p.sub` (js/venue-level.js#buildSubProfile) the same reading for a subdistrict of it. `subareas`: the list of its subdistricts. */
+export function renderDistrict(p, {asOf = '', shops = null, subareas = ''} = {}) {
   if (!p) return '';
-  const word = unitWord(p.province);
+  const sub = p.sub || null, word = sub ? sub.word : unitWord(p.province);
   return `<section class="detail-head">
-      <p class="eyebrow">${esc(word)}${p.rank ? ` · แน่นอันดับ ${num(p.rank)} จาก ${num(p.of)} ของ${esc(provinceShort(p.province))}` : ''}</p>
+      <p class="eyebrow">${esc(word)}${sub ? ` · <button type="button" class="link-button" data-action="select-district" data-id="${esc(sub.district)}">${esc(sub.over)}</button>` : ''}${p.rank ? ` · แน่นอันดับ ${num(p.rank)} จาก ${num(p.of)}${sub ? '' : ` ของ${esc(provinceShort(p.province))}`}` : ''}</p>
       <h2>${esc(p.label)}</h2><p class="subtle">${esc(p.provinceName)} · ${esc(formatDensity(p.areaKm2))} ตร.กม.</p>
-      <div class="metrics compact">${metricTile(p.summary.venues, 'แห่ง', 'venue')}${metricTile(formatDensity(p.density), 'แห่ง/ตร.กม.', 'area')}${metricTile(p.summary.operators, 'ผู้บริหาร', 'operator')}${metricTile(p.summary.stores ?? '—', 'ร้านข้างใน', 'store')}</div>
-      <div class="detail-actions"><button type="button" class="btn" data-action="open-table">${icon('table')}รายการ</button><button type="button" class="btn quiet" data-action="open-charts">${icon('chart')}เทียบ${esc(word)}</button></div>
+      ${sub?.note || `<div class="metrics compact">${metricTile(p.summary.venues, 'แห่ง', 'venue')}${metricTile(formatDensity(p.density), 'แห่ง/ตร.กม.', 'area')}${metricTile(p.summary.operators, 'ผู้บริหาร', 'operator')}${metricTile(p.summary.stores ?? '—', 'ร้านข้างใน', 'store')}</div>`}
+      <div class="detail-actions"><button type="button" class="btn" data-action="open-table">${icon('table')}รายการ</button><button type="button" class="btn quiet" data-action="open-charts">${icon('chart')}เทียบ${esc(unitWord(p.province))}</button></div>
     </section>
-    ${p.groups.length ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">แห่ง</span></div>${groupBars(p.groups, p.summary.venues)}</section>` : ''}
-    <section class="panel-section"><div class="section-heading">${heading('venue', `สถานที่ใน${word}นี้`)}<span class="hint">${num(p.venues.length)} แห่ง</span></div>${p.venues.length ? venueList(p.venues, {limit: 20}) : '<p class="hint">ไม่มีสถานที่ในตัวกรองนี้ (0 แห่ง)</p>'}</section>
+    ${subareas}${p.groups.length ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">แห่ง</span></div>${groupBars(p.groups, p.summary.venues)}</section>` : ''}
+    ${sub?.note ? '' : `<section class="panel-section"><div class="section-heading">${heading('venue', `สถานที่ใน${word}นี้`)}<span class="hint">${num(p.venues.length)} แห่ง</span></div>${p.venues.length ? venueList(p.venues, {limit: 20}) : '<p class="hint">ไม่มีสถานที่ในตัวกรองนี้ (0 แห่ง)</p>'}</section>`}
     ${p.operators.length ? `<section class="panel-section"><div class="section-heading">${heading('operator', 'ผู้บริหาร')}<span class="hint">แห่ง</span></div><ul class="plain-list">${p.operators.map(o => `<li><span>${esc(o.label)}</span><span class="data-number">${num(o.count)}</span></li>`).join('')}</ul></section>` : ''}
     ${statusLists(p.planned, p.closed)}
-    ${dataLine(asOf, shops)}`;
+    ${dataLine(asOf, shops, null, sub ? sub.boundary : p.boundary)}`;
 }
 
 /* ---------- Venue ---------- */
@@ -767,8 +768,8 @@ export function mapCardVenue(p, {tenants = null} = {}) {
 /** District card: rank, venues and density. */
 export function mapCardDistrict(p) {
   if (!p) return '';
-  const word = unitWord(p.province);
-  return card({crumb: `${esc(word)}${p.rank ? ` · แน่นอันดับ ${num(p.rank)} จาก ${num(p.of)}` : ''}`, title: esc(p.label), line: `${num(p.summary.venues)} แห่ง · ${esc(formatDensity(p.density))} แห่ง/ตร.กม.`, actions: `${cardBack}${cardOpen()}`});
+  const sub = p.sub || null, word = sub ? sub.word : unitWord(p.province);
+  return card({crumb: `${esc(word)}${sub ? ` · ${esc(sub.over)}` : ''}${p.rank ? ` · แน่นอันดับ ${num(p.rank)} จาก ${num(p.of)}` : ''}`, title: esc(p.label), line: sub?.note ? `ยังไม่พบสถานที่ที่ระบุ${esc(word)}นี้ได้` : `${num(p.summary.venues)} แห่ง · ${esc(formatDensity(p.density))} แห่ง/ตร.กม.`, actions: `${cardBack}${cardOpen()}`});
 }
 
 /** Context record card (not counted). */
