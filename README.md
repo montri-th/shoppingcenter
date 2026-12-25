@@ -171,6 +171,18 @@ At the owner's request of 5 November 2026, on a phone: the first view must show 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
 
+## 0.25.0 - โอกาส อุปสรรค ความเสี่ยง (`20261225-r6`)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (09:27 ชี้โอกาส อุปสรรค ความเสี่ยง · 11:40 และ 13:55 ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-07 และ VP-09
+
+- **บล็อกใหม่ในแผงศูนย์ ต่อจากภาพสรุป «รอบศูนย์นี้»:** ข้อเท็จจริงของศูนย์นั้นจัดเข้าสามมุมมองของ Location Intelligence Profile · 506 ศูนย์ 3,886 ข้อ (โอกาส 2,213 · อุปสรรค 360 · ความเสี่ยง 1,313) · มุมมองละ 3 ข้อแรก ที่เหลือพับไว้
+- **หนึ่งข้อ = ข้อเท็จจริงหนึ่งข้อ** พร้อมป้ายหลักฐาน (วัดได้ · คำนวณ · แบบจำลอง · ประมาณการ) · กดเปิดดูข้อมูล (ชุด แหล่ง วันที่ ขอบเขต) เกณฑ์ที่จัดเข้า และสิ่งที่ควรตรวจต่อ · ไม่มีคะแนน ไม่มีสีข้อมูล ไม่ใช่ความน่าจะเป็น
+- **ตัวชี้วัดแทนที่เพิ่งใช้:** ระดับราคารอบศูนย์ · รถบนถนนใหญ่และการเปลี่ยนแปลงตั้งแต่ก่อนโควิด · แยกที่ กทม. นับรถ · สถานีและถนนที่กำลังสร้าง · เขตที่จะเวนคืนซึ่งยังมีผล · ธุรกิจในทะเบียน VAT ต่อประชากร · นิติบุคคลจดใหม่และเลิก · รายได้ อปท. ต่อหัว · ปีที่ดาวเทียมพบน้ำท่วม · ประมาณการคนของอำเภอถึง ธ.ค. 2573 พร้อมช่วงคลาดเคลื่อนที่ทดสอบแล้ว
+- **ไฟล์ใหม่:** `data/lens-cards.json` (หน้าเว็บอ่าน) · `data/nearby-proxies.json` (วัตถุดิบจากเดโม Road, Transit, Land Expropriation และ Company ที่ commit ที่ระบุ)
+- **จังหวัดนี้เทียบ 77 จังหวัด:** อ่านไฟล์ของ Administrative Area 0.12.0 จึงมี 48 ตัวเลขในห้ากลุ่ม (เพิ่มร้านและบริการต่อประชากร)
+- **โค้ด:** `js/lens-cards.js` `scripts/nearby-cards.mjs` `scripts/build-nearby-proxies.mjs` เหมือน Commercial District ทุกไบต์
+- **วิธี:** DATA_METHOD §48
+
 ## 0.24.0 - จังหวัดนี้เทียบ 77 จังหวัด (`20261225-r5`)
 
 ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (ข้อมูลรายจังหวัดเป็นบริบทของพื้นที่ที่เล็กกว่า 3 > 2 > 1 · ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-02

@@ -4,11 +4,12 @@
  *
  * At the owner's request of 25 Dec 2026 (09:27: point out opportunities, obstacles and risks; 11:40: use proxies from
  * every dataset we hold to the full). The lenses are the Location Intelligence Profile's (LDS 0.9.7, li.opportunity and
- * li.threat): categorical evidence only — no score, no gradient, no probability, no data colour. A card is one fact
- * the page already shows elsewhere; the demo's own builder (scripts/build-lens-cards.mjs) files it under a lens by a
- * fixed rule and writes data/lens-cards.json, which is its own dictionary: `rules` carry each card's sentence in Thai
+ * li.threat): categorical evidence only — no score, no gradient, no probability, no data colour. A card is one fact of
+ * one CityMETER dataset — this page's or a sibling demo's; the demo's own builder (scripts/build-lens-cards.mjs) files it
+ * under a lens by a fixed rule and writes data/lens-cards.json, which is its own dictionary: `rules` carry each card's sentence in Thai
  * and English with numbered slots, the evidence state, the basis (dataset · source · date · boundary), the rule in
  * words and what to check next; `labels` the names the slots point at; `places` one list of [rule, …values] per place.
+ * A slot is a whole number, a share, a level, a label or a `list` of [label, number] whose label carries the unit.
  * This module only fills the slots. A card's face is the fact and its evidence state; the basis, the rule and the next
  * check open under it. A lens without a card says that none met the rule, never that there is none.
  */
@@ -56,6 +57,12 @@ function slot(doc, rule, type, v, lang) {
   if (type === 'level') return esc(levelText(v, rule.cohort, lang));
   if (type === 'pct') return `${esc(number(v, lang, 1))}%`;
   if (type === 'pct0') return `${esc(number(v, lang))}%`;
+  if (type === 'list') {
+    return v.map(([key, n]) => {
+      const l = doc.labels[key] || {}, unit = lang === 'en' ? l.unitEn ?? l.unit : l.unit;
+      return `${slot(doc, rule, 'label', key, lang)}${lang === 'en' ? ':' : ''} <b class="data-number">${esc(number(n, lang))}</b>${unit ? `\u00A0${esc(unit)}` : ''}`;
+    }).join(' · ');
+  }
   return `<b class="data-number">${esc(number(v, lang))}</b>`;
 }
 /** A template with its slots filled; a number and the unit after it never split across lines (a no-break space). */
