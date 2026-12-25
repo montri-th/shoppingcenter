@@ -1,6 +1,6 @@
 /**
  * «โอกาส อุปสรรค ความเสี่ยง» — the evidence a place's panel files under opportunities, obstacles and risks
- * (Shopping Center 0.25.0 and Commercial District 0.19.0 · plan VP-07; this file is the same bytes in both).
+ * (Shopping Center 0.25.0, Commercial District 0.19.0 and Administrative Area 0.15.0 · plan VP-07; the same bytes in all three).
  *
  * At the owner's request of 25 Dec 2026 (09:27: point out opportunities, obstacles and risks; 11:40: use proxies from
  * every dataset we hold to the full). The lenses are the Location Intelligence Profile's (LDS 0.9.7, li.opportunity and
@@ -48,6 +48,8 @@ export function levelText(p, cohort, lang = 'th') {
   return en ? `level ${Math.round(p)}/100 among ${group}` : `ระดับเทียบ ${Math.round(p)}/100 ใน${group}`;
 }
 
+/** An English unit beside a count of one: “1 station”, “1 branch”, “1 pharmacy”, “1 point of sale”. */
+const single = unit => String(unit || '').replace(/^(\w+?)(ies|ches|shes|s)\b/, (m, stem, end) => (end === 'ies' ? `${stem}y` : end === 's' ? stem : `${stem}${end.slice(0, 2)}`));
 /** One value in its slot, as HTML: a name the source gives only in Thai stays Thai on an English page. */
 function slot(doc, rule, type, v, lang) {
   if (type === 'label') {
@@ -60,7 +62,7 @@ function slot(doc, rule, type, v, lang) {
   if (type === 'pct0') return `${esc(number(v, lang))}%`;
   if (type === 'list') {
     return v.map(([key, n, low, high]) => {
-      const l = doc.labels[key] || {}, unit = lang === 'en' ? l.unitEn ?? l.unit : l.unit;
+      const l = doc.labels[key] || {}, unit = lang === 'en' ? (n === 1 ? single(l.unitEn ?? l.unit) : l.unitEn ?? l.unit) : l.unit;
       const range = high == null ? '' : ` (${lang === 'en' ? 'usual range' : 'ช่วงปกติ'} ${esc(number(low, lang))}–${esc(number(high, lang))})`;
       return `${slot(doc, rule, 'label', key, lang)}${lang === 'en' ? ':' : ''} <b class="data-number">${esc(number(n, lang))}</b>${unit ? `\u00A0${esc(unit)}` : ''}${range}`;
     }).join(' · ');

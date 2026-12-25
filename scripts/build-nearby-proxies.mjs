@@ -5,6 +5,8 @@
  *
  *   node scripts/build-nearby-proxies.mjs --family <folder holding road, transit, landexpropriation and company> \
  *        [--admin ../administrativearea] [--built-on YYYY-MM-DD] [--check]
+ *        [--places <file> --out <file>]   another page's places: {target, reach, places: [{id, polys | point, district}]}
+ *                                          (Administrative Area's 7,954 units, by its own scripts/build-lens-cards.mjs)
  *
  * At the owner's request of 25 Dec 2026 (11:40 and again 13:55: use proxies from every dataset we hold, to the full).
  * Read from each sibling's own published files at a named commit, with the sibling's own code where it has a rule:
@@ -34,13 +36,15 @@ const args = process.argv.slice(2);
 const opt = (k, d = '') => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const FAMILY = path.resolve(opt('--family', path.join(ROOT, '../family')));
 const ADMIN = path.resolve(ROOT, opt('--admin', '../administrativearea'));
-const OUT = path.join(ROOT, 'data/nearby-proxies.json');
+const GIVEN = opt('--places') ? JSON.parse(fs.readFileSync(path.resolve(opt('--places')), 'utf8')) : null;
+const OUT = opt('--out') ? path.resolve(opt('--out')) : path.join(ROOT, 'data/nearby-proxies.json');
+if (GIVEN && !opt('--out')) throw new Error('--places needs --out: another page’s places never replace this page’s file');
 const prior = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
 const BUILT = opt('--built-on') || prior?.builtOn || new Date().toISOString().slice(0, 10);
 
-const VENUES = fs.existsSync(path.join(ROOT, 'data/venues.json'));
+const VENUES = !GIVEN && fs.existsSync(path.join(ROOT, 'data/venues.json'));
 /** Metres: from the centre's point, or from the neighbourhood's outline (0 = inside it). */
-const REACH = VENUES ? {road: 500, junction: 500, rail: 1000, zone: 200, coming: 5000} : {road: 200, junction: 200, rail: 1000, zone: 200, coming: 5000};
+const REACH = GIVEN ? GIVEN.reach : VENUES ? {road: 500, junction: 500, rail: 1000, zone: 200, coming: 5000} : {road: 200, junction: 200, rail: 1000, zone: 200, coming: 5000};
 const HIGH_ROAD = 30000, BUSY_ROAD = 10000;     // vehicles a day: Road's top level, and the least a change is read from
 const MAX_ROADS = 3;
 
@@ -57,7 +61,8 @@ const sibling = (repo, rel) => import(pathToFileURL(path.join(FAMILY, repo, rel)
 const local = JSON.parse;
 const readLocal = f => local(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 let places;
-if (VENUES) {
+if (GIVEN) places = GIVEN.places.map(p => ({...p}));
+else if (VENUES) {
   const {inLocaleSet} = await import('../js/venue-locale.js');
   places = readLocal('data/venues.json').rows.filter(r => inLocaleSet(r) && r.located).map(r => ({id: r.id, point: [r.lon, r.lat], district: r.districtCode || null, province: r.provinceCode}));
 } else {
@@ -255,8 +260,8 @@ const keep = (o, kind) => { const used = new Set(Object.values(out).flatMap(x =>
 const doc = {
   schema: 'citymeter-nearby-proxies/1',
   builtOn: BUILT,
-  target: VENUES ? 'venue' : 'neighbourhood',
-  measuredFrom: VENUES ? 'point' : 'outline',
+  target: GIVEN ? GIVEN.target : VENUES ? 'venue' : 'neighbourhood',
+  measuredFrom: (GIVEN ? places[0].point : VENUES) ? 'point' : 'outline',
   reach: REACH,
   road: {high: HIGH_ROAD, busy: BUSY_ROAD, doh: {year: LAST_YEARS[1], base: BASE_YEARS, last: LAST_YEARS, sections: changes.length, topFifth: Math.round(FIFTH.top * 1000) / 1000, bottomFifth: Math.round(FIFTH.bottom * 1000) / 1000}, drr: {fiscalYear: road.meta.series.drr.year - 543}, asOf: road.meta.asOf, junctions: {hours: '07:00–19:00', count: junctions.rows.length, located: counted.length, from: junctions.rows.map(j => j.date).sort()[0], to: junctions.rows.map(j => j.date).sort().at(-1)}},
   rail: {asOf: transit.meta.asOf || '', stations: building.length},
@@ -275,10 +280,10 @@ const doc = {
 const text = `${JSON.stringify(doc)}\n`;
 if (args.includes('--check')) {
   const same = prior && fs.readFileSync(OUT, 'utf8') === text;
-  console.log(`data/nearby-proxies.json: ${same ? 'same' : 'differs from a fresh build'}`);
+  console.log(`${path.relative(process.cwd(), OUT)}: ${same ? 'same' : 'differs from a fresh build'}`);
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(OUT, text);
 const n = k => Object.values(out).filter(x => x[k]).length;
-console.log(`data/nearby-proxies.json: ${places.length} ${doc.target}s · road ${n('r')} · junction ${n('j')} · rail being built ${n('t')} · zones ${n('z')} · new roads ${n('w')} · districts ${Object.keys(districts).length} · ${text.length} bytes`);
+console.log(`${path.relative(process.cwd(), OUT)}: ${places.length} ${doc.target}s · road ${n('r')} · junction ${n('j')} · rail being built ${n('t')} · zones ${n('z')} · new roads ${n('w')} · districts ${Object.keys(districts).length} · ${text.length} bytes`);
 console.log(JSON.stringify({road: doc.road, rail: doc.rail, land: doc.land}));
