@@ -79,7 +79,7 @@ import {formatDensity, rampLegendHTML} from './scales.js';
 import {cueSVG} from './cues.js';
 import {mirrorMapCredits} from './map-credits.js';
 import {lookLinks, lookTarget, lookBBox, streetViewView, createLookReader} from './look-around.js';
-import {renderLocale, renderLocalePriors, renderLocaleResidents, renderLocaleGlance, setLocaleShopList, mountLocaleChart, loadLocaleMeta, cachedLocaleMeta, loadLocaleFacts, cachedLocaleFacts, loadLocalePriors, cachedLocalePriors, cachedLocaleSignals, loadResidentsMeta, cachedResidentsMeta, loadResidents, cachedResidents, loadCompare, cachedCompare, setLocaleOption, localeOptions, inLocaleSet, km, loadResidentsMapMeta, cachedResidentsMapMeta, loadResidentsMap, cachedResidentsMap, renderLocaleVisitors, loadVisitorsMeta, cachedVisitorsMeta, loadVisitors, cachedVisitors, renderLocaleWork, loadWorkMeta, cachedWorkMeta, loadWork, cachedWork, loadCrossingMeta, loadCrossing} from './venue-locale.js';
+import {renderLocale, renderLocalePriors, renderLocaleResidents, renderLocaleGlance, setLocaleShopList, mountLocaleChart, loadLocaleMeta, cachedLocaleMeta, loadLocaleFacts, cachedLocaleFacts, loadLocalePriors, cachedLocalePriors, cachedLocaleSignals, loadResidentsMeta, cachedResidentsMeta, loadResidents, cachedResidents, loadCompare, cachedCompare, setLocaleOption, localeOptions, inLocaleSet, km, loadResidentsMapMeta, cachedResidentsMapMeta, loadResidentsMap, cachedResidentsMap, renderLocaleVisitors, loadVisitorsMeta, cachedVisitorsMeta, loadVisitors, cachedVisitors, renderLocaleWork, loadWorkMeta, cachedWorkMeta, loadWork, cachedWork, loadCrossingMeta, loadCrossing, setAdminUnits} from './venue-locale.js';
 import {registerLocaleDictionary, registerLocaleNames, registerLocaleSignalNames} from './venue-locale-i18n.js';
 
 const $ = id => document.getElementById(id);
@@ -394,6 +394,19 @@ function openedName(at, lang = LANG) {
  * province or country by month; the province's births and deaths, registered moves, people employed and electricity
  * by year), one chart at a time (js/context-trends.js). Starts the load the view on show still needs.
  */
+/**
+ * (0.23.0 · VP-04) A centre's panel ends with how its district has changed, as a district's view does (owner 2026-12-25
+ * 09:27: the larger area is the context of the smaller, 3 > 2 > 1). Only a located centre with a district; redrawn alone.
+ */
+function venueAt(v) { return v?.located && v.provinceCode && v.districtCode ? `${v.provinceCode}/D/${v.districtCode}` : ''; }
+function venueContextHTML(v) { const at = venueAt(v); return at ? contextHTML(at) : ''; }
+function refreshContext() {
+  if (state.panel.mode !== 'venue') { renderPanel(); return; }
+  const el = document.getElementById('ctx-trend');
+  const html = venueContextHTML(currentVenue());
+  if (el && html) el.outerHTML = html;
+  else if (html) renderPanel();
+}
 function contextHTML(at) {
   const c = state.context;
   const view = viewFor(at, c.view);
@@ -412,7 +425,7 @@ function loadContext(view, file) {
       c.docs.set(file, doc);
     })
     .catch(e => { c.failed.add(file); console.warn('context trend', e); })
-    .finally(() => { c.loading.delete(file); if (state.data) renderPanel(); });
+    .finally(() => { c.loading.delete(file); if (state.data) refreshContext(); });
 }
 function renderPanel() {
   const view = $('panel-view');
@@ -438,7 +451,7 @@ function renderPanel() {
     const tenants = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
     const peers = state.tenantIndex ? comparePeers(state.tenantIndex, v, state.byId) : null;
     html = renderVenue(profile, {asOf, shops: shopMeta(), buildings: venueHostFeatures(), pinState: state.pinBuildings?.stateOf(v?.id), detailError: state.detailError, tenants, peers, site: state.sites.get(v?.id) || null, model: state.models?.entry(v?.id) || null, transit: state.stationMeta,
-      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v);
+      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v) + venueContextHTML(v);
     ensurePlaces(v);
     cardHtml = mapCardVenue(profile, {tenants}); cardLabel = 'สถานที่ที่เลือก';
   } else if (mode === 'pending') {
@@ -622,6 +635,7 @@ function ensureLocale(id) {
     return;
   }
   if (L.metaState !== 'ready') L.metaState = 'loading';
+  ensureAdminUnits();
   loadLocaleMeta().then(meta => {
     L.metaState = 'ready';
     L.factsState = 'loading';
@@ -634,6 +648,20 @@ function ensureLocale(id) {
   // the hypotheses are part of the section from 0.6.0 (owner 2026-11-18: visuals first): fetched beside the facts
   ensureLocalePriors(id);
   ensureLocaleResidents(id);
+}
+
+/**
+ * (0.23.0 · VP-05) The unit of each centre in Administrative Area (data/admin-units.json, js/venue-locale.js adminLine),
+ * read once beside the locale meta; a failure is said once and the area block goes on without the link.
+ */
+function ensureAdminUnits() {
+  const a = state.adminUnits || (state.adminUnits = {state: 'idle'});
+  if (a.state !== 'idle') return;
+  a.state = 'loading';
+  fetchJSON('data/admin-units.json', {timeout: 60000})
+    .then(doc => { setAdminUnits(doc); a.state = 'ready'; })
+    .catch(e => { a.state = 'error'; partial('data/admin-units'); console.warn('admin units', e); })
+    .finally(() => { const v = currentVenue(); if (v && localeOpen(v.id)) refreshLocale(); });
 }
 
 /** Registered residents around the center (modelled, 0.8.0): data/residents beside the facts; only its zone is redrawn. */
@@ -1268,7 +1296,7 @@ function onPanelAction(event) {
   const ctxChip = event.target.closest('#ctx-trend [data-trend-chip]');
   if (ctxView || ctxChip) {
     if (ctxView) { state.context.view = ctxView.dataset.contextView; state.context.chip = ''; } else state.context.chip = ctxChip.dataset.trendChip;
-    renderPanel();
+    refreshContext();
     const key = ctxView ? `[data-context-view="${CSS.escape(ctxView.dataset.contextView)}"]` : `[data-trend-chip="${CSS.escape(ctxChip.dataset.trendChip)}"]`;
     document.querySelector(`#ctx-trend ${key}`)?.focus({preventScroll: true});
     return;
@@ -2192,6 +2220,7 @@ const PARTIAL = {
   'data/venue-buildings.geojson': ['อาคารของศูนย์การค้า', 'ศูนย์การค้าไม่แสดงเป็นอาคารบนแผนที่', 'Venue buildings', 'Venues are not drawn as buildings on the map'],
   'data/districts.geojson': ['ขอบเขตเขต/อำเภอ', 'ผลไม่ได้แบ่งตามเขต/อำเภอ มุมมองเริ่มต้นจึงต่างจากปกติ', 'District outlines', 'Results are not divided by district, so the opening view differs'],
   'data/stations.json': ['สถานีรถไฟฟ้า', 'ไม่แสดงสถานีใกล้เคียงและมุมมองตามสถานี', 'Rail stations', 'Nearby stations and the station view are not shown'],
+  'data/admin-units': ['หน่วยใน Administrative Area', 'แผงศูนย์ไม่แสดงลิงก์ไป อปท. หรือแขวงใน Administrative Area ตัวเลขอื่นยังครบ', 'Units in Administrative Area', 'The center panel shows no link to its local government or khwaeng in Administrative Area; its other figures are complete'],
   'data/place-history': ['ประวัติสถานที่รอบศูนย์', 'แผงศูนย์ไม่แสดงกราฟสถานที่รอบศูนย์ ตัวเลขอื่นยังครบ', 'Place histories around the center', 'The center panel shows no chart of the places around it; its other figures are complete'],
   'data/locale': ['ข้อมูลรอบศูนย์', 'แผงสถานที่ไม่แสดงสิ่งที่อยู่รอบศูนย์และพื้นที่ที่ศูนย์ตั้งอยู่', 'Around the centre', 'The venue panel does not show what is around the centre or the area it sits in'],
   'data/residents': ['คนที่มีชื่อในทะเบียนบ้านรอบศูนย์', 'ส่วนรอบศูนย์นี้ไม่แสดงจำนวนคนที่มีชื่อในทะเบียนบ้านรอบศูนย์ (แบบจำลอง) และแผนที่ของจำนวนนั้น', 'Registered residents around the center', 'Around this center does not show the registered residents around it (modelled) or their map'],

@@ -46,9 +46,10 @@ const enAttr = en => (en ? ` data-en="${esc(usSpelling(en))}"` : '');
 const say = (th, en) => (en ? `<span${enAttr(en)}>${esc(th)}</span>` : esc(th));
 /** A name a source gives only in Thai is a name, not a sentence: it stays Thai on the English page (translate="no"). */
 const sourceName = (th, en) => (en ? say(th, en) : `<span lang="th" translate="no">${esc(th)}</span>`);
-const extLink = (url, label, cls = 'source-link', en = '') => {
+const extLink = (url, label, cls = 'source-link', en = '', keepThai = false) => {
   const u = safeURL(url);
-  return u ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"><span${enAttr(en)}>${esc(label)}</span><span class="sr-only"> (เปิดแท็บใหม่)</span></a>` : say(label, en);
+  const attr = keepThai && !en ? ' lang="th" translate="no"' : enAttr(en);
+  return u ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"><span${attr}>${esc(label)}</span><span class="sr-only"> (เปิดแท็บใหม่)</span></a>` : say(label, en);
 };
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 export function thaiDay(iso) {
@@ -658,6 +659,33 @@ export function periodWords(period) {
   return null;
 }
 
+/**
+ * (0.23.0 · VP-05) The local government or khwaeng a centre stands in, in CityMETER · Administrative Area:
+ * data/admin-units.json (schema citymeter-admin-units/1), written by Administrative Area's scripts/build-members.py — the
+ * run that also lists the centre in that unit's panel, so the two pages agree (owner 2026-12-25 09:27: a smaller place is
+ * a member of the larger, 1 > 2 > 3). Optional: without the file the area block shows no link.
+ */
+let adminUnits = null;
+export const ADMIN_UNITS_SCHEMA = 'citymeter-admin-units/1';
+export function setAdminUnits(doc) { adminUnits = doc?.schema === ADMIN_UNITS_SCHEMA && doc.venues && doc.units ? doc : null; }
+/** {at, name, nameEn, kind} of a centre's unit, or null. */
+export function adminUnitOf(id) {
+  const u = adminUnits?.units?.[adminUnits?.venues?.[id]];
+  return u ? {at: u[0], name: u[1], nameEn: u[2], kind: u[3]} : null;
+}
+/** The unit or the province in Administrative Area (the family's demo address, English on an English page). */
+export const adminURL = at => `${demoUrl({path: 'administrativearea'})}?at=${String(at).replace(/[^A-Za-z0-9/]/g, '')}${LANG === 'en' ? '&lang=en' : ''}`;
+function adminLine(row, facts) {
+  const u = adminUnitOf(row.id);
+  if (!u) return '';
+  const p = facts?.units?.province || [];
+  const prov = row.provinceCode === BANGKOK ? ['กรุงเทพมหานคร', 'Bangkok'] : [p[2] ? `จังหวัด${p[2]}` : '', p[3] ? `${p[3]} Province` : ''];
+  // A khwaeng's name comes without its word (แขวง); a local government's name has no English in Administrative Area's index,
+  // so it stays Thai on an English page, as there.
+  const name = u.kind === 'S' ? `แขวง${u.name}` : u.name;
+  return `<p class="locale-units locale-admin">${say('ดูใน Administrative Area:', 'In Administrative Area:')} ${extLink(adminURL(u.at), name, 'area-link', u.nameEn, true)}${prov[0] ? ` · ${extLink(adminURL(row.provinceCode), prov[0], 'area-link', prov[1], true)}` : ''}</p>`;
+}
+
 function areaBlock(meta, facts, row) {
   const levels = levelsOf(facts);
   if (!levels.length) return '';
@@ -684,7 +712,7 @@ function areaBlock(meta, facts, row) {
   const rest = rows.slice(AREA_FIRST);
   return `<div class="locale-block locale-area-block">
     <h4 class="locale-sub">${icon('layers')}พื้นที่ที่ศูนย์ตั้งอยู่</h4>
-    <p class="locale-units">${unitNames}</p>${nb ? `<p class="locale-units">${nb}</p>` : ''}
+    <p class="locale-units">${unitNames}</p>${nb ? `<p class="locale-units">${nb}</p>` : ''}${adminLine(row, facts)}
     <div class="chart-controls locale-controls" role="group" aria-label="ระดับพื้นที่">${levels.map(l => chip('locale-level', 'level', l, l === level, levelWord(l, code))).join('')}</div>
     ${hasPct ? `<div class="chart-controls locale-controls" role="group" aria-label="เทียบกับ"><span class="chart-note">เทียบกับ</span>${chip('locale-bench', 'bench', 'province', options.bench === 'province', `ใน${provinceWord(code)}`)}${chip('locale-bench', 'bench', 'peer', options.bench === 'peer', 'ที่มีศูนย์ทั่วประเทศ')}</div>` : ''}
     ${rows.length ? `<dl class="locale-area">${first}</dl>${rest.length ? `<details class="locale-details" data-locale-open="more"${openAttr('more')}><summary>ดูอีก ${num(rest.length)} รายการ</summary><dl class="locale-area">${rest.map(rowHTML).join('')}</dl></details>` : ''}`
