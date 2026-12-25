@@ -46,7 +46,7 @@ const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.
 const {shardOf} = await import('../js/details.js');
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {PRICE_WORDS, priceAt, readingWords} = await import('../js/venue-profile.js');
-const {nearbyRules, aheadRules, peerRules, incomeRules, floodRules} = await import('./nearby-cards.mjs');
+const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
 
 /* ---------- the fixed rule (DATA_METHOD §48) ---------- */
 const RADIUS = 3000, RI = 1;                  // the page's default radius; index in [1, 3, 5 km]
@@ -171,9 +171,12 @@ const N = nearbyRules(nearby, {label, words: {
 const AHEAD = aheadRules(projectionOf, {label, sample: 'BKK'});
 STATES.projected = AHEAD.projected;
 const PEERS = peerRules(market, {label});
-// Administrative Area's own files: household income of the province, flooding of the unit that holds the center, else of its district or its province
-const INCOME = incomeRules(readJSON(path.join(ADMIN, 'data/trend/household-income.json')), {label});
+// Administrative Area's own files: household income and spending of the province, flooding of the unit that holds the center, else of its district or its province
+const householdIncome = readJSON(path.join(ADMIN, 'data/trend/household-income.json')), INCOME = incomeRules(householdIncome, {label}), TIGHT = tightRules(householdIncome, readJSON(path.join(ADMIN, 'data/trend/household-spending.json')));
 const FLOOD = floodRules(readJSON(path.join(ADMIN, 'data/context/flood.json')), {label});
+// CityMETER Road Accessibility: how much of the 3 km circle can drive to the center's point, among the centers of this set
+const ACCESS = accessRules(nearby.access, Object.entries(nearby.places).filter(([, x]) => x.a).map(([id, x]) => [id, x.a]), {label, groups: () => ({th: 'ศูนย์ในชุดนี้', en: 'centers of this set'}), words: {point: true, boundary: {th: 'ขอบเขต: วงรัศมี 3 กม. รอบจุดของศูนย์', en: 'boundary: the circle of 3 km round the center’s point'}}});
+const thisCentre = label('this:center', 'ศูนย์', 'the center');
 const admin = readJSON('data/admin-units.json');
 if (admin.schema !== L.ADMIN_UNITS_SCHEMA) throw new Error('admin units: schema');
 const unitLabel = ([at, th, en, kind]) => label(`u:${at}`, kind === 'S' ? `แขวง${th}` : th.replace(/\s+/, ''), kind === 'S' ? `${en} Subdistrict` : en || null);
@@ -214,6 +217,7 @@ const RULES = [
     when: {th: 'มีสถานีรางอย่างน้อย 1 รายการภายใน 1 กม.', en: 'at least one rail station record within 1 km'},
     next: {th: 'ตรวจทางเดินจากสถานีถึงศูนย์ และจำนวนผู้โดยสารของสถานี', en: 'Check the walk from the station to the center, and the station’s ridership'}},
   N.rules['rail-soon'],
+  ACCESS.rules['drive-high'],
   N.rules['road-high'],
   N.rules['junction-high'],
   N.rules['road-up'],
@@ -272,11 +276,14 @@ const RULES = [
     basis: {th: `คนในทะเบียนราษฎร ${popMonth} (แบบจำลอง) · แม่น้ำและทางข้ามจาก OpenStreetMap · ไม่นับเรือข้ามฟาก`, en: `registered population of ${popMonthEn} (modelled); rivers and crossings from OpenStreetMap; ferries not counted`},
     when: {th: `คนฝั่งตรงข้ามแม่น้ำตั้งแต่ ${RIVER_SHARE}% ของคนในวง 3 กม. แบบเส้นตรง`, en: `${RIVER_SHARE}% or more of the straight-line residents within 3 km live across a river`},
     next: {th: 'ตรวจสะพานและเวลาเดินทางจริงจากฝั่งตรงข้าม ดูแผนที่ใน «รอบศูนย์นี้»', en: 'Check the bridges and real travel time from the far bank; see the map in “Around this center”'}},
+  ACCESS.rules['drive-low'],
+  ACCESS.rules['one-way'],
   {id: 'price-low', lens: 'obstacle', state: 'derived', args: ['int', 'label'], ...priceText(PRICE_BOTTOM), basis: priceBasis,
     when: {th: 'ระดับราคารวมต่ำกว่า 20 จาก 100 (ขั้นล่างสุดของ 5 ขั้น) จากราคาอย่างน้อย 2 ด้าน', en: 'an overall price level under 20 of 100 (the bottom of five steps) from two kinds of price or more'},
     next: {th: 'ราคาต่ำอาจแปลว่าต้นทุนพื้นที่ต่ำด้วย ตรวจราคาขายที่ลูกค้าเป้าหมายจ่ายจริง และรูปแบบร้านที่ใช้ปริมาณแทนราคา', en: 'Low prices can also mean low site costs: check what the target customers really pay, and formats that work on volume'}},
   PEERS.rules['peers-many'],
   N.rules['biz-thin'],
+  TIGHT.rules.tight,
   /* --- risks --- */
   N.rules.zone,
   FLOOD.rules['flood-seen'],
@@ -347,7 +354,7 @@ function provinceOf(code, names) {
     if (up.length) out.push(['prov-up', name, label(`pu:${code}`, list(up, 'th'), list(up, 'en'))]);
     if (down.length) out.push(['prov-down', name, label(`pd:${code}`, list(down, 'th'), list(down, 'en'))]);
   }
-  out.push(...INCOME.cardsOf(code, name));
+  out.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name));
   provinceCards.set(code, out);
   return out;
 }
@@ -420,7 +427,8 @@ for (const row of rows) {
   const around = N.cardsAt(id), pick = (...ids) => around.filter(c => ids.includes(c[0]));
   const rail = facts.ring.transit;
   if (rail?.n?.[0] > 0) cards.push(['rail-near', rail.n[0], Math.round((rail.near ?? 0) / 10) * 10]);
-  cards.push(...pick('rail-soon'), ...pick('road-high'), ...pick('junction-high'), ...pick('road-up'));
+  const access = ACCESS.cardsAt(id, thisCentre);
+  cards.push(...pick('rail-soon'), ...access.filter(c => c[0] === 'drive-high'), ...pick('road-high'), ...pick('junction-high'), ...pick('road-up'));
   const entry = placeEntry(id, RADIUS);
   const history = [];
   if (entry) {
@@ -465,8 +473,9 @@ for (const row of rows) {
   if (lv(glance.work) === LOW) cards.push(['work-low', glance.work.count, p1(glance.work)]);
   const across = res?.cross?.a?.[RI];
   if (across >= RIVER_SHARE) cards.push(['river', Math.round(across)]);
+  cards.push(...access.filter(c => c[0] !== 'drive-high'));
   if (readings.length && price.step === PRICE_BOTTOM && Math.round(price.lv) < 20) cards.push(priceCard('price-low'));   // the number on the card stays under its own bound
-  cards.push(...peers.filter(c => c[0] === 'peers-many'), ...firms.filter(c => c[0] === 'biz-thin'));
+  cards.push(...peers.filter(c => c[0] === 'peers-many'), ...firms.filter(c => c[0] === 'biz-thin'), ...province.filter(c => c[0] === 'tight'));
 
   // risks
   cards.push(...pick('zone'));
@@ -509,8 +518,8 @@ const doc = {
     th: 'แต่ละข้อคือข้อเท็จจริงหนึ่งข้อจากชุดข้อมูลหนึ่งของ CityMETER (ของหน้านี้หรือเดโมอื่น) จัดเข้ามุมมองด้วยเกณฑ์คงที่ที่เขียนไว้ใต้ข้อ · ไม่มีคะแนน ไม่มีน้ำหนัก ไม่ใช่ความน่าจะเป็น และไม่นำข้อมาบวกกัน · การจัดเข้ามุมมองเป็นข้อสรุปของ CityMETER (Inference) ไม่ใช่คำตัดสินของแหล่งข้อมูล · ข้อมูลที่ไม่มีไม่ถูกนับเป็นอุปสรรคหรือความเสี่ยง · ไม่พบข้อในมุมมองใดไม่ได้แปลว่าไม่มี',
     en: 'Each card is one fact of one CityMETER dataset (this page’s or another demo’s), filed under a lens by the fixed rule written under it. No score, no weight, no probability, and cards are never added up. Filing a fact under a lens is CityMETER’s inference, not the source’s verdict. Missing data is never counted as an obstacle or a risk; a lens without cards does not mean there are none'},
   line: {
-    th: `CityMETER Shopping Center · «รอบศูนย์นี้» สถานที่รอบศูนย์ ถนน รถไฟฟ้า เขตเวนคืน ธุรกิจ ทะเบียนราษฎรและประมาณการของอำเภอ น้ำท่วมจากดาวเทียม รายได้ครัวเรือน และตัวเลขจังหวัด · ไฟล์ ${thDay(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
-    en: `CityMETER Shopping Center · “Around this center”, the places around, roads, rail, expropriation, the district’s firms, civil registration and projection, flooding seen by satellite, household income and the province figures · file of ${enDay(builtOn)} · each card carries its own source, date and boundary`},
+    th: `CityMETER Shopping Center · «รอบศูนย์นี้» สถานที่รอบศูนย์ ถนนและการเข้าถึงทางถนน รถไฟฟ้า เขตเวนคืน ธุรกิจ ทะเบียนราษฎรและประมาณการของอำเภอ น้ำท่วมจากดาวเทียม รายได้และรายจ่ายครัวเรือน และตัวเลขจังหวัด · ไฟล์ ${thDay(builtOn)} · แหล่ง วันที่ และขอบเขตของแต่ละข้ออยู่ในข้อนั้น`,
+    en: `CityMETER Shopping Center · “Around this center”, the places around, roads and access by road, rail, expropriation, the district’s firms, civil registration and projection, flooding seen by satellite, household income and spending, and the province figures · file of ${enDay(builtOn)} · each card carries its own source, date and boundary`},
   lenses: LENSES,
   states: STATES,
   rules: RULES,
@@ -521,8 +530,8 @@ const doc = {
     locale: meta.release?.id || null, reference: meta.reference?.release || null, residents: rmeta.release, crossing: cmeta.release,
     placeHistory: pmeta.builtOn, venuesAsOf: venues.meta.asOf, yearOpenedAsOf: venues.meta.yearOpenedAsOf,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
-    projection: AHEAD.source, market: PEERS.source, householdIncome: INCOME.source, floodHistory: FLOOD.source, adminUnits: sha('data/admin-units.json'),
-    profile: prmeta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')},
+    projection: AHEAD.source, market: PEERS.source, householdIncome: INCOME.source, householdSpending: TIGHT.source, floodHistory: FLOOD.source, adminUnits: sha('data/admin-units.json'),
+    profile: prmeta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')}, access: {...ACCESS.source, attribution: nearby.access.attribution, license: nearby.access.license},
     populationPacks: {files: packFiles.length, sha256: crypto.createHash('sha256').update(packFiles.map(f => `${f}:${sha(path.join(ADMIN, 'data/trend/population-pack', f))}`).join('\n')).digest('hex')},
   },
 };

@@ -171,6 +171,16 @@ At the owner's request of 5 November 2026, on a phone: the first view must show 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
 
+## 0.27.0 - รถเข้าถึงศูนย์ได้แค่ไหน และครัวเรือนใช้จ่ายเท่าไรของรายได้ (`20261225-r33`)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (11:40 และ 13:55 ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-01 และ VP-07
+
+- **รถเข้าถึงได้แค่ไหน (CityMETER Road Accessibility):** ในวง 3 กม. มีกี่ส่วนของจุดที่มีถนนที่ขับมาถึงศูนย์ได้โดยไม่เกิน 3 กม. · 102 ศูนย์อยู่ในหนึ่งในห้าบนสุด (โอกาส) 105 ศูนย์ในหนึ่งในห้าล่างสุด (อุปสรรค) และ 97 ศูนย์เสียส่วนนี้ไปมากเพราะถนนเดินรถทางเดียวและเกาะกลาง · ตัวอย่างฟิวเจอร์พาร์ค 15% ถ้ารถสวนได้ทุกเส้นจะเป็น 46% · แบบจำลองระยะบนถนนของ OpenStreetMap ไม่ใช่เวลาเดินทาง
+- **จุดสำรวจรถของ กทม. (CityMETER Road 0.9.4):** ใช้ 822 จุดที่สำรวจตั้งแต่ปี 2566 เดิม 43 แยก · ศูนย์ที่มีข้อนี้เพิ่มจาก 9 เป็น 151 แห่ง
+- **อุปสรรคจากรายจ่ายครัวเรือน:** ครัวเรือนในจังหวัดใช้จ่ายเป็นสัดส่วนของรายได้สูงใน 10% แรกของ 77 จังหวัด จึงเหลือเงินน้อย · 76 ศูนย์ใน 6 จังหวัด (การสำรวจของสำนักงานสถิติแห่งชาติ ปี 2568 ค่าประมาณทั้งจังหวัด)
+- **จังหวัดนี้เทียบ 77 จังหวัด:** อ่านไฟล์ของ Administrative Area 0.17.0 จึงมี 65 ตัวเลขในหกกลุ่ม เพิ่มรายจ่ายเฉลี่ยของครัวเรือน รายจ่ายรวมของครัวเรือนทั้งจังหวัดต่อปี รายจ่ายเทียบรายได้ คนต่อที่ดินที่มีบ้าน การเข้าถึงทางถนน รถยนต์นั่งในทะเบียน สัดส่วนรถไฟฟ้า สาขาร้านอาหารและเครื่องดื่มเครือ ร้านยา ร้านหนังสือ ของเล่น และของขวัญ และสถานประกอบการในทะเบียน VAT · จำนวนร้านต่อประชากรนับจากทะเบียนล่าสุดของแต่ละเดโม จึงตรงกับหน้าเดโมของชุดนั้น
+- รวม 506 ศูนย์ 4,691 ข้อ · วิธี: DATA_METHOD §48
+
 ## 0.26.0 - น้ำท่วมและรายได้ครัวเรือนในโอกาส อุปสรรค ความเสี่ยง (`20261225-r9`)
 
 ตามคำขอของเจ้าของ 25 ธ.ค. 2569 (11:40 และ 13:55 ใช้ตัวชี้วัดแทนจากทุกชุดข้อมูลที่มีให้เต็มที่) · แผน VP-07
