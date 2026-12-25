@@ -134,6 +134,8 @@ export function installVenuePins(map, container, {onSelect, onLayout, reservedBo
     const obstacle = e => { const b = e.getBoundingClientRect(); return {left: b.left - rect.left - 3, right: b.right - rect.left + 3, top: b.top - rect.top - 3, bottom: b.bottom - rect.top + 3}; };
     const blockers = [...panel.querySelectorAll('.map-toolbar button, .district-label, .map-legend, .map-status, .map-aha, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left')]
       .filter(e => e.offsetWidth && e.offsetHeight).map(obstacle);
+    // The chips of the subdistricts (js/sublevel.js): a pin under one is hidden, a logo stays clear of it, but no pin is pushed: it could stand in another subdistrict.
+    const chips = [...panel.querySelectorAll('.subarea-chip:not([hidden])')].map(obstacle);
     const bounds = {left: 5, right: width - 5, top: 5, bottom: Math.max(6, height - reservedBottom()), exclusions: blockers};
     const zoom = map.getZoom();
     // Quiet overview: tiny marks below z12, small marks to z14, full detail (size + logos) beyond.
@@ -142,7 +144,7 @@ export function installVenuePins(map, container, {onSelect, onLayout, reservedBo
     const projected = [];
     for (const e of entries) {
       const p = map.project([e.row.lon, e.row.lat]);
-      const visible = isSourceVisible(p, bounds);
+      const visible = isSourceVisible(p, bounds) && isSourceVisible(p, {...bounds, exclusions: chips});
       e.button.hidden = !visible;
       e.label.hidden = true;
       if (visible) projected.push({id: e.row.id, x: p.x, y: p.y, entry: e, logoKey: e.logoKey, hasLogo: e.hasLogo, logoRatio: e.logoRatio});
@@ -153,7 +155,7 @@ export function installVenuePins(map, container, {onSelect, onLayout, reservedBo
     let placed;
     try { placed = separatePins(projected, bounds, pitch, {minSpacing: 0.125, maxOffset}); }
     catch { placed = projected.map(p => ({...p, anchorX: p.x, anchorY: p.y, spacing: 1})); }
-    const labelBounds = {...bounds, exclusions: [...blockers, ...[...panel.querySelectorAll('.district-label:not([hidden])')].map(obstacle)]};
+    const labelBounds = {...bounds, exclusions: [...blockers, ...chips, ...[...panel.querySelectorAll('.district-label:not([hidden])')].map(obstacle)]};
     const labels = zoom >= LOGO_MIN_ZOOM ? placeLogos(placed, labelBounds, {selectedId, width: zoom >= 15 ? 68 : 60, height: zoom >= 15 ? 34 : 30}) : new Map();
     const ids = placed.map(p => p.id);
     if (!ids.includes(activeId)) activeId = ids[0] || '';

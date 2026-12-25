@@ -123,8 +123,8 @@ function labelLayers(p, name = labelName()) {
 
 /**
  * Build the complete style object for a theme. `tileJSON` may override the
- * source URL (tests, offline harness). Layer order: ground fills → water →
- * buildings (2D) → [massing tiers are inserted before FIRST_LINE_LAYER by the
+ * source URL (tests, offline harness). Layer order: ground fills → buildings
+ * (2D) → [data fills] → water → [massing tiers are inserted before FIRST_LINE_LAYER by the
  * app] → roads → rail/transit → labels.
  */
 export function buildMapStyle(theme = 'light', {palette = basemapPalette(theme), tileJSON = TILEJSON_URL, glyphs = GLYPHS_URL, lang = LANG} = {}) {
@@ -149,11 +149,11 @@ export function buildMapStyle(theme = 'light', {palette = basemapPalette(theme),
       {id: 'landuse-green', type: 'fill', source: SOURCE_ID, 'source-layer': 'landuse', minzoom: 12, filter: ['all', poly, cls('pitch', 'playground', 'zoo', 'stadium', 'garden', 'cemetery')], paint: {'fill-color': p.grass}},
       {id: 'park', type: 'fill', source: SOURCE_ID, 'source-layer': 'park', filter: poly, paint: {'fill-color': p.park}},
       {id: 'aeroway-area', type: 'fill', source: SOURCE_ID, 'source-layer': 'aeroway', minzoom: 10, filter: poly, paint: {'fill-color': p.aeroway}},
-      {id: 'water', type: 'fill', source: SOURCE_ID, 'source-layer': 'water', filter: ['all', poly, ['!=', ['get', 'brunnel'], 'tunnel']], paint: {'fill-color': p.water}},
       // The flat building footprints: beneath the data colours, which the dark footprints of the dark theme cut into specks.
       {id: 'building', type: 'fill', source: SOURCE_ID, 'source-layer': 'building', minzoom: 13, paint: {'fill-color': p.building, 'fill-outline-color': p.buildingLine, 'fill-antialias': true}},
+      {id: 'water', type: 'fill', source: SOURCE_ID, 'source-layer': 'water', filter: ['all', poly, ['!=', ['get', 'brunnel'], 'tunnel']], paint: {'fill-color': p.water}},
       // Data fills (district/province choropleth) are inserted before the water fill above, so they sit above the
-      // ground but beneath water, water lines, building footprints and roads.
+      // ground and the flat footprints but beneath water, water lines and roads.
       {id: FIRST_LINE_LAYER, type: 'line', source: SOURCE_ID, 'source-layer': 'waterway', filter: ['all', line, ['!=', ['get', 'brunnel'], 'tunnel']],
         layout: {'line-cap': 'round'}, paint: {'line-color': p.waterLine, 'line-width': ['interpolate', ['exponential', 1.3], ['zoom'], 10, ['match', ['get', 'class'], 'river', 1.2, 0.6], 18, ['match', ['get', 'class'], 'river', 7, 3]]}},
       {id: 'aeroway-runway', type: 'line', source: SOURCE_ID, 'source-layer': 'aeroway', minzoom: 11, filter: ['all', line, cls('runway', 'taxiway')], paint: {'line-color': p.road, 'line-width': zoomWidth(1.4, [[11, 1], [18, 20]])}},
@@ -165,8 +165,8 @@ export function buildMapStyle(theme = 'light', {palette = basemapPalette(theme),
 }
 
 /**
- * Data fills go before the water fill: above the ground and green areas, beneath water, water lines, footprints,
- * roads and labels — a district whose official boundary runs mid-river never paints the river (owner, 4 Nov 2026).
+ * Data fills go before the water fill: above the ground, the green areas and the flat footprints, beneath water, water
+ * lines, roads and labels — a district whose official boundary runs mid-river never paints the river (owner, 4 Nov 2026).
  */
 export const WATER_LAYER = 'water';
 export const DATA_FILL_BEFORE = WATER_LAYER;

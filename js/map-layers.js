@@ -122,17 +122,18 @@ export function installDistrictLayers(map, {onSelect} = {}) {
    * (country reading starts at the province fill limit so the frames read first);
    * geometryOf: id → detail geometry when its province is loaded (else the coarse polygon);
    * fillMaxZoom: where the fill switches off — FILL_MAX_ZOOM, or TERRAIN.minZoom while terrain mode reads the
-   * relief (js/terrain.js; a hard switch, never a fade).
+   * relief (js/terrain.js; a hard switch, never a fade); under: a district whose subdistricts carry the reading
+   * (js/sublevel.js): neither its fill nor its selection stroke is drawn.
    */
-  function update({summaries = [], selectedId = '', focusIds = [], visible = true, minzoom = 0, geometryOf = null, fillMaxZoom = FILL_MAX_ZOOM} = {}) {
+  function update({summaries = [], selectedId = '', focusIds = [], visible = true, minzoom = 0, geometryOf = null, fillMaxZoom = FILL_MAX_ZOOM, under = ''} = {}) {
     current = buildDistrictModel(summaries);
     const focus = new Set(selectedId ? [selectedId] : focusIds);
     const focusMode = focus.size > 0;
     for (const a of current.areas) { a.focused = !focusMode || focus.has(a.id); a.quiet = focusMode && !focus.has(a.id); }
     const features = current.areas.map(a => ({
       type: 'Feature', geometry: (geometryOf && geometryOf(a.id)) || a.feature.geometry,
-      properties: {id: a.id, name: a.name, count: a.count, state: a.state, fill: a.fill || '#000000', filled: a.focused ? 1 : 0, quiet: a.quiet ? 1 : 0,
-        selected: a.id === selectedId || (!selectedId && focusIds.includes(a.id)) ? 1 : 0},
+      properties: {id: a.id, name: a.name, count: a.count, state: a.state, fill: a.fill || '#000000', filled: a.focused && a.id !== under ? 1 : 0, quiet: a.quiet ? 1 : 0,
+        selected: (a.id === selectedId && a.id !== under) || (!selectedId && focusIds.includes(a.id)) ? 1 : 0},
     }));
     map.getSource(SOURCE)?.setData({type: 'FeatureCollection', features});
     for (const id of Object.values(LAYERS)) {
@@ -168,7 +169,7 @@ export function installAreaLabels(map, container, {onSelect, reservedBottom = ()
   function layout() {
     const width = container.clientWidth, height = container.clientHeight - reservedBottom();
     const panel = container.closest('.map-panel'), rect = container.getBoundingClientRect();
-    const chrome = [...panel.querySelectorAll('.map-toolbar, .map-legend, .map-status, .map-aha, .maplibregl-ctrl-top-right')]
+    const chrome = [...panel.querySelectorAll('.map-toolbar, .map-legend, .map-status, .map-aha, .maplibregl-ctrl-top-right, .subarea-chip:not([hidden])')]
       .filter(e => e.offsetWidth && e.offsetHeight)
       .map(e => { const b = e.getBoundingClientRect(); return {left: b.left - rect.left - 4, right: b.right - rect.left + 4, top: b.top - rect.top - 4, bottom: b.bottom - rect.top + 4}; });
     const placed = [];

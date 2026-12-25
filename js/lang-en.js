@@ -223,7 +223,7 @@ export default {
     'ถัดไป': 'Next',
     'กลับ': 'Back',
     'แผนที่': 'Map',
-    'เส้นทางพื้นที่: ประเทศไทย › จังหวัด › เขต/อำเภอ › สถานที่': 'Area path: Thailand › province › district › venue',
+    'เส้นทางพื้นที่: ประเทศไทย › จังหวัด › เขต/อำเภอ › แขวง/ตำบล › สถานที่': 'Area path: Thailand › province › district › subdistrict › venue',
     'ดูหน้าก่อนหน้าของตาราง': 'Previous page of the table',
     'ดูหน้าถัดไปของตาราง': 'Next page of the table',
     'เรียงพื้นที่ตามสถานที่ต่อตารางกิโลเมตร หรือจำนวน': 'Rank areas by venues per km² or by count',
@@ -381,7 +381,7 @@ export default {
     '“กราฟ” เทียบพื้นที่ ประเภท และผู้บริหาร — ชี้เพื่อดูตัวเลข กดเพื่อเลือก': '“Charts” compare areas, types and operators — point to see the figures, press to choose',
     '“รายการ” เปิดตารางสถานที่': '“List” opens the table of venues',
     'เส้นทาง': 'Path',
-    'ประเทศไทย › จังหวัด › เขต/อำเภอ › สถานที่ — รหัสจังหวัดและเขตตรงกับ CityMETER': 'Thailand › province › district › venue — province and district codes match CityMETER',
+    'ประเทศไทย › จังหวัด › เขต/อำเภอ › แขวง/ตำบล › สถานที่ — รหัสจังหวัดและเขตตรงกับ CityMETER': 'Thailand › province › district › subdistrict › venue — province and district codes match CityMETER',
     'ที่มาของแผนที่': 'Map sources',
     'แผนที่ใช้ข้อมูลจากแหล่งต่อไปนี้ (รายการเปลี่ยนตามสิ่งที่แสดงบนแผนที่ตอนนั้น)': 'The map uses data from these sources (the list follows what the map shows at the time)',
     'ขอบเขตจังหวัดและเขต/อำเภอ: กรมแผนที่ทหาร (RTSD) 2562 ผ่าน': 'Province and district boundaries: Royal Thai Survey Department (RTSD) 2019, through',
@@ -676,6 +676,14 @@ export default {
       const p = m[4] ? place(t, m[4]) : '';
       return p == null ? null : `District · ${m[2]} of ${m[3]} by density${p ? ` in ${p}` : ''}`;
     }],
+    // ---- Subdistricts (js/venue-level.js, js/panel.js#renderDistrict): “แขวง · เขตปทุมวัน · แน่นอันดับ 1 จาก 4”
+    [re(`แน่นอันดับ ${N} จาก ${N}`), '$1 of $2 by density'],
+    [re('สถานที่ใน(แขวง|ตำบล)นี้'), 'Venues in this subdistrict'],
+    [re('(แขวง|ตำบล)ที่เลือก'), 'Chosen subdistrict'],
+    [re('กำลังอ่านขอบเขต(แขวง|ตำบล)'), 'Reading the subdistrict outlines'],
+    [re('ขอบเขต(แขวง|ตำบล): CityMETER'), 'Subdistrict boundary: CityMETER'],
+    [re('ยังไม่พบสถานที่ที่ระบุ(แขวง|ตำบล)นี้ได้'), 'No venues placed in this subdistrict yet'],
+    [re(`((?:แขวง|ตำบล)[^·:\\d]+?) ${N} แห่ง`), (m, t) => { const p = t.known(m[1]); return p ? `${p}: ${venues(m[2])}` : null; }],
     // ---- Rank rows (density first: “อันดับ 1 เขตปทุมวัน 3 แห่งต่อตารางกิโลเมตร 24 แห่ง”)
     [re(`อันดับ ${N} ([^·]+?) ${P} แห่งต่อตารางกิโลเมตร ${N} แห่ง`), (m, t) => `Rank ${m[1]} ${t.name(m[2])}: ${m[3]} venues per km², ${venues(m[4])}`],
     [re(`อันดับ ${N} ([^·]+?): ${P} แห่ง/ตร\\.กม\\.`), (m, t) => `Rank ${m[1]} ${t.name(m[2])}: ${m[3]} venues/km²`],
