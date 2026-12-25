@@ -171,6 +171,17 @@ At the owner's request of 5 November 2026, on a phone: the first view must show 
 - **Camera:** the zoom-in to 13.1 now applies only when the whole-district fit is within 0.4 zoom of it, around the middle of the free box (desktop unchanged). A portrait phone frames the three districts whole, north up at pitch 40° (`cityPortrait` in `js/camera.js`): every district vertex inside the free box at 390 and 430 px.
 - **Map credit:** the vendor stylesheet placed the credit at the bottom of the map, behind the bottom bar; it now sits above the bar. On a phone the legend and card stay above its live height while it is open (as CityMETER · Hotel) and drop back once it folds to its (i) button; on wider screens it wraps on the right of the legend. Cache tag `20261105-r20`.
 
+## 0.23.0 - ศูนย์อยู่ใน อปท. ไหน และอำเภอเปลี่ยนไปอย่างไร (`20261225-r4`)
+
+ตามคำขอของเจ้าของ 25 ธ.ค. 2569 09:27 (พื้นที่เล็กเป็นสมาชิกของพื้นที่ใหญ่ 1 > 2 > 3 และข้อมูลของพื้นที่ใหญ่เป็นบริบทของพื้นที่เล็ก 3 > 2 > 1) · แผน VP-04 และ VP-05
+
+- **ลิงก์ไป Administrative Area:** กล่อง “พื้นที่ที่ศูนย์ตั้งอยู่” มีบรรทัด “ดูใน Administrative Area:” ไปยัง อปท. หรือแขวงที่จุดของศูนย์ตั้งอยู่ และจังหวัด (เปิดแท็บใหม่) · 831 สถานที่ ใน 429 หน่วย
+- **สมาชิกชุดเดียวกันสองหน้า:** `data/admin-units.json` เขียนโดย `scripts/build-members.py --write-demos` ของ Administrative Area รอบเดียวกับที่หน่วยนั้นแสดงรายชื่อศูนย์ · จุดของศูนย์อยู่ในขอบหน่วย ไม่ผูกด้วยชื่อ · ศูนย์ที่มีข้อมูลพื้นที่ของรอบศูนย์นี้ 506 แห่ง อยู่ในหน่วยเดียวกับรหัสใน `data/locale/facts` ครบ 506 แห่ง
+- **พื้นที่นี้เปลี่ยนไปอย่างไร:** แผงศูนย์จบด้วยแนวโน้มของอำเภอหรือเขตที่ศูนย์ตั้งอยู่ แบบเดียวกับแผงอำเภอ (`js/context-trends.js` ไฟล์เดิม)
+- **ภาษาอังกฤษ:** ชื่อ อปท. ที่ Administrative Area ไม่มีชื่ออังกฤษคงเป็นไทย (`lang="th"`) เหมือนหน้า Administrative Area
+- **ไฟล์เสริม:** โหลดไม่ได้ = บอกครั้งเดียว (`PARTIAL['data/admin-units']`) แผงทำงานต่อโดยไม่มีลิงก์
+- **วิธี:** DATA_METHOD §46
+
 ## 0.22.0 - ร้านข้างในอ่านใหม่จาก 15 ชีตวิจัย (`20261225-r3`)
 
 ตามคำขอของเจ้าของ 25 ธ.ค. 2569
