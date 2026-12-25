@@ -58,10 +58,21 @@ function slot(doc, rule, type, v, lang) {
   if (type === 'pct0') return `${esc(number(v, lang))}%`;
   return `<b class="data-number">${esc(number(v, lang))}</b>`;
 }
-const fill = (doc, rule, template, card, lang) => String(template || '').split(/(\{\d+\})/).map(part => {
-  const m = /^\{(\d+)\}$/.exec(part);
-  return m ? slot(doc, rule, rule.args[m[1]], card[Number(m[1]) + 1], lang) : esc(part);
-}).join('');
+/** A template with its slots filled; a number and the unit after it never split across lines (a no-break space). */
+function fill(doc, rule, template, card, lang) {
+  let glue = false;
+  return String(template || '').split(/(\{\d+\})/).map(part => {
+    const m = /^\{(\d+)\}$/.exec(part);
+    if (m) {
+      const type = rule.args[m[1]];
+      glue = type === 'int';
+      return slot(doc, rule, type, card[Number(m[1]) + 1], lang);
+    }
+    const text = glue ? part.replace(/^ /, '\u00A0') : part;
+    glue = false;
+    return esc(text);
+  }).join('');
+}
 
 /** The cards of a place by lens: [{lens, cards: [{rule, card, index}]}], in the file's order of lenses and rules. */
 export function lensCardsOf(doc, id) {
@@ -75,7 +86,7 @@ export function lensCardsOf(doc, id) {
 export function lensCardText(doc, card, lang = 'th') {
   const rule = doc.rules.find(r => r.id === card[0]);
   if (!rule) return '';
-  return fill(doc, rule, pick(rule, lang), card, lang).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  return fill(doc, rule, pick(rule, lang), card, lang).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\u00A0/g, ' ');
 }
 
 // LI Profile cues: an opportunity is a diamond, a threat a triangle; the full label always stands beside the shape

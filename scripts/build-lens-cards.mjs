@@ -335,6 +335,7 @@ for (const row of rows) {
       let d = direction(doc, id, {chip: '5y'});
       if (d.state === 'insufficient' && d.reason === 'window') d = direction(doc, id, {chip: 'all'});
       if (!Number.isFinite(d.pct) || (d.state !== 'up' && d.state !== 'down')) continue;
+      if (Math.round(d.base.value) === Math.round(d.latest.value)) continue;   // too small to say in whole numbers
       const s = pmeta.series[view];
       if (d.grain === 'year') {   // the same number of places report at both ends, or the change may be the coverage's
         const n = y => entry[view].n?.[Number(y) - Number(s.start)];
