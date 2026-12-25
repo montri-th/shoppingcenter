@@ -80,6 +80,7 @@ import {cueSVG} from './cues.js';
 import {mirrorMapCredits} from './map-credits.js';
 import {lookLinks, lookTarget, lookBBox, streetViewView, createLookReader} from './look-around.js';
 import {PROVINCE_FIGURES_FILE, validProvinceFigures, provinceFiguresHTML} from './province-context.js';
+import {LENS_CARDS_FILE, validLensCards, lensCardsHTML} from './lens-cards.js';
 import {renderLocale, renderLocalePriors, renderLocaleResidents, renderLocaleGlance, setLocaleShopList, mountLocaleChart, loadLocaleMeta, cachedLocaleMeta, loadLocaleFacts, cachedLocaleFacts, loadLocalePriors, cachedLocalePriors, cachedLocaleSignals, loadResidentsMeta, cachedResidentsMeta, loadResidents, cachedResidents, loadCompare, cachedCompare, setLocaleOption, localeOptions, inLocaleSet, km, loadResidentsMapMeta, cachedResidentsMapMeta, loadResidentsMap, cachedResidentsMap, renderLocaleVisitors, loadVisitorsMeta, cachedVisitorsMeta, loadVisitors, cachedVisitors, renderLocaleWork, loadWorkMeta, cachedWorkMeta, loadWork, cachedWork, loadCrossingMeta, loadCrossing, setAdminUnits, adminURL} from './venue-locale.js';
 import {registerLocaleDictionary, registerLocaleNames, registerLocaleSignalNames} from './venue-locale-i18n.js';
 
@@ -428,6 +429,34 @@ function refreshProvinceBlock() {
   const ctx = document.getElementById('ctx-trend');
   if (ctx && html) ctx.insertAdjacentHTML('beforebegin', html);
 }
+/**
+ * (0.25.0 · VP-07) «โอกาส อุปสรรค ความเสี่ยง»: the evidence the centre's data files under the Location Intelligence
+ * Profile's lenses (js/lens-cards.js, the same file in Commercial District; data/lens-cards.json, written only by
+ * scripts/build-lens-cards.mjs). Only the centres «รอบศูนย์นี้» reads, with a point; read once, and drawn alone when the
+ * file arrives. No score and no data colour: a card is one fact the panel already shows, filed by a fixed rule.
+ */
+function lensBlock(v) {
+  if (!v || !inLocaleSet(v) || !v.located) return '';
+  const s = state.lens || (state.lens = {doc: null, state: 'idle'});
+  if (s.state === 'idle') {
+    s.state = 'loading';
+    fetchJSON(LENS_CARDS_FILE, {timeout: 60000})
+      .then(doc => { if (!validLensCards(doc)) throw new Error('Invalid lens cards'); s.doc = doc; s.state = 'ready'; })
+      .catch(e => { s.state = 'error'; partial('data/lens-cards'); console.warn('lens cards', e); })
+      .finally(() => { if (state.data) refreshLensBlock(); });
+  }
+  if (!s.doc) return '';
+  return lensCardsHTML(s.doc, v.id, {lang: LANG, hint: LANG === 'en' ? 'from the data around the center, its district and its province' : 'จากข้อมูลรอบศูนย์ อำเภอ และจังหวัด'});
+}
+function refreshLensBlock() {
+  if (state.panel.mode !== 'venue') return;
+  const html = lensBlock(currentVenue());
+  const old = document.getElementById('lens-block');
+  if (old) { if (html) old.outerHTML = html; else old.remove(); return; }
+  const next = document.getElementById('place-history') || document.getElementById('pf-block') || document.getElementById('ctx-trend');
+  if (next && html) next.insertAdjacentHTML('beforebegin', html);
+  else if (html) renderPanel();
+}
 function venueAt(v) { return v?.located && v.provinceCode && v.districtCode ? `${v.provinceCode}/D/${v.districtCode}` : ''; }
 function venueContextHTML(v) { const at = venueAt(v); return at ? contextHTML(at) : ''; }
 function refreshContext() {
@@ -481,7 +510,7 @@ function renderPanel() {
     const tenants = tenantSelection.state.id === v?.id ? tenantSelection.state : null;
     const peers = state.tenantIndex ? comparePeers(state.tenantIndex, v, state.byId) : null;
     html = renderVenue(profile, {asOf, shops: shopMeta(), buildings: venueHostFeatures(), pinState: state.pinBuildings?.stateOf(v?.id), detailError: state.detailError, tenants, peers, site: state.sites.get(v?.id) || null, model: state.models?.entry(v?.id) || null, transit: state.stationMeta,
-      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + placesHTML(v) + (v?.located ? provinceBlock(v.provinceCode) : '') + venueContextHTML(v);
+      look: lookLinks(profile, state.look.id === v?.id ? state.look.view : null), locale: localeHTML(v), glance: localeGlanceHead(v)}) + lensBlock(v) + placesHTML(v) + (v?.located ? provinceBlock(v.provinceCode) : '') + venueContextHTML(v);
     ensurePlaces(v);
     cardHtml = mapCardVenue(profile, {tenants}); cardLabel = 'สถานที่ที่เลือก';
   } else if (mode === 'pending') {
@@ -2251,6 +2280,7 @@ const PARTIAL = {
   'data/districts.geojson': ['ขอบเขตเขต/อำเภอ', 'ผลไม่ได้แบ่งตามเขต/อำเภอ มุมมองเริ่มต้นจึงต่างจากปกติ', 'District outlines', 'Results are not divided by district, so the opening view differs'],
   'data/stations.json': ['สถานีรถไฟฟ้า', 'ไม่แสดงสถานีใกล้เคียงและมุมมองตามสถานี', 'Rail stations', 'Nearby stations and the station view are not shown'],
   'data/admin-units': ['หน่วยใน Administrative Area', 'แผงศูนย์ไม่แสดงลิงก์ไป อปท. หรือแขวงใน Administrative Area ตัวเลขอื่นยังครบ', 'Units in Administrative Area', 'The center panel shows no link to its local government or khwaeng in Administrative Area; its other figures are complete'],
+  'data/lens-cards': ['หลักฐานโอกาส อุปสรรค ความเสี่ยง', 'แผงศูนย์ไม่แสดงส่วน «โอกาส อุปสรรค ความเสี่ยง» ตัวเลขอื่นยังครบ', 'Evidence of opportunities, obstacles and risks', 'The center panel does not show “Opportunities, obstacles and risks”; every other figure is complete'],
   'data/place-history': ['ประวัติสถานที่รอบศูนย์', 'แผงศูนย์ไม่แสดงกราฟสถานที่รอบศูนย์ ตัวเลขอื่นยังครบ', 'Place histories around the center', 'The center panel shows no chart of the places around it; its other figures are complete'],
   'data/locale': ['ข้อมูลรอบศูนย์', 'แผงสถานที่ไม่แสดงสิ่งที่อยู่รอบศูนย์และพื้นที่ที่ศูนย์ตั้งอยู่', 'Around the centre', 'The venue panel does not show what is around the centre or the area it sits in'],
   'data/residents': ['คนที่มีชื่อในทะเบียนบ้านรอบศูนย์', 'ส่วนรอบศูนย์นี้ไม่แสดงจำนวนคนที่มีชื่อในทะเบียนบ้านรอบศูนย์ (แบบจำลอง) และแผนที่ของจำนวนนั้น', 'Registered residents around the center', 'Around this center does not show the registered residents around it (modelled) or their map'],
