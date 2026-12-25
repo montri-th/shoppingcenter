@@ -41,7 +41,7 @@ const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 const PCT = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 1});
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const num = n => NUMBER.format(n);
-const safeURL = value => { try { const u = new URL(value); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; } catch { return ''; } };
+const safeURL = value => { try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') && !/(^|\.)github(usercontent)?\.com$/.test(u.hostname) ? u.href : ''; } catch { return ''; } };
 export const LUXURY_SITE = 'https://montri-th.github.io/luxurybrands/';
 /** CityMETER Fitness opens a venue by its registry id (the same id as here). */
 export const FITNESS_SITE = 'https://montri-th.github.io/fitness/';

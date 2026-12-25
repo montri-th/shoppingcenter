@@ -40,7 +40,7 @@ const DECIMAL = new Intl.NumberFormat('th-TH', {maximumSignificantDigits: 3});
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const num = n => NUMBER.format(n);
 const icon = role => `<i class="pictogram pic-${esc(role)}" aria-hidden="true"></i>`;
-const safeURL = value => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
+const safeURL = value => { try { const u = new URL(value); return u.protocol === 'https:' && !/(^|\.)github(usercontent)?\.com$/.test(u.hostname) ? u.href : ''; } catch { return ''; } };
 /** Thai text with its English beside it (the shell's [data-en] context reads it on an English page). */
 const enAttr = en => (en ? ` data-en="${esc(usSpelling(en))}"` : '');
 const say = (th, en) => (en ? `<span${enAttr(en)}>${esc(th)}</span>` : esc(th));
