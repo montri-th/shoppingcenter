@@ -71,6 +71,7 @@ import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js
 import {createCodec, createNavigator} from './shell/url.js';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
+import {LOOK} from './look.js';
 import {loadDetail, cachedDetail, shardOf} from './details.js';
 import {placesSection, validPlacesMeta, validPlaceEntry, PLACES_SCHEMA} from './place-history.js';
 import {createTenantSelection, createTenantLoader, createDirectoryLoader, createLogoLinkLoader, subAreasOf, rollUpSubAreas, loadTenantIndex, comparePeers, alikeGaps, brandPresence, searchBrands, roleVenueCounts, buildAmenities, AMENITY_LABELS, TENANT_ROLE_LABELS, shopListSummary} from './tenants.js';
@@ -1809,12 +1810,12 @@ function focusProvinces(regions, detail) {
   return [...codes].filter(Boolean);
 }
 
-/** Half-size (m) of the ring round a venue's pin that holds every building of its site, with a margin; 0 without one. */
+/** Half-size (m) of the ring round a venue's pin that holds every building of its site and the neighbours round it (js/look.js); 0 without one. */
 function siteReach(r) {
   const site = state.sites.get(r?.id);
   if (!site?.points?.length || !hasPoint(r)) return 0;
   const kx = 111320 * Math.cos((r.lat * Math.PI) / 180), ky = 110574;
-  return 80 + Math.max(...site.points.map(([lon, lat]) => Math.hypot((lon - r.lon) * kx, (lat - r.lat) * ky)));
+  return LOOK.open.aroundM + Math.max(...site.points.map(([lon, lat]) => Math.hypot((lon - r.lon) * kx, (lat - r.lat) * ky)));
 }
 
 /** 24-gon rings of radius r metres around points (focus massing for large districts). */

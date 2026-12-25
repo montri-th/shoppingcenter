@@ -286,6 +286,6 @@ export function prepareRows(rows) {
 }
 
 export const safeURL = value => {
-  try { const u = new URL(value); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; }
+  try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') && !/(^|\.)github(usercontent)?\.com$/.test(u.hostname) ? u.href : ''; }
   catch { return ''; }
 };

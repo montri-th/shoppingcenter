@@ -47,6 +47,7 @@ import {parseVectorTile, tileToLonLat, lonLatToTileUnits, tilesForBBox, metresPe
 import {clipRingToBox, offsetRing, roundRing, isClockwise, ringsIntersect, cleanRing, signedArea, pointInRing, ringBBox} from './geometry.js';
 import {GEOJSON_MAXZOOM} from './map-layers.js';
 import {chooseSource, podiumHeight, CM_GAP_M} from './building-choice.js';
+import {LOOK} from './look.js';
 
 export const CITY_LAYER = 'city-massing';
 export const FOCUS_SOURCE = 'focus-massing';
@@ -65,10 +66,8 @@ export const OCCLUDER_LAYER = 'focus-massing-occluding';
  * venue becomes see-through; the venue's own host building (buildings.js) stays
  * opaque because it is the data layer.
  */
-export const SCENE = Object.freeze({
-  default: {city: 0.22, focus: 1, occluder: 0.18},
-  eye: {city: 0.16, focus: 0.62, occluder: 0.14},
-});
+const tiers = ({city, focus, between}) => ({city, focus, occluder: between});
+export const SCENE = Object.freeze({default: tiers(LOOK.greys.rest), eye: tiers(LOOK.greys.open)});
 /**
  * Distance fade of the city tier (owner decision 2026-10-22: buildings outside
  * the focus are almost transparent and fade out with distance). MapLibre has no
@@ -76,22 +75,22 @@ export const SCENE = Object.freeze({
  * anchor (area centroid) is written to feature-state once; the colour then
  * interpolates from the quiet tone to the ground tone (= invisible).
  */
-export const FADE_NEAR_M = 500;
-export const FADE_FAR_M = 2200;
+export const FADE_NEAR_M = LOOK.fadeM.near;
+export const FADE_FAR_M = LOOK.fadeM.far;
 /** The camera centre becomes a fade anchor once it has moved this far (m) and the view is at city zoom. */
 export const CAMERA_ANCHOR_STEP_M = 300;
 export const CAMERA_ANCHOR_MIN_ZOOM = 12.5;
-export const TILE_ZOOM = 14;
+export const TILE_ZOOM = LOOK.tiles.zoom;
 /** Bound on z14 tiles fetched for the focus tier; a larger focus keeps the tiles nearest the camera (tilesForRegions). */
-export const MAX_TILES = 16;
+export const MAX_TILES = LOOK.tiles.max;
 /** The city tier comes straight from basemap tiles, which carry no buildings below zoom 13. */
-export const CITY_MIN_ZOOM = 13;
+export const CITY_MIN_ZOOM = LOOK.tiles.cityMinZoom;
 /**
  * The focus tier is fetched at z14 whatever the camera zoom, so in 3D it can draw from zoom 12 (CityMETER · Hotel
  * 0.3) — only when every tile of the focus is loaded: a truncated focus would show a cut block, so it waits for 13.
  */
-export const FOCUS_MIN_ZOOM = 12;
-export const HEIGHT_LIFT_M = 0.35;
+export const FOCUS_MIN_ZOOM = LOOK.tiles.focusMinZoom;
+export const HEIGHT_LIFT_M = LOOK.liftM;
 
 /**
  * Stable, unique id of one focus building: its z14 tile and the ordinal of the polygon among ALL building polygons
@@ -191,13 +190,10 @@ export function planCmRequests(tiles, zones, {max = MAX_CM_REQUESTS, center = nu
 }
 
 /** Display radius (m) for corner rounding at a map zoom: ~4 px, kept within 3–12 m. */
-export function roundingRadiusM(zoom, latitude = 13.75) {
-  const metresPerPixel = (156543.03392 * Math.cos((latitude * Math.PI) / 180)) / 2 ** zoom;
-  return Math.min(12, Math.max(3, 4 * metresPerPixel));
-}
+export const roundingRadiusM = (zoom, latitude = 13.75) => LOOK.cornerM(zoom, latitude);
 
 /** Outward offset (m) that keeps a fillet of radius r enclosing the original (see geometry.roundRing). */
-export const encloseOffsetM = r => Math.max(1, r / 2.5);
+export const encloseOffsetM = r => LOOK.offsetM(r);
 
 function bboxOfRings(rings) {
   let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
@@ -311,7 +307,7 @@ export function indexCmBuildings(entries = []) {
         const areaM2 = areaM2Of(poly, m2);
         if (areaM2 < CHOICE_MIN_AREA_M2) continue;
         const at = g(ringInteriorPoint(poly.outer));
-        const rec = {key, areaM2, height, tile, extent, outer: poly.outer, at};
+        const rec = {key, areaM2, height: LOOK.modelHeight(height, areaM2), tile, extent, outer: poly.outer, at};
         gridAdd(points, [at[0], at[1], at[0], at[1]], rec);
         gridAdd(boxes, globalBox(poly.outer, g), rec);
         size++;
@@ -510,6 +506,7 @@ export function shapeTile(tile, layer, {regions = [], hosts = [], pins = [], rad
       const id = focusFeatureId(tile, podium ? podiumOrdinal++ : ordinal++);
       const outer = clipRingToBox(poly.outer, box);
       if (!outer) continue;
+      if (Math.abs(signedArea(poly.outer)) * mpu * mpu < LOOK.tiles.minAreaM2) continue;      // a shrine, a kiosk: rounded, it would be a blob
       let place = regionRings.some(region => ringsIntersect(outer, region)) ? 'focus' : 'outside', drawHeight = height;
       if (place === 'focus' && (hostRings.some(host => ringsIntersect(outer, host)) || pinRings.some(pin => sameBuilding(outer, pin)))) place = 'host';
       else if (place === 'focus' && zoneRings.length && !podium) {
@@ -582,6 +579,7 @@ export function shapeCmTile(tile, layer, {regions = [], hosts = [], pins = [], r
     const height = cmHeight(f.properties);
     for (const poly of polygons) {
       const id = cmFeatureId(tile, slot, ordinal++);
+      if (Math.abs(signedArea(poly.outer)) * mpu * mpu < LOOK.tiles.minAreaM2) continue;      // a shrine, a kiosk: rounded, it would be a blob
       const at = ringInteriorPoint(poly.outer);
       if (!(at[0] >= 0 && at[0] < extent && at[1] >= 0 && at[1] < extent)) { away++; continue; }
       const key = cmKey(height, poly.outer, g);
@@ -594,11 +592,12 @@ export function shapeCmTile(tile, layer, {regions = [], hosts = [], pins = [], r
       // stands in (an OSM building within CM_GAP_M) — the gap test holds the coverage test, since overlapping rings are 0 apart.
       if (osm?.size && osm.near(poly.outer.map(g), gapUnits)) { osmFirst++; continue; }
       if (hostRings.some(host => ringsIntersect(poly.outer, host)) || pinRings.some(pin => sameBuilding(poly.outer, pin))) { dropped++; continue; }
+      const tall = LOOK.modelHeight(height, Math.abs(signedArea(poly.outer)) * mpu * mpu);
       const shapedOuter = roundRing(offsetRing(poly.outer, d, 1), r, segments, {encloseOffset: d});
       const shapedHoles = poly.holes.map(h => roundRing(offsetRing(h, d, 1), r, segments, {encloseOffset: d}))
         .filter(h => Math.abs(signedArea(h)) > 0);
       features.push({type: 'Feature', id, geometry: {type: 'Polygon', coordinates: [shapedOuter, ...shapedHoles].map(toLonLat)},
-        properties: {source: 'cm', height: height + HEIGHT_LIFT_M, base: 0, render_height: height}});
+        properties: {source: 'cm', height: tall + HEIGHT_LIFT_M, base: 0, render_height: tall}});
       kept++;
     }
   }
@@ -651,7 +650,7 @@ export function installMassing(map, {sourceId = 'openmaptiles', beforeId, colors
   const before = beforeId && map.getLayer(beforeId) ? beforeId : undefined;
   if (map.getSource(sourceId) && !map.getLayer(CITY_LAYER)) {
     map.addLayer({
-      id: CITY_LAYER, type: 'fill-extrusion', source: sourceId, 'source-layer': 'building', minzoom: CITY_MIN_ZOOM,
+      id: CITY_LAYER, type: 'fill-extrusion', source: sourceId, 'source-layer': 'building', minzoom: LOOK.tiles.quietMinZoom,
       filter: cityFilter(),
       paint: {
         'fill-extrusion-color': cityColor(),
@@ -699,7 +698,7 @@ export function installMassing(map, {sourceId = 'openmaptiles', beforeId, colors
       'fill-extrusion-opacity': SCENE.default.focus,
       'fill-extrusion-vertical-gradient': true,
     },
-  }, before);
+  }, map.getLayer(CITY_LAYER) ? CITY_LAYER : before);
   map.addLayer({
     id: OCCLUDER_LAYER, type: 'fill-extrusion', source: FOCUS_SOURCE, minzoom: CITY_MIN_ZOOM,
     filter: ['in', ['id'], ['literal', occluderIds]],
