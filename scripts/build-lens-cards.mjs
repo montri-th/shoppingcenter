@@ -37,6 +37,8 @@ const CHECK = flag('--check');
 process.chdir(ROOT);
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date().toISOString().slice(0, 10));
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const fetchImpl = async p => { try { const t = fs.readFileSync(path.join(ROOT, p), 'utf8'); return {ok: true, status: 200, json: async () => JSON.parse(t)}; } catch { return {ok: false, status: 404}; } };
 
@@ -45,6 +47,7 @@ const {placeDoc, validPlacesMeta} = await import('../js/place-history.js');
 const {direction, trendFromPack, periodLabel} = await import('../js/shell/trend.js');
 const {shardOf} = await import('../js/details.js');
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
+const {withoutLate} = await import('./late-figures.mjs');
 const {PRICE_WORDS, priceAt, readingWords} = await import('../js/venue-profile.js');
 const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
 
@@ -84,8 +87,10 @@ const profileOf = id => {
 };
 const nearby = readJSON('data/nearby-proxies.json');
 const figuresFile = path.join(ADMIN, 'data/context/province-figures.json');
-const figures = readJSON(figuresFile);
-if (!validProvinceFigures(figures)) throw new Error('province figures: schema');
+const allFigures = readJSON(figuresFile);
+if (!validProvinceFigures(allFigures)) throw new Error('province figures: schema');
+// a source two rounds late before the next round ranks no province: its figure is in no card
+const {figures, leftOut} = withoutLate(allFigures, readJSON(path.join(ADMIN, 'data/freshness.json')), builtOn);
 const packs = new Map();
 const packOf = code => {
   if (!packs.has(code)) {
@@ -504,8 +509,6 @@ if (laoN.size !== 1) throw new Error(`local revenue: ${[...laoN].join(', ')} coh
 RULE['lao-high'].cohort = {th: ` ${[...laoN][0]} อปท. ที่มีศูนย์ชุดอ้างอิง`, en: `the ${[...laoN][0]} local governments that hold reference centers`};
 
 /* ---------- write ---------- */
-const prior = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-const builtOn = opt('--built-on') || (prior ? JSON.parse(prior).builtOn : new Date().toISOString().slice(0, 10));
 const packFiles = fs.readdirSync(path.join(ADMIN, 'data/trend/population-pack')).filter(f => f.endsWith('.json')).sort();
 const doc = {
   schema: 'citymeter-lens-cards/1',
@@ -527,6 +530,7 @@ const doc = {
   places: Object.fromEntries(Object.keys(places).sort().map(k => [k, places[k]])),
   counts: {centres: Object.keys(places).length, withCards: Object.values(places).filter(c => c.length).length, cards: Object.values(places).reduce((s, c) => s + c.length, 0), byRule: Object.fromEntries(RULES.map(r => [r.id, count[r.id] || 0]))},
   source: {
+    leftOut,                         // sources two rounds late before the next round, and the figures no card ranks by
     locale: meta.release?.id || null, reference: meta.reference?.release || null, residents: rmeta.release, crossing: cmeta.release,
     placeHistory: pmeta.builtOn, venuesAsOf: venues.meta.asOf, yearOpenedAsOf: venues.meta.yearOpenedAsOf,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},

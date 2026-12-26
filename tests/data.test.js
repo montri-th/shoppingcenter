@@ -235,3 +235,16 @@ test('pending records are context only: valid points, no overlap with qualified 
     assert.ok(r.length === 7 || (r.length === 8 && r[7] === 'reviewed'), `${r[0]}: state is absent (awaiting review) or "reviewed"`);
   }
 });
+
+test('names are plain text: no code a web page writes for a sign («&amp;») stands in a data file', async () => {
+  const {readdirSync, readFileSync: read} = await import('node:fs');
+  const bad = [];
+  const walk = dir => {
+    for (const e of readdirSync(dir, {withFileTypes: true})) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) walk(p); else if (e.name.endsWith('.json') && /&(?:amp|lt|gt|quot|nbsp|#x?[0-9a-f]+);/i.test(read(p, 'utf8'))) bad.push(p);
+    }
+  };
+  walk(new URL('../data', import.meta.url).pathname);
+  assert.deepEqual(bad, []);
+});
