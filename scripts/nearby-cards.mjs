@@ -173,6 +173,14 @@ export const PROJECTION_SCHEMA = 'citymeter-projection/1';
  * itself, tested on past years, can tell from no change. The working ages get a card only when everyone together does not
  * already go the same way.
  */
+/**
+ * A district whose register moved 3 % or more in one of the three base years: the projection misses such districts by about 5 %
+ * (21 tests) against 0.6 % for the others, so no page shows it (CityMETER Population, DATA_METHOD § what is not shown).
+ */
+export const heldDistrict = (at, area) => {
+  const h = at.includes('/D/') ? (area?.tot?.history || []).slice(-4) : [];
+  return h.slice(1).some((v, i) => Math.abs(v / h[i] - 1) >= 0.03);
+};
 export function aheadRules(docs, {label, sample}) {
   const d0 = docs(sample);
   if (d0?.schema !== PROJECTION_SCHEMA) throw new Error('population projection: schema');
@@ -195,7 +203,7 @@ export function aheadRules(docs, {label, sample}) {
   /** `at` is the district's address in the packs, `PTE/D/1303`; `name` the label of the district in the caller's words. */
   const cardsOf = (at, name) => {
     const area = docs(at.split('/')[0])?.areas?.[at], out = [];
-    if (!area) return out;
+    if (!area || heldDistrict(at, area)) return out;
     for (const [part, up, down] of [['tot', 'ahead-up', 'ahead-down'], ['g15_59', 'ahead-work-up', 'ahead-work-down']]) {
       const now = area[part]?.history?.at(-1), end = area[part]?.projection?.at(-1);
       if (!(now > 0) || !end) continue;
