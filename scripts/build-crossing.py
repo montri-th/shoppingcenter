@@ -7,7 +7,7 @@ At the owner's request of 2026-11-26: the method is round by the
 crossing, the road data is Geofabrik's Thailand extract.
 
 At the owner's request of 2026-11-29
-— the crossings of Commercial District's D-19 (its owner's answer «ไม่นับเรือ (แนะนำ)»): ferries are not crossings. Every
+— the crossings of Commercial District's D-19 (its owner's answer exclude boats): ferries are not crossings. Every
 other part of the rule is D70's below; bundle v3 recounts every figure with it.
 
 Rule (release 0.12.0; without ferries since 0.15.0): a place or building on the center's bank of a river keeps the straight-line distance of the

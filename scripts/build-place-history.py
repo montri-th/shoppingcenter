@@ -748,7 +748,25 @@ def write(path, body):
         f.write(body)
 
 
+def later(path, on):
+    """(0.23.0) Neighbourhoods a release adds between two rounds: their histories are counted with everyone's in the next full
+    round, so the page says «not yet» for them, never that no place was found."""
+    ids = sorted(set(open(path, encoding='utf-8').read().split()))
+    geo = {f['properties']['id']: shape(f['geometry']) for f in load(os.path.join(ROOT, 'data', 'boundaries.geojson'))['features']}
+    bk = bangkok()
+    for i in ids:
+        s = geo[i]
+        write(f'data/places/{i}.json', text({'bkk': 'all' if bk.covers(s) else 'part' if bk.intersects(s) else 'none', 'later': True}))
+    meta = load(os.path.join(ROOT, 'data', 'places', 'meta.json'))
+    meta['later'] = {'on': on, 'neighbourhoods': len(ids)}
+    write('data/places/meta.json', text(meta))
+    print(f'{len(ids)} neighbourhoods marked «not yet»: run scripts/pack-hoods.py --add next')
+
+
 def main(argv):
+    if argv[:1] == ['--later'] and len(argv) == 3:
+        later(argv[1], argv[2])
+        return
     if argv[:1] == ['--snapshot']:
         snapshot(argv[1:])
         return
