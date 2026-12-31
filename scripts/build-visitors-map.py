@@ -128,14 +128,14 @@ MAPS = {
     'visitors': {
         'out': 'visitors-map', 'uses': ('visit', 'retail'), 'skip': (),
         'release': 'venue-locale-visitors-506-20261214-v5', 'schema': 'shoppingcenter-visitors-map/1',
-        'owner': '2026-11-20, answer to the data question: infer/imply จากจุดกิจกรรมต่างๆได้มั้ย เช่น POI จาก datasets ต่างๆที่เชื่อมโยงกับ registry sheet สามารถในหน่วยอะไรก็ได้ที่สามารถบอกเชิงปริมาณได้',
+        'owner': '2026-11-20, answer to the data question: infer it from the activity points of the datasets tied to the registry, in any unit that can say how much',
         'what': 'places visitors use (stays, retail and services) per 250 m cell within 5 km of each located center: listed places, not people or visits',
         'dataMethod': 'DATA_METHOD.md#visitor-places',
     },
     'workstudy': {
         'out': 'work-study-map', 'uses': ('work', 'live'), 'skip': ('transit',),
         'release': 'venue-locale-work-study-506-20261214-v6', 'schema': 'shoppingcenter-work-study-map/1', 'officeWorkers': True,
-        'owner': '2026-11-20 20:33: นอกจากสถานที่พัก ก็ยังมีสถานศึกษา ที่ทำงาน โรงงาน ร้านค้า ร้านอาหาร กิจกรรมต่างๆที่คนต้องเดินทางออกจากบ้านมาใช้บริการด้วย จากจุดที่เรามีมากพอสมควร น่าจะใช้ infer/imply ได้ดีพอสมควรมั้ย; answers: แยกเป็นแผนที่ที่สอง · นับแห่ง + บอกจำนวนคนประกอบ',
+        'owner': '2026-11-20 20:33: places people leave home for besides where they stay (schools, work, factories, shops, food, activities), inferred from the points there are; answers: a second map of its own · count places and say the people beside them',
         'what': 'places people come to work and study (offices, government offices, factories, industrial estates, universities, health facilities, schools) per 250 m cell within 5 km of each located center: listed places, not people or trips; rail stations are drawn on the map, not counted',
         'dataMethod': 'DATA_METHOD.md#work-study-places',
     },
@@ -339,7 +339,7 @@ def main():
     if offices is not None:
         used = sum(1 for v in offices.values() if v[0])
         out_meta['officeWorkers'] = {
-            'owner': '2026-11-20 23:27: นำผลลัพท์ใหม่ไปปรับทั้ง shopping center และ office demo web (after the leasable-area check of CityMETER · Office)',
+            'owner': '2026-11-20 23:27: apply the new results to both Shopping Center and Office demos (after the leasable-area check of CityMETER · Office)',
             'what': 'modelled office workers per center and radius: area × occupancy ÷ 10–12 m² per person, as a range; a model, never a count of employees, never added to the people the sources record',
             'record': 'w: per radius [low, high, records with a leasable area, records with a source area, office records]; low and high null when no record within the radius has an area',
             'area': 'the leasable area the Office demo publishes (owner, broker or press release), else the record’s source area unless its status is a source conflict; one record counts once, records in one building are not merged',
