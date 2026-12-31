@@ -16,6 +16,7 @@
  *
  * A file that fails to load counts as settled: the area stays on OpenStreetMap (never an empty map).
  */
+import {askWithin} from './shell/building-units.js';
 import {parseVectorTile} from './mvt.js';
 
 export const UNITS_BASE = 'data/building-units/';
@@ -45,7 +46,7 @@ export function createCmTileLoader({fetchImpl = (...a) => fetch(...a), max = 96}
     const task = (async () => {
       const url = cmTileUrl(request.tile, request.tileUnit, request.tileType);
       if (!url) throw new Error('no CityMETER tile url');
-      const r = await fetchImpl(url);
+      const r = await fetchImpl(url, askWithin());
       if (!r.ok) throw new Error(`CityMETER tile ${key} ${r.status}`);
       const buf = await r.arrayBuffer();
       return buf.byteLength ? parseVectorTile(buf).layers[CM_SOURCE_LAYER] || {extent: 4096, features: []} : {extent: 4096, features: []};

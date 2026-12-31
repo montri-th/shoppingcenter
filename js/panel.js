@@ -187,7 +187,7 @@ export function otherTypesLine(others) {
   return `<p class="hint other-types">${esc(others.where)} ยังมีสถานที่ค้าปลีกประเภทอื่นอีก <strong class="data-number">${num(others.count)}</strong> แห่ง${list ? ` เช่น ${list}` : ''} · <button type="button" class="link-button" data-action="show-all-types" data-id="${esc(others.province || '')}">ดูทุกประเภท</button></p>`;
 }
 
-export function renderOverview({insight, model, focusMode = 'auto', readCode = '', national = true, subject = SUBJECT, asOf = '', provinces = [], shops = null, transit = null, others = null}) {
+export function renderOverview({stands = '', insight, model, focusMode = 'auto', readCode = '', national = true, subject = SUBJECT, asOf = '', provinces = [], shops = null, transit = null, others = null}) {
   const s = model.summary;
   const count = insight.districts.length;
   const pCode = insight.province;
@@ -220,6 +220,7 @@ export function renderOverview({insight, model, focusMode = 'auto', readCode = '
       ${top ? `<p class="aha-secondary">มากที่สุดในประเทศ: <button type="button" class="link-button" data-action="select-district" data-id="${esc(top.code)}">${esc(unitWord(top.province))}${esc(top.th)}</button> <span class="data-number">${num(top.count)}</span> แห่ง</p>` : ''}
       <div class="aha-actions">${actions}<button type="button" data-action="open-charts" class="btn quiet">${icon('chart')}เทียบพื้นที่</button></div></section>`;
   }
+  if (stands) aha = stands;      // one brand or one company: where its places are (js/shell/subject.js)
   const narrowed = focusMode !== 'none' && count > 0 && s.venues !== model.scope.venues;
   const metrics = `<section class="metrics" aria-label="${narrowed ? 'ตัวเลขของพื้นที่ที่กำลังดู' : 'ตัวเลขของข้อมูลที่เลือก'}">
     ${metricTile(s.venues, 'แห่ง', 'venue')}

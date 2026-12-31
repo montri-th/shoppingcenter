@@ -42,6 +42,7 @@
  * or covers its validated host footprint; the building the venue's own pin stands in is never dropped.
  */
 
+import {CM_WAIT_MS} from './shell/building-units.js';
 import {lonLatToTile, tileToLonLat} from './mvt.js';
 import {tileBox, cmHeight} from './massing.js';
 import {chooseSource, podiumHeight, ringSamples, coveredShare, isDefaultOsmHeight, isNarrowTall, COVER_MIN, CM_GAP_M} from './building-choice.js';
@@ -547,12 +548,12 @@ export function pinFeatures(venueId, match) {
  * zoneAt([lon, lat]) → the CityMETER unit there or null, load(request) → decoded tile layer}. A venue in a province
  * whose units are not known yet waits (one small file); a CityMETER tile that fails leaves that point on OSM.
  */
-export function installPinBuildings(map, {sourceId = 'openmaptiles', minZoom = PIN_TILE_ZOOM, onChange = null, limit = 3000, cm = null} = {}) {
+export function installPinBuildings(map, {sourceId = 'openmaptiles', minZoom = PIN_TILE_ZOOM, onChange = null, limit = 3000, cm = null, waitMs = CM_WAIT_MS} = {}) {
   let rows = [], enabled = true, disposed = false, timer = 0, signature = '';
   const cache = new Map(); // venueId → match | null (every point decided)
   const partial = new Map(); // venueId → match | null: the pin decided, a site point still waits for its tile
   const cmTiles = new Map(); // request key → parts[] (loaded) | null (failed) ; pending keys are in `loading`
-  const loading = new Set();
+  const loading = new Map(); // a CityMETER tile on its way → when it was asked for
 
   function emit() {
     const byVenue = new Map();
@@ -575,7 +576,7 @@ export function installPinBuildings(map, {sourceId = 'openmaptiles', minZoom = P
     if (typeof onChange === 'function') { try { onChange({byVenue, features, cm: fromCm}); } catch (e) { console.warn('Pin buildings', e); } }
   }
 
-  /** CityMETER parts of a point in a zone: null while a tile is still loading (it is requested). */
+  /** CityMETER parts of a point in a zone: null while a tile is still loading (it is requested); `late` when one takes longer than a picture waits. */
   function cmIndexFor(point, zone) {
     const requests = cmRequestsFor(point, zone);
     let waiting = false;
@@ -591,13 +592,16 @@ export function installPinBuildings(map, {sourceId = 'openmaptiles', minZoom = P
       }
       waiting = true;
       if (loading.has(q.key) || typeof cm?.load !== 'function') continue;
-      loading.add(q.key);
+      loading.set(q.key, Date.now());
+      const slow = setTimeout(() => { if (!disposed) schedule(); }, waitMs + 20);
+      slow?.unref?.();
       Promise.resolve(cm.load(q))
         .then(layer => { cmTiles.set(q.key, cmParts(layer, q.tile)); })
         .catch(() => { cmTiles.set(q.key, null); })
-        .finally(() => { loading.delete(q.key); while (cmTiles.size > 160) cmTiles.delete(cmTiles.keys().next().value); if (!disposed) schedule(); });
+        .finally(() => { clearTimeout(slow); loading.delete(q.key); while (cmTiles.size > 160) cmTiles.delete(cmTiles.keys().next().value); if (!disposed) schedule(); });
     }
-    return waiting ? null : indexParts(parts);
+    if (waiting && requests.some(q => !cmTiles.has(q.key) && !(Date.now() - loading.get(q.key) >= waitMs))) return null;
+    return {index: indexParts(parts), late: waiting};
   }
 
   function recompute() {
@@ -622,9 +626,10 @@ export function installPinBuildings(map, {sourceId = 'openmaptiles', minZoom = P
         const zone = cm && typeof cm.zoneAt === 'function' ? cm.zoneAt(point) : null;
         let match;
         if (zone) {
-          const cmIndex = cmIndexFor(point, zone);
-          if (!cmIndex) { pending = true; if (k === 0) pinPending = true; return; }
-          match = matchInUnit(point, index, cmIndex, {main: k === 0});
+          const got = cmIndexFor(point, zone);
+          if (!got) { pending = true; if (k === 0) pinPending = true; return; }
+          match = matchInUnit(point, index, got.index, {main: k === 0});
+          if (got.late) { pending = true; if (!match) { if (k === 0) pinPending = true; return; } }
         } else match = matchVenue(point, index);
         const t = lonLatToTile(point[0], point[1], PIN_TILE_ZOOM);
         // "No building here" is only known when the point's own z14 tile was read; a distant part of a pitched view
