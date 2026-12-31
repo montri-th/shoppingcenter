@@ -1,5 +1,7 @@
 # Verification — releases 0.1.0 and 0.1.1
 
+**Release 0.27.8 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Shared code only: this page looks and works as before. This demo's own tests pass.
+
 **Release 0.27.7 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. Two notes of the maps say in short what was asked for. This demo's own tests pass.
 
 **Release 0.27.6 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, an open record without a point shows the province it is in, a view about one brand or one company shows all of its places, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. `data/lens-cards.json` is built again; no other data file changes. This demo's own tests pass.
