@@ -1343,3 +1343,10 @@ the permits carried no id that places them; they carry the record id the Housing
 - **ผลรวม:** แขวงทุกแขวงรวมกับ “ไม่ระบุแขวง” เท่ากับตัวเลขของเขตเสมอ ในทุกตัวกรอง (`tests/sublevel.test.js`)
 - **ยังไม่ทราบไม่ใช่ศูนย์:** แขวงที่ไม่มีสถานที่อ่านเป็นศูนย์ได้ก็ต่อเมื่อทุกแห่งของเขตระบุแขวงได้ ถ้ายังมีแห่งที่ระบุไม่ได้ แขวงนั้นเป็นลายขีดและอ่านว่ายังไม่ทราบ
 - **ตัวหาร:** พื้นที่ภายในขอบเขตแขวงหรือตำบลชุดนั้น เป็นกรอบสำหรับนำทางและนับ ไม่ใช่เอกสารรับรองแนวเขต
+
+## Names, links and people round a point (release 0.27.6)
+
+- **A name typed.** The list under the search box is made in the browser from the data of this page (`js/find.js`) and from the names of provinces, districts and subdistricts of CityMETER · Administrative Area (`data/market/names.json`). A name written another way, on the other keyboard layout or with a word one or two keys off is still found; a guess stands apart under its own heading. A press opens the view the name means, and nothing in the data changes.
+- **All the places of one brand or one company.** A view about one of them shows every place it has here and says first how they stand by province. It counts what this page holds under the filters that are on; it is not the whole network of the brand.
+- **People round a point.** About how many people live within a distance of a point comes from CityMETER · Resident: the registered people of November 2026, shared over the buildings that should be homes, in squares of about 180 m. It is an estimate, rounded to two figures. It says nothing about who passes by, who buys, or tenants and workers registered elsewhere.
+- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser. Nothing is sent anywhere.

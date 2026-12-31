@@ -75,6 +75,9 @@ import {createSubLevel, districtOfCode, provinceOfCode, thin} from './sublevel.j
 import {buildVenueModel, buildSubProfile, subareasHtml, venueKey} from './venue-level.js';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
+import {installFinder} from './shell/finder.js';
+import {standsIn, standsHTML, standsCard, subjectHead} from './shell/subject.js';
+import * as FIND from './find.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
 import {LOOK} from './look.js';
@@ -181,7 +184,7 @@ const subjectWord = () => {
 };
 /** The tab title's subject, short so the place fits in 60 characters: one type's name, else the dataset's name (the
  * first view's type set and the other sets) or สถานที่ค้าปลีก (every type). */
-const titleSubject = () => { const g = values().group; return GROUPS.some(x => x.id === g) ? groupLabel(g) : g ? PRODUCT_TITLE : SUBJECT; };
+const titleSubject = () => { const g = values().group, o = values().operator && (state.data.meta?.operatorGroups || []).find(x => x.id === values().operator); return o ? o.label : GROUPS.some(x => x.id === g) ? groupLabel(g) : g ? PRODUCT_TITLE : SUBJECT; };
 const currentStation = () => (state.panel.mode === 'station' ? state.stationById.get(state.panel.id) || null : null);
 let stationMemo = {key: '', rows: null, value: null};
 /** Station view: the venues of the filters within STATION_RADIUS_M of the open station, nearest first. */
@@ -225,7 +228,7 @@ function readingProvince() {
   // A station is read in the province of the nearest venue within its radius (stations carry no province code).
   if (state.panel.mode === 'station') { const first = stationProfile()?.rows.find(r => r.provinceCode); return first ? first.provinceCode : ''; }
   if (state.focusAreaIds.length) return state.districts.get(state.focusAreaIds[0])?.province || '';
-  if (state.autoFocus && !f.search) return state.insight?.province || '';
+  if (state.autoFocus && !f.search && !f.operator) return state.insight?.province || '';
   return '';
 }
 
@@ -250,7 +253,7 @@ function saveURL() {
   const f = values(), p = new URLSearchParams();
   for (const k of FIELDS) {
     // D33: the first view's type set is the default and stays out of the link; every type is written as `all`.
-    if (k === 'group') { if (f.group !== DEFAULT_GROUP) p.set(URL_KEYS.group, f.group || 'all'); continue; }
+    if (k === 'group') { if (f.group !== DEFAULT_GROUP && !state.kindsFor) p.set(URL_KEYS.group, f.group || 'all'); continue; }
     if (f[k]) p.set(URL_KEYS[k], f[k]);
   }
   if (state.panel.mode === 'district') p.set('district', state.panel.id);
@@ -337,11 +340,34 @@ function selectSub(code) {
   if (sub) announce(`${subs.word(state.subLevel)}${sub.name} ${num(state.baseRows.length)} แห่ง`);
 }
 
+/* ---------- a view about one brand or one company (js/shell/subject.js) ---------- */
+const STANDS_UNIT = ['แห่ง', 'centres', 'centre'];
+/** Is the view about one brand or one company? All of its places are on the map then: nothing is in focus by itself. */
+const subjectOn = () => Boolean(values().operator && !['__other__', '__none__'].includes(values().operator));
+/**
+ * An operator with none of the kinds the page starts with (one that runs fuel stations alone) is shown with every kind.
+ * The kinds go back by themselves when it is left; the address keeps the operator alone.
+ */
+function kindsForOperator() {
+  const id = values().operator, lone = Boolean(id) && !id.startsWith('__') && !state.all.some(r => r.countable && r.operatorGroup === id && groupMatches(DEFAULT_GROUP, r));
+  if (lone && values().group === DEFAULT_GROUP) { $('group').value = ''; state.kindsFor = id; }
+  else if (!lone && state.kindsFor) { state.kindsFor = ''; $('group').value = DEFAULT_GROUP; }
+}
+const subjectName = () => operatorLabels()[values().operator] || '';
+/** Where its places are, for the whole country; null when the view is about something else or about one province. */
+function readStands() {
+  const rows = state.scopeRows;
+  state.stands = subjectOn() && !$('province').value && focusMode() !== 'explicit' ? standsIn(rows, {provinceOf: rowProvince, nameOf: code => (LANG === 'en' && provinceByCode(code)?.en) || provinceByCode(code)?.th || code}) : null;
+  const list = `<button type="button" class="btn" data-action="open-table">${LANG === 'en' ? 'See the list' : 'ดูรายชื่อ'}</button>`;
+  return state.stands ? subjectHead({kind: ['ผู้บริหารศูนย์', 'Operator'], name: subjectName(), line: [`${num(rows.length)} แห่งในตัวกรองนี้`, `${num(rows.length)} in this filter`]}) + standsHTML(state.stands, {unit: STANDS_UNIT, actions: list}) : '';
+}
+
 /* ---------- selection ---------- */
 // Province fills and labels: the filtered venues; in brand view the places whose shop list has the brand (one per complex).
 const provinceScopeRows = () => (state.panel.mode === 'brand' && currentBrand() ? currentBrand().placeRows : filterVenues(state.all, {...values(), province: ''}));
 
 function update({fit = false, camera = true} = {}) {
+  kindsForOperator();
   const f = values();
   if (state.panel.mode === 'station' && !currentStation()) state.panel = overviewPanel();
   const district = selectedDistrict();
@@ -350,7 +376,7 @@ function update({fit = false, camera = true} = {}) {
   state.baseRows = openSub() ? state.subLevel.rowsOf(state.sub) : district ? state.scopeRows.filter(r => r.districtCode === district.code) : state.scopeRows;
   // D33: districts ranked by count; the rail line counts venues within 500 m of an operating station.
   state.insight = summarizeAreaInsight(state.scopeRows, state.districts, {province: f.province, rank: 'count', near: railTest()});
-  state.focusIds = district || ['brand', 'station'].includes(state.panel.mode) ? [] : state.focusAreaIds.length ? state.focusAreaIds : (state.autoFocus && !f.search ? state.insight.districtIds : []);
+  state.focusIds = district || ['brand', 'station'].includes(state.panel.mode) ? [] : state.focusAreaIds.length ? state.focusAreaIds : (state.autoFocus && !f.search && !f.operator ? state.insight.districtIds : []);
   state.rows = currentStation() ? stationProfile()?.rows || [] : state.focusIds.length ? filterDistrictRows(state.baseRows, new Set(state.focusIds)) : state.baseRows;
   state.page = 0;
   const readCode = readingProvince();
@@ -622,10 +648,10 @@ function renderPanel() {
     const areas = state.districtModel.areas;
     const model = buildOverviewModel({rows: state.rows, scopeRows: state.scopeRows, areas, kind: 'district', readCode, ...statusRows({province: readCode || f.province})});
     const provinces = (state.provinceModel?.provinces || []).filter(p => p.count > 0).sort((a, b) => b.count - a.count);
-    html = renderOverview({insight, model, focusMode: focusMode(), readCode: f.province || (focusMode() === 'none' ? '' : readCode), national: !f.province, subject: subjectWord(), asOf, provinces, shops: shopMeta(), transit: state.stationMeta,
+    html = renderOverview({stands: readStands(), insight, model, focusMode: focusMode(), readCode: f.province || (focusMode() === 'none' ? '' : readCode), national: !f.province, subject: subjectWord(), asOf, provinces, shops: shopMeta(), transit: state.stationMeta,
       others: otherTypes(f, f.province || (focusMode() === 'none' ? '' : readCode))});
     html += openedSection(openedState(), f.province || 'TH', {nameOf: openedName, lang: LANG}) + provinceBlock(f.province) + contextHTML(f.province || 'TH');
-    cardHtml = mapCardAha(insight, {mode: focusMode(), subject: subjectWord()});
+    cardHtml = state.stands ? standsCard(state.stands, {unit: STANDS_UNIT, crumb: subjectName()}) : mapCardAha(insight, {mode: focusMode(), subject: subjectWord()});
   }
   disposeLocaleChart();
   view.innerHTML = html;
@@ -1115,6 +1141,11 @@ function fitStation(s = currentStation(), {instant = false} = {}) {
 }
 
 /** Load the shop-list index once (brand search, brand view, nearby centres); a brand from the URL opens when it arrives. */
+/** The shop lists and the waiting places, for the names a reader may type (js/find.js); without them the rest is still found. */
+async function openNames() {
+  ensureTenantIndex();
+  for (let i = 0; i < 60 && state.tenantIndexState === 'loading'; i++) await new Promise(resolve => setTimeout(resolve, 250));
+}
 function ensureTenantIndex() {
   if (state.tenantIndex || state.tenantIndexState === 'loading') return;
   state.tenantIndexState = 'loading';
@@ -1265,7 +1296,13 @@ function frameVenue(row, {instant = false} = {}) {
   if (!map || !row) return;
   const targets = venueTargets();
   const points = venuePoints(row, targets);
-  if (!points.length) return;
+  if (!points.length) {
+    // No point of its own: the province it is in, so that the map and the card speak of the same place.
+    const b = hasPoint(row) ? null : provinceBounds(state.provinceGeo, rowProvince(row), maplibregl.LngLatBounds);
+    state.framed = null;
+    if (b) fitBounds(b, {instant, maxZoom: 11});
+    return;
+  }
   const box = visibleBox();
   state.userCamera = false;
   // The ground the frame was computed on (0 off terrain or before its DEM tile arrives): onGroundChange refits when it moves.
@@ -2451,6 +2488,8 @@ async function init() {
     try { $('theme').value = localStorage.getItem(THEME_KEY) || 'auto'; } catch {}
     applyTheme();
     wireEvents();
+    // A name typed opens what it names (js/shell/finder.js; the names of this page: js/find.js).
+    state.finder = installFinder({register: FIND, context: async () => { await openNames(); return {rows: state.all, byId: state.byId, districts: state.districts, stations: state.stationList || [], operators: state.data?.meta?.operatorGroups || [], tenants: state.tenantIndex, pending: state.pending}; }});
     // A link to a district or a subdistrict waits a moment for the outlines of its province, so the page opens on it.
     if (openDistrict()) await Promise.race([subs.ensure(openDistrict()), new Promise(resolve => setTimeout(resolve, OUTLINES_WAIT_MS))]);
     onOutlines.ready = true;
