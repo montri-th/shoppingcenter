@@ -108,7 +108,8 @@ def shard_of(vid, shards=SHARDS):
 
 def located_set():
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    return {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    # later (0.28.0): a centre that joined between two rounds (scripts/add-venues.py) gets its lines at the next round
+    return {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located') and not r.get('later')}
 
 
 def points_sha(V):

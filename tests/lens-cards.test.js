@@ -71,7 +71,7 @@ test('contract: lenses, rules with both languages, and cards that fit their rule
 
 test('every located centre «รอบศูนย์นี้» reads has an entry, and none else', () => {
   const venues = JSON.parse(read('data/venues.json')).rows;
-  const set = venues.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located).map(r => r.id).sort();
+  const set = venues.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).map(r => r.id).sort();   // later (0.28.0): joined between two rounds, counted round at the next
   assert.deepEqual(Object.keys(doc.places).sort(), set);
 });
 

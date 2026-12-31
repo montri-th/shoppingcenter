@@ -240,7 +240,10 @@ TYPE_GROUP_ADDED_2026_11_07 = {'component': {'office_retail_component'}}
 # food court in the 25 Nov export; the other 25 are reviewed_definition_unconfirmed), `market` (another CityMETER data service counts markets and
 # food courts apart, owner 2026-11-25 01:52) and `community` (it would join the shopping-centre set of “รอบศูนย์นี้”).
 TYPE_GROUP_ADDED_2026_11_25 = {'other': {'food_court'}}
-for _added in (TYPE_GROUP_ADDED_2026_10_25, TYPE_GROUP_ADDED_2026_11_07, TYPE_GROUP_ADDED_2026_11_25):
+# 0.28.0 (2027-01-01): retail and food areas inside a place people visit for something else (an exhibition centre, an arts
+# centre, a student residence) read as zones of that place: shown with what they hold, never counted as a shopping centre.
+TYPE_GROUP_ADDED_2027_01_01 = {'component': {'hosted_retail_component'}}
+for _added in (TYPE_GROUP_ADDED_2026_10_25, TYPE_GROUP_ADDED_2026_11_07, TYPE_GROUP_ADDED_2026_11_25, TYPE_GROUP_ADDED_2027_01_01):
     for _group, _types in _added.items():
         TYPE_GROUP[_group] |= _types
 TYPE_TO_GROUP = {t: g for g, ts in TYPE_GROUP.items() for t in ts}
@@ -453,7 +456,7 @@ def groups_from_subareas(rows, by_id):
     return out
 COMPONENT_ZONE_TYPES = {'hospital_retail_component', 'hospital_green_market_component_scope_pending',
                         'transport_terminal_retail_component', 'transport_terminal_retail_scope',
-                        'duty_free_retail_component', 'retail_zone'}
+                        'duty_free_retail_component', 'retail_zone', 'hosted_retail_component'}
 COMPONENT_COMMUNITY_TYPES = {'office_retail_podium', 'office_retail_component', 'residential_retail_podium',
                              'retail_and_service_component', 'resort_retail_component',
                              'industrial_estate_commercial_plaza_retail_and_service_component'}
@@ -551,6 +554,108 @@ def clean_operator(raw):
     return re.split(r'\s+\(|\s+—\s+|;\s', s)[0].strip() or s
 
 
+def public_row(r, *, name, name_th, name_en, group, basis, tier, countable, hold, located, lat, lon, area, logo=None, aliases=None):
+    """The record of one qualified registry row as data/details/ keeps it (scripts/add-venues.py writes rows with it too)."""
+    op_gid, op_label = operator_group(r['operator_name'])
+    size = {}
+    for key, col in (('glaReported', 'gla_sqm_reported'), ('gfaReported', 'gfa_sqm_reported'),
+                     ('siteAreaReported', 'site_area_sqm_reported'), ('floorsReported', 'floors_reported'),
+                     ('tenantsReported', 'tenant_count_reported')):
+        v = number(r[col])
+        if v is not None:
+            size[key] = v
+    if 'gfaReported' in size and text(r['gfa_sqm_reported_scope']):
+        size['gfaReportedScope'] = r['gfa_sqm_reported_scope'].strip()
+    if 'tenantsReported' in size:
+        size['tenantsDefinition'] = text(r['tenant_count_definition'])
+        size['tenantsDate'] = iso_date(r['tenant_count_date'])
+    legacy = {}
+    if number(r['gla_sqm_legacy']) is not None:
+        legacy['gla'] = number(r['gla_sqm_legacy'])
+    if number(r['gfa_sqm_legacy']) is not None:
+        legacy['gfa'] = number(r['gfa_sqm_legacy'])
+    if legacy:
+        legacy['basis'] = text(r['gla_legacy_basis'])
+        size['legacy'] = legacy
+
+    return {
+        'id': r['venue_id'],
+        'name': name,
+        'nameTh': name_th,
+        'nameEn': name_en,
+        'aliases': aliases or None,
+        'scId': text(r['mall_external_id']),
+        'citymeterId': text(r['citymeter_venue_id']),
+        'citymeterStatus': text(r['citymeter_identity_status']),
+        'group': group,
+        'groupBasis': basis,
+        'venueType': text(r['venue_type']),
+        'legacyType': text(r['legacy_venue_type']),
+        'subtype': text(r['venue_subtype']),
+        'tier': tier,
+        'ownerRule': owner_rule(r['venue_qualification_status']) if tier == 'owner' else None,
+        'qualification': text(r['venue_qualification_status']),
+        'countable': countable,
+        'countRole': text(r['count_role']),
+        'countHold': hold,
+        'parentId': text(r['parent_venue_id']),
+        'hierarchyRole': text(r['hierarchy_role']),
+        'status': status_of(r['operation_group']),
+        'operationGroup': text(r['operation_group']),
+        'operation': text(r['operation_status']),
+        'operator': clean_operator(r['operator_name']),
+        'operatorRaw': text(r['operator_name']),
+        'operatorGroup': op_gid,
+        'operatorLabel': op_label,
+        'website': public_url(r['official_website']),
+        'directory': public_url(r['tenant_directory_url']),
+        'hours': text(r['opening_hours']),
+        'hoursScope': text(r['opening_hours_scope']),
+        'yearOpened': number(r['year_opened_reported']),
+        'openedDate': iso_date(r['opened_date']),
+        'phasedOpeningDate': iso_date(r['phased_opening_date']),
+        'size': size or None,
+        'address': text(r['address']),
+        'addrProvince': text(r['province']),
+        'addrDistrict': text(r['district']),
+        'addrSubdistrict': text(r['subdistrict']),
+        'postcode': text(r['postcode']),
+        'lat': round(lat, 6) if located else None,
+        'lon': round(lon, 6) if located else None,
+        'located': located,
+        'coordinateStatus': text(r['coordinate_status']),
+        'coordinateRole': text(r['coordinate_role']),
+        'provinceCode': area['province'] if area else None,
+        'districtCode': area['code'] if area else None,
+        'stores': {
+            'confirmed': int(number(r['linked_primary_store_observations']) or 0),
+            'datasets': sorted({d for s in split_list(r['linked_source_datasets']) for d in [s]}),
+        },
+        'logoKey': text(r['venue_logo_key']) if logo is not None else None,
+        'building': text(r['selected_building_representation']),
+        'checkedOn': iso_date(r['checked_on']),
+        'ev': {
+            'nameTh': {'basis': text(r['name_th_basis']), 'url': public_url(r['name_th_source_url'])},
+            'nameEn': {'basis': text(r['name_en_basis']), 'url': public_url(r['name_en_source_url'])},
+            'type': {'status': text(r['classification_status']), 'url': public_url(r['classification_source_url']),
+                     'checkedOn': iso_date(r['classification_checked_on'])},
+            'qualification': {'url': public_url(r['qualification_evidence_url']),
+                              'consumer': text(r['retail_consumer_facing_status']),
+                              'governance': text(r['shared_area_governance_status']),
+                              'multitenancy': text(r['multitenancy_status'])},
+            'operation': {'status': text(r['operation_evidence_status']), 'url': public_url(r['operation_source_url'])},
+            'coordinate': {'url': public_url(r['coordinate_source_url'])},
+            'identity': {'url': public_url(r['identity_source_url']), 'production': public_url(r['citymeter_detail_url'])},
+            'building': {'status': text(r['building_decision_status']), 'url': public_url(r['building_evidence_url'])},
+            'research': {'status': text(r['official_research_status']), 'checkedOn': iso_date(r['official_research_checked_on']),
+                         'urls': public_urls(r['official_research_source_urls']) or None},
+            'record': {'origin': text(r['record_origin']), 'period': text(r['source_period']),
+                       'fields': text(r['field_evidence_status']), 'review': text(r['review_status']),
+                       'release': text(r['release_status'])},
+        },
+    }
+
+
 def split_list(value):
     return [x.strip() for x in re.split(r'[;|\n]', str(value or '')) if x.strip()]
 
@@ -567,7 +672,7 @@ def find_export(folder, tab):
 MIN_SHARDS, VENUES_PER_SHARD = 32, 40   # shards grow (powers of two) with the registry; the client reads meta.detail.shards
 CORE_KEYS = ['id', 'name', 'nameEn', 'aliases', 'scId', 'group', 'groupBasis', 'tier', 'ownerRule', 'countable', 'countRole', 'countHold',
              'parentId', 'children', 'status', 'operationGroup', 'operatorGroup', 'operatorLabel', 'lat', 'lon', 'located',
-             'provinceCode', 'districtCode', 'addrProvince', 'addrDistrict', 'logoKey', 'yearOpened', 'countBasis']
+             'provinceCode', 'districtCode', 'addrProvince', 'addrDistrict', 'logoKey', 'yearOpened', 'countBasis', 'later']
 CORE_ONLY = {'storeCount', 'hasBuilding'}
 
 
@@ -938,105 +1043,8 @@ def main():
         if countable and STATUS_COUNT_HOLD.search(r['venue_qualification_status'] or ''):
             # the status itself holds the count (possible duplicate) even where count_role says candidate
             countable, hold = False, 'duplicate'
-        op_gid, op_label = operator_group(r['operator_name'])
-        logo = logo_by_key.get(r['venue_logo_key'] or '')
-        size = {}
-        for key, col in (('glaReported', 'gla_sqm_reported'), ('gfaReported', 'gfa_sqm_reported'),
-                         ('siteAreaReported', 'site_area_sqm_reported'), ('floorsReported', 'floors_reported'),
-                         ('tenantsReported', 'tenant_count_reported')):
-            v = number(r[col])
-            if v is not None:
-                size[key] = v
-        if 'gfaReported' in size and text(r['gfa_sqm_reported_scope']):
-            size['gfaReportedScope'] = r['gfa_sqm_reported_scope'].strip()
-        if 'tenantsReported' in size:
-            size['tenantsDefinition'] = text(r['tenant_count_definition'])
-            size['tenantsDate'] = iso_date(r['tenant_count_date'])
-        legacy = {}
-        if number(r['gla_sqm_legacy']) is not None:
-            legacy['gla'] = number(r['gla_sqm_legacy'])
-        if number(r['gfa_sqm_legacy']) is not None:
-            legacy['gfa'] = number(r['gfa_sqm_legacy'])
-        if legacy:
-            legacy['basis'] = text(r['gla_legacy_basis'])
-            size['legacy'] = legacy
-
-        row = {
-            'id': r['venue_id'],
-            'name': name,
-            'nameTh': name_th,
-            'nameEn': name_en,
-            'aliases': aliases.get(r['venue_id']) or None,
-            'scId': text(r['mall_external_id']),
-            'citymeterId': text(r['citymeter_venue_id']),
-            'citymeterStatus': text(r['citymeter_identity_status']),
-            'group': group,
-            'groupBasis': basis,
-            'venueType': text(r['venue_type']),
-            'legacyType': text(r['legacy_venue_type']),
-            'subtype': text(r['venue_subtype']),
-            'tier': tier,
-            'ownerRule': owner_rule(r['venue_qualification_status']) if tier == 'owner' else None,
-            'qualification': text(r['venue_qualification_status']),
-            'countable': countable,
-            'countRole': text(r['count_role']),
-            'countHold': hold,
-            'parentId': text(r['parent_venue_id']),
-            'hierarchyRole': text(r['hierarchy_role']),
-            'status': status_of(r['operation_group']),
-            'operationGroup': text(r['operation_group']),
-            'operation': text(r['operation_status']),
-            'operator': clean_operator(r['operator_name']),
-            'operatorRaw': text(r['operator_name']),
-            'operatorGroup': op_gid,
-            'operatorLabel': op_label,
-            'website': public_url(r['official_website']),
-            'directory': public_url(r['tenant_directory_url']),
-            'hours': text(r['opening_hours']),
-            'hoursScope': text(r['opening_hours_scope']),
-            'yearOpened': number(r['year_opened_reported']),
-            'openedDate': iso_date(r['opened_date']),
-            'phasedOpeningDate': iso_date(r['phased_opening_date']),
-            'size': size or None,
-            'address': text(r['address']),
-            'addrProvince': text(r['province']),
-            'addrDistrict': text(r['district']),
-            'addrSubdistrict': text(r['subdistrict']),
-            'postcode': text(r['postcode']),
-            'lat': round(lat, 6) if located else None,
-            'lon': round(lon, 6) if located else None,
-            'located': located,
-            'coordinateStatus': text(r['coordinate_status']),
-            'coordinateRole': text(r['coordinate_role']),
-            'provinceCode': area['province'] if area else None,
-            'districtCode': area['code'] if area else None,
-            'stores': {
-                'confirmed': int(number(r['linked_primary_store_observations']) or 0),
-                'datasets': sorted({d for s in split_list(r['linked_source_datasets']) for d in [s]}),
-            },
-            'logoKey': text(r['venue_logo_key']) if logo is not None else None,
-            'building': text(r['selected_building_representation']),
-            'checkedOn': iso_date(r['checked_on']),
-            'ev': {
-                'nameTh': {'basis': text(r['name_th_basis']), 'url': public_url(r['name_th_source_url'])},
-                'nameEn': {'basis': text(r['name_en_basis']), 'url': public_url(r['name_en_source_url'])},
-                'type': {'status': text(r['classification_status']), 'url': public_url(r['classification_source_url']),
-                         'checkedOn': iso_date(r['classification_checked_on'])},
-                'qualification': {'url': public_url(r['qualification_evidence_url']),
-                                  'consumer': text(r['retail_consumer_facing_status']),
-                                  'governance': text(r['shared_area_governance_status']),
-                                  'multitenancy': text(r['multitenancy_status'])},
-                'operation': {'status': text(r['operation_evidence_status']), 'url': public_url(r['operation_source_url'])},
-                'coordinate': {'url': public_url(r['coordinate_source_url'])},
-                'identity': {'url': public_url(r['identity_source_url']), 'production': public_url(r['citymeter_detail_url'])},
-                'building': {'status': text(r['building_decision_status']), 'url': public_url(r['building_evidence_url'])},
-                'research': {'status': text(r['official_research_status']), 'checkedOn': iso_date(r['official_research_checked_on']),
-                             'urls': public_urls(r['official_research_source_urls']) or None},
-                'record': {'origin': text(r['record_origin']), 'period': text(r['source_period']),
-                           'fields': text(r['field_evidence_status']), 'review': text(r['review_status']),
-                           'release': text(r['release_status'])},
-            },
-        }
+        row = public_row(r, name=name, name_th=name_th, name_en=name_en, group=group, basis=basis, tier=tier, countable=countable, hold=hold,
+                         located=located, lat=lat, lon=lon, area=area, logo=logo_by_key.get(r['venue_logo_key'] or ''), aliases=aliases.get(r['venue_id']))
         rows.append(row)
         if row['checkedOn'] and (as_of is None or row['checkedOn'] > as_of):
             as_of = row['checkedOn']

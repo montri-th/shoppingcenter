@@ -66,189 +66,579 @@
   "publicRosterSha256": "4649e31b9778daec1a0cc5e30a65f5dc94397a166b4dd3bb3742884f188d7817",
   "publicRosterShardCount": 32,
   "reviewedMembershipReceiptSha256": "5ecc716ad915c194f414979746a59fc0c2c62d86389c9a7d0e0dc328ace02224",
-  "venueCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
+  "venueCoreSha256": "f7ea0190009cc0fb0187f9ce8fd0cc60c52e3c04ab082e481c7ffb84b2ace318",
   "sourceBaselineCommit": "25a9337707bc93ea70046f57b3319a5aed0ced15",
   "venueCoreRefresh": {
-    "on": "2026-12-16",
+    "on": "2027-01-01",
     "by": "scripts/refresh-coverage-receipt.py",
-    "reason": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
+    "reason": "new export of the Research Master that places points only; the roster and every other venue field are unchanged",
     "auditedCoreSha256": "3cbb2d75b676cd748c49a9ecb72d18542430fb8f06558d291ab7d30917cf15b6",
-    "previousCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
-    "coreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
-    "rowsChanged": 23,
-    "fieldsChanged": [
-      "yearOpened"
-    ],
+    "previousCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
+    "coreSha256": "f7ea0190009cc0fb0187f9ce8fd0cc60c52e3c04ab082e481c7ffb84b2ace318",
+    "rowsChanged": 0,
+    "rowsAdded": 69,
+    "fieldsChanged": [],
     "rosterUnchanged": true,
     "ownerRefresh": {
-      "decision": "Opening years verified in Research Master 01_VENUES on 2026-12-16 (C3), joined by venue_id",
-      "added": [],
-      "changed": [
+      "decision": "at the owner's request of 2026-12-31: 79 places where several businesses receive customers join the registry in its existing groups",
+      "added": [
         {
-          "venueId": "SC-001560",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1970
+          "venueId": "VN-057406781131ba",
+          "name": "พอร์โต้ โก ท่าจีน",
+          "group": "fuel",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-014484",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1994
+          "venueId": "VN-067cdacb98107b",
+          "name": "ซี.พี. ทาวเวอร์ 3 พญาไท",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-016195",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1998
+          "venueId": "VN-092d94c76b5941",
+          "name": "หอพักในกำกับสวนดอก มหาวิทยาลัยเชียงใหม่",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C0233",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1995
+          "venueId": "VN-0db8bb08b87b1c",
+          "name": "ท็อปส์ มาร์เก็ต โชตนา",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C0420",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2005
+          "venueId": "VN-16ae8cf5a0c859",
+          "name": "ป๊อป ภูเก็ต",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C0675",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1997
+          "venueId": "VN-1b4f7750c7dac1",
+          "name": "บิ๊กซี บ้านบึง",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C1291",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2023
+          "venueId": "VN-226271325baa50",
+          "name": "อาคารราชบุรีดิเรกฤทธิ์",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C1426",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
+          "venueId": "VN-2494de0bbcc62c",
+          "name": "โฮมโปร สุขสวัสดิ์",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-C1489",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1993
+          "venueId": "VN-26ba65488fa931",
+          "name": "บิ๊กซี อุบลราชธานี",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04176",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2003
+          "venueId": "VN-2d3124a4af5eb5",
+          "name": "บิ๊กซี เอ็กซ์ตร้า อ่อนนุช",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04262",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
+          "venueId": "VN-37404f3f971032",
+          "name": "บิ๊กซี สุวินทวงศ์",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04265",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2014
+          "venueId": "VN-3aa4f038ae8e89",
+          "name": "ไอคอน ไอที เชียงใหม่",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04335",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2005
+          "venueId": "VN-407a74b498b668",
+          "name": "ศูนย์อาหารอาคารอุปการเวชชกิจ",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04337",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2004
+          "venueId": "VN-485d9726c86721",
+          "name": "พื้นที่ร้านค้า อาคารยูไนเต็ด เซ็นเตอร์",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04341",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2003
+          "venueId": "VN-48eed84fc0a8d8",
+          "name": "บิ๊กซี สุโขทัย",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-04364",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2000
+          "venueId": "VN-4b06bc791aa50f",
+          "name": "สถานีกลางกรุงเทพอภิวัฒน์",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-06098",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2018
+          "venueId": "VN-4ba51c51660a74",
+          "name": "แม็คโคร บางบอน",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-06792",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2012
+          "venueId": "VN-4cc9a94dbff788",
+          "name": "บิ๊กซี ซูเปอร์เซ็นเตอร์ สมุย",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "SC-SM-06793",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1997
+          "venueId": "VN-4df4fcde7d13ac",
+          "name": "ศูนย์อาหารสนามลู่ปั่นจักรยานเจริญสุขมงคลจิต",
+          "group": "fuel",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "VN-031229c0f13efb",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1997
+          "venueId": "VN-4ef94094aff23d",
+          "name": "ห้างเจริญภัณฑ์ดีพาร์ทเม้นท์สโตร์",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "VN-1d8328e8ae05f9",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2024
+          "venueId": "VN-514e0d3716362a",
+          "name": "โออาร์ สเปซ นวมินทร์",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "VN-bd0ea0790f7b88",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 2001
+          "venueId": "VN-521aa0321dbe67",
+          "name": "โออาร์ สเปซ รามคำแหง 129",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         },
         {
-          "venueId": "VN-d21092cf23784a",
-          "fieldsChanged": [
-            "yearOpened"
-          ],
-          "yearOpened": 1972
+          "venueId": "VN-5511f0e2bee49b",
+          "name": "เดอะ ไนน์ ทาวเวอร์ส",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-561144b6686d24",
+          "name": "บิ๊กซี ขอนแก่น 1",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-57215983f69e7f",
+          "name": "สวนดอกพาร์ค",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-5cadf17579d885",
+          "name": "สมุย พาร์ค อเวนิว",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-682b3ad55a9faf",
+          "name": "บิ๊กซี พิษณุโลก",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-6ba18e6b055df6",
+          "name": "อาคารอิมแพ็ค ชาเลนเจอร์",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-6c00bc3e51e6dc",
+          "name": "พื้นที่ค้าปลีก โรงพยาบาลพญาไท 2",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-746f9fb54a70b7",
+          "name": "ฮาเว่น สมุย",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-77f5a4c289f009",
+          "name": "มาย ฟรอนต์ ยาร์ด",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-7b679e3ae1974b",
+          "name": "พื้นที่ร้านค้า ซีพี ทาวเวอร์ 1 สีลม",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-7cce2d36b76ac9",
+          "name": "ปอร์โต เดอ ภูเก็ต",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-8118f971e09459",
+          "name": "โลตัส โอเอซิส สารภี",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-81c60b9ce8ae67",
+          "name": "บิ๊กซี กระนวน",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-839f60ccb654c3",
+          "name": "พื้นที่ค้าปลีก โรงพยาบาลไทยนครินทร์",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-855df2ec4b2d9c",
+          "name": "แวร์เฮาส์ 30",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-898e252cea2b86",
+          "name": "บิ๊กซี สกลนคร",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-89bcc9ea525991",
+          "name": "โฮมโปร จรัญสนิทวงศ์",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-9011f7ba4ee560",
+          "name": "อินเด็กซ์ ลิฟวิ่งมอลล์ หัวหิน",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-9531bd6238415f",
+          "name": "อาคารผู้โดยสาร ท่าอากาศยานแม่ฟ้าหลวง เชียงราย",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-9ee654d1af5d0f",
+          "name": "บิ๊กซี เลย",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-a10cf3874bd5bc",
+          "name": "ห้างสรรพสินค้าโรบินสัน หาดใหญ่",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-abddbc05f49972",
+          "name": "จิวเวลรี่เทรดเซ็นเตอร์",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-adcc1e2e9d046e",
+          "name": "อาร์ตฮับ หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-b01ccea931fddf",
+          "name": "บิ๊กซี แพร่",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-b57011a0323c3d",
+          "name": "โฮมโปร เพชรเกษม",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-b6efe40cce1ea6",
+          "name": "เดอะ คลอโรฟิลล์ หัวหิน",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-b8aaf8932b0b9b",
+          "name": "พื้นที่ค้าปลีก โรงพยาบาลพญาไท 1",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-baa75deb9bf82e",
+          "name": "บิ๊กซี เอ็กซ์ตร้า เชียงใหม่ 2",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-be6bef1ccf771b",
+          "name": "บิ๊กซี ตาก",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-bf53026922ba40",
+          "name": "บิ๊กซี ฉะเชิงเทรา",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-c1646b6e4bc38b",
+          "name": "สถานีขนส่งหมอชิต 2",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-c26bc5a17fa741",
+          "name": "โออาร์ สเปซ แยกพงษ์เพชร",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-d1d750c02cf04b",
+          "name": "ตลาดน้ำ 4 ภาค พัทยา",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-d2d44721d6cc8e",
+          "name": "เวลา ภูเก็ต โอลด์ทาวน์",
+          "group": "mall",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-d42e1724485f02",
+          "name": "พื้นที่ร้านค้า อาคาร 2 ท่าอากาศยานดอนเมือง",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-d53792ffcc5c26",
+          "name": "พื้นที่ค้าปลีก อาคารเอไอเอ แคปปิตอล เซ็นเตอร์",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-da00da1b1d2240",
+          "name": "ไบเทค",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-da95e6349b50c3",
+          "name": "เดอะ เรส วิลเลจ ศรีราชา ขาออก",
+          "group": "fuel",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-e408bab8d5d863",
+          "name": "โออาร์ สเปซ เณรแก้ว สุพรรณบุรี",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-e4c3aeb55d28e7",
+          "name": "บิ๊กซี พัทยาใต้",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-e6d5bf60e83e72",
+          "name": "อาคารนวมินทรบพิตร 84 พรรษา",
+          "group": "component",
+          "countable": false,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-e8f0a27a8f2457",
+          "name": "บิ๊กซี หาดใหญ่ 1 คลองแห",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-e9dafd9ae3f414",
+          "name": "แม็คโคร ศรีนครินทร์",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-ec2ceecd53c67c",
+          "name": "พื้นที่ค้าปลีก พีที แมกซ์ เรสต์ นครชัยศรี 11",
+          "group": "fuel",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-ecc3c3c3a413d5",
+          "name": "บ้านข้างวัด",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-f13d994ba53e48",
+          "name": "บิ๊กซี สะพานควาย",
+          "group": "hoststore",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
+        },
+        {
+          "venueId": "VN-f37a4aa80e6f0d",
+          "name": "บลู ทรี ภูเก็ต",
+          "group": "community",
+          "countable": true,
+          "status": "supply",
+          "storeCount": 0
         }
       ],
+      "changed": [],
       "registryRows": {
         "previous": 11686,
-        "now": 11686
+        "now": 11765
       },
       "note": "rows the registry gained after the audit asOf and fields no part of the accounting reads; the coverage counts above are still the audit's own (asOf), and the next private audit reads these rows"
     },
@@ -2045,6 +2435,12 @@
           },
           "note": "rows the registry gained after the audit asOf and fields no part of the accounting reads; the coverage counts above are still the audit's own (asOf), and the next private audit reads these rows"
         }
+      },
+      {
+        "on": "2026-12-16",
+        "previousCoreSha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4",
+        "coreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
+        "rowsChanged": 23
       }
     ]
   },

@@ -11,6 +11,11 @@ receipt.py: only lat, lon, located, provinceCode and districtCode of some venues
 directory only when a venue it places is a directory host, a registered child zone or a coverage row. This step proves
 that none is, then names the new core. Anything else stops: rebuild the directory from its export.
 
+  … --added ID,…
+
+(0.28.0) Venues that joined between two exports (scripts/add-venues.py) and that the directory has never heard of: they may be new
+to the core when none of them appears anywhere in data/directory and none is a parent or a child of another venue.
+
 Checks: --previous is the core the report names · the roster shards still hash to rosterSha256 · the same venue ids in
 the same order · every venue other than the point fields unchanged · no venue whose point changed appears anywhere in
 data/directory (shards, counts, report). Writes venueCoreSha256 and coreRebind; the shards and counts stay byte for byte.
@@ -34,6 +39,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--previous', required=True, help='the venue core the directory report names (e.g. git show HEAD:data/venues.json)')
     ap.add_argument('--reason', required=True, help='why the core changed (the points-only refresh and its owner decision)')
+    ap.add_argument('--added', default='', help='ids new to the core that the directory does not know (scripts/add-venues.py)')
     ap.add_argument('--data', default=str(ROOT / 'data'))
     a = ap.parse_args()
     data = Path(a.data)
@@ -52,6 +58,11 @@ def main():
 
     prev = json.loads(previous_raw)['rows']
     cur = json.loads(current_raw)['rows']
+    added = {x for x in a.added.split(',') if x}
+    joined = [r for r in cur if r['id'] in added]
+    if {r['id'] for r in joined} != added or added & {r['id'] for r in prev} or any(r.get('parentId') or r.get('children') for r in joined):
+        raise SystemExit('--added must name venues new to the core, without parent or child')
+    cur = [r for r in cur if r['id'] not in added]
     if [r['id'] for r in prev] != [r['id'] for r in cur]:
         raise SystemExit('venue ids or their order changed: rebuild data/directory')
     placed = []
@@ -62,12 +73,12 @@ def main():
         if changed - POINT_FIELDS:
             raise SystemExit(f'{c["id"]} changed {sorted(changed - POINT_FIELDS)}: rebuild data/directory')
         placed.append(c['id'])
-    if not placed:
+    if not placed and not added:
         raise SystemExit('no venue changed its point: nothing to rebind')
 
     text = ''.join((data / 'directory' / f'{n:02d}.json').read_text(encoding='utf-8') for n in range(SHARDS))
     text += (data / 'directory' / 'counts.json').read_text(encoding='utf-8') + report_path.read_text(encoding='utf-8')
-    inside = [vid for vid in placed if f'"{vid}"' in text]
+    inside = [vid for vid in placed + sorted(added) if f'"{vid}"' in text]
     if inside:
         raise SystemExit(f'{inside} appear in data/directory (host, child zone or coverage row): rebuild data/directory')
 
@@ -76,12 +87,13 @@ def main():
         'previousCoreSha256': sha256(previous_raw),
         'venues': placed,
         'changedFields': sorted(POINT_FIELDS),
+        **({'added': sorted(added)} if added else {}),
         'reason': a.reason,
         'on': datetime.now(timezone.utc).date().isoformat(),
         'check': 'no placed venue is a directory host, a registered child zone or a coverage row; shards and counts unchanged',
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'directory report names the new core: {len(placed)} venues placed, none in the directory')
+    print(f'directory report names the new core: {len(placed)} venues placed and {len(added)} added, none in the directory')
 
 
 if __name__ == '__main__':

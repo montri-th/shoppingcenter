@@ -691,7 +691,7 @@ test('lines over the residents map: one record per center of the residents map, 
   assert.deepEqual([...ids].sort(), resIds.sort(), 'the centers of the residents map');
   assert.equal(ids.size, mmeta.venues);
   // drawn around the points the page uses: a center that moves, comes or goes needs scripts/build-residents-map.py again
-  const located = rows.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const located = rows.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).sort((a, b) => (a.id < b.id ? -1 : 1));
   const points = located.map(r => `${r.id},${r.lon.toFixed(7)},${r.lat.toFixed(7)}\n`).join('');
   assert.equal(createHash('sha256').update(points).digest('hex'), mmeta.points.sha256);
   assert.match(mmeta.source.osm.sha256, /^[0-9a-f]{64}$/);

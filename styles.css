@@ -87,6 +87,15 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .panel-nav .back { flex: 0 0 auto; min-height: 34px; padding: 4px 12px 4px 8px; font-size: 12px; }
 .panel-nav .back[hidden] { display: none; }
 .panel-nav + .dataset-heading { margin-top: 8px; }
+/* (0.28.0) An open place beside the map: back, keep and share stand on one line and the area path has the next, so that a long path
+   takes one line instead of four beside them. */
+@media (min-width: 761px), (orientation: landscape) {
+  .panel.is-detail .panel-nav { flex-wrap: wrap; gap: 0 4px; }
+  .panel.is-detail .panel-nav > .crumbs-row { display: contents; }
+  .panel.is-detail .panel-nav .crumbs-nav { order: 1; flex: 1 1 100%; }
+  .panel.is-detail .panel-nav .back { margin-inline-end: auto; }
+  .panel.is-detail .panel-nav .share-button { margin-block: 0; }
+}
 .panel.is-detail .panel-top { padding-top: 8px; padding-bottom: 8px; }
 .panel.is-detail .dataset-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .panel.is-detail .filters, .panel.is-detail #filter-chips { display: none; }

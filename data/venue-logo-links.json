@@ -2,15 +2,12 @@
  "meta": {
   "schemaVersion": "1",
   "kit": "citymeter-logos 1.1.0",
-  "checkedOn": "2026-12-17",
+  "checkedOn": "2027-01-01",
   "rule": "A venue the research registry (data/venue-logos.json) leaves without a logo takes the logo another CityMETER demo links to the same venue id (a Camera Shops or Luxury Brands centre externalId, a Fitness venue scId): one artwork with one role, else none; never by name or distance",
   "rights": "โลโก้ใช้ระบุชื่อศูนย์บนจอ ไม่เปลี่ยนการนับร้านหรือข้อมูลศูนย์ การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ",
   "inputs": {
-   "venuesSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
-   "registrySha256": "d4b11e35349001170da63ec561c7e791b2efcdd0f9dd46f32ac054c65f6faca9",
-   "builtFrom": {
-    "registrySha256": "2eda10ddcf0fe6fb3ccf8db49466509f4d3495588c68bf4a091483ada246721a"
-   }
+   "venuesSha256": "f7ea0190009cc0fb0187f9ce8fd0cc60c52e3c04ab082e481c7ffb84b2ace318",
+   "registrySha256": "d4b11e35349001170da63ec561c7e791b2efcdd0f9dd46f32ac054c65f6faca9"
   },
   "pool": {
    "kit": "citymeter-logos 1.1.0",
@@ -18,37 +15,37 @@
    "venues": 164,
    "sources": {
     "shoppingcenter": {
-     "commit": "ebaad8961137c8b65cda6f4e98871b2c9e3cb980",
+     "commit": "dfc855731ab8094f7c1ed484729677125ed6917a",
      "files": 114,
      "links": 119,
      "issues": 0
     },
     "camera": {
-     "commit": "f38d405386415795144b3214b97be1a0e1432ca3",
+     "commit": "d2f9148f06332aa738f0ccdf64af7b54dfeba2c9",
      "files": 21,
      "links": 105,
      "issues": 0
     },
     "luxurybrands": {
-     "commit": "1496b942e8453c6de44019591672bcf8890dcb92",
+     "commit": "8723479cc35a8ca7c09339797eb987a4dd0e6202",
      "files": 2,
      "links": 29,
      "issues": 0
     },
     "fitness": {
-     "commit": "e82a7dff859c4b87fa8825b331c7a41cee9ec5e7",
+     "commit": "57834c39ff1bbb917a2f2d7a5cf2c3b9a1a174e7",
      "files": 20,
      "links": 57,
      "issues": 0
     },
     "grocery": {
-     "commit": "549be8969a89335ef8b769ef28aa124099fd5fdb",
+     "commit": "eff551c15773b52b25b37cbb7a9aaac5dfdc2eae",
      "files": 34,
      "links": 0,
      "issues": 0
     },
     "restaurant": {
-     "commit": "8ed9b4b5cb1854ce943130c6232489cab393a22e",
+     "commit": "5542766d09e8b3b34c23f50d6693c95085fe7e66",
      "files": 73,
      "links": 0,
      "issues": 0
@@ -56,7 +53,7 @@
    }
   },
   "counts": {
-   "venues": 6708,
+   "venues": 6777,
    "withOwnLogo": 114,
    "added": 45,
    "byDemo": {
@@ -69,7 +66,7 @@
    },
    "ambiguous": 0,
    "roleConflict": 0,
-   "none": 6549
+   "none": 6618
   },
   "filesRemoved": []
  },
