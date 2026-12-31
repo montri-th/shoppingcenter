@@ -10,7 +10,7 @@ const read = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url)
 const meta = read('data/place-history/meta.json');
 const shards = Array.from({length: meta.shards}, (_, i) => read(`data/place-history/${String(i).padStart(2, '0')}.json`));
 const venues = new Map(shards.flatMap(s => Object.entries(s.venues)));
-const rows = read('data/venues.json').rows.filter(r => r.countable && ['mall', 'community', 'outlet'].includes(r.group) && r.status === 'supply');
+const rows = read('data/venues.json').rows.filter(r => r.countable && ['mall', 'community', 'outlet'].includes(r.group) && r.status === 'supply' && !r.later);   // later (0.28.0): joined between two rounds
 const CAVEAT = /caveat|ข้อจำกัด|ไม่ใช่|ไม่นับในจำนวน|ช่องว่างตลาด|ทำเลทอง/;
 const visible = html => html.replace(/<details[\s\S]*?<\/details>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const title = {th: 'สถานที่รอบศูนย์นี้เปลี่ยนไปอย่างไร', en: 'How the places around this center have changed'};

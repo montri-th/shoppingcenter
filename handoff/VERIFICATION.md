@@ -1,5 +1,9 @@
 # Verification — releases 0.1.0 and 0.1.1
 
+**Release 0.28.0 (2027-01-01, cache tag `20270101-r2`):** 79 places where several businesses receive customers join the registry in its existing groups: 53 count, 16 are shown inside their host, 10 food courts are quiet context (DATA_METHOD section 50). Every published record is as it was, and the counts of the earlier rows were worked out again and agree. 24 new centres say that what stands around them is not counted yet. Beside the map, the area path of an open place stands on a line of its own. This demo's own tests pass.
+
+**Release 0.27.9 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.
+
 **Release 0.27.8 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Shared code only: this page looks and works as before. This demo's own tests pass.
 
 **Release 0.27.7 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. Two notes of the maps say in short what was asked for. This demo's own tests pass.

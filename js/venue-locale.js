@@ -63,7 +63,16 @@ export const LOCALE_PATH = 'data/locale';
 /** The release covers the countable shopping centers, community malls and outlets that the registry lists as supply (499 until
  * 0.10.2, 539 since 0.11.0, 525 since 0.13.0). */
 export const LOCALE_GROUPS = Object.freeze(['mall', 'community', 'outlet']);
-export const inLocaleSet = row => Boolean(row?.countable) && row?.status === 'supply' && LOCALE_GROUPS.includes(row?.group);
+export const inLocaleSet = row => Boolean(row?.countable) && row?.status === 'supply' && LOCALE_GROUPS.includes(row?.group) && !row?.later;
+/** (0.28.0) A centre that joined between two data rounds: on the map and counted, while what stands round it waits for the next round, when every
+ * centre is counted together. The section says so: «not counted yet», never that there is nothing round it. */
+export function laterHTML(row) {
+  if (!row?.later) return '';
+  const [y, m] = row.later.split('-').map(Number), at = m - 1;
+  const th = `${'มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม'.split(' ')[at]} ${y + 543}`, en = `${'January February March April May June July August September October November December'.split(' ')[at]} ${y}`;
+  return `<section class="panel-section locale-section" id="venue-locale" data-venue="${esc(row.id)}" aria-labelledby="locale-title"><div class="section-heading"><h3 id="locale-title">${icon('area')}รอบศูนย์นี้</h3><span class="hint">${say('ยังไม่ได้นับ', 'not counted yet')}</span></div>
+    <p class="hint">${say(`ศูนย์นี้เพิ่งเข้าหน้าเว็บเดือน${th} คนและสถานที่รอบศูนย์จะนับพร้อมกับทุกศูนย์ในรอบข้อมูลถัดไป`, `This center joined the page in ${en}. The people and places around it will be counted together with every other center in the next data round.`)}</p></section>`;
+}
 export const RADII = Object.freeze([1000, 3000, 5000]);
 const RI = {1000: 0, 3000: 1, 5000: 2};
 export const km = r => `${num(r / 1000)} กม.`;
