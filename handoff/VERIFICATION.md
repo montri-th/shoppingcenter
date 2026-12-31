@@ -1,5 +1,7 @@
 # Verification — releases 0.1.0 and 0.1.1
 
+**Release 0.27.9 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.
+
 **Release 0.27.8 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. Shared code only: this page looks and works as before. This demo's own tests pass.
 
 **Release 0.27.7 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. Two notes of the maps say in short what was asked for. This demo's own tests pass.
