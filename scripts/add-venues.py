@@ -2,6 +2,9 @@
 """Rows the registry gained since the last full export, into the public files, without the export (0.28.0, DATA_METHOD.md §50).
 
     python3 -I scripts/add-venues.py --rows <csv: the new rows of 01_VENUES, every column> --first-row 11688 --on 2027-01-01 [--dry]
+    python3 -I scripts/add-venues.py --settle 2027-01-01      (0.29.0: the round counted what stands round every centre: `later` goes)
+    python3 -I scripts/add-venues.py --checked                (0.29.0: scripts/checked-venues.json: places that closed, that are about to, and
+                                                               stores whose point stood beside them; safe to repeat)
 
 The registry's export is read whole at a data round. Between two rounds a batch of rows can join it, written from one file and
 read back equal; this step puts the same file through the very rules of scripts/build-data.py (qualification, display group,
@@ -80,7 +83,93 @@ def tally(rows):
     }
 
 
+def settle(on):
+    """(0.29.0) The data round of this day counted what stands round the centres that were waiting: no row carries `later` any more."""
+    core = read(DATA / 'venues.json')
+    n_shards, names = core['meta']['detail']['shards'], []
+    for r in core['rows']:
+        if r.pop('later', None):
+            names.append(r['id'])
+    if not names:
+        sys.exit('no centre was waiting')
+    for i in sorted({bd.shard_of(x, n_shards) for x in names}):
+        s = read(DATA / 'details' / f'{i:02d}.json')
+        for x in names:
+            if x in s['venues']:
+                s['venues'][x].pop('later', None)
+        bd.write_json(DATA / 'details' / f'{i:02d}.json', s)
+    core['meta']['definitions']['later'] = 'a centre that joins between two data rounds carries the day it joined, until the round that counts what stands round every centre'
+    core['meta'].setdefault('settled', []).append({'on': on, 'centres': len(names), 'step': 'scripts/add-venues.py --settle'})
+    bd.write_json(DATA / 'venues.json', core)
+    print(f'{len(names)} centres counted with everyone since {on}')
+
+
+def finding(meta, rows, feats):
+    """The first finding of the page, as a full build works it out."""
+    prov_area = defaultdict(float)
+    for d in feats:
+        prov_area[d['province']] += d['areaKm2']
+    placed = [r for r in rows if r['countable'] and r['status'] == 'supply' and r['located'] and r.get('districtCode')]
+    aha, _, _ = bd.first_finding(placed, feats, prov_area)
+    stations, smeta = bd.load_stations()
+    first = bd.first_finding_d33(placed, feats, stations)
+    if first and smeta:
+        first['stations'] = {k: smeta.get(k) for k in ('commit', 'sha256', 'release', 'asOf')}
+    meta['checks'].update({'aha': aha, 'firstView': first})
+
+
+def checked():
+    """(0.29.0) What was looked at place by place after the registry was read, until the registry says it too."""
+    doc, core, report = read(ROOT / 'scripts/checked-venues.json'), read(DATA / 'venues.json'), read(DATA / 'build-report.json')
+    meta, n_shards = core['meta'], core['meta']['detail']['shards']
+    shards = [read(DATA / 'details' / f'{i:02d}.json') for i in range(n_shards)]
+    full, by = {k: v for s in shards for k, v in s['venues'].items()}, {r['id']: r for r in core['rows']}
+    was = tally(list(full.values()))
+    feats, geoms = outlines()
+    provinces = [{'nameTh': f['properties']['th'], 'abbrEn': f['properties']['code']} for f in read(DATA / 'provinces.geojson')['features']]
+    where, touched = bd.Locator(feats, geoms, provinces), set()
+
+    def put(i, **values):
+        for row in (by[i], full[i]):
+            row.update(values)
+        touched.add(i)
+    for c in doc['closed']:
+        put(c['id'], status='closed', operationGroup='closed_source_evidence', closedOn=c['on'])
+        full[c['id']]['operation'] = 'closed_by_notice_of_its_owner' if c['basis'] == 'notice' else 'closed_source_evidence'
+        full[c['id']].setdefault('ev', {})['operation'] = {'status': f"closed_{c['basis']}", 'url': c['sources'][0], 'checkedOn': doc['on'], **({'also': c['sources'][1]} if len(c['sources']) > 1 else {})}
+        if c.get('note'):
+            full[c['id']]['closedNote'] = c['note']
+    for c in doc['closing']:
+        put(c['id'], closes=c['on'], closesBy=c['basis'])
+        full[c['id']].setdefault('ev', {})['operation'] = {'status': f"closing_{c['basis']}", 'url': c['sources'][0], 'checkedOn': doc['on'], **({'also': c['sources'][1]} if len(c['sources']) > 1 else {})}
+    for m in doc['moved']:
+        lat, lon = m['to']
+        area = where.locate(lon, lat)
+        if not area or not by[m['id']]['located']:
+            sys.exit(f"{m['id']} {m['name']}: no district holds the corrected point")
+        put(m['id'], lat=lat, lon=lon, provinceCode=area['province'], districtCode=area['code'])
+        full[m['id']].update(coordinateRole='osm_store_building_centre', coordinateStatus='osm_named_store_building_not_field_verified')
+        full[m['id']].setdefault('ev', {})['coordinate'] = {'url': f"https://www.openstreetmap.org/{ {'w': 'way', 'n': 'node', 'r': 'relation'}[m['osm'][0]] }/{m['osm'][1:]}", 'checkedOn': doc['on']}
+    now, counts = tally(list(full.values())), dict(meta['counts'])
+    counts.update({k: v for k, v in now.items() if k != 'websiteKnown'})
+    meta['counts'] = counts
+    finding(meta, list(full.values()), feats)
+    meta['coreFields'] = bd.CORE_KEYS + ['storeCount', 'hasBuilding']
+    meta['definitions'].update(closedOn='the day (or month) a closed place stopped trading, as its evidence says', closes='the day a place still counted was announced to close; closesBy = owner, or news nobody has confirmed')
+    meta['checked'] = {'on': doc['on'], 'closed': len(doc['closed']), 'closing': len(doc['closing']), 'moved': len(doc['moved']), 'step': 'scripts/add-venues.py --checked'}
+    bd.write_json(DATA / 'venues.json', core)
+    for i in sorted({bd.shard_of(x, n_shards) for x in touched}):
+        bd.write_json(DATA / 'details' / f'{i:02d}.json', shards[i])
+    report['checked'] = {**meta['checked'], 'ids': sorted(touched)}
+    bd.write_json(DATA / 'build-report.json', report)
+    print(json.dumps({'places': len(touched), 'supply': [was['supply'], now['supply']], 'closed': [was['closed'], now['closed']], 'first view': meta['checks']['firstView'] and [meta['checks']['firstView'][k] for k in ('province', 'districts', 'count', 'total')]}, ensure_ascii=False))
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--settle':
+        return settle(sys.argv[2])
+    if sys.argv[1:] == ['--checked']:
+        return checked()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--rows', required=True, type=Path)
     ap.add_argument('--first-row', required=True, type=int, help='the row of the registry tab the file starts at')
@@ -190,18 +279,9 @@ def main():
     counts['pendingMapped'] += len(waiting)
     counts['unconfirmedMapped'] += sum(len(p) > 7 for p in waiting)
 
-    prov_area = defaultdict(float)
-    for d in feats:
-        prov_area[d['province']] += d['areaKm2']
-    placed = [r for r in rows if r['countable'] and r['status'] == 'supply' and r['located'] and r.get('districtCode')]
-    aha, _, _ = bd.first_finding(placed, feats, prov_area)
-    stations, smeta = bd.load_stations()
-    first = bd.first_finding_d33(placed, feats, stations)
-    if first and smeta:
-        first['stations'] = {k: smeta.get(k) for k in ('commit', 'sha256', 'release', 'asOf')}
-
     meta['counts'] = counts
-    meta['checks'].update({'aha': aha, 'firstView': first})
+    finding(meta, rows, feats)
+    first = meta['checks']['firstView']
     meta['checks']['componentsWithoutParent'] += orphans
     meta['checks']['componentsRegrouped'] += regrouped
     meta['definitions']['later'] = 'a centre that joined between two data rounds: on the map and counted; what stands round it is counted at the next round (field later = the day it joined)'

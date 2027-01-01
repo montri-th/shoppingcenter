@@ -12,7 +12,7 @@ import {indexDistricts, summarizeDistricts, districtsInScope} from '../js/areas.
 import {summarizeAreaInsight} from '../js/area-insight.js';
 import {buildDistrictModel} from '../js/map-layers.js';
 import {buildOverviewModel, buildDistrictProfile, buildVenueProfile, buildPendingCard, searchAll, indexPending} from '../js/profile-model.js';
-import {renderOverview, renderDistrict, renderVenue, renderPending, renderSearch, dataLine, buildingReading, densityRatio, railReading, thaiDate, hoursShort, mapCardAha, mapCardVenue, mapCardDistrict, mapCardSearch, PRODUCT_TITLE} from '../js/panel.js';
+import {statusPill, renderOverview, renderDistrict, renderVenue, renderPending, renderSearch, dataLine, buildingReading, densityRatio, railReading, thaiDate, hoursShort, mapCardAha, mapCardVenue, mapCardDistrict, mapCardSearch, PRODUCT_TITLE} from '../js/panel.js';
 import {configureVenueLogos, getVenueLogo} from '../js/venue-logos.js';
 import {rankAreas, groupMatrix} from '../js/chart-model.js';
 
@@ -341,4 +341,23 @@ test('D22: shop figures from the shop list everywhere; missing is not zero; “�
   const page = renderVenue(buildVenueProfile({row: megabangna, detail: details.get(megabangna.id), byId, districts}), {asOf, shops: shopIndex.meta});
   assert.ok(page.includes('มีพื้นที่สำหรับสัตว์เลี้ยง · Mega Park'));
   assert.ok(/สิ่งอำนวยความสะดวก<\/span><span class="ev-text">พื้นที่สำหรับสัตว์เลี้ยง · หน้าเว็บของศูนย์/.test(page), 'source and basis in the evidence list');
+});
+
+test('a place that closed says the day and where that was read; one with a closing day is still counted and says it (0.29.0)', () => {
+  const checked = JSON.parse(readFileSync(new URL('../scripts/checked-venues.json', import.meta.url), 'utf8'));
+  const all = JSON.parse(readFileSync(new URL('../data/venues.json', import.meta.url), 'utf8')), by = new Map(all.rows.map(r => [r.id, r]));
+  const shard = id => { for (let i = 0; i < all.meta.detail.shards; i++) { const s = JSON.parse(readFileSync(new URL(`../data/details/${String(i).padStart(2, '0')}.json`, import.meta.url), 'utf8')); if (s.venues[id]) return s.venues[id]; } return null; };
+  assert.equal(all.rows.filter(r => r.closedOn).length, checked.closed.length);
+  for (const c of checked.closed) {
+    const r = by.get(c.id), d = shard(c.id); assert.equal(r.name, c.name);
+    assert.deepEqual([r.status, r.operationGroup, r.closedOn, d.ev.operation.url], ['closed', 'closed_source_evidence', c.on, c.sources[0]], c.name);
+    assert.ok(c.sources.every(u => u.startsWith('https://')) && c.on < checked.on, c.name);
+    assert.match(statusPill(r), /tone-closed.*ปิดแล้ว<\/span> <span class="hint">\d{1,2} /);
+  }
+  for (const c of checked.closing) {
+    const r = by.get(c.id); assert.deepEqual([r.status, r.countable, r.closes, r.closesBy], ['supply', true, c.on, c.basis], c.name);
+    assert.match(statusPill({...r, closes: '2999-01-01'}), /ประกาศวันปิดแล้ว/);
+    assert.match(statusPill({...r, closes: '2000-01-01'}), c.basis === 'owner' ? /ถึงวันปิดที่ประกาศแล้ว/ : /มีข่าวว่าปิดแล้ว รอยืนยัน/);
+  }
+  for (const m of checked.moved) { const r = by.get(m.id), d = shard(m.id); assert.deepEqual([r.lat, r.lon], m.to, m.name); assert.match(d.ev.coordinate.url, /^https:\/\/www\.openstreetmap\.org\/(way|node|relation)\/\d+$/); }
 });

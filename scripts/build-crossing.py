@@ -18,7 +18,9 @@ road bridges and tunnels of every class, footbridges and metro lines; no ferries
 results/osm_summary.json says how each is chosen). Not walking or driving time: a distance that goes round the river, nothing more.
 
 Inputs (outside this repository):
-  --bundle  02-CityMETER__venue-locale-crossing-bundle__v4__2026-12-14 (checked against its SHA256SUMS; v4 = v3 with the
+  --bundle  02-CityMETER__venue-locale-crossing-bundle__v5__2027-01-01 (checked against its SHA256SUMS; v5 = every set counted
+            again from the demos of January 2027, and the 17 centres with a point that joined on 31 December 2026, their residents
+            from the national building table (scripts/add-residents.py); v4 = v3 with the
             shopping point set of release 0.16.0 recounted — the export of 14 Dec 2026 places Thyme Bangna and one market —
             and Thyme Bangna's own record, which no barrier river comes within 5 km of; v3 = without
             ferries, the point sets of scripts/build-points.py (results/places_all.json counts every located centre, the
@@ -82,8 +84,8 @@ SHARDS = 128
 RADII = (1000, 3000, 5000)
 RINGS = ((0, 1000), (1000, 3000), (3000, 5000))
 GROUPS = ('mall', 'community', 'outlet')
-RELEASE = 'venue-locale-crossing-506-20261214-v4'
-BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v4__2026-12-14'
+RELEASE = 'venue-locale-crossing-523-20270101-v5'
+BUNDLE = '02-CityMETER__venue-locale-crossing-bundle__v5__2027-01-01'
 OWNER = ("at the owner's request of 2026-11-26: what lies across a river counts round by the crossing; and of "
          '2026-11-29: the same rule in every dataset, as in Commercial District (D-19: no ferries)')
 RULE = {
@@ -162,7 +164,7 @@ def main():
 
     # ---- the published straight-line figures
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    located = {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    located = {r['id']: r for r in rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
     rmeta = json.loads((ROOT / 'data' / 'residents' / 'meta.json').read_text(encoding='utf-8'))
     lmeta = json.loads((ROOT / 'data' / 'locale' / 'meta.json').read_text(encoding='utf-8'))
     added = set(rmeta['reference']['added'])
@@ -174,6 +176,7 @@ def main():
     facts = {}
     for f in sorted((ROOT / 'data' / 'locale' / 'facts').glob('*.json')):
         facts.update(json.loads(f.read_text(encoding='utf-8'))['venues'])
+    sheeted = {ds: 'sheet' in x for ds, x in json.loads((ROOT / 'data' / 'locale' / 'meta.json').read_text(encoding='utf-8'))['ring'].items()}
     compare = json.loads((ROOT / 'data' / 'compare' / 'residents-workers.json').read_text(encoding='utf-8'))
     ids = sorted(located)
     for vid in ids:
@@ -239,6 +242,8 @@ def main():
             if ds not in ring_ids:   # a dataset data/locale does not ring (data/profile counts it from the same bundle)
                 continue
             pub = facts[vid]['ring'].get(ds)
+            if pub is None and sheeted.get(ds):   # (0.29.0) the sheet of this map does not reach the center: no figure to compare, none to move
+                continue
             if pub is None or r['s']['n'] != pub['n'] or r['s'].get('near') != pub.get('near') \
                     or ('sub' in pub and r['s']['sub'] != pub['sub']) or ('m' in pub and r['s']['m'] != pub['m']):
                 fail(f'{vid} {ds}: the bundle counts {r["s"]}, data/locale says {pub}')
@@ -250,7 +255,7 @@ def main():
             ck = resid[vid]['check'][str(r)]
             mine, pub_exact = ck['residents']
             # v2: the bundle's own exact figure (to 1e-6); v3: data/residents as published, to its 0.001
-            if abs(mine - pub_exact) > (1e-6 if resid[vid].get('source') != 'v3' else 5e-4 + 1e-9) or ck['buildings'][0] != ck['buildings'][1] or ck['subdistricts'][0] != ck['subdistricts'][1]:
+            if abs(mine - pub_exact) > (5e-4 + 1e-9 if resid[vid].get('source') in ('v3', 'table') else 1e-6) or ck['buildings'][0] != ck['buildings'][1] or ck['subdistricts'][0] != ck['subdistricts'][1]:
                 fail(f'{vid} {r} m: residents re-read {ck}, not equal to the residents bundle')
             if round(pub_exact, 3) != res[vid]['n'][i] or ck['buildings'][1] != res[vid]['b'][i] or ck['subdistricts'][1] != res[vid]['sd'][i]:
                 fail(f'{vid} {r} m: the residents bundle {ck} is not what data/residents publishes')
@@ -295,7 +300,7 @@ def main():
                 rec['work']['w'] = w['v']
             n_work[vid] = o['work']['v']; changed['work'] += 1
         for ds, r in sorted(o['ring'].items()):
-            if ds in ring_ids and r['v'] != r['s']:
+            if ds in facts[vid]['ring'] and r['v'] != r['s']:
                 pubr = facts[vid]['ring'][ds]
                 rr = {'n': r['v']['n']}
                 if 'sub' in pubr:

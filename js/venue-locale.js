@@ -61,9 +61,10 @@ export function thaiDay(iso) {
 
 export const LOCALE_PATH = 'data/locale';
 /** The release covers the countable shopping centers, community malls and outlets that the registry lists as supply (499 until
- * 0.10.2, 539 since 0.11.0, 525 since 0.13.0). */
+ * 0.10.2, 539 since 0.11.0, 525 since 0.13.0). (0.29.0) One that closed after it was counted (`closedOn`) keeps what stands round its site, and its
+ * place in the fixed reference group; it leaves the number of open centres and the circles of the others. */
 export const LOCALE_GROUPS = Object.freeze(['mall', 'community', 'outlet']);
-export const inLocaleSet = row => Boolean(row?.countable) && row?.status === 'supply' && LOCALE_GROUPS.includes(row?.group) && !row?.later;
+export const inLocaleSet = row => Boolean(row?.countable) && (row?.status === 'supply' || Boolean(row?.closedOn)) && LOCALE_GROUPS.includes(row?.group) && !row?.later;
 /** (0.28.0) A centre that joined between two data rounds: on the map and counted, while what stands round it waits for the next round, when every
  * centre is counted together. The section says so: «not counted yet», never that there is nothing round it. */
 export function laterHTML(row) {
@@ -282,7 +283,7 @@ export function ringRows(meta, facts, row, {radius = options.radius, universe = 
   for (const g of meta.ringGroups || []) {
     for (const id of g.datasets) {
       const rec = facts.ring[id], m = meta.ring[id];
-      if (!rec || !m) continue;
+      if (!rec || !m) continue;   // (0.29.0) none for a set whose map does not reach this center: beyondHTML says so
       const count = rec.n[i];
       const p = rec.p?.[u]?.[i] ?? rec.p?.[0]?.[i] ?? null;
       const coverage = m.eligible && m.located != null ? m.located / m.eligible : 1;
@@ -291,7 +292,7 @@ export function ringRows(meta, facts, row, {radius = options.radius, universe = 
         zeroShare: count === 0 && p != null ? Math.min(100, Math.round(p * 2)) : null,
         near: rec.near ?? null, sub: rec.sub ? m.subgroups.map((s, k) => ({id: s[0], th: s[1], count: rec.sub[i][k]})).filter(s => s.count > 0) : [],
         measure: m.measure && rec.m ? {th: m.measure[1], value: rec.m[i], note: m.measure[3]} : null,
-        coverage, partial: coverage < 0.9, eligible: m.eligible, located: m.located, unplacedHere: m.unlocatedByProvince?.[row?.provinceCode] || 0,
+        coverage, partial: coverage < 0.9 || Boolean(rec.cut?.[i]), cut: Boolean(rec.cut?.[i]), eligible: m.eligible, located: m.located, unplacedHere: m.unlocatedByProvince?.[row?.provinceCode] || 0,
         date: m.date, source: m.source?.[0] || '', brands: m.brands || '',
       });
     }
@@ -523,6 +524,17 @@ export function fewPointsHTML(meta, row, pEn = '') {
       : say(`${m.short?.[0] || m.th} (มีพิกัด ${num(m.located)} จาก ${num(m.eligible)} ${u})`, `${m.short?.[1] || m.en} (${num(m.located)} of ${num(m.eligible)} ${uEn} with a point)`);
   });
   return items.length ? `<p class="hint locale-unplaced"><span data-en="Points for under 10% of the records, so not counted in the rings yet:">มีพิกัดไม่ถึง 10% ของรายการ จึงยังไม่นับในรัศมี:</span> ${items.join(' · ')}</p>` : '';
+}
+
+/** (0.29.0) The sets drawn on one sheet of a map (`sheet`): a center the sheet does not reach has no figure of it, and the page says so, never 0; where its edge cuts the radius the count is “at least”. */
+export function beyondHTML(meta, facts, radius = options.radius) {
+  const sets = Object.entries(meta?.ring || {}).filter(([, m]) => m.sheet), i = RI[radius] ?? 1;
+  return sets.map(([id, m]) => {
+    const rec = facts?.ring?.[id], name = [m.short?.[0] || m.th, m.short?.[1] || m.en];
+    if (facts?.ring && !rec) return `<p class="hint locale-beyond">${say(`${name[0]}: แผนที่ยังไปไม่ถึงที่นี่ จึงไม่มีตัวเลข`, `${name[1]}: the map does not reach here yet, so there is no figure`)}</p>`;
+    if (rec?.cut?.[i]) return `<p class="hint locale-beyond">${say(`${name[0]}: แผนที่คลุมรัศมีนี้ไม่หมด จึงเป็นอย่างน้อย · เทียบเฉพาะ ${num(m.sheet.reference.all)} ศูนย์ชุดอ้างอิงที่แผนที่ไปถึง`, `${name[1]}: the map does not cover the whole radius, so this is at least · ranked among the ${num(m.sheet.reference.all)} reference centers it reaches`)}</p>`;
+    return rec ? `<p class="hint locale-beyond">${say(`${name[0]}เทียบเฉพาะ ${num(m.sheet.reference.all)} ศูนย์ชุดอ้างอิงที่แผนที่ไปถึง`, `${name[1]} are ranked among the ${num(m.sheet.reference.all)} reference centers the map reaches`)}</p>` : '';
+  }).join('');
 }
 
 /** Datasets of the registry that list records here but have no accepted points: name and this province's count. */
@@ -1241,6 +1253,7 @@ export function priorsHTML(meta, pr, sg = null, row = {}, facts = null, extra = 
 /** The prior zone of the section: drawn with the rest once loaded (a placeholder while it loads; a retry when it fails). */
 function priorsBlock(meta, row, priors, priorsState, signals = null, facts = null, extra = null) {
   const body = priors ? priorsHTML(meta, priors, signals, row, facts, extra)
+    : priorsState === 'ready' ? `<p class="hint" data-state="not_yet">${say('ศูนย์นี้เพิ่งเข้าทะเบียน กลุ่มคน ช่วงเวลาที่น่าจะคึก และหมวดร้านที่น่าจะเข้ากับศูนย์ยังไม่ได้ประเมิน', 'This center joined the registry lately: its groups of people, its likely busy hours and the formats that may fit are not assessed yet')}</p>`
     : priorsState === 'error' ? `<p class="hint">${say('โหลดสมมติฐานไม่สำเร็จ', 'Could not load the hypotheses')} <button type="button" class="link-button" data-action="locale-retry-priors">${say('ลองอีกครั้ง', 'Try again')}</button></p>`
       : `<p class="hint" role="status">${say('กำลังโหลดสมมติฐาน…', 'Loading the hypotheses…')}</p>`;
   return `<div class="locale-priors" id="locale-priors">${body}</div>`;
@@ -1613,8 +1626,8 @@ export const PLACES = Object.freeze({
     title: ['สถานที่ที่ผู้มาเยือนใช้รอบศูนย์ (อนุมาน)', 'Places visitors use around the center (inferred)'],
     loading: ['กำลังโหลดสถานที่ที่ผู้มาเยือนใช้…', 'Loading the places visitors use…'],
     failed: ['โหลดสถานที่ที่ผู้มาเยือนใช้ไม่สำเร็จ', 'Could not load the places visitors use'],
-    mapTitle: ['สถานที่ที่ผู้มาเยือนใช้ (ที่พัก ร้านอาหาร ร้านค้า และบริการ) ต่อช่อง 250 × 250 ม. ในรัศมี 5 กม. รอบศูนย์ ทิศเหนืออยู่ด้านบน',
-      'Places visitors use (stays, restaurants, shops and services) per 250 × 250 m cell within 5 km of the center, north up'],
+    mapTitle: ['สถานที่ที่ผู้มาเยือนใช้ (ที่พัก ร้านอาหารเครือ ร้านค้า และบริการ) ต่อช่อง 250 × 250 ม. ในรัศมี 5 กม. รอบศูนย์ ทิศเหนืออยู่ด้านบน',
+      'Places visitors use (stays, chain restaurants, shops and services) per 250 × 250 m cell within 5 km of the center, north up'],
     line: (n, span, rad) => [`${num(n)} ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · ${span[0]} · ${rad[0]}`,
       `${num(n)} CityMETER stay, retail and service datasets · ${span[1]} · ${rad[1]}`],
     summary: ['วิธีคิดและข้อจำกัดของสถานที่ที่ผู้มาเยือนใช้', 'How the places visitors use are counted, and the limits'],
@@ -1719,6 +1732,7 @@ function placesBlock(cfg, meta, row, pmeta, rec, state, {facts = null, residents
     <ul class="locale-method">
       <li>${say(...cfg.what)}</li>
       <li>${say(...cfg.sets(meta, nSets, listTh, listEn))}</li>
+      ${pmeta.skipped?.restaurants ? `<li>${say('ร้านอาหารนับจากร้านอาหารเครือซึ่งมีครบ 77 จังหวัด ตัวเลขจึงเทียบกันได้ทุกศูนย์ · แผนที่ร้านอาหารทั่วไปคลุมเฉพาะรอบกรุงเทพฯ จึงไม่อยู่ในจำนวนนี้', 'Restaurants are counted from the chains, which stand in all 77 provinces, so the figure compares across every center; the map of all restaurants covers only the area round Bangkok and is not in this figure')}</li>` : ''}
       <li>${say(`ที่มา: เว็บเดโม CityMETER ${num(fromDemos.length)} ชุด และทะเบียนวิจัย CityMETER ${num(fromRegistry.length)} ชุด ที่มาและวันที่ของแต่ละชุดอยู่ในตาราง “ตัวเลขทุกรัศมี” ด้านล่าง`,
         `Sources: ${num(fromDemos.length)} CityMETER demo webs and ${num(fromRegistry.length)} datasets of the CityMETER research registry; each one’s source and date are in the table “Figures for every radius” below`)}</li>
       ${partial.length ? `<li>${say(`นับเฉพาะรายการที่มีพิกัด ชุดที่มีพิกัดไม่ถึง 90%: ${partial.map(x => x[0]).join(' · ')}`, `Only records with a point are counted; datasets with points for under 90% of their records: ${partial.map(x => x[1]).join(' · ')}`)}</li>` : ''}
@@ -1955,8 +1969,8 @@ function methodBlock(meta, uni, facts = null) {
       <li>ค่าพื้นที่มาจาก CityMETER production ตามหน่วยที่จุดของศูนย์ตั้งอยู่ ตัวเลขที่เป็นจำนวนเทียบกันต่อ ตร.กม. ของหน่วย</li>
       <li>ชุดที่ยังมีพิกัดไม่ครบนับเฉพาะรายการที่มีพิกัด และติดดาวไว้ในตาราง</li>
       <li>${say('กลุ่มคน ช่วงเวลา และหมวดร้านเป็นสมมติฐานจากกฎ ไม่ใช่จำนวนคน ยอดขาย รายได้ หรือความเต็มใจจ่ายที่วัดได้ · ราคาแถวนี้ (฿) อ่านจากราคาที่สังเกตได้รอบศูนย์ (ที่พัก ที่อยู่อาศัย ค่าเทอม ค่าเช่าสำนักงาน) และจำนวนแบรนด์หรู โรงเรียนเอกชนและนานาชาติ และสำนักงานใหญ่ ไม่ใช่รายได้ของคน · สิ่งที่ใช้กับแต่ละกลุ่มอยู่ในการ์ดของกลุ่มนั้น', 'The groups, the hours and the formats are rule-based hypotheses, not people counts, sales, income or measured willingness to pay · prices nearby (฿) are read from prices observed around the center (stays, homes, school fees, office rents) and from counts of luxury brands, private and international schools and head offices, not people’s income · each group’s card lists what was used')}</li>
-      ${meta.profile ? `<li>${say(`นับ ${num(Object.keys(meta.ring || {}).filter(id => meta.ring[id].placed !== false && !(meta.unplaced || []).includes(id)).length)} ชุดข้อมูล ทุกชุดจากไฟล์ล่าสุด: เดโมทุกชุด ทะเบียนวิจัย 18 ชุดตามกติกานับของชีตแต่ละชุดจากไฟล์ส่งออกวันที่ ${thaiDay(meta.profile.builtOn)} สวนสาธารณะ (นับเป็นไร่) และศาสนสถานจาก OpenStreetMap แบบเดียวกับ Commercial District · ชุดที่มีพิกัดไม่ถึง 10% ของรายการยังไม่นับในรัศมี`,
-        `${num(Object.keys(meta.ring || {}).filter(id => meta.ring[id].placed !== false && !(meta.unplaced || []).includes(id)).length)} datasets, each from its newest file: every demo, the 18 research registers by each sheet’s own count rule from the exports of ${englishDay(meta.profile.builtOn)}, and parks (counted in rai) and places of worship from OpenStreetMap as Commercial District reads them · a dataset with points for under 10% of its records is not counted in the rings yet`)}</li>
+      ${meta.profile ? `<li>${say(`นับ ${num(Object.keys(meta.ring || {}).filter(id => meta.ring[id].placed !== false && !(meta.unplaced || []).includes(id)).length)} ชุดข้อมูลจากเดโมของแต่ละชุด อ่านวันที่ ${thaiDay(meta.profile.builtOn)} ด้วยกติกานับของเดโมนั้นเอง · ไอทีและบริการจากทะเบียนวิจัย · สวนสาธารณะ (นับเป็นไร่) และศาสนสถานจาก OpenStreetMap · เป็นชุดเดียวกับที่ Commercial District นับ · ชุดที่มีพิกัดไม่ถึง 10% ของรายการยังไม่นับในรัศมี`,
+        `${num(Object.keys(meta.ring || {}).filter(id => meta.ring[id].placed !== false && !(meta.unplaced || []).includes(id)).length)} datasets from the demo of each, read on ${englishDay(meta.profile.builtOn)} by that demo’s own count rule · IT and services from the research register · parks (counted in rai) and places of worship from OpenStreetMap · the same sets Commercial District counts · a dataset with points for under 10% of its records is not counted in the rings yet`)}</li>
       <li>${say('ใครเด่นในแต่ละกลุ่มและราคาแถวนี้ภาพรวมอนุมานจากสิ่งที่นับได้ในรัศมีเดียวกัน (วิธีของ Commercial District 0.9.1 อ่านรอบจุดของศูนย์) · ราคาภาพรวม = ค่าเฉลี่ยระดับเทียบของราคาที่พัก ราคาประเมินห้องชุด สัดส่วนร้านอาหาร 300 บาทขึ้นไป ค่าเช่าสำนักงาน สัดส่วนโรงเรียนเอกชนและนานาชาติ สัดส่วนซูเปอร์มาร์เก็ตระดับบน และแบรนด์หรู · ห้องชุดใช้อ่านราคาและกลุ่มคนอย่างเดียว ไม่นับในรัศมี',
         'Who stands out in each group and the overall price level are inferred from what is counted within the same radius (Commercial District 0.9.1’s method, read around the center’s point) · overall prices = the mean rank of lodging prices, condominium appraisal, the share of restaurants at 300 baht or more, office rents, the share of private and international schools, the share of upmarket supermarkets and luxury brands · condominiums read prices and profiles only, never a ring')}</li>` : ''}
       <li>${say('หมวดที่อยู่ในรายชื่อของศูนย์คือสิ่งที่ศูนย์เผยแพร่ ณ วันที่ตรวจ ยังไม่ได้ตรวจหน้างาน และรายชื่อร้านไม่ใช่การสำรวจครบทุกร้าน · หมวดที่ยังไม่มีชุดข้อมูลให้เทียบแสดงแยกจากหมวดที่ตรวจรายชื่อแล้วยังไม่เห็น', 'A format in the center’s own list is what the center published on the check date, not yet verified on site, and the shop lists are not a census of every shop · a format with no dataset to compare with is shown apart from one checked against the list and not seen')}</li>
@@ -2004,7 +2018,7 @@ export function renderLocale(row, {meta = null, facts = null, priors = null, sig
   const unplaced = unplacedRows(meta, row);
   const pEn = row.provinceCode === BANGKOK ? 'Bangkok' : provinceByCode(row.provinceCode)?.en || '';
   const unplacedHTML = (unplaced.length ? `<p class="hint locale-unplaced"><span data-en="No points to count in the rings yet:">ยังไม่มีพิกัดให้นับในรัศมี:</span> ${unplaced.map(u => say(`${u.th} ใน${provinceWord(row.provinceCode)} ${num(u.count)} ${u.unit}`, u.en && pEn && u.unitEn ? `${u.en} in ${pEn}: ${num(u.count)} ${u.unitEn}` : '')).join(' · ')}</p>` : '')
-    + fewPointsHTML(meta, row, pEn);
+    + fewPointsHTML(meta, row, pEn) + beyondHTML(meta, facts);
   return shell(`${radiusChips}
     <p class="locale-lead">ใน ${esc(km(options.radius))} รอบศูนย์</p>
     ${glance}

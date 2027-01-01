@@ -10,7 +10,9 @@ const read = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url)
 const meta = read('data/place-history/meta.json');
 const shards = Array.from({length: meta.shards}, (_, i) => read(`data/place-history/${String(i).padStart(2, '0')}.json`));
 const venues = new Map(shards.flatMap(s => Object.entries(s.venues)));
-const rows = read('data/venues.json').rows.filter(r => r.countable && ['mall', 'community', 'outlet'].includes(r.group) && r.status === 'supply' && !r.later);   // later (0.28.0): joined between two rounds
+const rows = read('data/venues.json').rows.filter(r => r.countable && ['mall', 'community', 'outlet'].includes(r.group) && (r.status === 'supply' || r.closedOn));
+const later = new Set(meta.later?.ids || []);   // counted with everyone since 0.29.0, their histories at the next read of them
+const joined = new Set((read('data/build-report.json').addedRows || []).flatMap(a => a.ids));
 const CAVEAT = /caveat|ข้อจำกัด|ไม่ใช่|ไม่นับในจำนวน|ช่องว่างตลาด|ทำเลทอง/;
 const visible = html => html.replace(/<details[\s\S]*?<\/details>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const title = {th: 'สถานที่รอบศูนย์นี้เปลี่ยนไปอย่างไร', en: 'How the places around this center have changed'};
@@ -19,14 +21,17 @@ test('the meta names every series, its sources, the rings and the shard hash', (
   assert.ok(validPlacesMeta(meta));
   assert.equal(meta.target, 'venue');
   assert.deepEqual(meta.radii, [1000, 3000, 5000]);
-  assert.equal(meta.scopes, rows.filter(r => r.located && r.lat != null && r.lon != null).length);
-  assert.equal(meta.placed.check.scopes, rows.length);
+  const settled = rows.filter(r => !later.has(r.id));
+  assert.equal(meta.scopes, settled.filter(r => r.located && r.lat != null && r.lon != null).length);
+  assert.equal(meta.placed.check.scopes, settled.filter(r => !joined.has(r.id)).length);
   assert.ok(!JSON.stringify(meta).match(/docs\.google\.com|drive\.google\.com|landometer\.com\/api/), 'no private or production address');
 });
 
 test('every located centre has its three rings in the shard its id hashes to; none other', () => {
-  const located = rows.filter(r => r.located && r.lat != null && r.lon != null);
+  const located = rows.filter(r => r.located && r.lat != null && r.lon != null && !later.has(r.id));
   assert.equal(venues.size, located.length);
+  // (0.29.0) the centers that joined since the last read wait by name: the page says «not counted yet», never «no point»
+  for (const id of later) assert.ok(!venues.has(id) && rows.find(r => r.id === id)?.located, id);
   for (const r of located) {
     const shard = shards[shardOf(r.id, meta.shards)];
     assert.ok(shard.schema === PLACES_SCHEMA && shard.venues[r.id], r.id);

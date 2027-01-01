@@ -13,7 +13,9 @@
  * Area's files; since Shopping Center 0.26.0, Commercial District 0.20.0 and Administrative Area 0.15.0). Since Shopping Center
  * 0.27.0, Commercial District 0.21.0 and Administrative Area 0.17.0: `tightRules`, household spending against income;
  * `accessRules`, how much of the 3 km circle can drive to the place (CityMETER Road Accessibility); `livingRules`, how close
- * together the people of an area live (CityMETER Resident, Administrative Area only).
+ * together the people of an area live (CityMETER Resident, Administrative Area only). Since Shopping Center 0.29.0, Commercial
+ * District 0.25.0 and Administrative Area 0.19.0: `swingRules`, a province that lives on people who come and how far that fell once;
+ * `wentRules`, the big shops close by that closed or gave a day of closing (Administrative Area's data/market/coming.json).
  */
 export const NEARBY_SCHEMA = 'citymeter-nearby-proxies/1';
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -346,6 +348,71 @@ export function tightRules(income, spending) {
   };
   const cardsOf = (code, name) => (inc(code) && out(code) && rankOf(code) / codes.length <= 0.1 ? [['tight', name, Math.round(share(code)), out(code)[1], inc(code)[1], rankOf(code)]] : []);
   return {rules, cardsOf, source: {retrievedAt: spending.source.retrievedAt, sha256: spending.source.sha256}};
+}
+
+/**
+ * How much a province lives on people who come, and how far that has fallen before. `visits` is Administrative Area's
+ * data/trend/visitors-year.json (visits by province and calendar year, Ministry of Tourism and Sports), `figures` its province figures, whose
+ * `visPc` is visits per registered person over twelve months. Filed for the top fifth of the provinces where the visits once fell by half or
+ * more: from 2019 to the lowest of 2020–2022, a measured past and no forecast. `gate`: what a page asks of the place besides, in words.
+ */
+export function swingRules(visits, figures, {label, gate = {th: '', en: ''}}) {
+  const m = figures.measures.find(x => x.id === 'visPc');
+  if (visits?.schema !== 'citymeter-trend/1' || visits.measure?.id !== 'visitors-year' || !m) throw new Error('visits by year: schema');
+  const [BASE, ...AFTER] = ['2019', '2020', '2021', '2022'], be = y => Number(y) + 543, read = (visits.source.retrievedAt || '').slice(0, 10);
+  const rules = {
+    'visit-swing': {id: 'visit-swing', lens: 'risk', state: 'derived', args: ['label', 'label', 'int', 'int', 'label', 'int'],
+      th: `{0}พึ่งคนมาเยือนมาก: {1} คน-ครั้งต่อคนในทะเบียนหนึ่งคนใน 12 เดือน (อันดับ {2} จาก ${m.n} จังหวัด) และเคยลดจาก {3} คน-ครั้งในปี ${be(BASE)} เหลือ {5} ในปี {4}`,
+      en: `{0} lives on people who come: {1} visits per registered person in 12 months (rank {2} of ${m.n} provinces), and they once fell from {3} in ${BASE} to {5} in {4}`,
+      basis: {th: `ผู้เยี่ยมเยือนไทยและต่างชาติ กระทรวงการท่องเที่ยวและกีฬา ${m.period} ÷ ${m.den.th} · รายปี ${be(BASE)}–${be(AFTER.at(-1))}${read ? ` (อ่าน ${dayTh(read)})` : ''} ผ่าน CityMETER Administrative Area · นับคน-ครั้ง คนเดียวเที่ยวหลายจังหวัดนับซ้ำ · ขอบเขต: {0}`,
+        en: `Thai and foreign visits, Ministry of Tourism and Sports, ${m.periodEn}, over ${m.den.en}; by year ${BASE}–${AFTER.at(-1)}${read ? ` (read ${dayEn(read)})` : ''}, through CityMETER Administrative Area; visits, so a person in several provinces counts in each; boundary: {0}`},
+      when: {th: `ผู้เยี่ยมเยือนต่อคนในทะเบียนอยู่ในหนึ่งในห้าบนสุดของ ${m.n} จังหวัด และปีที่น้อยที่สุดของ ${be(AFTER[0])}–${be(AFTER.at(-1))} ไม่ถึงครึ่งของปี ${be(BASE)}${gate.th}`, en: `visits per registered person in the top fifth of the ${m.n} provinces, and the lowest year of ${AFTER[0]}–${AFTER.at(-1)} under half of ${BASE}${gate.en}`},
+      next: {th: 'เป็นเหตุการณ์ที่เคยเกิดจริง ไม่ใช่การคาดการณ์ ลองคิดว่ากิจการอยู่ได้ไหมถ้าคนมาเยือนหายไปครึ่งหนึ่ง และลูกค้าที่อยู่ในพื้นที่รองรับได้แค่ไหน', en: 'This happened once and is no forecast: ask whether the business lives if half the visits go, and how far people who live here would carry it'}},
+  };
+  const cardsOf = (code, name) => {
+    const v = figures.provinces[code]?.visPc, y = Object.fromEntries((visits.areas[code] || []).map(p => [p[0], p[1]])), low = AFTER.filter(k => y[k] > 0).sort((a, b) => y[a] - y[b])[0];
+    if (!Array.isArray(v) || v[1] < HIGH || !(y[BASE] > 0) || !low || y[low] >= y[BASE] / 2) return [];
+    const per = v[0].toFixed(1);
+    return [['visit-swing', name, label(`vp:${per}`, per, per), v[2], y[BASE], label(`vy:${low}`, String(be(low)), low), y[low]]];
+  };
+  return {rules, cardsOf, source: {builtOn: visits.builtOn || read}};
+}
+
+export const COMING_SCHEMA = 'citymeter-coming/1';
+/** Metres from a point to an area given as rings of [lon, lat]: 0 inside it. */
+export function metresToArea(lon, lat, rings) {
+  const kx = 111320 * Math.cos((lat * Math.PI) / 180), ky = 110574;
+  let inside = false, best = Infinity;
+  for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = [(ring[j][0] - lon) * kx, (ring[j][1] - lat) * ky], [bx, by] = [(ring[i][0] - lon) * kx, (ring[i][1] - lat) * ky], dx = bx - ax, dy = by - ay;
+    if ((ay > 0) !== (by > 0) && 0 < ((bx - ax) * (0 - ay)) / (by - ay) + ax) inside = !inside;
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return inside ? 0 : best;
+}
+/**
+ * The big shops close to a place that have closed since 2025 or gave a day of closing (department stores, shopping centres and
+ * hypermarkets; Administrative Area's data/market/coming.json, each with its source). `words`: `id` and `lens` of the rule, `reach` the
+ * distance phrase, `basis` how it is measured, `next` what to check.
+ */
+export function wentRules(coming, {label, words}) {
+  if (coming?.schema !== COMING_SCHEMA) throw new Error('what is coming: schema');
+  const gone = coming.rows.filter(r => r.kind === 'centre' && ['closed', 'closing'].includes(r.state) && r.lon != null), {id, lens, reach, basis, next} = words, read = coming.readOn;
+  const rules = {
+    [id]: {id, lens, state: 'observed', args: ['label'],
+      th: `ห้างหรือไฮเปอร์มาร์เก็ต${reach.th}ที่ปิดแล้วหรือบอกวันปิดตั้งแต่ปี 2568: {0}`, en: `Department stores, centres or hypermarkets ${reach.en} that closed since 2025 or gave a day of closing: {0}`,
+      basis: {th: `ประกาศของเจ้าของและข่าวที่อ่านเมื่อ ${dayTh(read)} ผ่านรายการ “สิ่งที่จะเปิด ขยาย หรือปิด” ของ CityMETER Administrative Area ซึ่งมีลิงก์แหล่งของแต่ละแห่ง · ${basis.th}`, en: `owners’ notices and the press, read ${dayEn(read)}, through CityMETER Administrative Area’s list of what opens, grows or closes, which links the source of each; ${basis.en}`},
+      when: {th: `มีวันปิดตั้งแต่ 1 ม.ค. 2568 ${reach.th.trim()} · มี ${gone.length} แห่งทั่วประเทศในรายการนี้ ซึ่งไม่ครบทุกแห่งที่ปิด`, en: `a day of closing on or after 1 Jan 2025 ${reach.en}; ${gone.length} in the country are on this list, which does not hold every closing`}, next},
+  };
+  /** `near(row)`: metres from the place, or null when it is out of reach. */
+  const cardsAt = near => {
+    const list = gone.map(r => [r, near(r)]).filter(([, m]) => m != null).sort((a, b) => a[1] - b[1]);
+    if (!list.length) return [];
+    const far = (m, th) => (m < 50 ? (th ? 'ที่นี่' : 'here') : m < 995 ? `${th ? 'ราว' : 'about'} ${Math.round(m / 10) * 10} ${th ? 'ม.' : 'm'}` : `${th ? 'ราว' : 'about'} ${(Math.round(m / 100) / 10).toFixed(1)} ${th ? 'กม.' : 'km'}`);
+    return [[id, label(`wn:${list.map(([r, m]) => `${r.id}/${Math.round(m / 10)}`).join('+')}`, list.map(([r, m]) => `${r.th} (${r.state === 'closed' ? 'ปิด' : 'บอกวันปิด'} ${dayTh(r.open)} · ${far(m, true)})`).join(' · '), list.map(([r, m]) => `${r.en} (${r.state === 'closed' ? 'closed' : 'closing given as'} ${dayEn(r.open)}, ${far(m, false)})`).join(' · '))]];
+  };
+  return {rules, cardsAt, source: {readOn: read, builtOn: coming.builtOn}};
 }
 
 /** Mid-rank percentile of `v` in a sorted list, one decimal. */

@@ -94,9 +94,9 @@ export function profileMeta(meta, pm) {
       eligible: d.eligible, located: d.located, placed: d.located > 0, unlocatedByProvince: d.unlocatedByProvince || {}, subgroups: d.subgroups || [],
       measure: d.measure || null, rule: d.rule || null, profile: true};
     if (d.sourceKind === 'research_master' && d.sourceRef) counted.add(d.sourceRef);
-    // (0.15.0) parks and places of worship are read from OpenStreetMap in place of their registers (no checked point yet):
-    // the register leaves «ยังนับไม่ได้» since the dataset is counted
-    if (d.sourceKind === 'osm' && d.registry) counted.add(d.registry);
+    // (0.15.0, 0.29.0) a set read from OpenStreetMap or from the demo of its kind in place of its register: the register
+    // leaves «ยังนับไม่ได้» since the dataset is counted
+    if (d.registry) counted.add(d.registry);
     if (coverageOf(d) < FEW_POINTS) { fewPoints.push(id); continue; }
     const g = ringGroups.find(x => x.id === d.group);
     if (g) g.datasets.push(id);

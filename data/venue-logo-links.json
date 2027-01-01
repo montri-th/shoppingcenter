@@ -6,7 +6,7 @@
   "rule": "A venue the research registry (data/venue-logos.json) leaves without a logo takes the logo another CityMETER demo links to the same venue id (a Camera Shops or Luxury Brands centre externalId, a Fitness venue scId): one artwork with one role, else none; never by name or distance",
   "rights": "โลโก้ใช้ระบุชื่อศูนย์บนจอ ไม่เปลี่ยนการนับร้านหรือข้อมูลศูนย์ การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ",
   "inputs": {
-   "venuesSha256": "829853da2c13001ea1b22a1e489f186559a5e0f74dccd2c0c942219ae238ba95",
+   "venuesSha256": "589858b3c23e549085e034470407a26756d783255754385ca6d6fe887942ed98",
    "registrySha256": "d4b11e35349001170da63ec561c7e791b2efcdd0f9dd46f32ac054c65f6faca9"
   },
   "pool": {

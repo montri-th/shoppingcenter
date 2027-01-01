@@ -49,12 +49,13 @@ const {shardOf} = await import('../js/details.js');
 const {provinceLeads, validProvinceFigures} = await import('../js/province-context.js');
 const {withoutLate} = await import('./late-figures.mjs');
 const {PRICE_WORDS, priceAt, readingWords} = await import('../js/venue-profile.js');
-const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
+const {nearbyRules, aheadRules, peerRules, incomeRules, tightRules, swingRules, wentRules, accessRules, floodRules} = await import('./nearby-cards.mjs');
 
 /* ---------- the fixed rule (DATA_METHOD §48) ---------- */
 const RADIUS = 3000, RI = 1;                  // the page's default radius; index in [1, 3, 5 km]
 const WIDE = 5000, WI = 2;                    // supply that is coming or new is read at 5 km
 const HIGH = 5, LOW = 1;                      // the page's five levels: 5 = the top fifth, 1 = the bottom fifth
+const STAY_HIGH = 80;                         // places to stay around a centre: the top fifth (the province's visitors matter here)
 const SET_HIGH = 90;                          // a single dataset leads at 90 or more (the page's highlight rule)
 const RIVER_SHARE = 20;                       // % of the straight-line residents who live across a river
 const ALLOC_YEARS = 5, NEW_YEARS = 3;         // request years of land allocation; opening years of new centres
@@ -179,6 +180,10 @@ const PEERS = peerRules(market, {label});
 // Administrative Area's own files: household income and spending of the province, flooding of the unit that holds the center, else of its district or its province
 const householdIncome = readJSON(path.join(ADMIN, 'data/trend/household-income.json')), INCOME = incomeRules(householdIncome, {label}), TIGHT = tightRules(householdIncome, readJSON(path.join(ADMIN, 'data/trend/household-spending.json')));
 const FLOOD = floodRules(readJSON(path.join(ADMIN, 'data/context/flood.json')), {label});
+// (0.29.0) a province that lives on visitors, for a centre with many places to stay around it; a big shop close by that went, and its customers with it
+const SWING = swingRules(readJSON(path.join(ADMIN, 'data/trend/visitors-year.json')), figures, {label, gate: {th: ` และจำนวนที่พักในรัศมี ${RADIUS / 1000} กม. อยู่ในหนึ่งในห้าบนสุดของศูนย์ชุดอ้างอิง`, en: `, and the places to stay within ${RADIUS / 1000} km are in the top fifth of the reference centers`}});
+const WENT = wentRules(readJSON(path.join(ADMIN, 'data/market/coming.json')), {label, words: {id: 'rival-went', lens: 'opportunity', reach: {th: `ในรัศมี ${RADIUS / 1000} กม. `, en: `within ${RADIUS / 1000} km`}, basis: {th: 'ระยะเส้นตรงจากจุดของศูนย์', en: 'straight-line distance from the center’s point'},
+  next: {th: 'ลูกค้าเดิมของที่นั่นกำลังหาที่ใหม่ ตรวจว่าเขาไปที่ไหนแล้ว ที่เดิมจะกลายเป็นอะไร และคนที่เคยผ่านแถวนี้เพราะที่นั่นหายไปด้วยไหม', en: 'Its customers are looking for another place: check where they went, what its site will become, and whether people who passed here because of it have gone too'}}});
 // CityMETER Road Accessibility: how much of the 3 km circle can drive to the center's point, among the centers of this set
 const ACCESS = accessRules(nearby.access, Object.entries(nearby.places).filter(([, x]) => x.a).map(([id, x]) => [id, x.a]), {label, groups: () => ({th: 'ศูนย์ในชุดนี้', en: 'centers of this set'}), words: {point: true, boundary: {th: 'ขอบเขต: วงรัศมี 3 กม. รอบจุดของศูนย์', en: 'boundary: the circle of 3 km round the center’s point'}}});
 const thisCentre = label('this:center', 'ศูนย์', 'the center');
@@ -236,6 +241,7 @@ const RULES = [
     when: {th: `จำนวนระเบียนใน ${ALLOC_YEARS} ปีล่าสุดอยู่ระดับ 5 จาก 5 (หนึ่งในห้าบนสุด) เทียบกับศูนย์ที่มีข้อมูลนี้`, en: `the count of the latest ${ALLOC_YEARS} years at level 5 of 5 (the top fifth) among the centers with this data`},
     next: {th: 'ระเบียนคือคำขอจัดสรร ไม่ใช่บ้านที่สร้างเสร็จหรือมีคนอยู่ ตรวจโครงการที่เปิดขายและเข้าอยู่จริง', en: 'A record is a request to subdivide, not homes built or lived in: check which projects sell and fill'}},
   N.rules['road-soon'],
+  WENT.rules['rival-went'],
   {id: 'lao-high', lens: 'opportunity', state: 'observed', cohort: null, args: ['label', 'int', 'level'],
     th: 'รายได้ต่อหัวของ{0} {1} บาท ปีงบ 2567 · {2}', en: 'Local government revenue a head in {0}: {1} baht in fiscal 2024 · {2}',
     basis: {th: `รายได้ อปท. ปีงบ 2567 กรมส่งเสริมการปกครองท้องถิ่น ผ่าน production ของ CityMETER (อ่าน ${thDay(meta.asOf)}) · ขอบเขต อปท. ที่ศูนย์ตั้งอยู่`, en: `local government revenue, fiscal 2024, Department of Local Administration, through CityMETER production (read ${enDay(meta.asOf)}); boundary: the local government the center stands in`},
@@ -291,6 +297,7 @@ const RULES = [
   TIGHT.rules.tight,
   /* --- risks --- */
   N.rules.zone,
+  SWING.rules['visit-swing'],
   FLOOD.rules['flood-seen'],
   {id: 'hatyai-flood', lens: 'risk', state: 'observed', args: ['label', 'int'],
     th: 'รายงานเหตุน้ำท่วมหาดใหญ่ 24–27 พ.ย. 2568 ใน{0} {1} รายการ', en: 'Reports from the Hat Yai flood of 24–27 Nov 2025 in {0}: {1}',
@@ -359,7 +366,7 @@ function provinceOf(code, names) {
     if (up.length) out.push(['prov-up', name, label(`pu:${code}`, list(up, 'th'), list(up, 'en'))]);
     if (down.length) out.push(['prov-down', name, label(`pd:${code}`, list(down, 'th'), list(down, 'en'))]);
   }
-  out.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name));
+  out.push(...INCOME.cardsOf(code, name), ...TIGHT.cardsOf(code, name), ...SWING.cardsOf(code, name));
   provinceCards.set(code, out);
   return out;
 }
@@ -458,7 +465,7 @@ for (const row of rows) {
   const alloc = allocOf(id);
   if (alloc > 0 && L.levelOf(midRank(alloc), alloc) === HIGH) cards.push(['alloc-new', alloc, allocSpan, round1(midRank(alloc))]);
   const units = facts.units || {};
-  cards.push(...pick('road-soon'));
+  cards.push(...pick('road-soon'), ...WENT.cardsAt(r => { const m = km([row.lon, row.lat], [r.lon, r.lat]); return m > 60 && m <= RADIUS ? m : null; }));
   const lao = facts.area?.municipality?.municipality?.medianPerCapita;
   if (lao && units.municipality && lao[4]) {
     laoN.add(lao[4]);
@@ -483,7 +490,7 @@ for (const row of rows) {
   cards.push(...peers.filter(c => c[0] === 'peers-many'), ...firms.filter(c => c[0] === 'biz-thin'), ...province.filter(c => c[0] === 'tight'));
 
   // risks
-  cards.push(...pick('zone'));
+  cards.push(...pick('zone'), ...((ring.find(x => x.id === 'hotel')?.p ?? 0) >= STAY_HIGH ? province.filter(c => c[0] === 'visit-swing') : []));
   const sub = units.subdistrict ? label(`s:${units.subdistrict[1]}`, `${row.provinceCode === 'BKK' ? 'แขวง' : 'ตำบล'}${units.subdistrict[2]}`, units.subdistrict[3] ? `${units.subdistrict[3]} Subdistrict` : null) : null;
   const reports = facts.area?.hatyaiflood?.subdistrict?.caseCount?.[0], unit = admin.units[admin.venues[id]];
   cards.push(...FLOOD.cardsOfPlace([[unit?.[0], () => unitLabel(unit)],
@@ -534,6 +541,7 @@ const doc = {
     locale: meta.release?.id || null, reference: meta.reference?.release || null, residents: rmeta.release, crossing: cmeta.release,
     placeHistory: pmeta.builtOn, venuesAsOf: venues.meta.asOf, yearOpenedAsOf: venues.meta.yearOpenedAsOf,
     provinceFigures: {builtOn: figures.builtOn, sha256: sha(figuresFile)},
+    visitsByYear: SWING.source, coming: WENT.source,
     projection: AHEAD.source, market: PEERS.source, householdIncome: INCOME.source, householdSpending: TIGHT.source, floodHistory: FLOOD.source, adminUnits: sha('data/admin-units.json'),
     profile: prmeta.builtOn, nearby: {builtOn: nearby.builtOn, sha256: sha('data/nearby-proxies.json')}, access: {...ACCESS.source, attribution: nearby.access.attribution, license: nearby.access.license},
     populationPacks: {files: packFiles.length, sha256: crypto.createHash('sha256').update(packFiles.map(f => `${f}:${sha(path.join(ADMIN, 'data/trend/population-pack', f))}`).join('\n')).digest('hex')},

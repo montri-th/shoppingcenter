@@ -71,7 +71,7 @@ test('contract: lenses, rules with both languages, and cards that fit their rule
 
 test('every located centre «รอบศูนย์นี้» reads has an entry, and none else', () => {
   const venues = JSON.parse(read('data/venues.json')).rows;
-  const set = venues.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).map(r => r.id).sort();   // later (0.28.0): joined between two rounds, counted round at the next
+  const set = venues.filter(r => r.countable && (r.status === 'supply' || r.closedOn) && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).map(r => r.id).sort();   // later (0.28.0): joined between two rounds, counted round at the next
   assert.deepEqual(Object.keys(doc.places).sort(), set);
 });
 
@@ -274,6 +274,19 @@ test('the page: the block stands between «รอบศูนย์นี้» a
   assert.match(app, /'data\/lens-cards': \[/);
   assert.match(app, /partial\('data\/lens-cards'\)/);
   assert.match(read('styles.css'), /\.lens-card > summary \{ min-height: 44px;/);
+});
+
+test('a big shop close by that went, and a province that lives on visitors: each from its own file (0.29.0)', {skip: fs.existsSync(path.join(ADMIN, 'data/market/coming.json')) ? false : 'Administrative Area is not checked out beside this repository'}, () => {
+  const admin = f => JSON.parse(fs.readFileSync(path.join(ADMIN, f), 'utf8')), rows = JSON.parse(read('data/venues.json')).rows, coming = admin('data/market/coming.json').rows, figures = admin('data/context/province-figures.json');
+  const visits = Object.fromEntries(Object.entries(admin('data/trend/visitors-year.json').areas).map(([c, v]) => [c, Object.fromEntries(v.map(p => [p[0], p[1]]))]));
+  const swings = (cs, name) => cs.filter(c => c[0] === 'visit-swing').map(c => { const v = figures.provinces[name].visPc, y = visits[name], low = ['2020', '2021', '2022'].sort((a, b) => y[a] - y[b])[0]; assert.ok(v[1] >= 80 && y[low] < y['2019'] / 2, name); assert.deepEqual([c[3], c[4], doc.labels[c[5]].en, c[6], doc.labels[c[2]].en], [v[2], y['2019'], low, y[low], v[0].toFixed(1)], name); return name; });
+  let went = 0;
+  for (const row of rows) {
+    const cards = doc.places[row.id] || [];
+    for (const c of cards.filter(x => x[0] === 'rival-went')) for (const part of c[1].slice(3).split('+')) { const [id, tens] = part.split('/'), r = coming.find(x => x.id === id), m = Number(tens) * 10; went++; assert.ok(r && r.kind === 'centre' && ['closed', 'closing'].includes(r.state) && r.open >= '2025', id); assert.ok(m > 55 && m <= 3000, 'another shop, within 3 km'); }
+    swings(cards, row.provinceCode);
+  }
+  assert.ok(went >= 10, `${went}`);
 });
 
 test('one module in both demos', {skip: fs.existsSync(path.resolve(ROOT, '../commercialdistrict/js/lens-cards.js')) ? false : 'Commercial District does not carry the module beside this repository'}, () => {

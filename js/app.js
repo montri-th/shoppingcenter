@@ -73,7 +73,7 @@ import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './brea
 import {createCodec, createNavigator} from './shell/url.js';
 import {createSubLevel, districtOfCode, provinceOfCode, thin} from './sublevel.js';
 import {buildVenueModel, buildSubProfile, subareasHtml, venueKey} from './venue-level.js';
-import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
+import {mapBudget, budgetPixelRatio, reloadOnContextLoss, mapTrouble} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {installFinder} from './shell/finder.js';
 import {standsIn, standsHTML, standsCard, subjectHead} from './shell/subject.js';
@@ -1415,6 +1415,8 @@ function placesHTML(v) {
   const meta = p.meta;
   const n = meta ? shardOf(v.id, meta.shards) : -1;
   const shard = meta ? p.shards.get(n) : null;
+  // (0.29.0) a center that joined between two reads of the histories: “not counted yet”, never “no point”
+  if (shard && !shard[v.id] && meta.later?.ids?.includes(v.id)) return `<section class="trend place-history" id="place-history"><h4>${esc(LANG === 'en' ? title.en : title.th)}</h4><p class="hint" data-state="not_yet">${LANG === 'en' ? 'This center joined the registry lately: the histories of the schools, health facilities, stations and stays around it are counted with every center at the next round' : 'ศูนย์นี้เพิ่งเข้าทะเบียน ประวัติโรงเรียน สถานพยาบาล สถานี และที่พักรอบศูนย์จะนับพร้อมทุกศูนย์ในรอบถัดไป'}</p></section>`;
   if (shard && !shard[v.id]) return placesSection(null, null, {title, lang: LANG, unplaced: true});
   const radius = meta?.radii?.includes(p.radius) ? p.radius : meta?.defaultRadius || 3000;
   const km = radius / 1000;
@@ -2134,7 +2136,7 @@ async function startMap() {
   try { await loadMapLibrary(); el.hidden = true; initMap(); }
   catch (e) {
     el.hidden = false;
-    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(e.message || '')}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
+    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(mapTrouble(e))}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
     el.querySelector('button').onclick = event => { event.target.disabled = true; startMap(); };
     console.warn(e);
   }

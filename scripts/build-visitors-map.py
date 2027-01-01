@@ -126,15 +126,15 @@ def office_version(path):
 
 MAPS = {
     'visitors': {
-        'out': 'visitors-map', 'uses': ('visit', 'retail'), 'skip': (),
-        'release': 'venue-locale-visitors-506-20261214-v5', 'schema': 'shoppingcenter-visitors-map/1',
+        'out': 'visitors-map', 'uses': ('visit', 'retail'), 'skip': ('restaurants',),   # (0.29.0) one sheet round Bangkok: chains stand for it everywhere
+        'release': 'venue-locale-visitors-523-20270101-v6', 'schema': 'shoppingcenter-visitors-map/1',
         'owner': '2026-11-20, answer to the data question: infer it from the activity points of the datasets tied to the registry, in any unit that can say how much',
         'what': 'places visitors use (stays, retail and services) per 250 m cell within 5 km of each located center: listed places, not people or visits',
         'dataMethod': 'DATA_METHOD.md#visitor-places',
     },
     'workstudy': {
         'out': 'work-study-map', 'uses': ('work', 'live'), 'skip': ('transit',),
-        'release': 'venue-locale-work-study-506-20261214-v6', 'schema': 'shoppingcenter-work-study-map/1', 'officeWorkers': True,
+        'release': 'venue-locale-work-study-523-20270101-v7', 'schema': 'shoppingcenter-work-study-map/1', 'officeWorkers': True,
         'owner': '2026-11-20 20:33: places people leave home for besides where they stay (schools, work, factories, shops, food, activities), inferred from the points there are; answers: a second map of its own · count places and say the people beside them',
         'what': 'places people come to work and study (offices, government offices, factories, industrial estates, universities, health facilities, schools) per 250 m cell within 5 km of each located center: listed places, not people or trips; rail stations are drawn on the map, not counted',
         'dataMethod': 'DATA_METHOD.md#work-study-places',
@@ -171,7 +171,7 @@ def mid_pct(x, values):
 
 def located_set():
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    return {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    return {r['id']: r for r in rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
 
 
 def main():
@@ -335,7 +335,8 @@ def main():
         'dataMethod': cfg['dataMethod'],
     }
     if cfg['skip']:
-        out_meta['skipped'] = {ds: 'drawn on the map, not counted' for ds in cfg['skip']}
+        why = {'restaurants': 'its map is one sheet round Bangkok; the branches of restaurant chains, in all 77 provinces, are counted in its place'}
+        out_meta['skipped'] = {ds: why.get(ds, 'drawn on the map, not counted') for ds in cfg['skip']}
     if offices is not None:
         used = sum(1 for v in offices.values() if v[0])
         out_meta['officeWorkers'] = {
