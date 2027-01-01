@@ -46,8 +46,21 @@ export function operationReading(group) {
   }
 }
 
+/**
+ * (0.29.0) A day on which a place stopped or will stop trading, as its evidence says: {short, label, on}. Null for every other row.
+ * `closedOn` closed · `closes` the day announced, by its owner or (closesBy news) by one report nobody has confirmed.
+ */
+export function closingReading(row, today = new Date().toISOString().slice(0, 10)) {
+  if (row.status === 'closed') return row.closedOn ? {short: 'ปิดแล้ว', label: 'ปิดตามหลักฐาน', on: row.closedOn} : null;
+  if (!row.closes) return null;
+  if (row.closes >= today) return {short: 'ประกาศวันปิดแล้ว', label: 'ยังเปิดจนถึงวันที่เจ้าของประกาศ', on: row.closes};
+  return row.closesBy === 'owner' ? {short: 'ถึงวันปิดที่ประกาศแล้ว', label: 'เจ้าของประกาศวันปิดไว้ ยังไม่พบแหล่งที่เขียนหลังวันนั้น', on: row.closes}
+    : {short: 'มีข่าวว่าปิดแล้ว รอยืนยัน', label: 'พบข่าวเดียว ยังไม่พบแหล่งที่ยืนยันหลังวันนั้น', on: row.closes};
+}
+
 export function statusTone(row) {
   if (row.status === 'closed') return 'closed';
+  if (row.closes) return 'pending';
   if (row.status === 'planned') return 'pending';
   if (['operating_source_evidence', 'official_listing_not_field_verified', 'partially_operating'].includes(row.operationGroup)) return 'listed';
   return 'neutral';
@@ -55,6 +68,7 @@ export function statusTone(row) {
 
 export function coordinateReading(role, status) {
   if (!role) return '';
+  if (role === 'osm_store_building_centre') return 'จุดกลางอาคารของร้านบน OpenStreetMap ยังไม่ตรวจภาคสนาม';
   let text = 'จุดอ้างอิง';
   if (has(role, 'host_registry')) text = 'จุดอ้างอิงจากทะเบียน CityMETER';
   else if (has(role, 'retailer_branch')) text = 'จุดสาขาของร้านหลัก';

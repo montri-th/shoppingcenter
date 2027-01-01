@@ -1,0 +1,34 @@
+{
+ "schema": "citymeter-venues-checked/1",
+ "on": "2027-01-01",
+ "notes": [
+  "closed: a place that no longer trades. basis after = a page written after the day says it is closed; notice = the owner announced the day, it has passed, and nobody has said it stayed open.",
+  "closing: a place still open with the day its closing was announced for; basis owner = by its owner, news = one report nobody has confirmed.",
+  "moved: a store whose point stood beside it, in no building of 1,500 square metres. to = the middle of the shape that carries the brand on OpenStreetMap (ODbL), osm = that shape."
+ ],
+ "closed": [
+  {"id": "VN-0da73fb6df66fd", "name": "BigC มหาสารคาม", "on": "2026-09-30", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]},
+  {"id": "VN-1786cfb07fa15b", "name": "BigC Extra สุขาภิบาล3", "on": "2024-09-15", "basis": "after", "sources": ["https://mgronline.com/onlinesection/detail/9680000026681", "https://www.thaipbs.or.th/news/content/344080"]},
+  {"id": "VN-3adb76d209be9b", "name": "BigC วังน้ำเย็น", "on": "2026-07-31", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]},
+  {"id": "VN-47d3dd6e85fb39", "name": "ท็อปส์ พลาซ่า สิงห์บุรี", "on": "2026-03-15", "basis": "notice", "sources": ["https://www.thairath.co.th/money/experts_pool/columnist/2919914"], "note": {"th": "เปลี่ยนเป็นไทวัสดุ", "en": "the site becomes a Thai Watsadu"}},
+  {"id": "VN-5617eba9ed8365", "name": "BigC ชุมพร", "on": "2026-09-30", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]},
+  {"id": "VN-61b48b72ed20f1", "name": "BigC วารินชําราบ", "on": "2026-07-31", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]},
+  {"id": "VN-91d909c796d1d9", "name": "BigC สะพานใหม่", "on": "2025-12-31", "basis": "notice", "sources": ["https://mgronline.com/onlinesection/detail/9680000026681", "https://www.promise.co.th/news/1725.html"]},
+  {"id": "VN-c4d7fe8c4d4ce8", "name": "BigC ยโสธร", "on": "2026-09-30", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]},
+  {"id": "VN-f4f2c114521990", "name": "BigC ด่านขุนทด", "on": "2026-07-31", "basis": "after", "sources": ["https://www.thebangkokinsight.com/news/business/1710496/"]}
+ ],
+ "closing": [
+  {"id": "SC-005612", "name": "เดอะมอลล์ โคราช", "on": "2027-01-19", "basis": "owner", "sources": ["https://www.matichon.co.th/region/news_6028713", "https://www.amarintv.com/spotlight/business-marketing/566197"]},
+  {"id": "SC-SM-04371", "name": "โลตัส มีนบุรี", "on": "2026-10-18", "basis": "news", "sources": ["https://www.siamnews.com/news/economy/53923"]}
+ ],
+ "moved": [
+  {"id": "SC-SM-03852", "name": "ฟู้ดแลนด์ซุปเปอร์มาร์เก็ต สาขานวมินทร์", "to": [13.803487, 100.646529], "osm": "w1494511344", "metres": 219},
+  {"id": "VN-264e63e9530c4c", "name": "BigC สำโรง 2จัมโบ้", "to": [13.638514, 100.593649], "osm": "w376871147", "metres": 170},
+  {"id": "VN-5617eba9ed8365", "name": "BigC ชุมพร", "to": [10.504113, 99.1418], "osm": "w309941136", "metres": 219},
+  {"id": "VN-61b48b72ed20f1", "name": "BigC วารินชําราบ", "to": [15.165644, 104.854334], "osm": "w559328575", "metres": 182},
+  {"id": "VN-6947e505fe6e7b", "name": "Makro Sathorn", "to": [13.70965, 100.535064], "osm": "w40057084", "metres": 209},
+  {"id": "VN-9161e5d5038ac5", "name": "BigC ดอนจั่น", "to": [18.768974, 99.033288], "osm": "w88497220", "metres": 195},
+  {"id": "VN-acf8fdbbc69ef9", "name": "แม็คโคร ยโสธร", "to": [15.773854, 104.179606], "osm": "w840300615", "metres": 198},
+  {"id": "VN-f4294d2aa987a0", "name": "BigC หล่มสัก", "to": [16.773676, 101.234238], "osm": "w312870103", "metres": 125}
+ ]
+}

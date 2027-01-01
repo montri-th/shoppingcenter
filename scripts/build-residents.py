@@ -100,7 +100,7 @@ def mid_pct(x, values):
 
 def located_set():
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    return {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    return {r['id']: r for r in rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
 
 
 def outline_path(vid, v, polys_ll):

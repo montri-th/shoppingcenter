@@ -40,13 +40,15 @@ const visitorsOf = id => read(visitorsShardPath(id, vmeta.shards)).venues[id] ||
 const wmeta = read(`${WORK_MAP_PATH}/meta.json`);
 const workOf = id => read(workShardPath(id, wmeta.shards)).venues[id] || null;
 const CENTRALWORLD = 'SC-001245';
+// (0.29.0) centers counted with everyone whose groups of people, hours and formats are not assessed yet: no prior, no place on the comparison chart
+const unassessed = new Set(cmp.waiting);
 const reset = () => { setLocaleOption('radius', 3000); setLocaleOption('universe', 'all'); setLocaleOption('level', ''); setLocaleOption('bench', 'province'); setLocaleOption('open', {table: false, more: false, live: false, method: false, dpwhy: false, res: false, restable: false, cmp: false, vis: false, vistable: false, work: false, worktable: false}); };
 const THAI = /[ก-ฺเ-๎]/;
 const num = n => new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0}).format(n);
 
-test('the release covers the 526 countable shopping centres, community malls and outlets listed as supply (525 until 0.16.0, 539 until 0.13.0, 499 until 0.11.0)', () => {
-  assert.equal(set.length, 526);
-  assert.equal(meta.venues, 526);
+test('the release covers the 550 countable shopping centres, community malls and outlets listed as supply (526 until 0.29.0, 525 until 0.16.0, 539 until 0.13.0, 499 until 0.11.0)', () => {
+  assert.equal(set.length, 550);
+  assert.equal(meta.venues, 550);
   assert.equal(meta.located, set.filter(r => r.located).length);
   // the rank reference (owner 2026-11-20 11:57): the centers located in release 0.2.0; a center placed later ranks against them
   const added = new Set(meta.reference.added), reference = set.filter(r => r.located && !added.has(r.id));
@@ -79,12 +81,16 @@ test('serving bundle: facts and priors in separate shard families, keyed like da
     assert.ok(facts, `facts for ${r.id}`);
     if (!r.located) { assert.equal(facts.located, false); continue; }
     assert.ok(!('seg' in facts) && !('dp' in facts), 'no generated prior in the facts');
-    assert.deepEqual(Object.keys(facts.ring).sort(), Object.values(meta.ringGroups).flatMap(g => g.datasets).sort());
+    // (0.29.0) a set drawn on one sheet of a map has no record for a center the sheet does not reach, and says which radius its edge cuts
+    const at = ds => { const b = meta.ring[ds].sheet?.box; return !b || (b[0] <= r.lon && r.lon <= b[2] && b[1] <= r.lat && r.lat <= b[3]); };
+    assert.deepEqual(Object.keys(facts.ring).sort(), Object.values(meta.ringGroups).flatMap(g => g.datasets).filter(at).sort(), r.id);
+    for (const [ds, rec] of Object.entries(facts.ring)) if (rec.cut) assert.ok(meta.ring[ds].sheet && rec.cut.length === 3 && rec.cut[2] && !(rec.cut[0] && !rec.cut[1]), `${r.id} ${ds}: the edge cuts the wider circles first`);
     for (const rec of Object.values(facts.ring)) {
       assert.equal(rec.n.length, 3);
       assert.ok(rec.n.every(Number.isInteger) && rec.n[0] <= rec.n[1] && rec.n[1] <= rec.n[2], 'counts grow with the radius');
     }
     const pr = shard('priors', r.id), sg = shard('signals', r.id);
+    if (unassessed.has(r.id)) { assert.equal(pr, null, `${r.id}: no prior made up for it`); assert.ok(facts.units?.province && facts.units.district && facts.units.subdistrict, `${r.id}: its units`); continue; }
     assert.ok(pr && /^[0-5]{168}$/.test(pr.grid), `a 7 × 24 grid for ${r.id}`);
     for (const k of ['residents', 'students', 'workers', 'visitors']) {
       assert.ok(['high', 'medium', 'low', 'insufficient'].includes(pr.seg[k]?.[0]), `${r.id} ${k}`);
@@ -141,6 +147,8 @@ test('area rows: missing stays missing, counts compare per km², the reader pick
   // a dataset absent at a level gives no row (never a zero)
   const krabi = byId.get('SC-000034'), kf = shard('facts', 'SC-000034');
   assert.ok(!areaRows(meta, kf, krabi).some(r => r.ds === 'company'), 'company is Bangkok-only: no row, not 0');
+  assert.ok(kf.area.restaurant && !['locale', 'subdistrict', 'municipality', 'district', 'province'].some(level => areaRows(meta, kf, krabi, {level}).some(r => r.ds === 'restaurant')), 'the map of restaurants does not reach Krabi: no row, not 0');
+  assert.ok(areaRows(meta, facts, row, {level: 'district'}).some(r => r.ds === 'restaurant' && r.value > 0 && r.p > 0) && areaRows(meta, facts, row, {level: 'district', bench: 'peer'}).some(r => r.ds === 'restaurant' && r.p === null), 'Bangkok lies on that map whole: ranked among its districts, not against the country');
   for (const r of areaRows(meta, kf, krabi, {level: 'province'})) assert.equal(r.p, null, 'no rank at province level');
 });
 
@@ -315,7 +323,7 @@ test('no file of the bundle is referenced that is not shipped', () => {
 test('residents: one record per located center of the set, keyed like the locale shards, tied to the bundle', () => {
   const files = readdirSync(new URL('data/residents/', ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, rmeta.shards);
-  assert.equal(rmeta.release, 'venue-locale-residents-506-20261214-v5');
+  assert.equal(rmeta.release, 'venue-locale-residents-523-20270101-v6');
   assert.deepEqual([...rmeta.reference.added].sort(), [...meta.reference.added].sort(), 'the same rank reference as the locale release');
   assert.equal(rmeta.reference.n, meta.reference.n);
   assert.match(rmeta.input.sha256sums, /^[0-9a-f]{64}$/);
@@ -514,8 +522,9 @@ test('map table: a line on where most people are, then the table folded; plain n
   assert.doesNotMatch(visible, /ไม่ใช่|ข้อจำกัด/, 'no caveat outside the folded parts');
 });
 
-test('comparison file: every located center once; x copies the residents ranks, y recounts from the workers prior', () => {
-  const located = set.filter(r => r.located);
+test('comparison file: every located center with a workers prior once; x copies the residents ranks, y recounts from the workers prior', () => {
+  const located = set.filter(r => r.located && !unassessed.has(r.id));
+  assert.ok(cmp.waiting.every(id => byId.get(id)?.located && inLocaleSet(byId.get(id)) && !shard('priors', id) && !cmp.venues[id]), 'the others wait, by name');
   assert.equal(cmp.schema, 'shoppingcenter-compare/1');
   assert.match(readFileSync(new URL('DATA_METHOD.md', ROOT), 'utf8'), /<a id="compare-residents-workers"><\/a>/, 'the method the block links to');
   assert.deepEqual(Object.keys(cmp.venues).sort(), located.map(r => r.id).sort());
@@ -542,8 +551,10 @@ test('comparison file: every located center once; x copies the residents ranks, 
 test('centers placed later (owner 2026-11-20 11:57): ranked against the reference, plotted with every center, the reference folded in each method', () => {
   // four placed on 2026-11-20 (owner 11:57) and 27 located by the export of 2026-11-25 (owner 01:11 and 21:57); three of the
   // 27 left the set with the export of 2026-11-27 (two held as possible duplicates, one review closed unconfirmed); Thyme Bangna
-  // located by the export of 2026-12-14 (release 0.16.0)
-  assert.deepEqual([...meta.reference.added].sort(), ['SC-001142', 'SC-001560', 'SC-001787', 'SC-007245', 'SC-007246', 'SC-013547', 'SC-C2326', 'VN-1a47ea13ca5321', 'VN-1d8328e8ae05f9',
+  // located by the export of 2026-12-14 (release 0.16.0); 17 of the places that joined on 2026-12-31 counted on 2027-01-01 (0.29.0)
+  assert.deepEqual(meta.reference.addedOn['2027-01-01'], [...unassessed].sort());
+  assert.equal(unassessed.size, 17);
+  assert.deepEqual([...meta.reference.added].filter(id => !unassessed.has(id)).sort(), ['SC-001142', 'SC-001560', 'SC-001787', 'SC-007245', 'SC-007246', 'SC-013547', 'SC-C2326', 'VN-1a47ea13ca5321', 'VN-1d8328e8ae05f9',
     'VN-4089b7d2e1a2f8', 'VN-41a5a5b1b7128e', 'VN-45e17824a92a07', 'VN-46f66c8590444b', 'VN-47d3dd6e85fb39', 'VN-48d70e075c99ea', 'VN-6adcac70ce9604',
     'VN-76eac912c12818', 'VN-7980871440c61b', 'VN-7bb5b3abd9f811', 'VN-84729ea268d764', 'VN-8c0476f12c71d7', 'VN-a263de54d31372', 'VN-b087a1c12376a4', 'VN-b3aed6991e2f6e',
     'VN-c1cf0fe0636237', 'VN-c87c200db5d079', 'VN-e10d691dcc17e5', 'VN-e9325a1c9a40bb', 'VN-fd7b9819ea03de']);
@@ -559,7 +570,7 @@ test('centers placed later (owner 2026-11-20 11:57): ranked against the referenc
   assert.deepEqual(meta.reference.addedOn['2026-12-14'], ['VN-1a47ea13ca5321']);
   assert.deepEqual(rmeta.reference.addedOn, meta.reference.addedOn, 'residents and rings name the same days');
   const strip = h => h.replace(/<details[\s\S]*?<\/details>/g, '');
-  for (const id of [...meta.reference.added, CENTRALWORLD]) {
+  for (const id of [...meta.reference.added.filter(x => !unassessed.has(x)), CENTRALWORLD]) {
     const row = byId.get(id), facts = shard('facts', id), priors = shard('priors', id), signals = shard('signals', id), rec = residents(id);
     assert.ok(row?.located && facts?.ring && facts.located !== false && priors && signals && rec && cmp.venues[id], `${id}: every layer`);
     for (const universe of ['all', 'type']) {
@@ -593,7 +604,7 @@ test('comparison model: quarters split at the middle rank; the universe of the c
   const row = byId.get(CENTRALWORLD);
   for (const universe of ['all', 'type']) for (const radius of RADII) {
     const m = compareModel(cmp, row, {radius, universe});
-    const plotted = set.filter(r => r.located && (universe === 'all' || r.group === row.group)).length;
+    const plotted = set.filter(r => r.located && !unassessed.has(r.id) && (universe === 'all' || r.group === row.group)).length;
     assert.equal(m.ref, universe === 'all' ? cmp.universes.all : cmp.universes[row.group], 'ranks read against the reference');
     assert.equal(m.n, plotted, 'every located center on the chart');
     assert.equal(m.points.length, plotted);
@@ -691,7 +702,7 @@ test('lines over the residents map: one record per center of the residents map, 
   assert.deepEqual([...ids].sort(), resIds.sort(), 'the centers of the residents map');
   assert.equal(ids.size, mmeta.venues);
   // drawn around the points the page uses: a center that moves, comes or goes needs scripts/build-residents-map.py again
-  const located = rows.filter(r => r.countable && r.status === 'supply' && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const located = rows.filter(r => r.countable && (r.status === 'supply' || r.closedOn) && ['mall', 'community', 'outlet'].includes(r.group) && r.located && !r.later).sort((a, b) => (a.id < b.id ? -1 : 1));
   const points = located.map(r => `${r.id},${r.lon.toFixed(7)},${r.lat.toFixed(7)}\n`).join('');
   assert.equal(createHash('sha256').update(points).digest('hex'), mmeta.points.sha256);
   assert.match(mmeta.source.osm.sha256, /^[0-9a-f]{64}$/);
@@ -804,11 +815,14 @@ test('visitors: one record per located center; the counts are the rings of the r
   const files = readdirSync(new URL(`${VISITORS_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, vmeta.shards);
   assert.equal(vmeta.schema, 'shoppingcenter-visitors-map/1');
-  assert.equal(vmeta.release, 'venue-locale-visitors-506-20261214-v5');
+  assert.equal(vmeta.release, 'venue-locale-visitors-523-20270101-v6');
   assert.equal(vmeta.localeRelease, meta.release.id, 'counted from the point sets of this release');
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(vmeta.uses, ['visit', 'retail']);
-  assert.deepEqual(vmeta.datasets.map(d => d.id), [...groups.visit, ...groups.retail], 'stays, then retail and services, as the release groups them');
+  // (0.29.0) restaurants are one sheet round Bangkok: the branches of chains stand for them, so that the figure compares in all 77 provinces
+  assert.deepEqual(vmeta.datasets.map(d => d.id), [...groups.visit, ...groups.retail].filter(id => id !== 'restaurants'), 'stays, then retail and services, as the release groups them');
+  assert.deepEqual(Object.keys(vmeta.skipped), ['restaurants']);
+  assert.ok(groups.retail.includes('chain'));
   for (const d of vmeta.datasets) {
     const m = meta.ring[d.id];
     assert.match(vmeta.input.points[d.id].sha256, /^[0-9a-f]{64}$/, `${d.id}: only the SHA-256 of a point set is published`);
@@ -914,7 +928,7 @@ test('visitors block: the figure and its rank first, the datasets it comes from,
     assert.match(html, /<span class="res-legend-title"><span data-en="Places per 250 × 250 m cell">สถานที่ต่อช่อง 250 × 250 ม\.<\/span><\/span>/);
     // one line: dataset · source · date · boundary; no caveat on screen (the method is folded)
     const line = /<p class="hint res-evidence">(.*?)<\/p>/s.exec(html)[1];
-    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 21 Oct–14 Dec 2026 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 21 ต\.ค\.–14 ธ\.ค\. 2569 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
+    assert.match(line, /^<span data-en="15 CityMETER stay, retail and service datasets · 22 Oct 2026–1 Jan 2027 · straight-line radius from the center’s point">15 ชุดข้อมูล CityMETER หมวดที่พัก ค้าปลีก และบริการ · 22 ต\.ค\. 2569–1 ม\.ค\. 2570 · รัศมีเส้นตรงจากจุดของศูนย์<\/span>/);
     assert.match(html, /<svg class="res-key-cell"[^>]*><rect class="res-bg"[^>]*\/><\/svg><span data-en="No counted place">ไม่มีสถานที่ที่นับ<\/span>/);
     assert.doesNotMatch(html.replace(/<details[\s\S]*?<\/details>/g, ''), /สีเทียบช่อง/);
     const visible = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ');
@@ -960,7 +974,7 @@ test('work and study: the release groups work and live without the rail stations
   const files = readdirSync(new URL(`${WORK_MAP_PATH}/`, ROOT)).filter(f => f !== 'meta.json');
   assert.equal(files.length, wmeta.shards);
   assert.equal(wmeta.schema, 'shoppingcenter-work-study-map/1');
-  assert.equal(wmeta.release, 'venue-locale-work-study-506-20261214-v6');
+  assert.equal(wmeta.release, 'venue-locale-work-study-523-20270101-v7');
   assert.equal(wmeta.localeRelease, meta.release.id);
   const groups = Object.fromEntries(meta.ringGroups.map(g => [g.id, g.datasets]));
   assert.deepEqual(wmeta.uses, ['work', 'live']);
@@ -1153,7 +1167,7 @@ test('work file: a file that does not load is said on the page; the page asks fo
 
 test('car service, hobby, pet and nail count every brand the source lists, named for their category, each record once', () => {
   reset();
-  const FOUR = {car_service: 'research.TH.car_service', hobby: 'research.TH.hobby', pet: 'research.TH.pet', nail: 'research.TH.nail'};
+  const FOUR = {car_service: 'carservice', hobby: 'hobbystores', pet: 'pet', nail: 'nail'};   // (0.29.0) read from the demo of each kind
   const shards = new Map();
   const factsOf = id => {
     const path = localeShardPath('facts', id, meta.shards);
@@ -1165,7 +1179,7 @@ test('car service, hobby, pet and nail count every brand the source lists, named
     const m = meta.ring[id];
     assert.equal(m.brands, null, `${id}: every brand`);
     assert.doesNotMatch([m.th, m.en, ...m.short].join(' '), /B-Quik|B2S|PETClub|CHABA/, `${id}: named for the category`);
-    assert.equal(m.sourceRef, `${rid}:02_STORES`);
+    assert.match(m.sourceRef, new RegExp(`^montri-th/${rid}@[0-9a-f]{40}:data/shops\\.json$`));
     assert.ok(m.eligible > 100 && m.located < 0.9 * m.eligible, `${id}: ${m.located} of ${m.eligible} have a point, so it is partial`);
     assert.ok(m.subgroups.length >= 3 && m.subgroups.every(([sid, th, en]) => sid && THAI.test(th) && en && !THAI.test(en)), `${id}: subgroups in Thai and English`);
     let views = 0;
@@ -1193,7 +1207,7 @@ test('car service, hobby, pet and nail count every brand the source lists, named
   registerLocaleDictionary(meta);
   assert.equal(translate('ใกล้สุดอยู่ที่จุดของศูนย์นี้'), 'nearest at this center’s point');
   // the chart's tooltip lines read in English: subgroups with their counts, a measure, the nearest, the share with a point
-  assert.equal(translate('ยางและ fast-fit 3 · ฟิล์ม กระจก และ PPF 5'), 'Tyres and fast-fit 3 · Film, glass and PPF 5');
+  assert.equal(translate('ยางและ Fast-fit 3 · ฟิล์มกรองแสงและฟิล์มกันรอย 5'), 'Tyres and fast-fit 3 · Window film and paint protection 5');
   assert.equal(translate('เขตอุตสาหกรรม 1'), 'Industrial zone 1', 'a subgroup with its count, not a district');
   assert.equal(translate('ห้อง 143'), '143 rooms');
   let lines = 0;
@@ -1244,8 +1258,8 @@ test('the glance: four fixed readings, a five-step level in the chart colour, th
     // one provenance line under the four figures, in the section and in the head: dataset · source · date · boundary
     for (const where of ['section', 'head']) {
       const line = /<p class="hint glance-source">(.*?)<\/p>/.exec(glanceHTML(meta, row, facts, args, {where}))?.[1] || '';
-      assert.match(line, /คนอยู่ใกล้: ประชากรตามทะเบียน กรมการปกครอง ต\.ค\. 2569 · สถานที่: ชุดข้อมูล CityMETER \d+ [ก-๙.]+–\d+ [ก-๙.]+ 2569 · รัศมีเส้นตรงจากจุดของศูนย์/, `${id} ${where}`);
-      assert.match(line, /data-en="Living near: registered population, Department of Provincial Administration, Oct 2026 · places: CityMETER datasets, \d+ [A-Z][a-z]+–\d+ [A-Z][a-z]+ 2026 · straight-line radius from the center’s point"/);
+      assert.match(line, /คนอยู่ใกล้: ประชากรตามทะเบียน กรมการปกครอง ต\.ค\. 2569 · สถานที่: ชุดข้อมูล CityMETER \d+ [ก-๙.]+ 2569–\d+ [ก-๙.]+ 2570 · รัศมีเส้นตรงจากจุดของศูนย์/, `${id} ${where}`);
+      assert.match(line, /data-en="Living near: registered population, Department of Provincial Administration, Oct 2026 · places: CityMETER datasets, \d+ [A-Z][a-z]+ 2026–\d+ [A-Z][a-z]+ 2027 · straight-line radius from the center’s point"/);
       assert.ok(line.replace(/<[^>]+>/g, '').length <= 140, 'a compact line');
     }
     // the section holds the targets the tiles jump to
@@ -1346,7 +1360,7 @@ const CHINATOWN = 'SC-001370', ASIATIQUE = 'SC-C0039';
 
 test('crossing: one record per located center; the figures the rule changes never exceed the straight line; ranks recount under the rule', () => {
   assert.equal(xmeta.schema, 'shoppingcenter-crossing/1');
-  assert.equal(xmeta.release, 'venue-locale-crossing-506-20261214-v4');
+  assert.equal(xmeta.release, 'venue-locale-crossing-523-20270101-v5');
   assert.match(xmeta.rule.th, /ฝั่งเดียวกับศูนย์วัดเส้นตรงเหมือนเดิม/);
   assert.equal(xmeta.osm.sha256, '62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24');
   assert.equal(xmeta.osm.replicationTimestamp, '2026-11-24T21:21:23Z');
@@ -1509,7 +1523,7 @@ test('crossing: once a center’s record loads, the section reads under the rule
   await loadCrossing(far.id, {shards: xmeta.shards, fetchImpl: localFetch});
   await loadLocaleFacts(far.id, {shards: meta.shards, fetchImpl: localFetch});
   const ff = cachedLocaleFacts(far.id, meta.shards);
-  assert.deepEqual(ff.ring.restaurants.n, shard('facts', far.id).ring.restaurants.n);
+  assert.deepEqual(ff.ring.grocery.n, shard('facts', far.id).ring.grocery.n);
   assert.equal(crossingHTML(meta, far, ff, {}), null, 'no river line');
   // a center whose crossing record has not loaded reads straight-line, and says so
   const other = set.find(r => r.located && crossingShardPath(r.id, xmeta.shards) !== crossingShardPath(CHINATOWN, xmeta.shards) && crossingShardPath(r.id, xmeta.shards) !== crossingShardPath(ASIATIQUE, xmeta.shards) && crossingShardPath(r.id, xmeta.shards) !== crossingShardPath(far.id, xmeta.shards));

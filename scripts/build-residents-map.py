@@ -108,8 +108,7 @@ def shard_of(vid, shards=SHARDS):
 
 def located_set():
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    # later (0.28.0): a centre that joined between two rounds (scripts/add-venues.py) gets its lines at the next round
-    return {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located') and not r.get('later')}
+    return {r['id']: r for r in rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
 
 
 def points_sha(V):
@@ -356,7 +355,7 @@ def carry(previous):
     if sha256(previous) != old['source']['venues']['sha256']:
         fail(f'{previous} is not the core the previous build read ({old["source"]["venues"]["sha256"][:12]})')
     prev_rows = json.loads(previous.read_text(encoding='utf-8'))['rows']
-    P = {r['id']: r for r in prev_rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    P = {r['id']: r for r in prev_rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
     if points_sha(P) != old['points']['sha256']:
         fail('the previous point hash does not recount from the previous core')
     recs = {}
@@ -472,7 +471,7 @@ def add(previous, osm_path):
     if sha256(previous) != old['source']['venues']['sha256']:
         fail(f'{previous} is not the core the previous build read ({old["source"]["venues"]["sha256"][:12]})')
     prev_rows = json.loads(previous.read_text(encoding='utf-8'))['rows']
-    P = {r['id']: r for r in prev_rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    P = {r['id']: r for r in prev_rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
     if points_sha(P) != old['points']['sha256']:
         fail('the previous point hash does not recount from the previous core')
     recs = {}

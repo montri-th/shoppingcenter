@@ -66,7 +66,7 @@
   "publicRosterSha256": "4649e31b9778daec1a0cc5e30a65f5dc94397a166b4dd3bb3742884f188d7817",
   "publicRosterShardCount": 32,
   "reviewedMembershipReceiptSha256": "5ecc716ad915c194f414979746a59fc0c2c62d86389c9a7d0e0dc328ace02224",
-  "venueCoreSha256": "829853da2c13001ea1b22a1e489f186559a5e0f74dccd2c0c942219ae238ba95",
+  "venueCoreSha256": "589858b3c23e549085e034470407a26756d783255754385ca6d6fe887942ed98",
   "sourceBaselineCommit": "25a9337707bc93ea70046f57b3319a5aed0ced15",
   "venueCoreRefresh": {
     "on": "2027-01-01",
@@ -74,7 +74,7 @@
     "reason": "new export of the Research Master that places points only; the roster and every other venue field are unchanged",
     "auditedCoreSha256": "3cbb2d75b676cd748c49a9ecb72d18542430fb8f06558d291ab7d30917cf15b6",
     "previousCoreSha256": "806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693",
-    "coreSha256": "829853da2c13001ea1b22a1e489f186559a5e0f74dccd2c0c942219ae238ba95",
+    "coreSha256": "589858b3c23e549085e034470407a26756d783255754385ca6d6fe887942ed98",
     "rowsChanged": 0,
     "rowsAdded": 69,
     "fieldsChanged": [],

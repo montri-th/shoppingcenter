@@ -672,7 +672,7 @@ def find_export(folder, tab):
 MIN_SHARDS, VENUES_PER_SHARD = 32, 40   # shards grow (powers of two) with the registry; the client reads meta.detail.shards
 CORE_KEYS = ['id', 'name', 'nameEn', 'aliases', 'scId', 'group', 'groupBasis', 'tier', 'ownerRule', 'countable', 'countRole', 'countHold',
              'parentId', 'children', 'status', 'operationGroup', 'operatorGroup', 'operatorLabel', 'lat', 'lon', 'located',
-             'provinceCode', 'districtCode', 'addrProvince', 'addrDistrict', 'logoKey', 'yearOpened', 'countBasis', 'later']
+             'provinceCode', 'districtCode', 'addrProvince', 'addrDistrict', 'logoKey', 'yearOpened', 'countBasis', 'later', 'closedOn', 'closes', 'closesBy']
 CORE_ONLY = {'storeCount', 'hasBuilding'}
 
 

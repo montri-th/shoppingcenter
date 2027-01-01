@@ -21,7 +21,7 @@ import {GROUPS, groupById, groupLabel, STATUSES, tierReading, contextState, prov
 import {venueLogoMarkup, getVenueLogo} from './venue-logos.js';
 import {formatDensity} from './scales.js';
 import {cueSVG} from './cues.js';
-import {nameBasis, typeEvidence, operationReading, statusTone, coordinateReading, evidenceSource, hoursScope, legacyBasis, storeDataset, hierarchyReading} from './evidence.js';
+import {nameBasis, typeEvidence, operationReading, closingReading, statusTone, coordinateReading, evidenceSource, hoursScope, legacyBasis, storeDataset, hierarchyReading} from './evidence.js';
 import {buildingHeightLabel} from './buildings.js';
 import {rankTenants, tenantRole, tenantMix, TENANT_ROLE_LABELS, TENANT_PAGE_SIZE, AMENITY_LABELS} from './tenants.js';
 import {LANG} from './shell/i18n.js';
@@ -72,6 +72,8 @@ export const meters = m => (m < 1000 ? `${num(Math.round(m / 10) * 10)} ม.` : 
 export const icon = role => `<i class="pictogram pic-${esc(role)}" aria-hidden="true"></i>`;
 
 export function statusPill(row) {
+  const shut = closingReading(row);
+  if (shut) return `<span class="status-pill tone-${esc(statusTone(row))}" title="${esc(shut.label)}">${esc(shut.short)}</span> <span class="hint">${esc(thaiDate(shut.on))}</span>`;
   const label = row.status === 'supply' ? operationReading(row.operationGroup) : STATUSES[row.status];
   const short = row.status === 'supply' ? (['operating_source_evidence', 'official_listing_not_field_verified'].includes(row.operationGroup) ? 'มีหลักฐานว่าเปิด' : row.operationGroup === 'partially_operating' ? 'ทยอยเปิด' : 'รอยืนยันสถานะ') : STATUSES[row.status];
   return `<span class="status-pill tone-${esc(statusTone(row))}" title="${esc(label)}">${esc(short)}</span>`;
@@ -100,7 +102,7 @@ function venueRow(r, {meta = '', hideStatus = false, count = r.shopCount, unit =
   const g = groupById(r.group);
   const logo = getVenueLogo(r.id, r.name);
   const sub = [meta || g.th, r.operatorLabel].filter(Boolean).join(' · ');
-  const flags = [!hasPoint(r) ? 'ยังไม่มีพิกัด' : '', r.status !== 'supply' && !hideStatus ? STATUSES[r.status] : ''].filter(Boolean).join(' · ');
+  const flags = [!hasPoint(r) ? 'ยังไม่มีพิกัด' : '', r.closedOn ? `ปิดแล้ว ${thaiDate(r.closedOn)}` : r.closes ? `ประกาศปิด ${thaiDate(r.closes)}` : r.status !== 'supply' && !hideStatus ? STATUSES[r.status] : ''].filter(Boolean).join(' · ');
   return `<li><button type="button" class="venue-row${logo ? ' has-logo' : ''}" data-action="select-venue" data-id="${esc(r.id)}" aria-label="${esc(r.name)} · ${esc(sub)}${flags ? ' · ' + esc(flags) : ''}${count ? ` · ${esc(countLabel)} ${num(count)}` : ''}">
     ${logo ? venueLogoMarkup(r.id, {name: r.name, size: 'sm'}) : groupSwatch(g)}<span class="venue-name">${esc(r.name)}<small>${esc(sub)}${flags ? ` · <em>${esc(flags)}</em>` : ''}</small></span>${count ? `<span class="venue-count data-number" title="${esc(countLabel)}">${num(count)}<small>${esc(unit)}</small></span>` : '<span></span>'}</button></li>`;
 }
@@ -369,7 +371,10 @@ function evidenceRows(row, d, {buildingNote = '', addressNote = '', tenants = nu
   if (row.countBasis === 'component-without-qualified-parent') note('การนับ', 'นับเป็นสถานที่ของตัวเอง · โครงการแม่ไม่อยู่ในชุดที่ผ่านนิยาม');
   if ((row.children || []).length) note('การนับ', 'นับครั้งเดียว ไม่บวกพื้นที่ย่อย');
   if (!row.countable && parent?.countable && row.countHold === 'component') note('การนับ', `เป็นพื้นที่ย่อยของ${esc(parent.name)} นับรวมกับที่นั่นครั้งเดียว และร้านของที่นี่แสดงในรายชื่อร้านของ${esc(parent.name)}ด้วย`);
-  item('สถานะ', operationReading(row.operationGroup), ev.operation);
+  const shut = closingReading(row);
+  item('สถานะ', shut ? shut.label : operationReading(row.operationGroup), ev.operation, '', shut ? ` · <span>${esc(thaiDate(shut.on))}</span>` : '');
+  if (ev.operation?.also) item('แหล่งที่สอง', '', {url: ev.operation.also});
+  if (d?.closedNote) note('ที่ตั้งเดิม', esc(d.closedNote.th));
   if (d?.hours && (hoursScope(d.hoursScope) || hoursShort(d.hours) !== String(d.hours).trim())) note('เวลาเปิด', [hoursShort(d.hours) !== String(d.hours).trim() ? esc(d.hours) : '', esc(hoursScope(d.hoursScope))].filter(Boolean).join(' · '));
   if (d?.yearOpened || d?.openedDate) note('เปิดเมื่อ', d.openedDate ? 'วันที่แหล่งรายงาน' : 'ปีที่แหล่งรายงาน');
   const legacy = d?.size?.legacy;

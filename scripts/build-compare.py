@@ -25,6 +25,8 @@ Rank reference (at the owner's request of 2026-11-20): both axes rank against th
 `reference.removed`); a center placed later (meta `reference.added` of data/residents and data/locale, which must agree) is ranked
 against them, plotted with them, and moves no one else's rank.
 
+A center that joined the registry since the canonical release has no prior yet and is not plotted (`waiting`, 0.29.0).
+
 Stops: a located center without a residents record or a workers score; a residents percentile that does not recount
 from the published figures; universes or a rank reference that differ from data/residents and data/locale. Writing the same inputs again gives the same bytes.
 """
@@ -59,7 +61,7 @@ def r1(x):
 
 def main():
     rows = json.loads((ROOT / 'data' / 'venues.json').read_text(encoding='utf-8'))['rows']
-    located = {r['id']: r for r in rows if r.get('countable') and r.get('status') == 'supply' and r.get('group') in GROUPS and r.get('located')}
+    located = {r['id']: r for r in rows if r.get('countable') and (r.get('status') == 'supply' or r.get('closedOn')) and r.get('group') in GROUPS and r.get('located')}
     rmeta_path = ROOT / 'data' / 'residents' / 'meta.json'
     rmeta = json.loads(rmeta_path.read_text(encoding='utf-8'))
     lmeta = json.loads((ROOT / 'data' / 'locale' / 'meta.json').read_text(encoding='utf-8'))
@@ -90,11 +92,13 @@ def main():
     workers = {}
     for vid in located:
         w = (priors.get(vid) or {}).get('seg', {}).get('workers')
+        if vid not in priors and vid in added:   # (0.29.0) a center that joined since the canonical release has no prior yet: it is not plotted
+            continue
         if not w or not isinstance(w[1], (int, float)):
             fail(f'{vid} has no workers score')
         workers[vid] = float(w[1])
 
-    ids = sorted(located)
+    ids, waiting = sorted(workers), sorted(set(located) - set(workers))
     by_type = {g: [v for v in reference if located[v]['group'] == g] for g in GROUPS}
     out = {}
     for vid in ids:
@@ -122,6 +126,7 @@ def main():
         'universes': universes,
         'reference': {'n': len(reference), 'added': added},
         'split': SPLIT,
+        **({'waiting': waiting} if waiting else {}),
         'fields': ['type (index of groups)', 'x: residents percentile at 1 · 3 · 5 km among all', 'x among the same type', 'y: workers percentile among all', 'y among the same type'],
         'method': ('x: mid-rank percentile of the registered residents (modelled) within the straight-line radius, as data/residents · y: mid-rank percentile (ties counted half) of the workers score of the generated prior (mean of its two highest signal percentiles) · '
                    f'both among the {len(reference)} centers of the rank reference (the 488 located in release 0.2.0'

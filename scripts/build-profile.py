@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """CityMETER · Shopping Center — who stands out around a centre, the price level nearby, the centres most alike, and the
 datasets «รอบศูนย์นี้» did not count before (release 0.14.0; 0.15.0: every dataset, parks and places of worship, the
-river rule without ferries; DATA_METHOD.md §35 and §36).
+river rule without ferries; 0.29.0: every set from the demo of the round; DATA_METHOD.md §35, §36 and §51).
 
-    python3 -I scripts/build-profile.py --demos <folder of the demo files, <repo>-<commit7>> \
-        --cd <montri-th/commercialdistrict checkout> --registry-points <private points of the registers> \
-        --osm-points <private points of parks and places of worship> --bundle <crossing bundle v3> \
-        --osm <its OpenStreetMap cache: ways_water_rail_ferry.pkl, crossings.pkl> [--out data/profile] [--built-on YYYY-MM-DD]
+    python3 -I scripts/build-profile.py --repos <folder with a checkout of every demo> --commits <commits.json> \
+        --cd <montri-th/commercialdistrict checkout> --registry-points <private points: optical, services, park, temple> \
+        --bundle <crossing bundle> --osm <its OpenStreetMap cache: ways_water_rail_ferry.pkl, crossings.pkl> \
+        [--out data/profile] [--built-on YYYY-MM-DD]
+
+(0.29.0) The shops, the places to learn and the branches of restaurant chains come from demos of their own (scripts/build-points.py reads
+the same files). Chain restaurants are a ring of data/locale; where the map of restaurants does not reach (it is one sheet round Bangkok) they
+stand for the places to eat a profile reads.
 
 At the owner's request of 2026-11-29 (release 0.15.0): parks (OpenStreetMap leisure=park, in ไร่) and places of worship (amenity=place_of_worship)
 join the profile's datasets, read as Commercial District reads them; every count — the profile's datasets, the attributes
@@ -23,14 +27,12 @@ The method is Commercial District 0.9.1's (montri-th/commercialdistrict scripts/
 
 Inputs (all pinned; the private ones stay outside the repository):
   data/venues.json · data/locale (meta, facts) · data/crossing · data/residents · data/work-study-map  — this repository
-  --demos            the demo files «รอบศูนย์นี้» counts, at the commits of its release (the bundle's raw manifest) and
-                     Tourism and Housing Estate at the commits Commercial District 0.9.1 pins; every file is checked by
-                     SHA-256 (DEMO_FILES)
+  --repos, --commits the file of every demo at the commit of the round; the SHA-256 of each file is written to meta.json
   --cd               montri-th/commercialdistrict at the commit it reads from (scripts/build-data.py#extract, the
                      family's reader of every demo file; data/condo, the condominium research master's display points;
                      scripts/people/mots-t17.1-2567.tsv, the guests a year by province; data/provinces.geojson)
-  --registry-points  the registers' private points, written by montri-th/commercialdistrict
-                     scripts/build-registry-points.py from the masters' exports (DATA_METHOD.md §20 there): counts only
+  --registry-points  the private points of the sets without a record to open: the services register, parks and places of
+                     worship (Commercial District scripts/build-registry-points.py, build-parks.py, build-worship.py): counts only
                      reach this repository, never a record, a key or a point
 
 What it writes (data/profile, 64 shards by FNV-1a as data/locale/facts, and meta.json):
@@ -66,7 +68,7 @@ import numpy as np
 import pyproj
 
 SCHEMA = 'shoppingcenter-profile/1'
-RELEASE = 'venue-locale-profile-506-20261214-v3'
+RELEASE = 'venue-locale-profile-523-20270101-v4'
 RADII = (1000, 3000, 5000)
 SHARDS = 64
 R_EARTH = 6371008.8
@@ -97,32 +99,28 @@ NEW = {
     'temple': {'group': 'live', 'short': ['ศาสนสถาน', 'Places of worship'], 'icon': 'venue'},
 }
 OSM_SETS = ('park', 'temple')
-REGISTERS = ('bank', 'salon', 'furniture', 'sport', 'apparel', 'clinic', 'services', 'massage', 'cinema', 'arts', 'playground')
-REGISTRY_NAME = {'bank': 'research.TH.bank', 'salon': 'research.TH.salon_barber', 'furniture': 'research.TH.furniture',
-                 'sport': 'research.TH.sport', 'apparel': 'research.TH.apparel', 'clinic': 'research.TH.beauty_clinic',
-                 'services': 'research.TH.miscellaneous', 'massage': 'research.TH.massage_spa', 'cinema': 'research.TH.cinema_theatre',
-                 'arts': 'research.TH.arts_edutainment', 'playground': 'research.TH.playground'}
-# the demo files: commercialdistrict dataset id → (checkout, file, SHA-256 of the file)
-DEMO_FILES = {   # (0.15.0) the newest commit of each demo, 27 Nov 2026 (scripts/build-points.py reads the same files)
-    'hotel': ('hotel-d08f887', 'data/hotels.json', '0d63ba36ad5c'),
-    'office': ('office-e3eb5ce', 'data/offices.json', '4d225abba080'),
-    'restaurant': ('restaurant-6a7dd33', 'data/restaurants.json', 'a899c5982b0d'),
-    'grocery': ('grocery-4552c85', 'data/grocery.json', '33c07b062d54'),
-    'tourism': ('tourism-8e887ed', 'data/tourism.json', '109b2bf28b10'),
-    'housingestate': ('housingestate-6685b0f', 'data/records.json', 'fad10e03782b'),
-}
+# (0.29.0) the page a set opens on, as the menu of the family writes it
+PAGE_NAME = {'bank': 'Bank', 'salon': 'Salon and Barber', 'furniture': 'Furniture and DIY', 'sport': 'Sport Stores', 'apparel': 'Apparel', 'clinic': 'Beauty Clinic',
+             'massage': 'Massage and Spa', 'cinema': 'Cinema and Theatre', 'arts': 'Arts and Edutainment', 'playground': 'Playground'}
+# (0.29.0) the one register without a demo; the others are read from their demos (Commercial District's DATASETS name repository and file)
+REGISTERS = ('services',)
+REGISTRY_NAME = {'services': 'research.TH.miscellaneous'}
+# the registers whose place a demo has taken since (0.29.0): they leave the page's list of what is not counted
+STANDS_FOR = {'bank': 'bank', 'salon': 'salon_barber', 'furniture': 'furniture', 'sport': 'sport', 'apparel': 'apparel', 'clinic': 'beauty_clinic',
+              'massage': 'massage_spa', 'cinema': 'cinema_theatre', 'arts': 'arts_edutainment', 'playground': 'playground'}
 # data/locale ring ids → the ids the profile rules read (Commercial District's)
 RING_AS = {'shopping': 'shoppingcenter', 'restaurants': 'restaurant', 'luxury': 'luxurybrands', 'government_office': 'governmentoffice',
            'industrial_estates': 'industrialestate', 'car_service': 'car', 'school': 'school', 'hotel': 'hotel', 'office': 'office',
            'factory': 'factory', 'university': 'university', 'hospital': 'hospital', 'transit': 'transit', 'grocery': 'grocery',
            'pharmacy': 'pharmacy', 'fitness': 'fitness', 'beauty': 'beauty', 'optical': 'optical', 'gold': 'gold', 'camera': 'camera',
-           'hobby': 'hobby', 'pet': 'pet', 'nail': 'nail'}
+           'hobby': 'hobby', 'pet': 'pet', 'nail': 'nail', 'chain': 'chain'}
 
 # ---- the price readings (Commercial District 0.9.0, DATA_METHOD.md §22 there)
 PRICE_MIN = {'hotel': 3, 'condo': 3, 'rest': 10, 'office': 2, 'school': 3, 'grocery': 3, 'lux': 1}
 PRICE_ORDER = ('hotel', 'condo', 'rest', 'office', 'school', 'grocery', 'lux')
 PRICE_LEVEL_MIN = 2
-UPMARKET = {'Tops', 'Villa Market', 'Gourmet Market', 'Foodland', 'MaxValu', 'Don Don Donki', 'UFM Fuji Super', 'Rimping'}
+# Commercial District's list (0.25.0 there: with Lemon Farm, LOPIA and Dear Tummy)
+UPMARKET = {'Tops', 'Villa Market', 'Gourmet Market', 'Foodland', 'MaxValu', 'Don Don Donki', 'UFM Fuji Super', 'Rimping', 'เลมอนฟาร์ม', 'LOPIA', 'เดียร์ ทัมมี่'}
 TIERS = (800, 2500, 5000)
 CONDO_UPPER = 60000
 OFFICE_PRIME = 700
@@ -238,14 +236,14 @@ class Points:
         self.kinds = kinds or []
 
 
-def demo_points(bd, demos, cid):
-    folder, rel, sha12 = DEMO_FILES[cid]
-    path = os.path.join(demos, folder, rel)
+def demo_points(bd, repos, commits, cid):
+    repo, rel = next((d[2], d[3]) for d in bd.DATASETS if d[0] == cid)
+    path = os.path.join(repos, repo, rel)
     if not os.path.exists(path):
         fail(f'{cid}: {path} missing')
+    if repo not in commits:
+        fail(f'{cid}: {repo} is not in commits.json')
     got = sha256_file(path)
-    if not got.startswith(sha12):
-        fail(f'{cid}: {path} has SHA-256 {got[:12]}…, the release pins {sha12}…')
     _scope, subgroups, measure, dates, pts = bd.extract(cid, path)
     kinds = [s['id'] for s in subgroups]
     lon = [round(p[0], 6) for p in pts]   # as the point sets of the release and of scripts/build-points.py
@@ -262,8 +260,10 @@ def demo_points(bd, demos, cid):
     elif cid == 'restaurant':
         c = raw['cols']
         grid = 4194304
-        idx = []
+        idx, moved = [], {r[0] if isinstance(r, list) else r for r in raw.get('register') or []}   # (0.29.0) the branches of chains are a set of their own
         for i in range(len(c['key'])):
+            if i in moved:
+                continue
             lo = c['gx'][i] / grid * 360 - 180
             la = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c['gy'][i] / grid))))
             if ok(lo, la):
@@ -284,18 +284,21 @@ def demo_points(bd, demos, cid):
             return None if lo is None and hi is None else ((lo or hi) + (hi or lo)) / 2
         extra['rent'] = [rent(i) for i in idx]
     elif cid == 'grocery':
-        F = {k: i for i, k in enumerate(raw['fields'])}
-        brands = raw['brands']
-        idx = [r for r in raw['rows'] if ok(r[F['lon']], r[F['lat']])]
-        name = lambda r: brands[r[F['brand']]].get('name') if isinstance(r[F['brand']], int) and 0 <= r[F['brand']] < len(brands) else ''
-        types = [t['id'] for t in raw['types']]
-        extra['tier'] = ['up' if name(r) in UPMARKET else 'value' if name(r) == 'ถูกดี มีมาตรฐาน' else 'mass' for r in idx]
-        extra['type'] = [types[r[F['type']]] if isinstance(r[F['type']], int) and 0 <= r[F['type']] < len(types) else '' for r in idx]
+        # (0.29.0) the shops as the grocery page builds them: the map's rows with its two reviews (Commercial District scripts/build-data.py)
+        names = {b['id']: b.get('name') or '' for b in raw['brands']}
+        for extra_file in ('retail-refresh.json', 'register-refresh.json'):
+            p_ = os.path.join(os.path.dirname(path), extra_file)
+            if os.path.exists(p_):
+                names.update({b['id']: b.get('name') or '' for b in json.load(open(p_, encoding='utf-8')).get('brands') or []})
+        idx = [r for r in bd.grocery_rows(raw, path)[0] if ok(r['lon'], r['lat'])]
+        extra['tier'] = ['up' if names.get(r['brand']) in UPMARKET else 'value' if names.get(r['brand']) == 'ถูกดี มีมาตรฐาน' else 'mass' for r in idx]
+        extra['type'] = [r['type'] for r in idx]
     for k, v in extra.items():
         if len(v) != len(pts):
             fail(f'{cid}: the profile reader holds {len(v)} records for {k}, the family reader {len(pts)}')
-    return Points(lon, lat, sub, meas, extra, kinds), {'file': f'{DEMO_FILES[cid][0]}:{rel}', 'sha256': got, 'records': len(pts),
-                                                       'subgroups': subgroups, 'measure': measure, 'dates': dates}
+    return Points(lon, lat, sub, meas, extra, kinds), {'file': f"montri-th/{repo}@{commits[repo]['commit']}:{rel}", 'sha256': got, 'records': len(pts), 'scope': _scope,
+                                                       'subgroups': subgroups, 'measure': measure, 'dates': dates, 'path': next(d[1] for d in bd.DATASETS if d[0] == cid),
+                                                       'names': next((d[5], d[4], d[7], d[8]) for d in bd.DATASETS if d[0] == cid)}
 
 
 def register_points(folder, ds_id):
@@ -430,9 +433,10 @@ def personas(k, kb, km, n, peo):
         out['com'].append(('school', stu1, [peo['stuN'], stu1]))
     if beds >= 200:
         out['com'].append(('medical', beds, [k('hospital'), round(beds)]))
-    shops = k('restaurant') + k('grocery')
+    eat = k('restaurant') or k('chain')   # (0.29.0) the map of restaurants is one sheet round Bangkok (no ring where it does not reach); the chains stand in every province
+    shops = eat + k('grocery')
     if malls >= 1 or shops >= 50:
-        out['com'].append(('retail', shops + 20 * malls + 5 * markets, [malls, markets, k('restaurant')]))
+        out['com'].append(('retail', shops + 20 * malls + 5 * markets, [malls, markets, eat]))
     return out
 
 
@@ -440,10 +444,10 @@ def personas(k, kb, km, n, peo):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--repo', default='.')
-    ap.add_argument('--demos', required=True)
+    ap.add_argument('--repos', required=True)
+    ap.add_argument('--commits', required=True)
     ap.add_argument('--cd', required=True)
     ap.add_argument('--registry-points', required=True)
-    ap.add_argument('--osm-points', required=True, help='(0.15.0) private points of parks and places of worship (Commercial District scripts/build-parks.py, build-worship.py)')
     ap.add_argument('--bundle', required=True, help='(0.15.0) the crossing bundle v3: results/places_all.json and scripts/barrier/regions.py, checked against its SHA256SUMS')
     ap.add_argument('--osm', required=True, help='(0.15.0) the bundle\'s OpenStreetMap cache (ways_water_rail_ferry.pkl, crossings.pkl), outside the repository')
     ap.add_argument('--out', default=None)
@@ -513,13 +517,14 @@ def main():
 
     # ---- point sets
     pts, src = {}, {}
-    for cid in ('hotel', 'office', 'restaurant', 'grocery', 'tourism', 'housingestate'):
-        pts[cid], src[cid] = demo_points(bd, a.demos, cid)
+    commits = json.load(open(a.commits, encoding='utf-8'))
+    for cid in ('hotel', 'office', 'restaurant', 'grocery', *(ds for ds in NEW if ds not in REGISTERS and ds not in OSM_SETS)):
+        pts[cid], src[cid] = demo_points(bd, a.repos, commits, cid)
     reg_meta = {}
     for ds in REGISTERS:
         pts[ds], reg_meta[ds] = register_points(a.registry_points, ds)
     for ds in OSM_SETS:
-        pts[ds], reg_meta[ds] = register_points(a.osm_points, ds)
+        pts[ds], reg_meta[ds] = register_points(a.registry_points, ds)
     condo = condo_points(a.cd)
 
     # guests a year (Commercial District scripts/build-people.py): the province's guests ÷ its recorded rooms
@@ -734,6 +739,8 @@ def main():
                     pool_ = strength.get(POOL.get(pid, pid)) or [st]
                     uses = []
                     for ds_, kind in USES.get(pid, []):
+                        if ds_ == 'restaurant' and not K['k']('restaurant'):
+                            ds_ = 'chain'      # (0.29.0) where the map of restaurants does not reach
                         val = K['k'](ds_) if kind is None else K['kb'](ds_, kind)
                         if val:
                             uses.append([ds_, kind, int(val)])
@@ -796,6 +803,8 @@ def main():
             for u, j in enumerate(ids):
                 if j in fam[vid] or vid in fam[j] or dist[u] <= max(ALIKE_AWAY_M, 2 * R):
                     continue
+                if vrows[j].get('status') != 'supply':
+                    continue      # a centre that closed is nobody's likeness
                 m = mix(vid, j)
                 if m is None or m <= 0:
                     continue
@@ -851,9 +860,25 @@ def main():
                     'subgroups': [[g['id'], g['th'], g['en']] for g in R['groups']], 'date': m['builtOn'], 'exportSha256': m['exportSha256']}
         s = src[ds]
         sg = s['subgroups']
+        if ds not in ('tourism', 'housingestate'):   # (0.29.0) a shop demo, the places to learn or the chains: its own words, count rule and page
+            th_, en_, uth, uen = s['names']
+            sc_ = s['scope']
+            unp = Counter()
+            for th, nn in (sc_.get('unplaced') or {}).items():
+                t = re.sub(r'^(จังหวัด|จ\.)\s*', '', (th or '').strip())
+                t = 'กรุงเทพมหานคร' if t in ('กรุงเทพฯ', 'กทม.', 'กทม', 'กรุงเทพ') else t
+                unp[t if t in pcode else code_of_th.get(t, '-')] += nn
+            dd = s['dates'] or {}
+            name_ = PAGE_NAME[ds]
+            return {'th': th_, 'en': en_, 'short': NEW[ds]['short'], 'unit': [uth, uen], 'group': NEW[ds]['group'], 'icon': NEW[ds]['icon'],
+                    'source': [f'CityMETER {name_}', f'CityMETER {name_}'], 'sourceRef': s['file'], 'sourceKind': 'demo', 'link': f"https://citymeter.pages.dev/{s['path']}/",
+                    **({'registry': f'research.TH.{STANDS_FOR[ds]}'} if ds in STANDS_FOR else {}),
+                    'rule': [sc_['th'], sc_['en']], 'eligible': sc_['records'], 'located': len(P.lon), 'placedBy': sc_.get('placedBy'),
+                    'unlocatedByProvince': dict(sorted((k_, v_) for k_, v_ in unp.items() if k_ != '-')),
+                    'subgroups': [[g['id'], g['th'], g['en']] for g in sg], 'date': dd.get('checkedOn') or dd.get('readOn') or dd.get('asOf'), 'fileSha256': s['sha256']}
         unit = {'tourism': ['แห่ง', 'attractions'], 'housingestate': ['ใบอนุญาต', 'permits']}[ds]
         name = {'tourism': ['แหล่งท่องเที่ยว', 'Attractions'], 'housingestate': ['บ้านจัดสรร (ใบอนุญาตจัดสรรที่ดิน)', 'Housing estates (land-allocation permits)']}[ds]
-        demo = {'tourism': 'CityMETER Tourism', 'housingestate': 'CityMETER Housing Estate'}[ds]
+        demo = {'tourism': 'CityMETER Tourist Destination', 'housingestate': 'CityMETER Housing Estate'}[ds]
         dd = s['dates'] or {}
         mm = s['measure']
         return {'th': name[0], 'en': name[1], 'short': NEW[ds]['short'], 'unit': unit, 'group': NEW[ds]['group'], 'icon': NEW[ds]['icon'],
@@ -867,7 +892,7 @@ def main():
         'venues': len(ids), 'reference': {'n': len(ref), 'release': lmeta['reference'].get('release'), 'note': 'the reference set of data/locale (meta.reference)'},
         'universes': {g: lmeta['universes'][g]['n'] for g in ('all', *LOCALE_GROUPS)},
         'rule': {'th': 'ฝั่งเดียวกับศูนย์วัดเส้นตรง อีกฝั่งแม่น้ำวัดผ่านทางข้าม (ไม่นับเรือข้ามฟาก) ทีละรายการ ตามชุดไฟล์ข้ามแม่น้ำ v3',
-                 'en': 'on the centre’s bank a straight line; across a river through the crossings (ferries not counted), record by record, as the crossing bundle v3 measures it'},
+                 'en': 'on the centre’s bank a straight line; across a river through the crossings (ferries not counted), record by record, as the crossing bundle measures it'},
         'datasets': {ds: ds_meta(ds) for ds in NEW},
         'order': list(NEW),
         'price': {'order': list(PRICE_ORDER), 'min': PRICE_MIN, 'levelMin': PRICE_LEVEL_MIN, 'pool': {str(R): price_pool[R] for R in RADII},

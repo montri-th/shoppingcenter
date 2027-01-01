@@ -108,12 +108,13 @@ test('the section reads the 15 datasets as every other ring; few points are list
   const few = pm.order.filter(id => pm.datasets[id].located / pm.datasets[id].eligible < FEW_POINTS);
   assert.deepEqual(meta.fewPoints, few);
   assert.ok(few.length < pm.order.length);
-  assert.equal(pm.order.length, 15, 'eleven registers, tourism, housing estates, parks and places of worship');
+  assert.equal(pm.order.length, 15, 'ten kinds of shops and places with a demo of their own since December, the services register, tourism, housing estates, parks and places of worship; restaurant chains are a ring of data/locale since 0.29.0');
   const inGroups = meta.ringGroups.flatMap(g => g.datasets);
   for (const id of pm.order) assert.equal(inGroups.includes(id), !few.includes(id), id);
   for (const id of base.ringGroups.flatMap(g => g.datasets)) assert.ok(inGroups.includes(id), `${id} stays`);
   // registers the base release listed as uncounted are counted now
-  const counted = new Set(Object.values(pm.datasets).filter(d => d.sourceKind === 'research_master').map(d => d.sourceRef));
+  const counted = new Set(Object.values(pm.datasets).flatMap(d => [d.sourceKind === 'research_master' ? d.sourceRef : null, d.registry]).filter(Boolean));
+  assert.ok(counted.has('research.TH.bank') && counted.has('research.TH.massage_spa') && counted.has('research.TH.apparel'), 'a demo names the register whose place it took');
   for (const x of meta.notCounted) assert.ok(!counted.has(x.id), x.id);
   // (0.15.0) parks and places of worship are counted from OpenStreetMap: their registers leave the uncounted list
   assert.ok(base.notCounted.some(x => x.id === 'research.TH.park') && base.notCounted.some(x => x.id === 'research.TH.temple'));
@@ -127,7 +128,10 @@ test('the section reads the 15 datasets as every other ring; few points are list
   const bank = rr.find(r => r.id === 'bank');
   assert.equal(bank.count, rec(CENTRALWORLD).r['3000'].x.bank[0]);
   assert.equal(bank.p, rec(CENTRALWORLD).p.bank[0][1]);
-  assert.ok(bank.partial, 'a register with points for under 90% keeps its star');
+  assert.ok(!bank.partial, 'nine in ten branches have a point since January 2027');
+  const chain = rr.find(r => r.id === 'chain');
+  assert.equal(chain.count, shard('facts', CENTRALWORLD).ring.chain.n[1]);
+  assert.ok(chain.partial, 'a set with points for under 90% keeps its star');
   // highlights still come only from complete datasets
   for (const r of highlightRows(rr)) assert.ok(!r.partial);
   const line = fewPointsHTML(meta, byId.get(CENTRALWORLD), 'Bangkok');
