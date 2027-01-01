@@ -147,6 +147,8 @@ test('area rows: missing stays missing, counts compare per km², the reader pick
   // a dataset absent at a level gives no row (never a zero)
   const krabi = byId.get('SC-000034'), kf = shard('facts', 'SC-000034');
   assert.ok(!areaRows(meta, kf, krabi).some(r => r.ds === 'company'), 'company is Bangkok-only: no row, not 0');
+  assert.ok(kf.area.restaurant && !['locale', 'subdistrict', 'municipality', 'district', 'province'].some(level => areaRows(meta, kf, krabi, {level}).some(r => r.ds === 'restaurant')), 'the map of restaurants does not reach Krabi: no row, not 0');
+  assert.ok(areaRows(meta, facts, row, {level: 'district'}).some(r => r.ds === 'restaurant' && r.value > 0 && r.p > 0) && areaRows(meta, facts, row, {level: 'district', bench: 'peer'}).some(r => r.ds === 'restaurant' && r.p === null), 'Bangkok lies on that map whole: ranked among its districts, not against the country');
   for (const r of areaRows(meta, kf, krabi, {level: 'province'})) assert.equal(r.p, null, 'no rank at province level');
 });
 

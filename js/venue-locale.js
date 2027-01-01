@@ -584,8 +584,12 @@ export function areaRows(meta, facts, row, {level, bench = options.bench} = {}) 
     const metric = m.metrics.find(x => x.id === metricId);
     const cell = vals[metricId];
     if (!metric || !cell || cell[0] == null) continue;
+    // the map of restaurants is one sheet round Bangkok, and Bangkok alone lies on it whole: elsewhere an area has no row (its 0 would say
+    // that there are none), and no area is ranked against the country
+    const sheet = ds === 'restaurant';
+    if (sheet && row?.provinceCode !== 'BKK') continue;
     const [value, pProv, nProv, pPeer, nPeer] = cell;
-    const p = bench === 'peer' ? pPeer : pProv, n = bench === 'peer' ? nPeer : nProv;
+    const p = bench === 'peer' ? (sheet ? null : pPeer) : pProv, n = bench === 'peer' ? (sheet ? null : nPeer) : nProv;
     out.push({ds, metric: metricId, label: metric.th, labelEn: metric.en, unit: metric.unit?.[0] || '', unitEn: metric.unit?.[1] || '', value, text: formatValue(value, metric.unit?.[0]), p: p ?? null, n: n ?? null,
       zeroShare: value === 0 && p != null ? Math.min(100, Math.round(p * 2)) : null, basis: metric.basis, m, period: vals._period || m.period});
   }

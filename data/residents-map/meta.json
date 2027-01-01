@@ -1,53 +1,15 @@
 {
- "added": [
-  {
-   "from": "9842d11275cb4474549186ad88736d521b9df37fb1c79e6fe50689f74831d6da",
-   "ids": [
-    "VN-1a47ea13ca5321"
-   ],
-   "osm": {
-    "attribution": "© OpenStreetMap contributors",
-    "bytes": 330871226,
-    "file": "thailand-261124.osm.pbf",
-    "license": "ODbL 1.0",
-    "publisher": "Geofabrik extract of OpenStreetMap",
-    "sha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
-    "timestamp": "2026-11-24T21:21:23Z"
-   },
-   "reason": "centers placed in the registry after the previous build; drawn from the extract named here, the records of the others kept from the extract of meta.source.osm"
-  }
- ],
- "asOf": "2026-11-12",
- "carried": {
-  "from": "2558de43984d1afb45552d458820c2f45a86cfbb6f415b1e60125fffa646c41a",
-  "left": [
-   "SC-001695",
-   "SC-002206",
-   "SC-C0073",
-   "SC-C0118",
-   "SC-C0126",
-   "SC-C0213",
-   "SC-C0259",
-   "SC-C0342",
-   "SC-C0447",
-   "SC-C0584",
-   "SC-C3320",
-   "VN-1c297c786a5e91",
-   "VN-1efe77f9a2804e",
-   "VN-6a4b407272c014"
-  ],
-  "reason": "centers that left the set (count holds and a review closed in the registry of 27 Nov 2026); the records of the others are the previous build's, from the same extract"
- },
+ "asOf": "2026-11-24",
  "counts": {
   "labels": {
-   "river": 379,
-   "road": 1802,
-   "station": 696
+   "river": 387,
+   "road": 1861,
+   "station": 719
   },
-  "withRail": 413,
-  "withRiver": 468,
-  "withRoad": 506,
-  "withStations": 277
+  "withRail": 425,
+  "withRiver": 483,
+  "withRoad": 523,
+  "withStations": 285
  },
  "labels": {
   "fittedOnPx": 360,
@@ -59,7 +21,7 @@
  "owner": "2026-11-20 16:35: heatmap วงกลมอันนี้ดี แต่ยังดูยากอยู่ … อย่างน้อยควรแสดงแนวถนน overlay ใน heatmap ด้วย",
  "points": {
   "of": "id,lon,lat of each located center (7 decimals), one line each, sorted by id",
-  "sha256": "f1362a2351809c71a86aa643dbbd37b5be297a4efed06ce7eb2d4cfff817730e"
+  "sha256": "e85327847dbb4738775fbeca7b282abda3f1b1b2bc1ec44cb41d913502cffd50"
  },
  "radius_m": 5000,
  "rail": [
@@ -80,24 +42,24 @@
  "source": {
   "osm": {
    "attribution": "© OpenStreetMap contributors",
-   "bytes": 330174243,
-   "file": "thailand-latest.osm.pbf",
+   "bytes": 330871226,
+   "file": "thailand-261124.osm.pbf",
    "license": "ODbL 1.0",
    "publisher": "Geofabrik extract of OpenStreetMap",
-   "sha256": "92cd031a67224c1ff98ca9a2ca8e7e518ef6ae987adc9f91617f422ad6be034c",
-   "timestamp": "2026-11-12T21:23:05Z"
+   "sha256": "62b496bf2383ddd266cfcd3456cd03064db1887399f2a4c869bbf953bfd12d24",
+   "timestamp": "2026-11-24T21:21:23Z"
   },
   "stations": {
    "asOf": "2026-10-31",
    "file": "data/stations.json",
    "release": "transit-data-2026-10-31-r1",
-   "sha256": "1bcbb25abfab1f39b79d63b7790e63fd5f5b6770f8848b5654118a6febc5989f"
+   "sha256": "e18f579aefbaad43610a6d8e00074863e5a524e20b95142d4a5f1dfdc015b0ae"
   },
   "venues": {
    "file": "data/venues.json",
-   "sha256": "c123ba4235f021f772d7459a42eccb5de9537d0169aa07850b65b2fc73ba71c4"
+   "sha256": "589858b3c23e549085e034470407a26756d783255754385ca6d6fe887942ed98"
   }
  },
  "unit_m": 25,
- "venues": 506
+ "venues": 523
 }
