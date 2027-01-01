@@ -149,6 +149,8 @@ const brandName = (t, th) => t.name(th);
 
 export default {
   exact: {
+    'สถานีบริการน้ำมันของบุคคลธรรมดา': "A private person's fuel station",
+    'บุคคลธรรมดา': "A private person",
     ...LINE_EN,
     ...GROUP_EN,
     ...ROLE_EN,

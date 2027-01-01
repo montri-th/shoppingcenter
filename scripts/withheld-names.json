@@ -1,0 +1,14 @@
+{
+ "schema": "citymeter-withheld-names/1",
+ "readOn": "2027-01-01",
+ "about": "Labels of this page that a register filled with the name of a private person, or with a telephone number: which fields, the word that stands in the place of such a name, rows a reader found (listed, by id), labels that only look like a person's (keep). scripts/person_names.py holds the rule, scripts/withhold-names.py applies it.",
+ "fields": [
+  {"file": "data/pending.json", "in": "rows", "rows": "rows", "id": 0, "name": 1, "label": "สถานีบริการน้ำมันของบุคคลธรรมดา"},
+  {"file": "data/venues.json", "in": "rows", "rows": "rows", "id": "id", "name": "operatorLabel", "label": "บุคคลธรรมดา"},
+  {"file": "data/details/*.json", "in": "venues", "rows": "rows", "id": null, "name": "operator", "label": "บุคคลธรรมดา"},
+  {"file": "data/details/*.json", "in": "venues", "rows": "rows", "id": null, "name": "operatorRaw", "label": "บุคคลธรรมดา"},
+  {"file": "data/details/*.json", "in": "venues", "rows": "rows", "id": null, "name": "operatorLabel", "label": "บุคคลธรรมดา"},
+  {"file": "data/details/*.json", "in": "venues", "rows": "rows", "id": null, "name": "hoursScope", "read": "listed", "listed": {"SC-C1520": "Exact named TalatSanChao consumer nightmarket visitor schedule reported by SRU tourismprofile, undated. Current2026trading notfield/callverified. A municipal number is city information reference, not selected market visitorphone. Historic relocation/municipalregulation does not establish current legal common-area operator.", "SC-006349": "ExactTheCrystalSBRatchapruek wholeprojectpublicweeklymodalMon–Sun10–22,Updatedabout4yearsago(relativelabelobserved2026-10-24). Owned3Mar2025caption+graphic explicitlylabelshoppingcentre10–22with a telephone number, corroboratingclock. 2026eventfooterafterShuttlelinekeptreferenceonlyforpurposeambiguity,notusedaloneasmall/amenityclock. No currentfieldverification; admin/phone/operatorunchanged."}}
+ ],
+ "keep": []
+}

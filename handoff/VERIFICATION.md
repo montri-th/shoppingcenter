@@ -1,5 +1,7 @@
 # Verification — releases 0.1.0 and 0.1.1
 
+**Release 0.28.1 (2027-01-01, cache tag `20270101-r3`):** 58 fuel stations of the quiet layer read “สถานีบริการน้ำมันของบุคคลธรรมดา” or the rest of their label, and two venues run by a private person say so, because this page does not show such a name. Two notes on opening hours lose the telephone number in them. No count, point or ranking changes. This demo's own tests pass.
+
 **Release 0.28.0 (2027-01-01, cache tag `20270101-r2`):** 79 places where several businesses receive customers join the registry in its existing groups: 53 count, 16 are shown inside their host, 10 food courts are quiet context (DATA_METHOD section 50). Every published record is as it was, and the counts of the earlier rows were worked out again and agree. 24 new centres say that what stands around them is not counted yet. Beside the map, the area path of an open place stands on a line of its own. This demo's own tests pass.
 
 **Release 0.27.9 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. The line under the answer that says use is counted also names the page of terms of use of the data. Otherwise shared code only: this page looks and works as before. This demo's own tests pass.

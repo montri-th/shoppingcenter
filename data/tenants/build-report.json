@@ -3735,7 +3735,7 @@
     "Venue core rows and aggregate store counts are not rewritten by this build."
   ],
   "inputSha256": "8d3b37a7fc696b645483e16b27969402704a4c6fd390fce96e04b998af937ba7",
-  "venueCoreSha256": "f7ea0190009cc0fb0187f9ce8fd0cc60c52e3c04ab082e481c7ffb84b2ace318",
+  "venueCoreSha256": "829853da2c13001ea1b22a1e489f186559a5e0f74dccd2c0c942219ae238ba95",
   "logoManifestSha256": "e10f5e1f28e7d9ddfa4883942296e97e77b899ede47568b2d073d4dfb5583785",
   "linkedDatasets": {
     "research.TH.fitness": {
